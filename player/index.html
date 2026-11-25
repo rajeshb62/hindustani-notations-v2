@@ -4,132 +4,262 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Hindustani notations</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#08070f; --text:#ece4dc; --dim:#6e6574; --accent:#c8b89a; --line:rgba(255,255,255,.08);
+  --bg:#08070f; --panel:#110f1b; --surface:rgba(255,255,255,.035);
+  --text:#ece4dc; --dim:#7b7282; --accent:#d4c09e; --line:rgba(255,255,255,.085);
+  --green:#9de0b8; --amber:#ffd27a; --coral:#f4845f;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow:hidden}
-#app{max-width:960px;margin:0 auto;height:100vh;display:flex;flex-direction:column}
-#bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.35);flex-wrap:wrap}
-button{font-family:inherit;cursor:pointer}
-#play{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
-#rw{height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(200,184,154,.3);background:transparent;color:var(--accent);font-size:.7rem;font-weight:700}
-#scrub-wrap{flex:1;min-width:140px;position:relative}
-#fb-marks{position:relative;height:6px;margin-top:3px}
-.fbm{position:absolute;top:0;height:6px;min-width:3px;border-radius:2px;background:rgba(244,132,95,.75);cursor:pointer}
-.fbm.sel{background:#ffd27a;box-shadow:0 0 0 1px #ffd27a}
-.fbm.live{background:rgba(255,210,122,.45)}
-#sam-marks{position:relative;height:7px;margin-top:2px}
-.smk{position:absolute;top:0;width:2px;height:7px;margin-left:-1px;background:rgba(157,224,184,.9);cursor:pointer}
-.smk.auto{background:rgba(157,224,184,.35)}
-.tn.sam{border-left:2px solid rgba(157,224,184,.8)}
-#samflash{position:absolute;top:18px;right:22px;font-size:.8rem;font-weight:700;letter-spacing:.2em;color:#9de0b8;opacity:0;transition:opacity .25s}
+#app{max-width:1040px;margin:0 auto;height:100vh;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer;color:inherit}
+
+/* ---- Top header bar ---- */
+#hdr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.38);flex-wrap:wrap}
+#catalog{background:#141120;color:var(--text);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:.86rem;font-weight:600;max-width:340px}
+#hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#sa-src{font-size:.7rem;color:var(--dim);letter-spacing:.02em}
+.pill{padding:6px 11px;border-radius:999px;border:1px solid rgba(212,192,158,.32);background:rgba(212,192,158,.07);color:var(--accent);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:background .12s,border-color .12s}
+.pill:hover{background:rgba(212,192,158,.14)}
+.pill.on{background:rgba(82,183,136,.17);border-color:rgba(82,183,136,.52);color:var(--green)}
+.pill.ghost{border-color:var(--line);background:transparent;color:var(--dim)}
+.pill.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.22)}
+#help-btn{width:28px;height:28px;border-radius:50%;padding:0;font-size:.78rem;display:inline-flex;align-items:center;justify-content:center}
+
+/* ---- Center stage: current swara + tuning gauge ---- */
+#stage{flex:1;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px 16px}
+#stage-badges{position:absolute;top:12px;right:18px;display:flex;align-items:center;gap:8px}
+#ab-badge{display:none;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1px solid rgba(255,210,122,.45);background:rgba(255,210,122,.12);color:var(--amber)}
+#ab-badge.on{display:inline-block}
+#ab-badge.notes{border-color:rgba(82,183,136,.5);background:rgba(82,183,136,.15);color:var(--green)}
+#samflash{font-size:.76rem;font-weight:700;letter-spacing:.2em;color:var(--green);opacity:0;transition:opacity .28s}
 #samflash.on{opacity:1;transition:none}
-#raga-panel{display:none;border-top:1px solid var(--line);background:rgba(0,0,0,.35);padding:10px 16px;font-size:.8rem}
+
+#swara-box{display:flex;flex-direction:column;align-items:center}
+#note{font-family:'EB Garamond',Georgia,serif;font-size:clamp(64px,11vw,116px);font-weight:700;line-height:.96}
+#note.komal{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+#oct-a,#oct-b{height:16px;font-size:12px;line-height:16px;opacity:0;letter-spacing:3px}
+#oct-a.on,#oct-b.on{opacity:1}
+#meta{margin-top:6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,228,220,.65);text-align:center}
+
+/* Center-zero tuning gauge (-50c .. 0 .. +50c) */
+#gauge-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.64rem;color:var(--dim)}
+#gauge{position:relative;width:min(240px,62vw);height:12px;display:flex;align-items:center}
+#gauge::before{content:'';position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.12);border-radius:2px}
+#gauge::after{content:'';position:absolute;left:50%;top:1px;bottom:1px;width:1.5px;margin-left:-.75px;background:rgba(255,255,255,.35)}
+#gdot{position:absolute;left:50%;width:9px;height:9px;border-radius:50%;margin-left:-4.5px;background:var(--accent);opacity:0;transition:left .06s linear,opacity .12s}
+#gdot.on{opacity:1}
+#gdot.bad{background:#e07a7a}
+#cents{margin-top:4px;font-size:.68rem;color:var(--dim);min-height:1em}
+#cents.bad{color:#e07a7a}
+
+/* ---- Hero Canvas pitch roll ---- */
+#roll-wrap{height:192px;border-top:1px solid var(--line);background:rgba(0,0,0,.44);position:relative;cursor:crosshair;user-select:none}
+#roll{width:100%;height:100%;display:block}
+#roll-tip{position:absolute;pointer-events:none;display:none;background:rgba(16,14,26,.94);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:4px 8px;font-size:.68rem;color:var(--text);white-space:nowrap;z-index:4;transform:translate(-50%,-100%);margin-top:-8px}
+#roll-loop{position:absolute;top:8px;right:10px;display:none;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-radius:999px;background:rgba(16,14,26,.9);border:1px solid rgba(255,210,122,.45);font-size:.66rem;color:var(--amber);z-index:5}
+#roll-loop.on{display:inline-flex}
+#roll-loop button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 7px;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text)}
+#roll-loop button:hover{background:rgba(255,255,255,.16)}
+#roll-loop button.on{background:rgba(82,183,136,.22);border-color:rgba(82,183,136,.5);color:var(--green)}
+#roll-loop .x{padding:2px 6px;border-color:transparent;background:transparent;color:var(--dim);font-size:.78rem}
+#roll-loop .x:hover{color:#fff;background:rgba(255,255,255,.1)}
+#roll-hint{position:absolute;right:10px;bottom:5px;font-size:.6rem;color:rgba(255,255,255,.24);pointer-events:none}
+
+/* ---- Virtualized bottom swara ribbon ---- */
+#tl{height:66px;border-top:1px solid var(--line);background:rgba(0,0,0,.32);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+#track{display:flex;align-items:center;height:100%;position:relative}
+.tn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:48px;flex:0 0 48px;height:60px;cursor:pointer;opacity:.34;border-radius:6px;transition:opacity .08s,background .08s}
+.tn:hover{opacity:.75;background:rgba(255,255,255,.04)}
+.tn.cur{opacity:1;background:rgba(255,255,255,.06)}
+.tn.low{opacity:.18}
+.tn.sam{border-left:2px solid rgba(157,224,184,.85)}
+.tn .to{height:10px;font-size:7px;line-height:10px;letter-spacing:1px;opacity:.9}
+.tn .tc{font-family:'EB Garamond',serif;font-size:1.3rem;font-weight:700;line-height:1.05}
+.tn .tc.komal{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.8px}
+#tl::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:rgba(255,210,122,.22);pointer-events:none}
+
+/* ---- Dedicated transport bar ---- */
+#bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.46);flex-wrap:wrap}
+#play{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;font-size:.95rem;flex-shrink:0}
+#play:hover{background:rgba(255,255,255,.16)}
+#rw{height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(212,192,158,.3);background:transparent;color:var(--accent);font-size:.68rem;font-weight:700;flex-shrink:0}
+
+/* Segmented Recording | Notes switch */
+.seg{display:inline-flex;border-radius:999px;border:1px solid rgba(212,192,158,.32);background:rgba(255,255,255,.03);padding:2px;gap:2px;flex-shrink:0}
+.seg button{border:none;background:transparent;color:var(--dim);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px;transition:background .12s,color .12s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:rgba(212,192,158,.18);color:var(--text)}
+.seg button[data-mode="notes"].on{background:rgba(82,183,136,.22);color:var(--green)}
+
+#scrub-wrap{flex:1;min-width:180px;position:relative}
+#scrub-track{position:relative;display:flex;align-items:center}
+#loop-bar{position:absolute;top:50%;height:7px;margin-top:-3.5px;border-radius:3px;background:rgba(255,210,122,.28);border:1px solid rgba(255,210,122,.55);pointer-events:none;display:none}
+#scrub{width:100%;appearance:none;height:3px;background:rgba(255,255,255,.14);border-radius:2px;position:relative;z-index:1}
+#scrub::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent);cursor:pointer}
+#fb-marks{position:relative;height:5px;margin-top:3px}
+.fbm{position:absolute;top:0;height:5px;min-width:3px;border-radius:2px;background:rgba(244,132,95,.75);cursor:pointer}
+.fbm.sel{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.fbm.live{background:rgba(255,210,122,.45)}
+#sam-marks{position:relative;height:6px;margin-top:2px}
+.smk{position:absolute;top:0;width:2px;height:6px;margin-left:-1px;background:rgba(157,224,184,.9);cursor:pointer}
+.smk.auto{background:rgba(157,224,184,.35)}
+#time-row{display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:.68rem;color:var(--dim);letter-spacing:.03em}
+#loop-span{color:var(--amber);display:none;align-items:center;gap:4px}
+#loop-span.on{display:inline-flex}
+#loop-clear{background:none;border:none;color:var(--dim);font-size:.75rem;padding:0 2px}
+#loop-clear:hover{color:var(--text)}
+
+#vol-wrap{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;color:var(--dim)}
+#vol{width:64px;accent-color:var(--accent)}
+
+/* ---- Drawers (Raga & Feedback) & Footer ---- */
+#raga-panel{display:none;border-top:1px solid var(--line);background:rgba(0,0,0,.38);padding:10px 16px;font-size:.8rem}
 #raga-panel.on{display:block}
-#raga-panel .row{display:flex;align-items:center;gap:10px;margin:6px 0}
+#raga-panel .row{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
 #raga-panel .lbl{width:64px;color:var(--dim);text-transform:uppercase;font-size:.66rem;letter-spacing:.08em}
 #raga-panel .sw{font-family:'EB Garamond',serif;font-size:1.35rem;font-weight:700;padding:0 3px;border-radius:4px}
 #raga-panel .sw.cur{background:rgba(255,255,255,.14)}
 #raga-panel .sw.komal{text-decoration:underline;text-underline-offset:4px}
 #raga-panel .hint{color:var(--dim);font-size:.7rem;margin-top:4px}
-#fb-dialog{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}
-#fb-dialog.on{display:flex}
-#fb-card{background:#14111d;border:1px solid var(--line);border-radius:10px;padding:16px;width:min(560px,92vw)}
-#fb-range{font-size:.78rem;color:var(--accent);margin-bottom:8px;letter-spacing:.04em}
-#fb-text{width:100%;height:120px;background:#0d0b14;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font-family:inherit;font-size:.9rem;resize:vertical}
-#fb-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.68rem;color:var(--dim)}
-#fb-actions button{margin-left:6px}
-#fb-panel{display:none;max-height:28vh;overflow:auto;border-top:1px solid var(--line);background:rgba(0,0,0,.35);font-size:.78rem}
+
+#fb-panel{display:none;max-height:24vh;overflow:auto;border-top:1px solid var(--line);background:rgba(0,0,0,.38);font-size:.78rem}
 #fb-panel.on{display:block}
 .fbi{display:flex;gap:10px;align-items:flex-start;padding:7px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 .fbi:hover{background:rgba(255,255,255,.04)}
 .fbi .r{color:var(--accent);white-space:nowrap;min-width:110px}
 .fbi .x{margin-left:auto;color:var(--dim);background:none;border:none;font-size:.9rem}
 .fbi.sel{background:rgba(255,210,122,.08)}
-#scrub{width:100%;appearance:none;height:3px;background:rgba(255,255,255,.12);border-radius:2px}
-#scrub::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-#time{font-size:.7rem;color:var(--dim);letter-spacing:.04em}
-.pill{padding:7px 12px;border-radius:999px;border:1px solid rgba(200,184,154,.35);background:rgba(200,184,154,.08);color:var(--accent);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.pill.on{background:rgba(82,183,136,.16);border-color:rgba(82,183,136,.5);color:#9de0b8}
-#stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-#note{font-family:'EB Garamond',Georgia,serif;font-size:clamp(84px,18vw,168px);font-weight:700;line-height:1}
-#note.komal{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
-#oct-a,#oct-b{height:22px;font-size:16px;opacity:0}
-#oct-a.on,#oct-b.on{opacity:1}
-#meta{margin-top:12px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,224,216,.55);text-align:center}
-#cents{margin-top:6px;font-size:.72rem;color:var(--dim)}
-#cents.bad{color:#e07a7a}
-#confbar{width:min(260px,70vw);height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden}
-#conffill{height:100%;background:currentColor;width:0}
-#roll-wrap{height:108px;border-top:1px solid var(--line);background:rgba(0,0,0,.42);position:relative;cursor:pointer}
-#roll{width:100%;height:100%;display:block}
-#tl{height:70px;border-top:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden;position:relative}
-#track{display:flex;align-items:center;height:100%;position:absolute;left:50%;white-space:nowrap}
-.tn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;height:70px;cursor:pointer;opacity:.35}
-.tn.cur{opacity:1}
-.tn.low{opacity:.18}
-.tc{font-family:'EB Garamond',serif;font-size:1.3rem;font-weight:700}
-#tl::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.12)}
-#foot{display:flex;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);font-size:.65rem;color:var(--dim)}
-#empty{padding:40px 24px;text-align:center;color:var(--dim);line-height:1.6}
-select{background:#12101a;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-family:inherit}
+
+#foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px;border-top:1px solid var(--line);font-size:.66rem;color:var(--dim);background:rgba(0,0,0,.28)}
+#foot-left,#foot-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---- Modals (Feedback & Shortcuts) ---- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.58);display:none;align-items:center;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.card{background:#14111f;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;width:min(540px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#fb-range{font-size:.78rem;color:var(--accent);margin-bottom:8px;letter-spacing:.04em}
+#fb-text{width:100%;height:120px;background:#0d0b14;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font-family:inherit;font-size:.9rem;resize:vertical}
+#fb-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.68rem;color:var(--dim)}
+#fb-actions button{margin-left:6px}
+
+.help-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.9rem;font-weight:600;color:var(--accent)}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 16px;font-size:.76rem}
+.help-row{display:flex;align-items:center;gap:8px}
+.kbd{display:inline-block;min-width:24px;text-align:center;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.68rem;font-weight:600;color:var(--text);white-space:nowrap}
+.help-desc{color:rgba(236,228,220,.72)}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="bar">
-    <button id="play" title="Space">▶</button>
-    <button id="rw" title="Rewind 5s (← key)">↺ 5s</button>
-    <div id="scrub-wrap">
-      <input id="scrub" type="range" min="0" max="100" step="0.01" value="0"/>
-      <div id="fb-marks"></div>
-      <div id="sam-marks" title="Sam: bright = tapped by you, faint = filled in"></div>
-      <div id="time">0:00 / 0:00</div>
+  <div id="hdr">
+    <select id="catalog" title="Select performance"></select>
+    <button class="pill" id="raga" title="A: this raga's aaroh and avaroh, played at this recording's Sa" style="display:none">Aaroh / Avaroh</button>
+    <div id="hdr-right">
+      <span id="sa-src">Sa from the transcription</span>
+      <button class="pill ghost" id="help-btn" title="Keyboard shortcuts (?)">?</button>
     </div>
-    <button class="pill" id="mode" title="N switches between recording and notes (keys 1 / 2)">Hearing: Recording</button>
-    <button class="pill" id="fb" title="F: mark start, F again: mark end and write feedback">✎ Feedback</button>
-    <button class="pill" id="loop" title="L: loop the selected range · again: loop A/B (recording ↔ notes each pass) · again: off">Loop: off</button>
-    <button class="pill" id="raga" title="A: this raga's aaroh and avaroh, played at this recording's Sa" style="display:none">Aaroh/Avaroh</button>
-    <button class="pill" id="tick" title="T: soft tick on every sam">Sam tick: off</button>
-    <button class="pill" id="speed" title="Playback speed (pitch preserved)">1×</button>
-    <label style="font-size:.68rem;color:var(--dim)">Vol
-      <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" style="width:70px;vertical-align:middle"/>
-    </label>
-    <select id="catalog" title="Performance"></select>
   </div>
+
   <div id="stage">
-    <div id="samflash">SAM</div>
-    <div id="oct-a">●</div>
-    <div id="note">—</div>
-    <div id="oct-b">●</div>
+    <div id="stage-badges">
+      <div id="ab-badge"></div>
+      <div id="samflash">SAM</div>
+    </div>
+    <div id="swara-box">
+      <div id="oct-a">●</div>
+      <div id="note">—</div>
+      <div id="oct-b">●</div>
+    </div>
     <div id="meta">Load a performance…</div>
+    <div id="gauge-row">
+      <span>−50¢</span>
+      <div id="gauge"><div id="gdot"></div></div>
+      <span>+50¢</span>
+    </div>
     <div id="cents"></div>
-    <div id="confbar"><div id="conffill"></div></div>
   </div>
-  <div id="roll-wrap" title="Time-proportional pitch curve & notes (±3.5 s). Click to seek."><canvas id="roll"></canvas></div>
+
+  <div id="roll-wrap">
+    <canvas id="roll"></canvas>
+    <div id="roll-tip"></div>
+    <div id="roll-loop">
+      <span id="roll-loop-txt"></span>
+      <button id="roll-loop-ab" title="Alternate Recording / Notes each pass">A/B</button>
+      <button id="roll-loop-x" class="x" title="Unloop (Esc)">✕</button>
+    </div>
+    <div id="roll-hint">Click to seek · Drag to loop</div>
+  </div>
+
   <div id="tl"><div id="track"></div></div>
   <div id="raga-panel"></div>
   <div id="fb-panel"></div>
-  <div id="foot">
-    <span id="sa-src">Sa from the transcription</span>
-    <span><a href="#" id="fb-list" style="color:var(--accent)">Feedback (0)</a> · <span id="sam-count">Sam 0</span> · <span id="keys">Space play · 1 recording · 2 notes · ←/→ 5 s · F feedback · L loop · S sam · T tick · A aaroh/avaroh</span></span>
+
+  <div id="bar">
+    <button id="play" title="Play / Pause (Space)">▶</button>
+    <button id="rw" title="Rewind 5s (←)">↺ 5s</button>
+    <div id="scrub-wrap">
+      <div id="scrub-track">
+        <div id="loop-bar"></div>
+        <input id="scrub" type="range" min="0" max="100" step="0.01" value="0"/>
+      </div>
+      <div id="fb-marks"></div>
+      <div id="sam-marks" title="Sam: bright = tapped by you, faint = filled in"></div>
+      <div id="time-row">
+        <span id="time">0:00 / 0:00</span>
+        <span id="loop-span"><span id="loop-txt"></span><button id="loop-clear" title="Clear loop">✕</button></span>
+      </div>
+    </div>
+    <div class="seg" id="mode-seg" role="group" aria-label="Hearing mode">
+      <button data-mode="audio" class="on" title="Hear original recording (1)">Recording</button>
+      <button data-mode="notes" title="Hear synthesized sargam notes (2)">Notes</button>
+    </div>
+    <button class="pill" id="loop" title="L: loop range · again: Loop A/B (recording ↔ notes) · again: off">Loop: off</button>
+    <button class="pill" id="speed" title="Playback speed (pitch preserved)">1×</button>
+    <label id="vol-wrap">Vol<input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"/></label>
   </div>
-  <div id="fb-dialog"><div id="fb-card">
+
+  <div id="foot">
+    <div id="foot-left">
+      <button class="pill ghost" id="fb" title="F: mark start, F again: mark end and write feedback">✎ Feedback</button>
+      <a href="#" id="fb-list" style="color:var(--accent);text-decoration:none">Feedback (0)</a>
+    </div>
+    <div id="foot-right">
+      <button class="pill ghost" id="tick" title="T: soft tick on every sam">Sam tick: off</button>
+      <span id="sam-count">Sam 0</span>
+    </div>
+  </div>
+
+  <div id="fb-dialog" class="modal"><div class="card">
     <div id="fb-range"></div>
     <textarea id="fb-text" placeholder="What's wrong (or right) in this stretch?"></textarea>
     <div id="fb-actions"><span>⌘/Ctrl+Enter save · Esc cancel</span>
-      <span><button class="pill" id="fb-cancel">Cancel</button><button class="pill on" id="fb-save">Save</button></span></div>
+      <span><button class="pill ghost" id="fb-cancel">Cancel</button><button class="pill on" id="fb-save">Save</button></span></div>
+  </div></div>
+
+  <div id="help-dialog" class="modal"><div class="card">
+    <div class="help-title"><span>Keyboard &amp; Mouse Shortcuts</span><button class="pill ghost" id="help-close">Close</button></div>
+    <div class="help-grid">
+      <div class="help-row"><span class="kbd">Space</span><span class="help-desc">Play / pause</span></div>
+      <div class="help-row"><span class="kbd">1</span> / <span class="kbd">2</span> / <span class="kbd">N</span><span class="help-desc">Recording / Notes</span></div>
+      <div class="help-row"><span class="kbd">←</span> / <span class="kbd">→</span><span class="help-desc">Seek ±5 seconds</span></div>
+      <div class="help-row"><span class="kbd">L</span><span class="help-desc">Loop → Loop A/B → Off</span></div>
+      <div class="help-row"><span class="kbd">[</span> / <span class="kbd">]</span><span class="help-desc">Set loop start / end</span></div>
+      <div class="help-row"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
+      <div class="help-row"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
+      <div class="help-row"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
+      <div class="help-row"><span class="kbd">T</span><span class="help-desc">Toggle Sam tick</span></div>
+      <div class="help-row"><span class="kbd">A</span><span class="help-desc">Toggle Aaroh / Avaroh</span></div>
+      <div class="help-row"><span class="kbd">?</span><span class="help-desc">Show / hide shortcuts</span></div>
+    </div>
   </div></div>
 </div>
 <audio id="audio" preload="auto"></audio>
 <script>
 const JUST = {S:1,r:256/243,R:9/8,g:32/27,G:5/4,M:4/3,'M+':45/32,P:3/2,d:128/81,D:5/3,n:16/9,N:15/8};
 const TABLE_POS = Object.fromEntries(Object.entries(JUST).map(([k, r]) => [k, 1200 * Math.log2(r)]));
-// Cents above Sa for each swara: measured for this performance when the
-// pipeline calibrated it (performance.json swara_positions), else the just table.
 let POS = TABLE_POS;
 const COLORS = {S:'#E63946',r:'#F4845F',R:'#F4845F',g:'#E9C46A',G:'#E9C46A',M:'#52B788','M+':'#52B788',P:'#2EC4B6',d:'#4895EF',D:'#4895EF',n:'#C77DFF',N:'#C77DFF'};
 const NAMES = {S:'Sa',r:'Re komal',R:'Re shuddh',g:'Ga komal',G:'Ga shuddh',M:'Ma shuddh','M+':'Ma tivra',P:'Pa',d:'Dha komal',D:'Dha shuddh',n:'Ni komal',N:'Ni shuddh'};
@@ -138,13 +268,14 @@ const KOMAL = new Set(['r','g','d','n']);
 let perf = null;
 let baseSa = 96.97;
 let allNotes = [];
-let notes = [];      // what is shown and played
+let notes = [];
 let mode = 'audio';
 let playing = false;
 let idx = -1;
 let ctx, master, flute, fluteGain, dynGain, droneGain, droneSa = null;
-let envData = null;    // Uint8Array decoded from perf.envelope.b64
+let envData = null;
 let envStep = 0.02;
+let samNoteIdx = new Set();
 
 const audio = document.getElementById('audio');
 const $ = id => document.getElementById(id);
@@ -181,25 +312,22 @@ function mapHz(hz, t){
 
 function remap(){
   if(!perf) return;
-  allNotes = perf.notes.map(n => {
-    const m = mapHz(n.hz, n.t + n.dur * 0.5);
-    return {...n, ...m};
-  });
+  allNotes = perf.notes.map(n => ({...n, ...mapHz(n.hz, n.t + n.dur * 0.5)}));
   applyView();
 }
 
 function applyView(){
   schedStop();
-  // Errors (out-of-range bleed, octave flips) are already removed by the
-  // pipeline; see performance.json removed_notes.
   notes = allNotes;
-  buildTimeline();
+  idx = -1;
+  ribbonAnchor = -999;
+  renderRibbon(0);
 }
 
 function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60); const s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
+function fmtPrecise(t){ const m=Math.floor(t/60); return m+':'+(t%60).toFixed(1).padStart(4,'0'); }
 
 let fluteOpen = false;
-
 function ensureAudio(){
   if(ctx) return;
   ctx = new (window.AudioContext||window.webkitAudioContext)();
@@ -207,12 +335,9 @@ function ensureAudio(){
   master.gain.value = parseFloat($('vol').value);
   master.connect(ctx.destination);
 }
-
 async function resumeAudio(){
   ensureAudio();
-  if(ctx.state !== 'running'){
-    try{ await ctx.resume(); }catch(e){}
-  }
+  if(ctx.state !== 'running'){ try{ await ctx.resume(); }catch(e){} }
   return ctx.state === 'running';
 }
 
@@ -240,15 +365,6 @@ function initFlute(freq){
   osc.start(now);
 }
 
-function openFlute(){
-  if(!fluteGain || !ctx) return;
-  const now = ctx.currentTime;
-  fluteGain.gain.cancelScheduledValues(now);
-  fluteGain.gain.setValueAtTime(Math.max(0.0001, fluteGain.gain.value), now);
-  fluteGain.gain.linearRampToValueAtTime(0.62, now + 0.05);
-  fluteOpen = true;
-}
-
 function stopFlute(){
   if(!fluteGain || !ctx || !fluteOpen) return;
   const now = ctx.currentTime;
@@ -268,6 +384,22 @@ function decodeEnvelope(env){
   envStep = env.step || 0.02;
 }
 
+function vocalRms(){
+  const db = perf?.envelope?.ref_db;
+  return Math.pow(10, (isFinite(db) ? db : -22) / 20);
+}
+
+function synthLevel(){
+  // Match Notes playback loudness to this recording's actual vocal RMS (ref_db),
+  // with a gentle equal-loudness trim for higher-pitched voices (e.g. 235 Hz Sa).
+  const pitchTrim = Math.min(1.0, Math.pow(150 / Math.max(110, baseSa), 0.35));
+  return Math.max(0.08, Math.min(0.48, vocalRms() * 1.90 * pitchTrim));
+}
+
+function droneLevel(){
+  return Math.max(0.03, Math.min(0.16, vocalRms() * 0.80));
+}
+
 function envMult(t){
   if(!envData || !envData.length) return 1.0;
   const k = t / envStep;
@@ -275,19 +407,20 @@ function envMult(t){
   const j = Math.min(envData.length - 1, i + 1);
   const f = Math.min(1, Math.max(0, k - i));
   const u = (envData[i] * (1 - f) + envData[j] * f) / 255;
-  // Keep quiet mandra singing audible while letting swells, breaths, and consonant dips shape every note.
-  return 0.12 + 0.88 * Math.pow(u, 0.85);
+  // Reconstruct relative dB (-33..+3 dB around ref_db) with gentle 0.65 compression
+  // so quiet mandra passages stay genuinely soft while whispers remain audible.
+  const relDb = u * 36.0 - 33.0;
+  return Math.max(0.12, Math.min(1.15, Math.pow(10, (relDb * 0.65) / 20)));
 }
 
 async function setDrone(on){
   await resumeAudio();
   if(droneGain && droneSa !== currentSa()){
-    // Loaded a performance with a different Sa: rebuild the drone.
     droneGain.oscs.forEach(o => { o.stop(); o.disconnect(); });
     droneGain.disconnect(); droneGain = null;
   }
   if(on && !droneGain){
-    const sa=currentSa();
+    const sa=currentSa(tnow());
     droneSa = sa;
     const g=ctx.createGain(); g.gain.value=0;
     const specs=[[sa,0.4],[sa*2,0.16],[sa*3/2,0.08]];
@@ -301,7 +434,7 @@ async function setDrone(on){
     droneGain=g;
   }
   if(droneGain){
-    droneGain.gain.setTargetAtTime(on?0.28:0, ctx.currentTime, 0.08);
+    droneGain.gain.setTargetAtTime(on ? droneLevel() : 0, ctx.currentTime, 0.08);
   }
 }
 
@@ -315,7 +448,6 @@ function updateDroneSa(t){
   droneGain.oscs.forEach((o, i) => o.frequency.setTargetAtTime(sa * mults[i], now, 0.4));
 }
 
-// The Sa drone accompanies the synth: on in notes mode, off for the recording or when paused.
 function syncDrone(){ setDrone(playing && mode === 'notes'); }
 
 function findNote(t){
@@ -327,87 +459,98 @@ function findNote(t){
   return -2;
 }
 
+// ---- Virtualized swara ribbon (±22 notes around active note: zero DOM bloat) ----
+const RIBBON_HALF = 22;
+let ribbonAnchor = -999;
+let lastValidIdx = 0;
+
+function renderRibbon(centerIdx){
+  const track = $('track');
+  if(!notes.length){ track.innerHTML = ''; return; }
+  const c = Math.max(0, Math.min(notes.length - 1, centerIdx));
+  // Only rebuild the 45-chip DOM window when the playhead moves far from anchor.
+  if(Math.abs(c - ribbonAnchor) > 8 || !track.children.length){
+    ribbonAnchor = c;
+    const start = Math.max(0, c - RIBBON_HALF);
+    const end = Math.min(notes.length - 1, c + RIBBON_HALF);
+    const frag = document.createDocumentFragment();
+    for(let i = start; i <= end; i++){
+      const n = notes[i];
+      const d = document.createElement('div');
+      d.className = 'tn' + (n.conf < 0.35 ? ' low' : '') + (samNoteIdx.has(i) ? ' sam' : '');
+      d.dataset.idx = i;
+      const topDots = n.octave > 0 ? '●'.repeat(n.octave) : '';
+      const botDots = n.octave < 0 ? '●'.repeat(-n.octave) : '';
+      d.innerHTML = `<div class="to" style="color:${n.color}">${topDots}</div>`
+        + `<div class="tc${n.komal ? ' komal' : ''}" style="color:${n.color}">${n.swara}</div>`
+        + `<div class="to" style="color:${n.color}">${botDots}</div>`;
+      d.onclick = () => seek(n.t);
+      frag.appendChild(d);
+    }
+    track.innerHTML = '';
+    track.appendChild(frag);
+    track.dataset.start = start;
+  }
+  const start = parseInt(track.dataset.start || '0', 10);
+  const kids = track.children;
+  for(let k = 0; k < kids.length; k++){
+    kids[k].classList.toggle('cur', start + k === centerIdx && idx >= 0);
+  }
+  const localPos = c - start;
+  const centerOffset = (kids.length / 2 - localPos - 0.5) * 48;
+  track.style.transform = `translateX(${centerOffset}px)`;
+}
+
 function showNote(i){
   if(i===idx) return;
   idx=i;
-  const el=$('note'), meta=$('meta'), cents=$('cents');
+  const el=$('note'), meta=$('meta'), cents=$('cents'), gdot=$('gdot');
   if(i<0){
     el.textContent='—'; el.style.color='rgba(255,255,255,.12)'; el.className='';
-    meta.textContent = i===-2 ? 'Silence' : '—';
-    cents.textContent='';
+    meta.textContent = i===-2 ? 'Silence' : (perf ? perf.title : '—');
+    cents.textContent=''; cents.className='';
     $('oct-a').className=''; $('oct-b').className='';
-    highlight(-1);
+    gdot.className='';
+    renderRibbon(lastValidIdx);
     return;
   }
+  lastValidIdx = i;
   const n=notes[i];
-  el.textContent = n.swara==='M+' ? 'M+' : n.swara;
-  el.style.color=n.color;
+  el.textContent = n.swara;
+  el.style.color = n.color;
   el.className = n.komal ? 'komal' : '';
-  $('oct-a').textContent='●'.repeat(Math.max(1,n.octave));
-  $('oct-a').className=n.octave>0?'on':'';
-  $('oct-b').textContent='●'.repeat(Math.max(1,-n.octave));
-  $('oct-b').className=n.octave<0?'on':'';
+  $('oct-a').textContent = '●'.repeat(Math.max(1, n.octave));
+  $('oct-a').style.color = n.color;
+  $('oct-a').className = n.octave > 0 ? 'on' : '';
+  $('oct-b').textContent = '●'.repeat(Math.max(1, -n.octave));
+  $('oct-b').style.color = n.color;
+  $('oct-b').className = n.octave < 0 ? 'on' : '';
   meta.textContent = `${n.name}  ·  ${n.octave===0?'madhya':n.octave>0?'taar':'mandra'}`;
   const off = n.cents_off;
-  cents.textContent = `${off>=0?'+':''}${off.toFixed(1)} ¢ from ideal  ·  ${n.hz.toFixed(1)} Hz  ·  conf ${(n.conf*100).toFixed(0)}%`;
+  const clamped = Math.max(-50, Math.min(50, off));
+  gdot.style.left = (50 + clamped) + '%';
+  gdot.style.background = Math.abs(off) > 25 ? '#e07a7a' : n.color;
+  gdot.className = 'on' + (Math.abs(off) > 25 ? ' bad' : '');
+  cents.textContent = `${off>=0?'+':''}${off.toFixed(1)} ¢  ·  ${n.hz.toFixed(1)} Hz  ·  ${(n.conf*100).toFixed(0)}% conf`;
   cents.className = Math.abs(off)>25 ? 'bad' : '';
-  $('conffill').style.width = (n.conf*100)+'%';
-  $('conffill').style.background = n.color;
-  highlight(i);
-}
-
-function buildTimeline(){
-  const track=$('track');
-  track.innerHTML='';
-  hl = -1; idx = -1;
-  notes.forEach((n,i)=>{
-    const d=document.createElement('div');
-    d.className='tn'+(n.conf<0.35?' low':'');
-    d.innerHTML=`<div class="tc" style="color:${n.color}">${n.swara==='M+'?'M+':n.swara}</div>`;
-    d.onclick=()=>{ seek(n.t); };
-    track.appendChild(d);
-  });
-}
-let hl = -1;
-function highlight(i){
-  const kids=$('track').children;
-  if(kids[hl]) kids[hl].classList.remove('cur');
-  if(kids[i]) kids[i].classList.add('cur');
-  hl = i;
-  if(i>=0 && kids[i]){
-    const x = kids[i].offsetLeft + kids[i].offsetWidth/2;
-    $('track').style.transform = `translateX(${-x}px)`;
-  }
+  renderRibbon(i);
 }
 
 function tnow(){ return audio.currentTime || 0; }
 function applyMix(){
   const v = parseFloat($('vol').value);
   if(master) master.gain.value = v;
-  // Keep the recording as a silent clock in notes mode; do not use
-  // audio.muted — some browsers treat that as "tab is silent".
   audio.volume = (mode === 'audio') ? v : 0;
 }
 
-// Synth playback is scheduled on the Web Audio clock ahead of time, so 20-40 ms
-// ornaments start on time. It is driven by a Web Worker timer, not
-// requestAnimationFrame: browsers pause or throttle rAF (and main-thread
-// timers) in background tabs — Firefox to ~1/s — and the synth then held one
-// note for many seconds. Hidden tabs also schedule further ahead in case
-// wake-ups are late.
 const LOOKAHEAD_VISIBLE = 0.25;
 const LOOKAHEAD_HIDDEN = 2.0;
 function lookahead(){ return document.hidden ? LOOKAHEAD_HIDDEN : LOOKAHEAD_VISIBLE; }
-// Playback speed: audio seconds advance at `rate` per wall-clock second, so
-// a note dt audio-seconds away starts dt/rate later on the Web Audio clock.
 let rate = 1;
-const LEGATO_GAP = 0.12;  // hold the tone across gaps shorter than this
-const LEVEL = 0.62;
-let sched = null;         // notes mode: {i, lastFreq, lastEnd, minAt}
-let dsched = null;        // vocal loudness envelope: {tNext, minAt}
+const LEGATO_GAP = 0.12;
+let sched = null;
+let dsched = null;
 
-// Glide into each note: use the measured meend duration from f0 when available,
-// otherwise a short anti-click glide.
 function glideFor(n){
   if(n.glide && n.glide > 0){
     return Math.max(0.012, Math.min(0.35, n.dur * 0.72, n.glide));
@@ -436,7 +579,6 @@ function schedStop(){
 
 function schedStart(t){
   initFlute(notes.length ? notes[0].ideal : currentSa());
-  // First note still sounding at t, or the next one to come.
   let lo=0, hi=notes.length;
   while(lo<hi){ const mid=(lo+hi)>>1; if(notes[mid].t + notes[mid].dur <= t) lo=mid+1; else hi=mid; }
   sched = {i: lo, lastFreq: null, lastEnd: null, minAt: ctx.currentTime + 0.025};
@@ -444,6 +586,7 @@ function schedStart(t){
 
 function pump(t){
   const now = ctx.currentTime;
+  const lvl = synthLevel();
   const f1 = flute.osc.frequency, gain = fluteGain.gain;
   while(sched.i < notes.length && notes[sched.i].t < t + lookahead() * rate){
     const n = notes[sched.i];
@@ -453,15 +596,14 @@ function pump(t){
       const g = glideFor(n) / rate;
       f1.setValueAtTime(sched.lastFreq, at); f1.linearRampToValueAtTime(n.ideal, at + g);
     } else {
-      // New phrase: start on pitch and fade in.
       f1.setValueAtTime(n.ideal, at);
-      gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(LEVEL, at + 0.03);
+      gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(lvl, at + 0.03);
     }
     const end = n.t + n.dur;
     const next = notes[sched.i + 1];
     if(!next || next.t - end > LEGATO_GAP){
       const endAt = Math.max(at + 0.03, now + (end - t) / rate);
-      gain.setValueAtTime(LEVEL, endAt); gain.linearRampToValueAtTime(0.0001, endAt + 0.06);
+      gain.setValueAtTime(lvl, endAt); gain.linearRampToValueAtTime(0.0001, endAt + 0.06);
     }
     sched.lastFreq = n.ideal; sched.lastEnd = end; sched.i++;
   }
@@ -495,21 +637,31 @@ function drive(t){
   updateDroneSa(t);
 }
 
-// Audio clock: a worker timer keeps firing in background tabs.
 const audioTicker = new Worker(URL.createObjectURL(new Blob(
   ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
 audioTicker.onmessage = () => { checkLoop(); drive(tnow()); driveTicks(tnow()); };
 
-function seek(t){
-  audio.currentTime = t;
-  tickUntil = -1;
-  schedStop();
-  drive(t);
+function savePos(){
+  if(!slug || !isFinite(audio.currentTime)) return;
+  try{
+    localStorage.setItem('hn.lastSlug', slug);
+    localStorage.setItem('hn.pos.' + slug, audio.currentTime.toFixed(2));
+  }catch(e){}
 }
 
-// ---- Time-proportional Canvas pitch roll (±3.5 s window around playhead) ----
+function seek(t){
+  audio.currentTime = Math.max(0, Math.min(audio.duration || 1e9, t));
+  tickUntil = -1;
+  schedStop();
+  drive(audio.currentTime);
+  savePos();
+}
+
+// ---- Hero Canvas pitch roll (±3.5 s window, swara labels, hover, drag-to-loop) ----
 const ROLL_HALF = 3.5;
 let rollCenterC = 600;
+let rollDrag = null;   // {x0, t0, t1, moved}
+
 function drawRoll(t){
   const cv = $('roll');
   if(!cv || !perf) return;
@@ -525,7 +677,7 @@ function drawRoll(t){
   const t0 = t - ROLL_HALF, t1 = t + ROLL_HALF;
   const xOf = tt => (tt - t0) / (2 * ROLL_HALF) * w;
 
-  // Binary search first note that might overlap [t0, t1]
+  // Binary search visible notes
   let lo = 0, hi = notes.length;
   while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur < t0) lo = mid + 1; else hi = mid; }
   const vis = [];
@@ -538,15 +690,27 @@ function drawRoll(t){
   }
   if(vis.length){
     const targetC = (cMin + cMax) * 0.5;
-    rollCenterC += (targetC - rollCenterC) * 0.12;
+    rollCenterC += (targetC - rollCenterC) * 0.10;
   }
-  const span = Math.max(1500, (vis.length ? (cMax - cMin + 450) : 1500));
+  const span = Math.max(1550, (vis.length ? (cMax - cMin + 500) : 1550));
   const loC = rollCenterC - span * 0.5, hiC = rollCenterC + span * 0.5;
-  const yOf = c => h - ((c - loC) / (hiC - loC)) * (h - 14) - 7;
+  const yOf = c => h - ((c - loC) / (hiC - loC)) * (h - 22) - 11;
 
-  // Calibrated swara grid lines (raga swaras when known, else S/R/G/M/P/D/N)
+  // Active loop / drag selection band
+  const selSpan = rollDrag && rollDrag.moved
+    ? {start: Math.min(rollDrag.t0, rollDrag.t1), end: Math.max(rollDrag.t0, rollDrag.t1)}
+    : (loopMode !== 'off' && selected ? selected : null);
+  if(selSpan && selSpan.end >= t0 && selSpan.start <= t1){
+    const sx0 = Math.max(0, xOf(selSpan.start)), sx1 = Math.min(w, xOf(selSpan.end));
+    g.fillStyle = 'rgba(255,210,122,0.10)';
+    g.fillRect(sx0, 0, sx1 - sx0, h);
+    g.strokeStyle = 'rgba(255,210,122,0.55)'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(sx0, 0); g.lineTo(sx0, h); g.moveTo(sx1, 0); g.lineTo(sx1, h); g.stroke();
+  }
+
+  // Calibrated swara grid lines
   const ragaSw = (perf.raga && RAGAS && RAGAS[perf.raga]?.swaras) ? new Set(RAGAS[perf.raga].swaras) : new Set(['S','R','G','M','P','D','N']);
-  g.font = '10px "Space Grotesk", sans-serif';
+  g.font = '600 10px "Space Grotesk", sans-serif';
   g.textBaseline = 'middle';
   for(let oct = -2; oct <= 2; oct++){
     for(const [sw, sc] of Object.entries(POS)){
@@ -555,32 +719,54 @@ function drawRoll(t){
       if(c < loC || c > hiC) continue;
       const y = yOf(c);
       const anchor = sw === 'S' || sw === 'P';
-      g.strokeStyle = anchor ? 'rgba(200,184,154,0.22)' : 'rgba(255,255,255,0.06)';
+      g.strokeStyle = anchor ? 'rgba(212,192,158,0.22)' : 'rgba(255,255,255,0.065)';
       g.lineWidth = anchor ? 1 : 0.75;
-      g.beginPath(); g.moveTo(26, y); g.lineTo(w, y); g.stroke();
-      g.fillStyle = anchor ? 'rgba(200,184,154,0.75)' : 'rgba(255,255,255,0.28)';
+      g.beginPath(); g.moveTo(30, y); g.lineTo(w, y); g.stroke();
+      g.fillStyle = anchor ? 'rgba(212,192,158,0.82)' : 'rgba(255,255,255,0.34)';
       const lbl = oct > 0 ? sw + "'".repeat(oct) : oct < 0 ? sw + '.'.repeat(-oct) : sw;
-      g.fillText(lbl, 4, y);
+      g.fillText(lbl, 5, y);
     }
   }
 
   // Sam vertical lines
-  g.strokeStyle = 'rgba(157,224,184,0.45)'; g.lineWidth = 1.2;
+  g.strokeStyle = 'rgba(157,224,184,0.5)'; g.lineWidth = 1.2;
+  g.fillStyle = 'rgba(157,224,184,0.85)';
+  g.font = '700 10px "Space Grotesk", sans-serif';
   for(const s of samTimes()){
     if(s >= t0 && s <= t1){
       const x = xOf(s);
-      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
+      g.beginPath(); g.moveTo(x, 12); g.lineTo(x, h); g.stroke();
+      g.fillText('×', x - 3, 6);
     }
   }
 
-  // Quantized note blocks (width proportional to actual duration!)
+  // Quantized note blocks (with inline swara labels on blocks >= 24 px)
+  const bh = 16;
   for(const n of vis){
     const x = xOf(n.t);
-    const nw = Math.max(2, xOf(n.t + n.dur) - x);
+    const nw = Math.max(2.5, xOf(n.t + n.dur) - x);
     const y = yOf(n.idealCents);
-    g.globalAlpha = Math.max(0.18, Math.min(0.62, 0.22 + n.conf * 0.45));
+    const isCur = (t >= n.t && t <= n.t + n.dur);
+    g.globalAlpha = isCur ? 0.78 : Math.max(0.20, Math.min(0.56, 0.22 + n.conf * 0.40));
     g.fillStyle = n.color;
-    g.fillRect(x, y - 5, nw, 10);
+    g.beginPath();
+    if(g.roundRect) g.roundRect(x, y - bh * 0.5, nw, bh, 3);
+    else g.rect(x, y - bh * 0.5, nw, bh);
+    g.fill();
+
+    if(nw >= 22){
+      g.globalAlpha = isCur ? 1.0 : 0.85;
+      g.fillStyle = '#0a0812';
+      g.font = '700 11px "EB Garamond", serif';
+      const lx = Math.max(x + 4, 32);
+      if(lx < x + nw - 8){
+        g.fillText(n.label, lx, y + 0.5);
+        if(n.komal){
+          const tw = g.measureText(n.swara).width;
+          g.fillRect(lx, y + 5, tw, 1.2);
+        }
+      }
+    }
   }
   g.globalAlpha = 1;
 
@@ -590,8 +776,8 @@ function drawRoll(t){
     const runs = c.runs, step = c.step || 0.01;
     let rlo = 0, rhi = runs.length;
     while(rlo < rhi){ const mid = (rlo + rhi) >> 1; const r = runs[mid]; if(r[0] + r[1].length * step < t0) rlo = mid + 1; else rhi = mid; }
-    g.strokeStyle = 'rgba(236,228,220,0.88)';
-    g.lineWidth = 1.6;
+    g.strokeStyle = 'rgba(236,228,220,0.92)';
+    g.lineWidth = 1.75;
     g.lineJoin = 'round';
     for(let ri = rlo; ri < runs.length && runs[ri][0] <= t1; ri++){
       const [rt0, arr] = runs[ri];
@@ -609,19 +795,83 @@ function drawRoll(t){
   }
 
   // Center playhead line
-  g.strokeStyle = 'rgba(255,210,122,0.75)'; g.lineWidth = 1.5;
+  g.strokeStyle = 'rgba(255,210,122,0.85)'; g.lineWidth = 1.6;
   g.beginPath(); g.moveTo(w * 0.5, 0); g.lineTo(w * 0.5, h); g.stroke();
 }
 
+function rollTimeFromEvent(e){
+  const rect = $('roll').getBoundingClientRect();
+  const frac = (e.clientX - rect.left) / rect.width - 0.5;
+  return Math.max(0, Math.min(audio.duration || 1e9, tnow() + frac * 2 * ROLL_HALF));
+}
+
+function initRollPointer(){
+  const cv = $('roll'), tip = $('roll-tip');
+  cv.addEventListener('pointerdown', e => {
+    if(!audio.duration) return;
+    cv.setPointerCapture(e.pointerId);
+    const t = rollTimeFromEvent(e);
+    rollDrag = {x0: e.clientX, t0: t, t1: t, moved: false};
+  });
+  cv.addEventListener('pointermove', e => {
+    const rect = cv.getBoundingClientRect();
+    const tt = rollTimeFromEvent(e);
+    if(rollDrag){
+      rollDrag.t1 = tt;
+      if(Math.abs(e.clientX - rollDrag.x0) >= 6) rollDrag.moved = true;
+    }
+    if(perf && audio.duration){
+      const ni = findNote(tt);
+      const n = ni >= 0 ? notes[ni] : null;
+      tip.style.display = 'block';
+      tip.style.left = Math.max(46, Math.min(rect.width - 46, e.clientX - rect.left)) + 'px';
+      tip.style.top = Math.max(26, e.clientY - rect.top) + 'px';
+      if(rollDrag && rollDrag.moved){
+        const a = Math.min(rollDrag.t0, rollDrag.t1), b = Math.max(rollDrag.t0, rollDrag.t1);
+        tip.textContent = `Loop ${fmtPrecise(a)} – ${fmtPrecise(b)} (${(b - a).toFixed(1)}s)`;
+      } else {
+        tip.textContent = n
+          ? `${fmtPrecise(tt)} · ${n.label} (${n.name}) ${n.cents_off>=0?'+':''}${n.cents_off.toFixed(0)}¢`
+          : `${fmtPrecise(tt)} · Silence`;
+      }
+    }
+  });
+  cv.addEventListener('pointerup', e => {
+    if(!rollDrag) return;
+    const d = rollDrag; rollDrag = null;
+    if(d.moved){
+      const a = Math.min(d.t0, d.t1), b = Math.max(d.t0, d.t1);
+      if(b - a >= 0.25){
+        selected = {start: +a.toFixed(2), end: +b.toFixed(2)};
+        if(loopMode === 'off') setLoopMode('loop'); else renderLoopUI();
+        seek(selected.start);
+        renderFeedback();
+      }
+    } else {
+      // Clicking outside an active loop naturally unloops and jumps there.
+      if(loopMode !== 'off' && selected && (d.t0 < selected.start - 0.1 || d.t0 > selected.end + 0.1)){
+        clearLoop();
+      }
+      seek(d.t0);
+    }
+  });
+  cv.addEventListener('pointerleave', () => { if(!rollDrag) tip.style.display = 'none'; });
+}
+
+let lastSaveWall = 0;
 function tick(){
   checkLoop();
-  const t=tnow();
-  const i=findNote(t);
-  showNote(i);  // display only; sound is driven by audioTicker
+  const t = tnow();
+  const i = findNote(t);
+  showNote(i);
   drawRoll(t);
   $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
   $('time').textContent = `${fmt(t)} / ${fmt(audio.duration||0)}`;
   $('samflash').classList.toggle('on', samTimes().some(s => t >= s && t - s < 0.35));
+  if(playing && performance.now() - lastSaveWall > 1500){
+    lastSaveWall = performance.now();
+    savePos();
+  }
   requestAnimationFrame(tick);
 }
 
@@ -630,6 +880,7 @@ async function toggle(){
   if(scaleRun && !playing) stopScale(false);
   if(playing){
     audio.pause(); schedStop(); stopFlute(); playing=false; $('play').textContent='▶';
+    savePos();
   } else {
     applyMix();
     try{ await audio.play(); }catch(e){}
@@ -638,17 +889,23 @@ async function toggle(){
   }
   syncDrone();
 }
-// Recording ↔ Notes.
-const MODES = ['audio','notes'];
-const MODE_LABEL = {audio:'Recording', notes:'Notes'};
-function nextMode(){
-  return mode === 'audio' ? 'notes' : 'audio';
+
+function nextMode(){ return mode === 'audio' ? 'notes' : 'audio'; }
+function updateABBadge(){
+  const b = $('ab-badge');
+  if(loopMode === 'ab'){
+    b.textContent = mode === 'audio' ? 'A · Recording' : 'B · Notes';
+    b.className = 'on' + (mode === 'notes' ? ' notes' : '');
+  } else {
+    b.className = '';
+  }
 }
+
 async function setMode(next){
   schedStop();
-  mode=next;
-  $('mode').textContent = 'Hearing: ' + MODE_LABEL[mode];
-  $('mode').classList.toggle('on', mode!=='audio');
+  mode = next;
+  $('mode-seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  updateABBadge();
   applyMix();
   if(mode==='audio'){
     stopFlute();
@@ -662,13 +919,11 @@ async function setMode(next){
   syncDrone();
 }
 
-// ---- Listening feedback: a time range + free text, saved per performance ----
+// ---- Listening feedback ----
 let slug = null;
-let feedback = [];      // [{start, end, text, mode, created}]
-let fbStart = null;     // mark in progress (audio seconds)
-let selected = null;    // {start, end}: range for Loop (clicked feedback or last mark)
-
-function fmtPrecise(t){ const m=Math.floor(t/60); return m+':'+(t%60).toFixed(1).padStart(4,'0'); }
+let feedback = [];
+let fbStart = null;
+let selected = null;
 
 async function loadFeedback(){
   feedback = [];
@@ -700,6 +955,7 @@ function renderFeedback(){
     row.querySelector('.x').onclick = ev => { ev.stopPropagation(); if(confirm('Delete this feedback?')){ feedback.splice(k, 1); saveFeedback(); } };
     panel.appendChild(row);
   });
+  renderLoopUI();
 }
 function isSel(f){ return selected && selected.start === f.start && selected.end === f.end; }
 function select(f){ selected = {start: f.start, end: f.end}; seek(f.start); renderFeedback(); }
@@ -707,11 +963,11 @@ function select(f){ selected = {start: f.start, end: f.end}; seek(f.start); rend
 function feedbackKey(){
   if(fbStart === null){ fbStart = tnow(); $('fb').classList.add('on'); $('fb').textContent = `● ${fmtPrecise(fbStart)} … F`; renderFeedback(); return; }
   let a = fbStart, b = tnow(); if(b < a) [a, b] = [b, a];
-  if(b - a < 0.5) b = a + 0.5;  // a single tap marks a short stretch
+  if(b - a < 0.5) b = a + 0.5;
   fbStart = null; $('fb').classList.remove('on'); $('fb').textContent = '✎ Feedback';
   selected = {start: a, end: b};
   if(playing) toggle();
-  $('fb-range').textContent = `${fmtPrecise(a)} – ${fmtPrecise(b)}  ·  ${perf.title}  ·  hearing ${MODE_LABEL[mode]}`;
+  $('fb-range').textContent = `${fmtPrecise(a)} – ${fmtPrecise(b)}  ·  ${perf.title}  ·  hearing ${mode === 'audio' ? 'Recording' : 'Notes'}`;
   $('fb-text').value = ''; $('fb-dialog').classList.add('on'); $('fb-text').focus();
   $('fb-save').onclick = () => {
     const text = $('fb-text').value.trim(); closeDialog();
@@ -722,13 +978,11 @@ function feedbackKey(){
 }
 function closeDialog(){ $('fb-dialog').classList.remove('on'); renderFeedback(); }
 
-// ---- Sam: tap S on each sam you hear; saved per performance ----
-// data/<slug>/sam_taps.json holds your taps. data/<slug>/sam.json (written by
-// the pipeline, if present) adds sams filled in between them from the tabla.
+// ---- Sam ----
 let samTaps = [];
 let samAuto = [];
 let tickOn = false;
-let tickUntil = -1;  // audio time up to which ticks are already scheduled
+let tickUntil = -1;
 
 function samTimes(){
   const all = samTaps.slice();
@@ -755,13 +1009,14 @@ function renderSams(){
     d.onclick = () => seek(Math.max(0, t - 2)); box.appendChild(d);
   });
   $('sam-count').textContent = `Sam ${samTaps.length}` + (samAuto.length ? ` (+${samAuto.length} filled)` : '');
-  const kids = $('track').children;
-  for(const k of kids) k.classList.remove('sam');
+  samNoteIdx = new Set();
   samTimes().forEach(t => {
     let lo = 0, hi = notes.length;
     while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur <= t) lo = mid + 1; else hi = mid; }
-    if(kids[lo] && notes[lo].t - t < 1) kids[lo].classList.add('sam');
+    if(lo < notes.length && notes[lo].t - t < 1) samNoteIdx.add(lo);
   });
+  ribbonAnchor = -999;
+  renderRibbon(idx >= 0 ? idx : lastValidIdx);
   tickUntil = -1;
 }
 function samKey(remove){
@@ -788,7 +1043,6 @@ function playTick(at){
   g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.35, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
   o.connect(g); g.connect(master); o.start(at); o.stop(at + 0.1);
 }
-// Schedule ticks ahead on the Web Audio clock (same timing path as the synth).
 function driveTicks(t){
   if(!tickOn || !playing || !ctx) return;
   if(tickUntil < t - 0.1 || tickUntil > t + 5) tickUntil = t;
@@ -800,11 +1054,9 @@ function driveTicks(t){
   tickUntil = Math.max(tickUntil, until);
 }
 
-// ---- Aaroh / avaroh of the recording's raga (player/ragas.json, from pipeline/raga.py) ----
-// Played with this recording's Sa and measured swara positions, so it sounds
-// in the singer's tuning. The recording pauses while it plays and resumes after.
+// ---- Aaroh / avaroh ----
 let RAGAS = null;
-let scaleRun = null;  // {stop, resume}
+let scaleRun = null;
 
 function scaleTokens(str){
   return str.split(/\s+/).filter(Boolean).map(tok => {
@@ -815,12 +1067,14 @@ function scaleTokens(str){
 }
 function renderRaga(){
   const r = perf && perf.raga && RAGAS && RAGAS[perf.raga];
-  $('raga').style.display = r ? '' : 'none';
+  const btn = $('raga');
+  btn.style.display = r ? '' : 'none';
   const panel = $('raga-panel');
   if(!r){ panel.classList.remove('on'); panel.innerHTML = ''; return; }
+  const name = perf.raga[0].toUpperCase() + perf.raga.slice(1);
+  btn.textContent = `Raga ${name}`;
   const row = (key, label) => `<div class="row"><span class="lbl">${label}</span><button class="pill" data-play="${key}">▶</button>`
     + scaleTokens(r[key]).map((x, i) => `<span class="sw${KOMAL.has(x.sw) ? ' komal' : ''}" data-k="${key}${i}" style="color:${COLORS[x.sw]}">${x.tok}</span>`).join('') + '</div>';
-  const name = perf.raga[0].toUpperCase() + perf.raga.slice(1);
   panel.innerHTML = `<div class="row"><span class="lbl">Raga</span><b>${name}</b><button class="pill" data-play="both">▶ both</button></div>`
     + row('aaroh', 'Aaroh') + row('avaroh', 'Avaroh')
     + `<div class="hint">${r.note} · as commonly taught; singers vary · played at this recording's Sa ${currentSa().toFixed(1)} Hz</div>`;
@@ -841,6 +1095,7 @@ async function playScale(parts){
   if(playing) await toggle();
   setDrone(true);
   const NOTE = 0.5, LAST = 1.0, GAP = 0.35;
+  const lvl = synthLevel();
   const t0 = ctx.currentTime + 0.1;
   const fund = ctx.createOscillator(), h2 = ctx.createOscillator(), h2g = ctx.createGain(), g = ctx.createGain();
   fund.type = h2.type = 'sine'; h2g.gain.value = 0.08; g.gain.setValueAtTime(0.0001, t0);
@@ -852,7 +1107,7 @@ async function playScale(parts){
       const len = i === toks.length - 1 ? LAST : NOTE;
       if(i === 0){
         fund.frequency.setValueAtTime(x.hz, at); h2.frequency.setValueAtTime(x.hz * 2, at);
-        g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(LEVEL, at + 0.03);
+        g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(lvl, at + 0.03);
       } else {
         fund.frequency.setValueAtTime(toks[i-1].hz, at); fund.frequency.linearRampToValueAtTime(x.hz, at + 0.03);
         h2.frequency.setValueAtTime(toks[i-1].hz * 2, at); h2.frequency.linearRampToValueAtTime(x.hz * 2, at + 0.03);
@@ -864,7 +1119,7 @@ async function playScale(parts){
       }, ms));
       at += len;
     });
-    g.gain.setValueAtTime(LEVEL, at - 0.08); g.gain.linearRampToValueAtTime(0.0001, at);
+    g.gain.setValueAtTime(lvl, at - 0.08); g.gain.linearRampToValueAtTime(0.0001, at);
     if(pi < parts.length - 1) at += GAP;
   });
   fund.start(t0); h2.start(t0); fund.stop(at + 0.05); h2.stop(at + 0.05);
@@ -879,17 +1134,65 @@ async function playScale(parts){
   timers.push(setTimeout(() => { if(scaleRun === run) stopScale(true); }, (at - ctx.currentTime) * 1000 + 150));
 }
 
-// ---- Loop the selected range; A/B alternates recording and notes each pass ----
+// ---- Loop & Loop A/B ----
 let loopMode = 'off';  // off | loop | ab
-function cycleLoop(){
-  loopMode = {off: 'loop', loop: 'ab', ab: 'off'}[loopMode];
-  if(loopMode !== 'off' && !selected){
-    const t = tnow(); selected = {start: Math.max(0, t - 4), end: t + 4};  // nothing selected: ±4 s around here
-  }
+let preLoopMode = null;
+function renderLoopUI(){
   $('loop').textContent = {off: 'Loop: off', loop: 'Loop', ab: 'Loop A/B'}[loopMode];
   $('loop').classList.toggle('on', loopMode !== 'off');
-  if(loopMode !== 'off' && (tnow() < selected.start || tnow() > selected.end)) seek(selected.start);
+  updateABBadge();
+  const bar = $('loop-bar'), sp = $('loop-span'), rl = $('roll-loop');
+  const dur = audio.duration || perf?.notes?.at(-1)?.t || 0;
+  if(loopMode !== 'off' && selected && dur > 0){
+    const label = `${fmtPrecise(selected.start)}–${fmtPrecise(selected.end)}`;
+    bar.style.display = 'block';
+    bar.style.left = (100 * selected.start / dur) + '%';
+    bar.style.width = Math.max(0.4, 100 * (selected.end - selected.start) / dur) + '%';
+    $('loop-txt').textContent = 'Loop ' + label;
+    sp.classList.add('on');
+    $('roll-loop-txt').textContent = 'Loop ' + label;
+    $('roll-loop-ab').classList.toggle('on', loopMode === 'ab');
+    rl.classList.add('on');
+    $('roll-hint').textContent = 'Drag to adjust · Click outside or Esc to unloop';
+  } else {
+    bar.style.display = 'none';
+    sp.classList.remove('on');
+    rl.classList.remove('on');
+    $('roll-hint').textContent = 'Click to seek · Drag to loop';
+  }
+}
+function clearLoop(){
+  selected = null;
+  setLoopMode('off');
   renderFeedback();
+}
+function setLoopMode(next, restore = true){
+  if(loopMode === 'off' && next !== 'off') preLoopMode = mode;
+  loopMode = next;
+  if(loopMode === 'off'){
+    const back = preLoopMode;
+    preLoopMode = null;
+    if(restore && back && back !== mode) setMode(back);
+  }
+  if(loopMode !== 'off' && !selected){
+    const t = tnow(); selected = {start: Math.max(0, +(t - 4).toFixed(2)), end: +(t + 4).toFixed(2)};
+  }
+  if(loopMode !== 'off' && selected && (tnow() < selected.start || tnow() > selected.end)) seek(selected.start);
+  renderLoopUI();
+}
+function cycleLoop(){
+  setLoopMode({off: 'loop', loop: 'ab', ab: 'off'}[loopMode]);
+}
+function setLoopEdge(which){
+  const t = +tnow().toFixed(2);
+  if(which === 'start'){
+    const end = selected && selected.end > t + 0.3 ? selected.end : +(t + 8).toFixed(2);
+    selected = {start: t, end};
+  } else {
+    const start = selected && selected.start < t - 0.3 ? selected.start : Math.max(0, +(t - 8).toFixed(2));
+    selected = {start, end: t};
+  }
+  if(loopMode === 'off') setLoopMode('loop'); else renderLoopUI();
 }
 function checkLoop(){
   if(loopMode === 'off' || !selected || !playing) return;
@@ -899,7 +1202,7 @@ function checkLoop(){
   }
 }
 
-// ---- Speed: pitch-preserved slow playback for fast passages ----
+// ---- Speed ----
 function cycleSpeed(){
   rate = {1: 0.75, 0.75: 0.5, 0.5: 1}[rate];
   audio.preservesPitch = true; audio.mozPreservesPitch = true; audio.playbackRate = rate;
@@ -908,6 +1211,7 @@ function cycleSpeed(){
 }
 
 async function loadPerf(url){
+  if(playing) await toggle();
   const res=await fetch(url);
   if(!res.ok) throw new Error('Could not load '+url+' ('+res.status+')');
   perf=await res.json();
@@ -916,19 +1220,18 @@ async function loadPerf(url){
   POS = perf.swara_positions || TABLE_POS;
   const shift = perf.calibration?.sa_refine?.shift_cents;
   const drift = perf.calibration?.sa_drift;
-  $('sa-src').textContent = 'Sa ' + baseSa.toFixed(2) + ' Hz'
-    + (shift ? ` (tuned ${shift>0?'+':''}${shift.toFixed(1)}¢)` : '')
+  $('sa-src').textContent = 'Sa ' + baseSa.toFixed(1) + ' Hz'
+    + (shift ? ` (${shift>0?'+':''}${shift.toFixed(0)}¢)` : '')
     + (drift?.applied ? ` · drift ${drift.span_cents}¢` : '')
-    + ' · ' + (perf.swara_positions ? 'measured swaras' : 'just table')
     + ' · ' + (perf.stats?.note_count||0) + ' notes';
   const dir = url.replace(/performance\.json$/, '');
   slug = dir.split('/').filter(Boolean).pop();
-  fbStart = null; selected = null;
-  // A full URL streams from the source (deployed copy: the Internet Archive).
+  try{ localStorage.setItem('hn.lastSlug', slug); }catch(e){}
+  fbStart = null; selected = null; setLoopMode('off', false);
   audio.src = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
   applyMix();
   remap();
-  if(droneGain) syncDrone();  // rebuilds at the new Sa
+  if(droneGain) syncDrone();
   $('meta').textContent = perf.title + ' · press play';
   audio.playbackRate = rate;
   await loadFeedback();
@@ -936,18 +1239,22 @@ async function loadPerf(url){
   if(!RAGAS){ try{ RAGAS = await (await fetch('./ragas.json')).json(); }catch(e){ RAGAS = {}; } }
   stopScale(false);
   renderRaga();
-  audio.addEventListener('loadedmetadata', () => { renderFeedback(); renderSams(); }, {once: true});
+  const saved = parseFloat(localStorage.getItem('hn.pos.' + slug) || '0');
+  audio.addEventListener('loadedmetadata', () => {
+    if(isFinite(saved) && saved > 1 && saved < (audio.duration || 0) - 2){
+      audio.currentTime = saved;
+    }
+    renderFeedback();
+    renderSams();
+    renderLoopUI();
+  }, {once: true});
 }
 
-// Deployed copies ship a config.json with {"readonly": true}: no server to
-// save feedback or sam taps to, so those controls are hidden.
 let READONLY = false;
-
 async function init(){
   try{ const r = await fetch('./config.json'); if(r.ok) READONLY = !!(await r.json()).readonly; }catch(e){}
   if(READONLY){
     ['fb', 'fb-marks', 'fb-list', 'fb-panel', 'sam-count'].forEach(id => $(id).style.display = 'none');
-    $('keys').textContent = 'Space play · 1 recording · 2 notes · ←/→ 5 s · L loop · T sam tick · A aaroh/avaroh';
   }
   let catalog=[];
   try{ catalog = await (await fetch('./catalog.json')).json(); }catch(e){}
@@ -955,42 +1262,60 @@ async function init(){
   if(!catalog.length){
     $('meta').textContent='No performances yet. Run pipeline.run or bootstrap_legacy.py';
   }
-  catalog.forEach((c,i)=>{
+  catalog.forEach(c => {
     const o=document.createElement('option');
     o.value=c.path; o.textContent=c.title;
     sel.appendChild(o);
   });
   sel.onchange=()=>loadPerf(sel.value);
+  const lastSlug = (() => { try{ return localStorage.getItem('hn.lastSlug'); }catch(e){ return null; } })();
+  const initial = catalog.find(c => c.id === lastSlug) || catalog[0];
   try{
-    if(catalog[0]) await loadPerf(catalog[0].path);
+    if(initial){ sel.value = initial.path; await loadPerf(initial.path); }
   }catch(err){
     $('meta').textContent = 'Could not load track: '+err.message;
   }
+
   $('play').onclick=toggle;
   $('rw').onclick=()=>seek(Math.max(0,tnow()-5));
-  $('mode').onclick=()=>setMode(nextMode());
+  $('mode-seg').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
   $('vol').oninput=()=>applyMix();
   $('fb').onclick=feedbackKey;
   $('loop').onclick=cycleLoop;
+  $('loop-clear').onclick=clearLoop;
+  $('roll-loop-x').onclick=clearLoop;
+  $('roll-loop-ab').onclick=()=>setLoopMode(loopMode === 'ab' ? 'loop' : 'ab');
   $('speed').onclick=cycleSpeed;
   $('tick').onclick=toggleTick;
   $('raga').onclick=()=>$('raga-panel').classList.toggle('on');
+  $('help-btn').onclick=()=>$('help-dialog').classList.toggle('on');
+  $('help-close').onclick=()=>$('help-dialog').classList.remove('on');
+  $('help-dialog').onclick=e=>{ if(e.target===$('help-dialog')) $('help-dialog').classList.remove('on'); };
   $('fb-cancel').onclick=closeDialog;
   $('fb-list').onclick=e=>{ e.preventDefault(); $('fb-panel').classList.toggle('on'); };
   $('fb-text').addEventListener('keydown', e=>{
     if(e.key==='Escape'){ e.preventDefault(); closeDialog(); }
     if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); $('fb-save').click(); }
   });
-  setInterval(()=>{ if(fbStart!==null) renderFeedback(); }, 250);  // grow the live range
-  $('scrub').oninput=e=>{ if(audio.duration) seek((e.target.value/100)*audio.duration); };
-  $('roll').onclick=e=>{
+  setInterval(()=>{ if(fbStart!==null) renderFeedback(); }, 250);
+  $('scrub').oninput=e=>{
     if(!audio.duration) return;
-    const rect = e.target.getBoundingClientRect();
-    const frac = (e.clientX - rect.left) / rect.width - 0.5;
-    seek(Math.max(0, Math.min(audio.duration, tnow() + frac * 2 * ROLL_HALF)));
+    const tt = (e.target.value/100)*audio.duration;
+    if(loopMode !== 'off' && selected && (tt < selected.start - 0.1 || tt > selected.end + 0.1)) clearLoop();
+    seek(tt);
   };
+  initRollPointer();
+  window.addEventListener('beforeunload', savePos);
+
   document.addEventListener('keydown', e=>{
     if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
+    if(e.key==='Escape'){
+      const modalOpen = $('help-dialog').classList.contains('on') || $('fb-dialog').classList.contains('on');
+      if(modalOpen){ $('help-dialog').classList.remove('on'); closeDialog(); }
+      else if(loopMode !== 'off'){ clearLoop(); }
+      return;
+    }
+    if(e.key==='?'){ e.preventDefault(); $('help-dialog').classList.toggle('on'); return; }
     if(e.code==='Space'){ e.preventDefault(); toggle(); }
     if(e.key==='n'||e.key==='N') setMode(nextMode());
     if(e.key==='1') setMode('audio');
@@ -999,6 +1324,8 @@ async function init(){
     if(e.key==='ArrowRight'){ e.preventDefault(); seek(Math.min(audio.duration || 1e9, tnow() + 5)); }
     if((e.key==='f'||e.key==='F') && !READONLY){ e.preventDefault(); feedbackKey(); }
     if(e.key==='l'||e.key==='L') cycleLoop();
+    if(e.key==='[') setLoopEdge('start');
+    if(e.key===']') setLoopEdge('end');
     if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
     if(e.key==='t'||e.key==='T') toggleTick();
     if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');
