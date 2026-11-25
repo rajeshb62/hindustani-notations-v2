@@ -1,19 +1,19 @@
 {
  "slug": "bihag-khadim-hussain-khan",
  "title": "Bihag — Khadim Hussain Khan",
- "notes": 21808,
+ "notes": 21374,
  "removed": {
-  "range": 244,
-  "octave": 61,
+  "range": 249,
+  "octave": 73,
   "listener": 0,
-  "passing": 1531,
-  "waver": 1649
+  "passing": 1530,
+  "waver": 1679
  },
  "coverage": {
   "voice_seconds": 2580.5,
-  "covered": 0.907,
-  "notes_outside_voice_seconds": 3.4,
-  "gaps_total_seconds": 23.1,
+  "covered": 0.906,
+  "notes_outside_voice_seconds": 4.5,
+  "gaps_total_seconds": 24.8,
   "longest_gaps": [
    {
     "start": 171.29,
@@ -25,7 +25,7 @@
    },
    {
     "start": 1296.31,
-    "end": 1298.03
+    "end": 1298.0
    },
    {
     "start": 727.74,
@@ -34,6 +34,10 @@
    {
     "start": 1320.43,
     "end": 1321.66
+   },
+   {
+    "start": 682.79,
+    "end": 683.87
    },
    {
     "start": 722.28,
@@ -65,17 +69,51 @@
    },
    {
     "start": 1318.29,
-    "end": 1318.99
+    "end": 1319.0
    },
    {
     "start": 1294.44,
     "end": 1295.09
-   },
-   {
-    "start": 2166.87,
-    "end": 2167.51
    }
   ]
+ },
+ "fidelity": {
+  "frames": 226351,
+  "med_abs_cents": 22.0,
+  "within_25c": 0.548,
+  "within_50c": 0.808,
+  "worst_2s_windows": [
+   {
+    "start": 702.0,
+    "end": 704.0,
+    "mean_abs_cents": 171.9
+   },
+   {
+    "start": 2434.0,
+    "end": 2436.0,
+    "mean_abs_cents": 162.4
+   },
+   {
+    "start": 866.0,
+    "end": 868.0,
+    "mean_abs_cents": 159.0
+   },
+   {
+    "start": 1444.0,
+    "end": 1446.0,
+    "mean_abs_cents": 153.1
+   },
+   {
+    "start": 710.0,
+    "end": 712.0,
+    "mean_abs_cents": 152.4
+   }
+  ]
+ },
+ "sa_drift": {
+  "residual_span_cents": 17.2,
+  "tracked": true,
+  "raw_span_cents": 29.1
  },
  "out_of_raga": [
   {
@@ -139,90 +177,270 @@
    "label": "g'"
   },
   {
-   "t": 2581.21,
-   "dur": 0.4,
-   "label": "d."
-  },
-  {
-   "t": 2590.27,
-   "dur": 0.68,
-   "label": "r"
-  },
-  {
-   "t": 2591.48,
-   "dur": 0.42,
-   "label": "r"
-  },
-  {
-   "t": 2593.4,
-   "dur": 0.39,
-   "label": "r"
-  },
-  {
-   "t": 2594.91,
-   "dur": 0.62,
-   "label": "r"
-  },
-  {
-   "t": 2595.78,
-   "dur": 0.4,
-   "label": "r"
-  },
-  {
-   "t": 2596.21,
-   "dur": 0.46,
-   "label": "r"
-  },
-  {
-   "t": 2635.48,
-   "dur": 0.32,
-   "label": "g"
-  },
-  {
-   "t": 2655.02,
-   "dur": 0.31,
+   "t": 2459.06,
+   "dur": 0.3,
    "label": "d"
   },
   {
-   "t": 2668.26,
-   "dur": 0.55,
-   "label": "g"
+   "t": 2590.33,
+   "dur": 0.64,
+   "label": "r"
   },
   {
-   "t": 2690.87,
-   "dur": 0.38,
-   "label": "g"
+   "t": 2591.05,
+   "dur": 0.87,
+   "label": "r"
   },
   {
-   "t": 2691.88,
-   "dur": 0.39,
-   "label": "g"
+   "t": 2591.97,
+   "dur": 0.4,
+   "label": "r"
   },
   {
-   "t": 2700.04,
+   "t": 2592.93,
+   "dur": 0.97,
+   "label": "r"
+  },
+  {
+   "t": 2594.99,
+   "dur": 0.53,
+   "label": "r"
+  },
+  {
+   "t": 2595.6,
+   "dur": 1.1,
+   "label": "r"
+  },
+  {
+   "t": 2597.69,
    "dur": 0.41,
-   "label": "g"
+   "label": "r"
   },
   {
-   "t": 2733.0,
+   "t": 2654.96,
+   "dur": 0.38,
+   "label": "d"
+  },
+  {
+   "t": 2664.75,
+   "dur": 0.91,
+   "label": "d"
+  },
+  {
+   "t": 2665.69,
+   "dur": 1.22,
+   "label": "d"
+  },
+  {
+   "t": 2672.94,
+   "dur": 0.83,
+   "label": "d"
+  },
+  {
+   "t": 2687.56,
+   "dur": 0.48,
+   "label": "d"
+  },
+  {
+   "t": 2688.19,
+   "dur": 1.73,
+   "label": "d"
+  },
+  {
+   "t": 2698.49,
+   "dur": 0.64,
+   "label": "d"
+  },
+  {
+   "t": 2710.88,
+   "dur": 0.43,
+   "label": "r"
+  },
+  {
+   "t": 2728.75,
+   "dur": 0.34,
+   "label": "d"
+  },
+  {
+   "t": 2729.8,
+   "dur": 1.99,
+   "label": "d"
+  },
+  {
+   "t": 2732.97,
+   "dur": 1.37,
+   "label": "d"
+  },
+  {
+   "t": 2748.23,
    "dur": 0.92,
    "label": "d"
   },
   {
-   "t": 2740.6,
-   "dur": 0.4,
-   "label": "g"
-  },
-  {
-   "t": 2741.02,
-   "dur": 0.31,
-   "label": "g"
-  },
-  {
-   "t": 2748.3,
-   "dur": 0.43,
+   "t": 2758.15,
+   "dur": 0.7,
    "label": "d"
+  },
+  {
+   "t": 2787.23,
+   "dur": 0.38,
+   "label": "d"
+  },
+  {
+   "t": 2790.81,
+   "dur": 0.3,
+   "label": "r'"
+  },
+  {
+   "t": 2791.5,
+   "dur": 0.49,
+   "label": "r'"
+  },
+  {
+   "t": 2792.16,
+   "dur": 1.81,
+   "label": "r'"
+  },
+  {
+   "t": 2794.07,
+   "dur": 0.34,
+   "label": "r'"
   }
  ],
+ "sa_estimate": {
+  "sa_hz": 138.992,
+  "sa_source": "voice-grid+raga:bihag",
+  "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/bihag-khadim-hussain-khan/work/no_vocals.wav",
+  "tanpura_candidates": [
+   {
+    "hz": 150.732,
+    "harmonic_score": 96.4542,
+    "band_energy": 1.0
+   },
+   {
+    "hz": 148.041,
+    "harmonic_score": 70.7505,
+    "band_energy": 0.7283
+   },
+   {
+    "hz": 75.366,
+    "harmonic_score": 57.2125,
+    "band_energy": 0.0893
+   },
+   {
+    "hz": 153.424,
+    "harmonic_score": 32.57,
+    "band_energy": 0.3262
+   },
+   {
+    "hz": 118.433,
+    "harmonic_score": 17.491,
+    "band_energy": 0.1331
+   },
+   {
+    "hz": 250.323,
+    "harmonic_score": 10.327,
+    "band_energy": 0.095
+   },
+   {
+    "hz": 115.741,
+    "harmonic_score": 10.2589,
+    "band_energy": 0.0856
+   },
+   {
+    "hz": 72.675,
+    "harmonic_score": 10.1333,
+    "band_energy": 0.0551
+   }
+  ],
+  "vocal_tonic_candidates": [
+   {
+    "hz": 136.938,
+    "count": 15997
+   },
+   {
+    "hz": 70.438,
+    "count": 12098
+   },
+   {
+    "hz": 139.562,
+    "count": 11919
+   },
+   {
+    "hz": 87.938,
+    "count": 9840
+   },
+   {
+    "hz": 134.312,
+    "count": 7937
+   },
+   {
+    "hz": 131.688,
+    "count": 6362
+   }
+  ],
+  "raga": "bihag",
+  "raga_choice": {
+   "sa_hz": 187.742,
+   "fit": 0.8536,
+   "madhya_share": 0.61,
+   "candidates": [
+    {
+     "hz": 187.742,
+     "peak": 250.323,
+     "peak_as": "ma",
+     "fit": 0.8536
+    },
+    {
+     "hz": 102.283,
+     "peak": 153.424,
+     "peak_as": "pa",
+     "fit": 0.7982
+    },
+    {
+     "hz": 48.45,
+     "peak": 72.675,
+     "peak_as": "pa",
+     "fit": 0.7231
+    },
+    {
+     "hz": 72.675,
+     "peak": 72.675,
+     "peak_as": "sa",
+     "fit": 0.7221
+    },
+    {
+     "hz": 100.488,
+     "peak": 150.732,
+     "peak_as": "pa",
+     "fit": 0.7134
+    },
+    {
+     "hz": 50.244,
+     "peak": 75.366,
+     "peak_as": "pa",
+     "fit": 0.7134
+    },
+    {
+     "hz": 98.694,
+     "peak": 148.041,
+     "peak_as": "pa",
+     "fit": 0.6932
+    },
+    {
+     "hz": 54.506,
+     "peak": 72.675,
+     "peak_as": "ma",
+     "fit": 0.6852
+    }
+   ]
+  },
+  "agreement": null,
+  "voice_grid": {
+   "sa_hz": 138.992,
+   "score": 1.107
+  },
+  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+ },
  "feedback": []
 }

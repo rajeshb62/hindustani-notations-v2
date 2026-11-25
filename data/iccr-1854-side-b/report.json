@@ -1,13 +1,13 @@
 {
  "slug": "iccr-1854-side-b",
  "title": "Chhayanat — Raja Kale",
- "notes": 14148,
+ "notes": 14097,
  "removed": {
   "range": 8,
-  "octave": 20,
+  "octave": 21,
   "listener": 1,
-  "passing": 1071,
-  "waver": 1022
+  "passing": 1058,
+  "waver": 1036
  },
  "coverage": {
   "voice_seconds": 1260.0,
@@ -33,6 +33,44 @@
    }
   ]
  },
+ "fidelity": {
+  "frames": 114330,
+  "med_abs_cents": 26.2,
+  "within_25c": 0.484,
+  "within_50c": 0.73,
+  "worst_2s_windows": [
+   {
+    "start": 290.0,
+    "end": 292.0,
+    "mean_abs_cents": 123.4
+   },
+   {
+    "start": 344.0,
+    "end": 346.0,
+    "mean_abs_cents": 116.6
+   },
+   {
+    "start": 1446.0,
+    "end": 1448.0,
+    "mean_abs_cents": 114.0
+   },
+   {
+    "start": 1216.0,
+    "end": 1218.0,
+    "mean_abs_cents": 111.8
+   },
+   {
+    "start": 930.0,
+    "end": 932.0,
+    "mean_abs_cents": 108.8
+   }
+  ]
+ },
+ "sa_drift": {
+  "residual_span_cents": 3.3,
+  "tracked": true,
+  "raw_span_cents": 6.3
+ },
  "out_of_raga": [
   {
    "t": 765.21,
@@ -40,6 +78,12 @@
    "label": "g"
   }
  ],
+ "sa_estimate": {
+  "sa_hz": 172.27,
+  "sa_source": "user-pin",
+  "tanpura_candidates": [],
+  "vocal_tonic_candidates": []
+ },
  "feedback": [
   {
    "start": 35.47,
@@ -62,8 +106,16 @@
    "end": 150.3,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "75% of pitched frames (listener: sounds right)",
+   "measured": "74% of pitched frames (listener: sounds right)",
    "text": "this section is alaap fast notes"
+  },
+  {
+   "start": 238.9,
+   "end": 244.7,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "100% of pitched frames",
+   "text": "the singer is singing through this segment, holding the note S* perhaps the entire time? basically without too much note changes"
   },
   {
    "start": 380.4,
@@ -78,7 +130,7 @@
    "end": 850.48,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "95% of pitched frames",
+   "measured": "94% of pitched frames",
    "text": "the singing reduces in audio volume relative to the bg harmonium, and it is possible that as a result the harmonium notes are being transcribed more than the singing"
   },
   {

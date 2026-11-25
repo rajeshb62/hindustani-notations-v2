@@ -292,5 +292,66 @@ class Contour(unittest.TestCase):
         self.assertEqual(c["runs"], [[0.0, [0, 10, 20]], [1.0, [702, 702]]])
 
 
+class DynamicsAndGlide(unittest.TestCase):
+    def test_envelope_captures_loud_and_quiet_sections(self):
+        import base64, tempfile
+        import numpy as np, soundfile as sf
+        from pathlib import Path
+        from pipeline.transcribe import build_envelope
+        sr = 16000
+        t = np.arange(0, 1.0, 1 / sr)
+        # First 0.5 s loud, next 0.5 s -24 dB quieter.
+        amp = np.where(t < 0.5, 0.4, 0.4 * 10 ** (-24 / 20))
+        y = (amp * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+        with tempfile.TemporaryDirectory() as d:
+            wav = Path(d) / "vocals.wav"
+            sf.write(wav, y, sr)
+            env = build_envelope(wav, step=0.02)
+        self.assertIsNotNone(env)
+        arr = list(base64.b64decode(env["b64"]))
+        self.assertEqual(len(arr), 50)
+        self.assertGreater(sum(arr[5:20]) / 15, 200)
+        self.assertLess(sum(arr[30:45]) / 15, 100)
+
+    def test_passing_run_sets_measured_glide_duration(self):
+        from pipeline.transcribe import absorb_passing
+        N, n, D = 1088, 996, 884
+        notes = absorb_passing(frames_to_notes(run([N] * 30 + [n] * 8 + [D] * 30), SA, prepared=True), "yaman")
+        kept = [x for x in notes if x.flag is None]
+        self.assertEqual([x.swara for x in kept], ["N", "D"])
+        self.assertIsNotNone(kept[1].glide)
+        self.assertGreaterEqual(kept[1].glide, 0.075)
+
+    def test_sa_drift_curve_flattens_slow_tape_drift(self):
+        from pipeline.calibrate import calibrated_notes
+        # 12 minutes of held S/P drifting linearly from +12c to -12c (24c span).
+        frames = []
+        for k in range(36):
+            t0 = k * 20.0
+            drift = 12.0 - 24.0 * (k / 35.0)
+            frames += run([drift] * 30, t0=t0)
+            frames += run([702 + drift] * 30, t0=t0 + 1.0)
+        notes, sa, cal = calibrated_notes(frames, SA)
+        self.assertTrue(cal["sa_drift"]["applied"])
+        self.assertGreater(cal["sa_drift"]["span_cents"], 12.0)
+        self.assertIn("sa_curve", cal)
+        # Residual S/P cents error after drift tracking should be tiny (down from 12c).
+        sp_errs = [abs(n.cents_off) for n in notes if n.flag is None and n.swara in ("S", "P")]
+        self.assertLess(sorted(sp_errs)[len(sp_errs) // 2], 1.5)
+        self.assertLess(max(sp_errs), 4.0)
+
+    def test_fidelity_metric_runs_on_synthetic_perf(self):
+        from pipeline.report import fidelity
+        perf = {
+            "notes": [{"t": 0.0, "dur": 0.5, "swara": "S", "octave": 0},
+                      {"t": 0.5, "dur": 0.5, "swara": "P", "octave": 0, "glide": 0.05}],
+            "contour": {"step": 0.01, "runs": [[0.0, [0] * 50 + [702] * 50]]},
+        }
+        fid = fidelity(perf)
+        self.assertIsNotNone(fid)
+        self.assertLess(fid["med_abs_cents"], 5.0)
+        self.assertGreater(fid["within_25c"], 0.9)
+
+
 if __name__ == "__main__":
     unittest.main()

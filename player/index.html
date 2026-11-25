@@ -21,6 +21,20 @@ button{font-family:inherit;cursor:pointer}
 .fbm{position:absolute;top:0;height:6px;min-width:3px;border-radius:2px;background:rgba(244,132,95,.75);cursor:pointer}
 .fbm.sel{background:#ffd27a;box-shadow:0 0 0 1px #ffd27a}
 .fbm.live{background:rgba(255,210,122,.45)}
+#sam-marks{position:relative;height:7px;margin-top:2px}
+.smk{position:absolute;top:0;width:2px;height:7px;margin-left:-1px;background:rgba(157,224,184,.9);cursor:pointer}
+.smk.auto{background:rgba(157,224,184,.35)}
+.tn.sam{border-left:2px solid rgba(157,224,184,.8)}
+#samflash{position:absolute;top:18px;right:22px;font-size:.8rem;font-weight:700;letter-spacing:.2em;color:#9de0b8;opacity:0;transition:opacity .25s}
+#samflash.on{opacity:1;transition:none}
+#raga-panel{display:none;border-top:1px solid var(--line);background:rgba(0,0,0,.35);padding:10px 16px;font-size:.8rem}
+#raga-panel.on{display:block}
+#raga-panel .row{display:flex;align-items:center;gap:10px;margin:6px 0}
+#raga-panel .lbl{width:64px;color:var(--dim);text-transform:uppercase;font-size:.66rem;letter-spacing:.08em}
+#raga-panel .sw{font-family:'EB Garamond',serif;font-size:1.35rem;font-weight:700;padding:0 3px;border-radius:4px}
+#raga-panel .sw.cur{background:rgba(255,255,255,.14)}
+#raga-panel .sw.komal{text-decoration:underline;text-underline-offset:4px}
+#raga-panel .hint{color:var(--dim);font-size:.7rem;margin-top:4px}
 #fb-dialog{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}
 #fb-dialog.on{display:flex}
 #fb-card{background:#14111d;border:1px solid var(--line);border-radius:10px;padding:16px;width:min(560px,92vw)}
@@ -50,7 +64,9 @@ button{font-family:inherit;cursor:pointer}
 #cents.bad{color:#e07a7a}
 #confbar{width:min(260px,70vw);height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden}
 #conffill{height:100%;background:currentColor;width:0}
-#tl{height:76px;border-top:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden;position:relative}
+#roll-wrap{height:108px;border-top:1px solid var(--line);background:rgba(0,0,0,.42);position:relative;cursor:pointer}
+#roll{width:100%;height:100%;display:block}
+#tl{height:70px;border-top:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden;position:relative}
 #track{display:flex;align-items:center;height:100%;position:absolute;left:50%;white-space:nowrap}
 .tn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;height:70px;cursor:pointer;opacity:.35}
 .tn.cur{opacity:1}
@@ -70,11 +86,14 @@ select{background:#12101a;color:var(--text);border:1px solid var(--line);border-
     <div id="scrub-wrap">
       <input id="scrub" type="range" min="0" max="100" step="0.01" value="0"/>
       <div id="fb-marks"></div>
+      <div id="sam-marks" title="Sam: bright = tapped by you, faint = filled in"></div>
       <div id="time">0:00 / 0:00</div>
     </div>
-    <button class="pill" id="mode" title="N cycles recording / notes / pitch curve">Hearing: Recording</button>
+    <button class="pill" id="mode" title="N switches between recording and notes (keys 1 / 2)">Hearing: Recording</button>
     <button class="pill" id="fb" title="F: mark start, F again: mark end and write feedback">✎ Feedback</button>
     <button class="pill" id="loop" title="L: loop the selected range · again: loop A/B (recording ↔ notes each pass) · again: off">Loop: off</button>
+    <button class="pill" id="raga" title="A: this raga's aaroh and avaroh, played at this recording's Sa" style="display:none">Aaroh/Avaroh</button>
+    <button class="pill" id="tick" title="T: soft tick on every sam">Sam tick: off</button>
     <button class="pill" id="speed" title="Playback speed (pitch preserved)">1×</button>
     <label style="font-size:.68rem;color:var(--dim)">Vol
       <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" style="width:70px;vertical-align:middle"/>
@@ -82,6 +101,7 @@ select{background:#12101a;color:var(--text);border:1px solid var(--line);border-
     <select id="catalog" title="Performance"></select>
   </div>
   <div id="stage">
+    <div id="samflash">SAM</div>
     <div id="oct-a">●</div>
     <div id="note">—</div>
     <div id="oct-b">●</div>
@@ -89,11 +109,13 @@ select{background:#12101a;color:var(--text);border:1px solid var(--line);border-
     <div id="cents"></div>
     <div id="confbar"><div id="conffill"></div></div>
   </div>
+  <div id="roll-wrap" title="Time-proportional pitch curve & notes (±3.5 s). Click to seek."><canvas id="roll"></canvas></div>
   <div id="tl"><div id="track"></div></div>
+  <div id="raga-panel"></div>
   <div id="fb-panel"></div>
   <div id="foot">
     <span id="sa-src">Sa from the transcription</span>
-    <span><a href="#" id="fb-list" style="color:var(--accent)">Feedback (0)</a> · Space play · 1 recording · 2 notes · 3 pitch curve · ←/→ 5 s · F feedback · L loop</span>
+    <span><a href="#" id="fb-list" style="color:var(--accent)">Feedback (0)</a> · <span id="sam-count">Sam 0</span> · <span id="keys">Space play · 1 recording · 2 notes · ←/→ 5 s · F feedback · L loop · S sam · T tick · A aaroh/avaroh</span></span>
   </div>
   <div id="fb-dialog"><div id="fb-card">
     <div id="fb-range"></div>
@@ -120,15 +142,28 @@ let notes = [];      // what is shown and played
 let mode = 'audio';
 let playing = false;
 let idx = -1;
-let ctx, master, flute, fluteGain, droneGain, droneSa = null;
+let ctx, master, flute, fluteGain, dynGain, droneGain, droneSa = null;
+let envData = null;    // Uint8Array decoded from perf.envelope.b64
+let envStep = 0.02;
 
 const audio = document.getElementById('audio');
 const $ = id => document.getElementById(id);
 
-function currentSa(){ return baseSa; }
+function currentSa(t){
+  const curve = perf && perf.sa_curve;
+  if(!curve || !curve.length || t === undefined) return baseSa;
+  if(curve.length === 1 || t <= curve[0][0]) return curve[0][1];
+  const last = curve[curve.length - 1];
+  if(t >= last[0]) return last[1];
+  let lo = 0, hi = curve.length - 1;
+  while(lo + 1 < hi){ const mid = (lo + hi) >> 1; if(curve[mid][0] <= t) lo = mid; else hi = mid; }
+  const [t0, h0] = curve[lo], [t1, h1] = curve[hi];
+  if(t1 <= t0) return h0;
+  return h0 * Math.pow(h1 / h0, (t - t0) / (t1 - t0));
+}
 
-function mapHz(hz){
-  const sa = currentSa();
+function mapHz(hz, t){
+  const sa = currentSa(t);
   const cents = 1200 * Math.log2(hz/sa);
   let oct = Math.floor(cents/1200);
   let local = cents - oct*1200;
@@ -138,15 +173,16 @@ function mapHz(hz){
     if(name==='S' && Math.abs(local-1200)<Math.abs(e)){ e=local-1200; o=oct+1; }
     if(Math.abs(e)<Math.abs(err)){ err=e; best=name; bo=o; }
   }
-  const ideal = sa * Math.pow(2, (POS[best] + 1200*bo) / 1200);
+  const idealCents = POS[best] + 1200*bo;
+  const ideal = sa * Math.pow(2, idealCents / 1200);
   const label = bo>0 ? best+"'".repeat(bo) : bo<0 ? best+'.'.repeat(-bo) : best;
-  return {swara:best, octave:bo, cents_off:err, label, ideal, color:COLORS[best]||'#fff', komal:KOMAL.has(best), name:NAMES[best]||best};
+  return {swara:best, octave:bo, cents_off:err, idealCents, label, ideal, color:COLORS[best]||'#fff', komal:KOMAL.has(best), name:NAMES[best]||best};
 }
 
 function remap(){
   if(!perf) return;
   allNotes = perf.notes.map(n => {
-    const m = mapHz(n.hz);
+    const m = mapHz(n.hz, n.t + n.dur * 0.5);
     return {...n, ...m};
   });
   applyView();
@@ -184,15 +220,24 @@ function initFlute(freq){
   ensureAudio();
   if(flute) return;
   const now = ctx.currentTime;
-  const fund = ctx.createOscillator(); fund.type = 'sine'; fund.frequency.setValueAtTime(freq, now);
-  const h2 = ctx.createOscillator(); h2.type = 'sine'; h2.frequency.setValueAtTime(freq * 2, now);
-  const h2g = ctx.createGain(); h2g.gain.setValueAtTime(0.08, now);
+  const osc = ctx.createOscillator();
+  // Warm vocal/bansuri harmonic spectrum so mandra (low) notes stay clear and present.
+  osc.setPeriodicWave(ctx.createPeriodicWave(
+    new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]),
+    new Float32Array([0, 1.0, 0.48, 0.26, 0.14, 0.08, 0.035, 0.015])
+  ));
+  osc.frequency.setValueAtTime(freq, now);
+  const formant = ctx.createBiquadFilter();
+  formant.type = 'peaking'; formant.frequency.setValueAtTime(780, now); formant.Q.setValueAtTime(1.5, now); formant.gain.setValueAtTime(4.5, now);
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass'; lp.frequency.setValueAtTime(2100, now); lp.Q.setValueAtTime(0.7, now);
+  const toneGain = ctx.createGain(); toneGain.gain.setValueAtTime(0.85, now);
   fluteGain = ctx.createGain(); fluteGain.gain.setValueAtTime(0.0001, now);
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(3200, now);
-  fund.connect(fluteGain); h2.connect(h2g); h2g.connect(fluteGain);
-  fluteGain.connect(lp); lp.connect(master);
-  fund.start(now); h2.start(now);
-  flute = {fund, h2, h2g};
+  dynGain = ctx.createGain(); dynGain.gain.setValueAtTime(1.0, now);
+  osc.connect(formant); formant.connect(lp); lp.connect(toneGain);
+  toneGain.connect(fluteGain); fluteGain.connect(dynGain); dynGain.connect(master);
+  flute = {osc, formant, lp, toneGain};
+  osc.start(now);
 }
 
 function openFlute(){
@@ -211,6 +256,27 @@ function stopFlute(){
   fluteGain.gain.setValueAtTime(Math.max(0.0001, fluteGain.gain.value), now);
   fluteGain.gain.linearRampToValueAtTime(0.0001, now + 0.06);
   fluteOpen = false;
+}
+
+function decodeEnvelope(env){
+  envData = null; envStep = 0.02;
+  if(!env || !env.b64) return;
+  const bin = atob(env.b64);
+  const arr = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  envData = arr;
+  envStep = env.step || 0.02;
+}
+
+function envMult(t){
+  if(!envData || !envData.length) return 1.0;
+  const k = t / envStep;
+  const i = Math.min(envData.length - 1, Math.max(0, Math.floor(k)));
+  const j = Math.min(envData.length - 1, i + 1);
+  const f = Math.min(1, Math.max(0, k - i));
+  const u = (envData[i] * (1 - f) + envData[j] * f) / 255;
+  // Keep quiet mandra singing audible while letting swells, breaths, and consonant dips shape every note.
+  return 0.12 + 0.88 * Math.pow(u, 0.85);
 }
 
 async function setDrone(on){
@@ -239,37 +305,18 @@ async function setDrone(on){
   }
 }
 
-// The Sa drone accompanies the synth: on whenever notes or the pitch curve
-// are playing, off for the recording (which has its own tanpura) and when paused.
-function syncDrone(){ setDrone(playing && mode !== 'audio'); }
-
-// Measured pitch curve (cents above Sa) for glide-faithful playback.
-const BRIDGE_GAP = 0.075;
-function contourHz(t){
-  const c = perf && perf.contour;
-  if(!c || !c.runs.length) return null;
-  const runs = c.runs;
-  let lo=0, hi=runs.length-1, found=-1;
-  while(lo<=hi){const mid=(lo+hi)>>1; if(runs[mid][0]<=t){found=mid;lo=mid+1;} else hi=mid-1;}
-  if(found<0) return null;
-  const [t0, cents] = runs[found];
-  const k = (t - t0) / c.step;
-  if(k > cents.length - 1){
-    // Between runs: glide across short tracker dropouts (same 75 ms tolerance
-    // the transcriber uses to join notes); longer gaps are silence.
-    const end = t0 + (cents.length - 1) * c.step;
-    const next = runs[found + 1];
-    if(!next || next[0] - end > BRIDGE_GAP) return k > cents.length - 0.5 ? null : currentSa() * Math.pow(2, cents[cents.length-1] / 1200);
-    const f = (t - end) / (next[0] - end);
-    const cc = cents[cents.length-1] * (1 - f) + next[1][0] * f;
-    return currentSa() * Math.pow(2, cc / 1200);
-  }
-  const i = Math.min(cents.length - 1, Math.max(0, Math.floor(k)));
-  const j = Math.min(cents.length - 1, i + 1);
-  const f = Math.min(1, Math.max(0, k - i));
-  const cc = cents[i] * (1 - f) + cents[j] * f;
-  return currentSa() * Math.pow(2, cc / 1200);
+function updateDroneSa(t){
+  if(!droneGain || !ctx || !(perf && perf.sa_curve)) return;
+  const sa = currentSa(t);
+  if(Math.abs(sa - droneSa) < 0.05) return;
+  droneSa = sa;
+  const now = ctx.currentTime;
+  const mults = [1, 2, 1.5];
+  droneGain.oscs.forEach((o, i) => o.frequency.setTargetAtTime(sa * mults[i], now, 0.4));
 }
+
+// The Sa drone accompanies the synth: on in notes mode, off for the recording or when paused.
+function syncDrone(){ setDrone(playing && mode === 'notes'); }
 
 function findNote(t){
   let lo=0,hi=notes.length-1,found=-1;
@@ -357,24 +404,33 @@ let rate = 1;
 const LEGATO_GAP = 0.12;  // hold the tone across gaps shorter than this
 const LEVEL = 0.62;
 let sched = null;         // notes mode: {i, lastFreq, lastEnd, minAt}
-let csched = null;        // pitch-curve mode: {tNext, open, minAt}
+let dsched = null;        // vocal loudness envelope: {tNext, minAt}
 
-// Glide into each note: a short note is approached, not snapped to (snapping
-// makes fast passages click). Capped so held notes still land promptly.
-function glideFor(n){ return Math.max(0.012, Math.min(0.045, n.dur * 0.35)); }
+// Glide into each note: use the measured meend duration from f0 when available,
+// otherwise a short anti-click glide.
+function glideFor(n){
+  if(n.glide && n.glide > 0){
+    return Math.max(0.012, Math.min(0.35, n.dur * 0.72, n.glide));
+  }
+  return Math.max(0.012, Math.min(0.045, n.dur * 0.35));
+}
 
 function schedStop(){
   sched = null;
-  csched = null;
+  dsched = null;
   if(!ctx || !flute) return;
   const now = ctx.currentTime;
-  for(const p of [flute.fund.frequency, flute.h2.frequency]){
-    const v = p.value; p.cancelScheduledValues(now); p.setValueAtTime(v, now);
-  }
+  const p = flute.osc.frequency;
+  const v = p.value; p.cancelScheduledValues(now); p.setValueAtTime(v, now);
   const g = fluteGain.gain.value;
   fluteGain.gain.cancelScheduledValues(now);
   fluteGain.gain.setValueAtTime(Math.max(0.0001, g), now);
   fluteGain.gain.linearRampToValueAtTime(0.0001, now + 0.02);
+  if(dynGain){
+    const dg = dynGain.gain.value;
+    dynGain.gain.cancelScheduledValues(now);
+    dynGain.gain.setValueAtTime(dg, now);
+  }
   fluteOpen = false;
 }
 
@@ -388,18 +444,17 @@ function schedStart(t){
 
 function pump(t){
   const now = ctx.currentTime;
-  const f1 = flute.fund.frequency, f2 = flute.h2.frequency, gain = fluteGain.gain;
+  const f1 = flute.osc.frequency, gain = fluteGain.gain;
   while(sched.i < notes.length && notes[sched.i].t < t + lookahead() * rate){
     const n = notes[sched.i];
     const at = Math.max(sched.minAt, now + (n.t - t) / rate);
     const legato = sched.lastEnd !== null && n.t - sched.lastEnd <= LEGATO_GAP;
     if(legato){
       const g = glideFor(n) / rate;
-      f1.setValueAtTime(sched.lastFreq, at);     f1.linearRampToValueAtTime(n.ideal, at + g);
-      f2.setValueAtTime(sched.lastFreq * 2, at); f2.linearRampToValueAtTime(n.ideal * 2, at + g);
+      f1.setValueAtTime(sched.lastFreq, at); f1.linearRampToValueAtTime(n.ideal, at + g);
     } else {
       // New phrase: start on pitch and fade in.
-      f1.setValueAtTime(n.ideal, at); f2.setValueAtTime(n.ideal * 2, at);
+      f1.setValueAtTime(n.ideal, at);
       gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(LEVEL, at + 0.03);
     }
     const end = n.t + n.dur;
@@ -412,57 +467,150 @@ function pump(t){
   }
 }
 
-// Pitch curve: one automation point per 10 ms contour frame, scheduled ahead.
-const CURVE_STEP = 0.01;
-function pumpContour(t){
-  if(!csched){
-    initFlute(contourHz(t) || currentSa());
-    csched = {tNext: t, open: false, minAt: ctx.currentTime + 0.025};
-  }
-  if(csched.tNext < t) csched.tNext = t;  // fell behind (e.g. long stall): resync
+function pumpDynamics(t){
+  if(!dynGain || !ctx || !envData) return;
   const now = ctx.currentTime;
-  const f1 = flute.fund.frequency, f2 = flute.h2.frequency, gain = fluteGain.gain;
+  if(!dsched){
+    dsched = {tNext: t, minAt: now + 0.015};
+    dynGain.gain.cancelScheduledValues(now);
+    dynGain.gain.setValueAtTime(envMult(t), now);
+  }
+  if(dsched.tNext < t) dsched.tNext = t;
   const until = t + lookahead() * rate;
-  while(csched.tNext < until){
-    const tt = csched.tNext;
-    const at = Math.max(csched.minAt, now + (tt - t) / rate);
-    const hz = contourHz(tt);
-    if(hz){
-      if(!csched.open){
-        f1.setValueAtTime(hz, at); f2.setValueAtTime(hz * 2, at);
-        gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(LEVEL, at + 0.03);
-        csched.open = true;
-      } else {
-        f1.linearRampToValueAtTime(hz, at); f2.linearRampToValueAtTime(hz * 2, at);
-      }
-    } else if(csched.open){
-      gain.setValueAtTime(LEVEL, at); gain.linearRampToValueAtTime(0.0001, at + 0.04);
-      csched.open = false;
-    }
-    csched.minAt = at;
-    csched.tNext = tt + CURVE_STEP;
+  const step = envStep || 0.02;
+  while(dsched.tNext < until){
+    const tt = dsched.tNext;
+    const at = Math.max(dsched.minAt, now + (tt - t) / rate);
+    dynGain.gain.linearRampToValueAtTime(envMult(tt), at);
+    dsched.minAt = at;
+    dsched.tNext = tt + step;
   }
 }
 
 function drive(t){
   if(!playing || mode==='audio' || !ctx) return;
-  if(mode==='notes'){
-    if(!sched) schedStart(t);
-    pump(t);
-  } else {
-    pumpContour(t);
-  }
+  if(!sched) schedStart(t);
+  pump(t);
+  pumpDynamics(t);
+  updateDroneSa(t);
 }
 
 // Audio clock: a worker timer keeps firing in background tabs.
 const audioTicker = new Worker(URL.createObjectURL(new Blob(
   ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
-audioTicker.onmessage = () => { checkLoop(); drive(tnow()); };
+audioTicker.onmessage = () => { checkLoop(); drive(tnow()); driveTicks(tnow()); };
 
 function seek(t){
   audio.currentTime = t;
+  tickUntil = -1;
   schedStop();
   drive(t);
+}
+
+// ---- Time-proportional Canvas pitch roll (±3.5 s window around playhead) ----
+const ROLL_HALF = 3.5;
+let rollCenterC = 600;
+function drawRoll(t){
+  const cv = $('roll');
+  if(!cv || !perf) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if(!w || !h) return;
+  if(cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const t0 = t - ROLL_HALF, t1 = t + ROLL_HALF;
+  const xOf = tt => (tt - t0) / (2 * ROLL_HALF) * w;
+
+  // Binary search first note that might overlap [t0, t1]
+  let lo = 0, hi = notes.length;
+  while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur < t0) lo = mid + 1; else hi = mid; }
+  const vis = [];
+  let cMin = 1e9, cMax = -1e9;
+  for(let i = lo; i < notes.length && notes[i].t <= t1; i++){
+    const n = notes[i];
+    vis.push(n);
+    if(n.idealCents < cMin) cMin = n.idealCents;
+    if(n.idealCents > cMax) cMax = n.idealCents;
+  }
+  if(vis.length){
+    const targetC = (cMin + cMax) * 0.5;
+    rollCenterC += (targetC - rollCenterC) * 0.12;
+  }
+  const span = Math.max(1500, (vis.length ? (cMax - cMin + 450) : 1500));
+  const loC = rollCenterC - span * 0.5, hiC = rollCenterC + span * 0.5;
+  const yOf = c => h - ((c - loC) / (hiC - loC)) * (h - 14) - 7;
+
+  // Calibrated swara grid lines (raga swaras when known, else S/R/G/M/P/D/N)
+  const ragaSw = (perf.raga && RAGAS && RAGAS[perf.raga]?.swaras) ? new Set(RAGAS[perf.raga].swaras) : new Set(['S','R','G','M','P','D','N']);
+  g.font = '10px "Space Grotesk", sans-serif';
+  g.textBaseline = 'middle';
+  for(let oct = -2; oct <= 2; oct++){
+    for(const [sw, sc] of Object.entries(POS)){
+      if(!ragaSw.has(sw)) continue;
+      const c = oct * 1200 + sc;
+      if(c < loC || c > hiC) continue;
+      const y = yOf(c);
+      const anchor = sw === 'S' || sw === 'P';
+      g.strokeStyle = anchor ? 'rgba(200,184,154,0.22)' : 'rgba(255,255,255,0.06)';
+      g.lineWidth = anchor ? 1 : 0.75;
+      g.beginPath(); g.moveTo(26, y); g.lineTo(w, y); g.stroke();
+      g.fillStyle = anchor ? 'rgba(200,184,154,0.75)' : 'rgba(255,255,255,0.28)';
+      const lbl = oct > 0 ? sw + "'".repeat(oct) : oct < 0 ? sw + '.'.repeat(-oct) : sw;
+      g.fillText(lbl, 4, y);
+    }
+  }
+
+  // Sam vertical lines
+  g.strokeStyle = 'rgba(157,224,184,0.45)'; g.lineWidth = 1.2;
+  for(const s of samTimes()){
+    if(s >= t0 && s <= t1){
+      const x = xOf(s);
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
+    }
+  }
+
+  // Quantized note blocks (width proportional to actual duration!)
+  for(const n of vis){
+    const x = xOf(n.t);
+    const nw = Math.max(2, xOf(n.t + n.dur) - x);
+    const y = yOf(n.idealCents);
+    g.globalAlpha = Math.max(0.18, Math.min(0.62, 0.22 + n.conf * 0.45));
+    g.fillStyle = n.color;
+    g.fillRect(x, y - 5, nw, 10);
+  }
+  g.globalAlpha = 1;
+
+  // Measured continuous pitch curve (contour) overlaid on top
+  const c = perf.contour;
+  if(c && c.runs && c.runs.length){
+    const runs = c.runs, step = c.step || 0.01;
+    let rlo = 0, rhi = runs.length;
+    while(rlo < rhi){ const mid = (rlo + rhi) >> 1; const r = runs[mid]; if(r[0] + r[1].length * step < t0) rlo = mid + 1; else rhi = mid; }
+    g.strokeStyle = 'rgba(236,228,220,0.88)';
+    g.lineWidth = 1.6;
+    g.lineJoin = 'round';
+    for(let ri = rlo; ri < runs.length && runs[ri][0] <= t1; ri++){
+      const [rt0, arr] = runs[ri];
+      let started = false;
+      g.beginPath();
+      for(let k = 0; k < arr.length; k++){
+        const tt = rt0 + k * step;
+        if(tt < t0 - step) continue;
+        if(tt > t1 + step) break;
+        const x = xOf(tt), y = yOf(arr[k]);
+        if(!started){ g.moveTo(x, y); started = true; } else g.lineTo(x, y);
+      }
+      if(started) g.stroke();
+    }
+  }
+
+  // Center playhead line
+  g.strokeStyle = 'rgba(255,210,122,0.75)'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(w * 0.5, 0); g.lineTo(w * 0.5, h); g.stroke();
 }
 
 function tick(){
@@ -470,13 +618,16 @@ function tick(){
   const t=tnow();
   const i=findNote(t);
   showNote(i);  // display only; sound is driven by audioTicker
+  drawRoll(t);
   $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
   $('time').textContent = `${fmt(t)} / ${fmt(audio.duration||0)}`;
+  $('samflash').classList.toggle('on', samTimes().some(s => t >= s && t - s < 0.35));
   requestAnimationFrame(tick);
 }
 
 async function toggle(){
   await resumeAudio();
+  if(scaleRun && !playing) stopScale(false);
   if(playing){
     audio.pause(); schedStop(); stopFlute(); playing=false; $('play').textContent='▶';
   } else {
@@ -487,13 +638,11 @@ async function toggle(){
   }
   syncDrone();
 }
-// Recording → quantized notes → measured pitch curve (keeps meend/gamak).
-const MODES = ['audio','notes','contour'];
-const MODE_LABEL = {audio:'Recording', notes:'Notes', contour:'Pitch curve'};
+// Recording ↔ Notes.
+const MODES = ['audio','notes'];
+const MODE_LABEL = {audio:'Recording', notes:'Notes'};
 function nextMode(){
-  let n = MODES[(MODES.indexOf(mode)+1) % MODES.length];
-  if(n==='contour' && !(perf && perf.contour)) n = 'audio';
-  return n;
+  return mode === 'audio' ? 'notes' : 'audio';
 }
 async function setMode(next){
   schedStop();
@@ -573,6 +722,163 @@ function feedbackKey(){
 }
 function closeDialog(){ $('fb-dialog').classList.remove('on'); renderFeedback(); }
 
+// ---- Sam: tap S on each sam you hear; saved per performance ----
+// data/<slug>/sam_taps.json holds your taps. data/<slug>/sam.json (written by
+// the pipeline, if present) adds sams filled in between them from the tabla.
+let samTaps = [];
+let samAuto = [];
+let tickOn = false;
+let tickUntil = -1;  // audio time up to which ticks are already scheduled
+
+function samTimes(){
+  const all = samTaps.slice();
+  samAuto.forEach(t => { if(!samTaps.some(x => Math.abs(x - t) < 0.5)) all.push(t); });
+  return all.sort((a, b) => a - b);
+}
+async function loadSams(){
+  samTaps = []; samAuto = [];
+  try{ const r = await fetch(`./data/${slug}/sam_taps.json`); if(r.ok) samTaps = await r.json(); }catch(e){}
+  try{ const r = await fetch(`./data/${slug}/sam.json`); if(r.ok) samAuto = ((await r.json()).sams || []).map(x => x.t); }catch(e){}
+  renderSams();
+}
+async function saveSams(){
+  const r = await fetch(`/api/sam_taps/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(samTaps)});
+  if(!r.ok) alert('Could not save sam taps: ' + r.status);
+}
+function renderSams(){
+  const dur = audio.duration || perf?.notes?.at(-1)?.t || 1;
+  const box = $('sam-marks'); box.innerHTML = '';
+  const tapped = new Set(samTaps);
+  samTimes().forEach(t => {
+    const d = document.createElement('div'); d.className = 'smk' + (tapped.has(t) ? '' : ' auto');
+    d.style.left = (100 * t / dur) + '%'; d.title = 'sam ' + fmtPrecise(t);
+    d.onclick = () => seek(Math.max(0, t - 2)); box.appendChild(d);
+  });
+  $('sam-count').textContent = `Sam ${samTaps.length}` + (samAuto.length ? ` (+${samAuto.length} filled)` : '');
+  const kids = $('track').children;
+  for(const k of kids) k.classList.remove('sam');
+  samTimes().forEach(t => {
+    let lo = 0, hi = notes.length;
+    while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur <= t) lo = mid + 1; else hi = mid; }
+    if(kids[lo] && notes[lo].t - t < 1) kids[lo].classList.add('sam');
+  });
+  tickUntil = -1;
+}
+function samKey(remove){
+  const t = tnow();
+  if(remove){
+    if(!samTaps.length) return;
+    let k = 0; samTaps.forEach((x, i) => { if(Math.abs(x - t) < Math.abs(samTaps[k] - t)) k = i; });
+    if(Math.abs(samTaps[k] - t) > 3) return;
+    samTaps.splice(k, 1);
+  } else {
+    samTaps.push(+t.toFixed(3)); samTaps.sort((a, b) => a - b);
+  }
+  renderSams(); saveSams();
+}
+function toggleTick(){
+  tickOn = !tickOn;
+  $('tick').textContent = 'Sam tick: ' + (tickOn ? 'on' : 'off');
+  $('tick').classList.toggle('on', tickOn);
+  tickUntil = -1;
+}
+function playTick(at){
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(1600, at); o.frequency.exponentialRampToValueAtTime(900, at + 0.05);
+  g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.35, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+  o.connect(g); g.connect(master); o.start(at); o.stop(at + 0.1);
+}
+// Schedule ticks ahead on the Web Audio clock (same timing path as the synth).
+function driveTicks(t){
+  if(!tickOn || !playing || !ctx) return;
+  if(tickUntil < t - 0.1 || tickUntil > t + 5) tickUntil = t;
+  const until = t + lookahead() * rate;
+  const now = ctx.currentTime;
+  for(const s of samTimes()){
+    if(s >= tickUntil && s < until) playTick(Math.max(now + 0.005, now + (s - t) / rate));
+  }
+  tickUntil = Math.max(tickUntil, until);
+}
+
+// ---- Aaroh / avaroh of the recording's raga (player/ragas.json, from pipeline/raga.py) ----
+// Played with this recording's Sa and measured swara positions, so it sounds
+// in the singer's tuning. The recording pauses while it plays and resumes after.
+let RAGAS = null;
+let scaleRun = null;  // {stop, resume}
+
+function scaleTokens(str){
+  return str.split(/\s+/).filter(Boolean).map(tok => {
+    const sw = tok.replace(/[.']/g, '');
+    const oct = (tok.match(/'/g) || []).length - (tok.match(/\./g) || []).length;
+    return {tok, sw, oct, hz: currentSa() * Math.pow(2, ((POS[sw] ?? TABLE_POS[sw]) + 1200 * oct) / 1200)};
+  });
+}
+function renderRaga(){
+  const r = perf && perf.raga && RAGAS && RAGAS[perf.raga];
+  $('raga').style.display = r ? '' : 'none';
+  const panel = $('raga-panel');
+  if(!r){ panel.classList.remove('on'); panel.innerHTML = ''; return; }
+  const row = (key, label) => `<div class="row"><span class="lbl">${label}</span><button class="pill" data-play="${key}">▶</button>`
+    + scaleTokens(r[key]).map((x, i) => `<span class="sw${KOMAL.has(x.sw) ? ' komal' : ''}" data-k="${key}${i}" style="color:${COLORS[x.sw]}">${x.tok}</span>`).join('') + '</div>';
+  const name = perf.raga[0].toUpperCase() + perf.raga.slice(1);
+  panel.innerHTML = `<div class="row"><span class="lbl">Raga</span><b>${name}</b><button class="pill" data-play="both">▶ both</button></div>`
+    + row('aaroh', 'Aaroh') + row('avaroh', 'Avaroh')
+    + `<div class="hint">${r.note} · as commonly taught; singers vary · played at this recording's Sa ${currentSa().toFixed(1)} Hz</div>`;
+  panel.querySelectorAll('[data-play]').forEach(b => b.onclick = () => {
+    const k = b.dataset.play;
+    playScale(k === 'both' ? [['aaroh', r.aaroh], ['avaroh', r.avaroh]] : [[k, r[k]]]);
+  });
+}
+function stopScale(resume){
+  if(!scaleRun) return;
+  const run = scaleRun; scaleRun = null; run.stop();
+  if(resume && run.resume && !playing) toggle(); else syncDrone();
+}
+async function playScale(parts){
+  stopScale(false);
+  await resumeAudio();
+  const resume = playing;
+  if(playing) await toggle();
+  setDrone(true);
+  const NOTE = 0.5, LAST = 1.0, GAP = 0.35;
+  const t0 = ctx.currentTime + 0.1;
+  const fund = ctx.createOscillator(), h2 = ctx.createOscillator(), h2g = ctx.createGain(), g = ctx.createGain();
+  fund.type = h2.type = 'sine'; h2g.gain.value = 0.08; g.gain.setValueAtTime(0.0001, t0);
+  fund.connect(g); h2.connect(h2g); h2g.connect(g); g.connect(master);
+  const timers = []; let at = t0;
+  parts.forEach(([key, str], pi) => {
+    const toks = scaleTokens(str);
+    toks.forEach((x, i) => {
+      const len = i === toks.length - 1 ? LAST : NOTE;
+      if(i === 0){
+        fund.frequency.setValueAtTime(x.hz, at); h2.frequency.setValueAtTime(x.hz * 2, at);
+        g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(LEVEL, at + 0.03);
+      } else {
+        fund.frequency.setValueAtTime(toks[i-1].hz, at); fund.frequency.linearRampToValueAtTime(x.hz, at + 0.03);
+        h2.frequency.setValueAtTime(toks[i-1].hz * 2, at); h2.frequency.linearRampToValueAtTime(x.hz * 2, at + 0.03);
+      }
+      const ms = (at - ctx.currentTime) * 1000;
+      timers.push(setTimeout(() => {
+        document.querySelectorAll('#raga-panel .sw.cur').forEach(e => e.classList.remove('cur'));
+        const el = document.querySelector(`#raga-panel [data-k="${key}${i}"]`); if(el) el.classList.add('cur');
+      }, ms));
+      at += len;
+    });
+    g.gain.setValueAtTime(LEVEL, at - 0.08); g.gain.linearRampToValueAtTime(0.0001, at);
+    if(pi < parts.length - 1) at += GAP;
+  });
+  fund.start(t0); h2.start(t0); fund.stop(at + 0.05); h2.stop(at + 0.05);
+  const run = {resume, stop: () => {
+    timers.forEach(clearTimeout);
+    const now = ctx.currentTime;
+    g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now); g.gain.linearRampToValueAtTime(0.0001, now + 0.04);
+    try{ fund.stop(now + 0.05); h2.stop(now + 0.05); }catch(e){}
+    document.querySelectorAll('#raga-panel .sw.cur').forEach(e => e.classList.remove('cur'));
+  }};
+  scaleRun = run;
+  timers.push(setTimeout(() => { if(scaleRun === run) stopScale(true); }, (at - ctx.currentTime) * 1000 + 150));
+}
+
 // ---- Loop the selected range; A/B alternates recording and notes each pass ----
 let loopMode = 'off';  // off | loop | ab
 function cycleLoop(){
@@ -605,28 +911,44 @@ async function loadPerf(url){
   const res=await fetch(url);
   if(!res.ok) throw new Error('Could not load '+url+' ('+res.status+')');
   perf=await res.json();
+  decodeEnvelope(perf.envelope);
   baseSa=perf.sa_hz;
   POS = perf.swara_positions || TABLE_POS;
   const shift = perf.calibration?.sa_refine?.shift_cents;
+  const drift = perf.calibration?.sa_drift;
   $('sa-src').textContent = 'Sa ' + baseSa.toFixed(2) + ' Hz'
     + (shift ? ` (tuned ${shift>0?'+':''}${shift.toFixed(1)}¢)` : '')
+    + (drift?.applied ? ` · drift ${drift.span_cents}¢` : '')
     + ' · ' + (perf.swara_positions ? 'measured swaras' : 'just table')
     + ' · ' + (perf.stats?.note_count||0) + ' notes';
   const dir = url.replace(/performance\.json$/, '');
   slug = dir.split('/').filter(Boolean).pop();
   fbStart = null; selected = null;
-  audio.src = dir + perf.audio;
-  if(mode==='contour' && !perf.contour) await setMode('audio');
+  // A full URL streams from the source (deployed copy: the Internet Archive).
+  audio.src = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
   applyMix();
   remap();
   if(droneGain) syncDrone();  // rebuilds at the new Sa
   $('meta').textContent = perf.title + ' · press play';
   audio.playbackRate = rate;
   await loadFeedback();
-  audio.addEventListener('loadedmetadata', renderFeedback, {once: true});
+  await loadSams();
+  if(!RAGAS){ try{ RAGAS = await (await fetch('./ragas.json')).json(); }catch(e){ RAGAS = {}; } }
+  stopScale(false);
+  renderRaga();
+  audio.addEventListener('loadedmetadata', () => { renderFeedback(); renderSams(); }, {once: true});
 }
 
+// Deployed copies ship a config.json with {"readonly": true}: no server to
+// save feedback or sam taps to, so those controls are hidden.
+let READONLY = false;
+
 async function init(){
+  try{ const r = await fetch('./config.json'); if(r.ok) READONLY = !!(await r.json()).readonly; }catch(e){}
+  if(READONLY){
+    ['fb', 'fb-marks', 'fb-list', 'fb-panel', 'sam-count'].forEach(id => $(id).style.display = 'none');
+    $('keys').textContent = 'Space play · 1 recording · 2 notes · ←/→ 5 s · L loop · T sam tick · A aaroh/avaroh';
+  }
   let catalog=[];
   try{ catalog = await (await fetch('./catalog.json')).json(); }catch(e){}
   const sel=$('catalog');
@@ -651,6 +973,8 @@ async function init(){
   $('fb').onclick=feedbackKey;
   $('loop').onclick=cycleLoop;
   $('speed').onclick=cycleSpeed;
+  $('tick').onclick=toggleTick;
+  $('raga').onclick=()=>$('raga-panel').classList.toggle('on');
   $('fb-cancel').onclick=closeDialog;
   $('fb-list').onclick=e=>{ e.preventDefault(); $('fb-panel').classList.toggle('on'); };
   $('fb-text').addEventListener('keydown', e=>{
@@ -659,17 +983,25 @@ async function init(){
   });
   setInterval(()=>{ if(fbStart!==null) renderFeedback(); }, 250);  // grow the live range
   $('scrub').oninput=e=>{ if(audio.duration) seek((e.target.value/100)*audio.duration); };
+  $('roll').onclick=e=>{
+    if(!audio.duration) return;
+    const rect = e.target.getBoundingClientRect();
+    const frac = (e.clientX - rect.left) / rect.width - 0.5;
+    seek(Math.max(0, Math.min(audio.duration, tnow() + frac * 2 * ROLL_HALF)));
+  };
   document.addEventListener('keydown', e=>{
     if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
     if(e.code==='Space'){ e.preventDefault(); toggle(); }
     if(e.key==='n'||e.key==='N') setMode(nextMode());
     if(e.key==='1') setMode('audio');
     if(e.key==='2') setMode('notes');
-    if(e.key==='3' && perf && perf.contour) setMode('contour');
     if(e.key==='ArrowLeft'){ e.preventDefault(); seek(Math.max(0, tnow() - 5)); }
     if(e.key==='ArrowRight'){ e.preventDefault(); seek(Math.min(audio.duration || 1e9, tnow() + 5)); }
-    if(e.key==='f'||e.key==='F'){ e.preventDefault(); feedbackKey(); }
+    if((e.key==='f'||e.key==='F') && !READONLY){ e.preventDefault(); feedbackKey(); }
     if(e.key==='l'||e.key==='L') cycleLoop();
+    if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
+    if(e.key==='t'||e.key==='T') toggleTick();
+    if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');
   });
   requestAnimationFrame(tick);
 }

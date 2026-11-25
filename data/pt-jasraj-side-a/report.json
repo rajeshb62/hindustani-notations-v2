@@ -1,9 +1,9 @@
 {
  "slug": "pt-jasraj-side-a",
  "title": "Pt. Jasraj side A",
- "notes": 32725,
+ "notes": 32710,
  "removed": {
-  "range": 30,
+  "range": 33,
   "octave": 19,
   "listener": 0,
   "passing": 0,
@@ -41,7 +41,51 @@
    }
   ]
  },
+ "fidelity": {
+  "frames": 217823,
+  "med_abs_cents": 25.7,
+  "within_25c": 0.492,
+  "within_50c": 0.755,
+  "worst_2s_windows": [
+   {
+    "start": 654.0,
+    "end": 656.0,
+    "mean_abs_cents": 177.1
+   },
+   {
+    "start": 2666.0,
+    "end": 2668.0,
+    "mean_abs_cents": 176.7
+   },
+   {
+    "start": 704.0,
+    "end": 706.0,
+    "mean_abs_cents": 167.8
+   },
+   {
+    "start": 2670.0,
+    "end": 2672.0,
+    "mean_abs_cents": 164.3
+   },
+   {
+    "start": 2672.0,
+    "end": 2674.0,
+    "mean_abs_cents": 156.2
+   }
+  ]
+ },
+ "sa_drift": {
+  "residual_span_cents": 2.2,
+  "tracked": true,
+  "raw_span_cents": 6.2
+ },
  "out_of_raga": null,
+ "sa_estimate": {
+  "sa_hz": 136.18,
+  "sa_source": "user-pin",
+  "tanpura_candidates": [],
+  "vocal_tonic_candidates": []
+ },
  "feedback": [
   {
    "start": 478.4,
@@ -64,7 +108,7 @@
    "end": 1039.81,
    "check": "unclassified",
    "pass": null,
-   "measured": "61% covered",
+   "measured": "62% covered",
    "text": "the section after sa* (where ma* appears onwards) is instrument - maybe bg harmonium no voice"
   },
   {
@@ -88,7 +132,7 @@
    "end": 1618.01,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "91% of pitched frames",
+   "measured": "90% of pitched frames",
    "text": "yes mostly bg, some low volume singing maybe, but all of it has bg instrument loud"
   },
   {

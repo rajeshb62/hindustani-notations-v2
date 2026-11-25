@@ -1,0 +1,468 @@
+{
+ "slug": "abhogi-ajoy-chakraborty",
+ "title": "Abhogi — Ajoy Chakraborty",
+ "notes": 10474,
+ "removed": {
+  "range": 112,
+  "octave": 53,
+  "listener": 0,
+  "passing": 1057,
+  "waver": 914
+ },
+ "coverage": {
+  "voice_seconds": 2649.5,
+  "covered": 0.837,
+  "notes_outside_voice_seconds": 1.6,
+  "gaps_total_seconds": 49.5,
+  "longest_gaps": [
+   {
+    "start": 773.66,
+    "end": 779.1
+   },
+   {
+    "start": 1969.15,
+    "end": 1972.06
+   },
+   {
+    "start": 540.92,
+    "end": 543.62
+   },
+   {
+    "start": 2671.64,
+    "end": 2672.84
+   },
+   {
+    "start": 2798.84,
+    "end": 2799.88
+   },
+   {
+    "start": 2675.11,
+    "end": 2676.12
+   },
+   {
+    "start": 552.29,
+    "end": 553.28
+   },
+   {
+    "start": 1470.64,
+    "end": 1471.58
+   },
+   {
+    "start": 673.33,
+    "end": 674.26
+   },
+   {
+    "start": 1538.37,
+    "end": 1539.29
+   },
+   {
+    "start": 2677.03,
+    "end": 2677.92
+   },
+   {
+    "start": 2011.98,
+    "end": 2012.84
+   },
+   {
+    "start": 1523.84,
+    "end": 1524.69
+   },
+   {
+    "start": 2147.26,
+    "end": 2148.11
+   },
+   {
+    "start": 1325.9,
+    "end": 1326.73
+   }
+  ]
+ },
+ "fidelity": {
+  "frames": 206899,
+  "med_abs_cents": 11.0,
+  "within_25c": 0.734,
+  "within_50c": 0.873,
+  "worst_2s_windows": [
+   {
+    "start": 2592.0,
+    "end": 2594.0,
+    "mean_abs_cents": 160.6
+   },
+   {
+    "start": 2540.0,
+    "end": 2542.0,
+    "mean_abs_cents": 145.2
+   },
+   {
+    "start": 2370.0,
+    "end": 2372.0,
+    "mean_abs_cents": 145.2
+   },
+   {
+    "start": 2830.0,
+    "end": 2832.0,
+    "mean_abs_cents": 144.1
+   },
+   {
+    "start": 1618.0,
+    "end": 1620.0,
+    "mean_abs_cents": 140.6
+   }
+  ]
+ },
+ "sa_drift": {
+  "residual_span_cents": 4.2,
+  "tracked": true,
+  "raw_span_cents": 13.1
+ },
+ "out_of_raga": [
+  {
+   "t": 178.16,
+   "dur": 0.42,
+   "label": "N."
+  },
+  {
+   "t": 635.53,
+   "dur": 0.3,
+   "label": "n."
+  },
+  {
+   "t": 855.83,
+   "dur": 0.31,
+   "label": "G"
+  },
+  {
+   "t": 1175.87,
+   "dur": 0.32,
+   "label": "n."
+  },
+  {
+   "t": 1536.81,
+   "dur": 0.51,
+   "label": "P'"
+  },
+  {
+   "t": 1539.35,
+   "dur": 0.31,
+   "label": "P'"
+  },
+  {
+   "t": 1586.15,
+   "dur": 0.45,
+   "label": "P"
+  },
+  {
+   "t": 1618.86,
+   "dur": 0.3,
+   "label": "P"
+  },
+  {
+   "t": 2279.63,
+   "dur": 0.37,
+   "label": "G"
+  },
+  {
+   "t": 2283.24,
+   "dur": 0.49,
+   "label": "N."
+  },
+  {
+   "t": 2289.79,
+   "dur": 0.65,
+   "label": "d."
+  },
+  {
+   "t": 2291.99,
+   "dur": 0.67,
+   "label": "n."
+  },
+  {
+   "t": 2294.26,
+   "dur": 0.75,
+   "label": "n."
+  },
+  {
+   "t": 2297.12,
+   "dur": 0.32,
+   "label": "P."
+  },
+  {
+   "t": 2297.66,
+   "dur": 0.68,
+   "label": "d."
+  },
+  {
+   "t": 2301.31,
+   "dur": 0.41,
+   "label": "n."
+  },
+  {
+   "t": 2304.18,
+   "dur": 0.71,
+   "label": "N."
+  },
+  {
+   "t": 2309.73,
+   "dur": 0.62,
+   "label": "N."
+  },
+  {
+   "t": 2315.94,
+   "dur": 0.43,
+   "label": "d."
+  },
+  {
+   "t": 2317.23,
+   "dur": 0.36,
+   "label": "N."
+  },
+  {
+   "t": 2318.67,
+   "dur": 0.36,
+   "label": "d."
+  },
+  {
+   "t": 2335.3,
+   "dur": 0.3,
+   "label": "G"
+  },
+  {
+   "t": 2463.25,
+   "dur": 0.46,
+   "label": "G"
+  },
+  {
+   "t": 2530.15,
+   "dur": 0.34,
+   "label": "G"
+  },
+  {
+   "t": 2536.04,
+   "dur": 0.46,
+   "label": "G"
+  },
+  {
+   "t": 2553.76,
+   "dur": 0.44,
+   "label": "G'"
+  },
+  {
+   "t": 2565.26,
+   "dur": 0.33,
+   "label": "G"
+  },
+  {
+   "t": 2600.85,
+   "dur": 0.33,
+   "label": "G"
+  },
+  {
+   "t": 2613.21,
+   "dur": 0.3,
+   "label": "G"
+  },
+  {
+   "t": 2621.88,
+   "dur": 0.31,
+   "label": "P."
+  },
+  {
+   "t": 2666.44,
+   "dur": 0.46,
+   "label": "G"
+  }
+ ],
+ "sa_estimate": {
+  "sa_hz": 138.591,
+  "sa_source": "user-pin",
+  "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/bhairavi-ajoy-chakraborty/work/no_vocals.wav",
+  "tanpura_candidates": [
+   {
+    "hz": 199.182,
+    "harmonic_score": 29.9408,
+    "band_energy": 1.0
+   },
+   {
+    "hz": 99.591,
+    "harmonic_score": 16.7547,
+    "band_energy": 0.0809
+   },
+   {
+    "hz": 277.24,
+    "harmonic_score": 13.703,
+    "band_energy": 0.3812
+   },
+   {
+    "hz": 201.874,
+    "harmonic_score": 12.0741,
+    "band_energy": 0.5167
+   },
+   {
+    "hz": 196.49,
+    "harmonic_score": 12.0467,
+    "band_energy": 0.5127
+   },
+   {
+    "hz": 139.966,
+    "harmonic_score": 11.4168,
+    "band_energy": 0.3332
+   },
+   {
+    "hz": 137.274,
+    "harmonic_score": 10.2757,
+    "band_energy": 0.3039
+   },
+   {
+    "hz": 207.257,
+    "harmonic_score": 10.2607,
+    "band_energy": 0.2541
+   }
+  ],
+  "vocal_tonic_candidates": [
+   {
+    "hz": 138.688,
+    "count": 32693
+   },
+   {
+    "hz": 78.312,
+    "count": 16822
+   },
+   {
+    "hz": 92.312,
+    "count": 12455
+   },
+   {
+    "hz": 116.812,
+    "count": 11717
+   },
+   {
+    "hz": 81.812,
+    "count": 6784
+   },
+   {
+    "hz": 70.438,
+    "count": 5979
+   }
+  ],
+  "raga": "bhairavi",
+  "raga_choice": {
+   "sa_hz": 155.443,
+   "fit": 0.9482,
+   "madhya_share": 0.6,
+   "candidates": [
+    {
+     "hz": 155.443,
+     "peak": 207.257,
+     "peak_as": "ma",
+     "fit": 0.9482
+    },
+    {
+     "hz": 102.956,
+     "peak": 137.274,
+     "peak_as": "ma",
+     "fit": 0.8304
+    },
+    {
+     "hz": 207.257,
+     "peak": 207.257,
+     "peak_as": "sa",
+     "fit": 0.8205
+    },
+    {
+     "hz": 207.93,
+     "peak": 277.24,
+     "peak_as": "ma",
+     "fit": 0.8141
+    },
+    {
+     "hz": 132.788,
+     "peak": 199.182,
+     "peak_as": "pa",
+     "fit": 0.8026
+    },
+    {
+     "hz": 66.394,
+     "peak": 99.591,
+     "peak_as": "pa",
+     "fit": 0.8026
+    },
+    {
+     "hz": 130.993,
+     "peak": 196.49,
+     "peak_as": "pa",
+     "fit": 0.795
+    },
+    {
+     "hz": 104.975,
+     "peak": 139.966,
+     "peak_as": "ma",
+     "fit": 0.7829
+    }
+   ]
+  },
+  "agreement": null,
+  "voice_grid": {
+   "sa_hz": 155.563,
+   "score": 1.137
+  },
+  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+ },
+ "feedback": [
+  {
+   "start": 29.52,
+   "end": 33.55,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "65% covered",
+   "text": "in this entire stretch there is no voice, there is some background instruments only"
+  },
+  {
+   "start": 773.65,
+   "end": 779.1,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
+   "text": "all of this stretch is bg instruments. there is no singing in thsi stretch"
+  },
+  {
+   "start": 2035.59,
+   "end": 2081.96,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "93% of pitched frames",
+   "text": "all of this stretch except the last second or so is sargam- singer singing swars"
+  },
+  {
+   "start": 2066.82,
+   "end": 2082.06,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "90% of pitched frames",
+   "text": "singer singing sargam here. all of it is singer singing sargam except the last half second or so when singer starts to sing regular-non sargam"
+  },
+  {
+   "start": 2073.9,
+   "end": 2075.34,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "82% of pitched frames",
+   "text": "dadadadadadamamamamamamagaga (singer singing these swars in this stretch) (i may be off in the number of das and mas and gas by a couple, but roughly this is hte length of each swar stretch da ma ga in this section)"
+  },
+  {
+   "start": 2086.08,
+   "end": 2096.37,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "91% of pitched frames",
+   "text": "singer singing sargam (swaras) this entire stretch"
+  },
+  {
+   "start": 2098.12,
+   "end": 2127.74,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "95% of pitched frames",
+   "text": "singer singing sargam (swaras) the entire stretch except the last second or so. (in between singer stops to take breaths, then bg music instruments plays and notes transcribed in those puases are from bg music instruments)"
+  }
+ ]
+}

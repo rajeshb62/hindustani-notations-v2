@@ -62,6 +62,49 @@ def measure_positions(
     return positions, meta
 
 
+def fit_sa_curve(
+    notes: list[Note],
+    sa_hz: float,
+    bin_sec: float = 180.0,
+    min_bin_notes: int = 8,
+    min_span_cents: float = 5.0,
+    clamp: float = 35.0,
+) -> tuple[list[list[float]] | None, dict]:
+    """Track slow Sa / tape-speed drift across long recordings from held S and P.
+
+    Archival cassette transfers and 30-45 min live recordings often drift 10-23
+    cents over the tape. Only activates when smoothed bin medians span at least
+    `min_span_cents`.
+    """
+    held = [n for n in _held(notes, 0.15) if n.swara in FIXED]
+    if len(held) < min_bin_notes * 2:
+        return None, {"applied": False, "span_cents": 0.0, "bins": 0}
+    dur = max(n.t for n in held)
+    n_bins = max(1, int(dur // bin_sec) + 1)
+    raw_bins: list[tuple[float, float]] = []
+    for k in range(n_bins):
+        sub = [n for n in held if k * bin_sec <= n.t < (k + 1) * bin_sec]
+        if len(sub) >= min_bin_notes:
+            t_mid = statistics.median(n.t for n in sub)
+            off = max(-clamp, min(clamp, statistics.median(n.cents_off for n in sub)))
+            raw_bins.append((t_mid, off))
+    if len(raw_bins) < 2:
+        return None, {"applied": False, "span_cents": 0.0, "bins": len(raw_bins)}
+    # Lightly smooth interior bins [0.2, 0.6, 0.2] while preserving endpoint levels.
+    offs = [o for _, o in raw_bins]
+    smooth = []
+    for i in range(len(offs)):
+        if i == 0 or i == len(offs) - 1:
+            smooth.append(offs[i])
+        else:
+            smooth.append(0.2 * offs[i - 1] + 0.6 * offs[i] + 0.2 * offs[i + 1])
+    span = max(smooth) - min(smooth)
+    if span < min_span_cents:
+        return None, {"applied": False, "span_cents": round(span, 1), "bins": len(raw_bins)}
+    curve = [[round(t, 1), round(sa_hz * 2.0 ** (o / 1200.0), 3)] for (t, _), o in zip(raw_bins, smooth)]
+    return curve, {"applied": True, "span_cents": round(span, 1), "bins": len(curve)}
+
+
 def calibrated_notes(
     frames: list[Frame], sa_pin: float
 ) -> tuple[list[Note], float, dict]:
@@ -69,11 +112,18 @@ def calibrated_notes(
     first = frames_to_notes(frames, sa_pin, prepared=True)
     sa_hz, sa_info = refine_sa(first, sa_pin)
     table_notes = frames_to_notes(frames, sa_hz, prepared=True)
+    sa_curve, drift_info = fit_sa_curve(table_notes, sa_hz)
+    if sa_curve:
+        table_notes = frames_to_notes(frames, sa_hz, prepared=True, sa_curve=sa_curve)
     positions, pos_meta = measure_positions(table_notes)
-    notes = frames_to_notes(frames, sa_hz, prepared=True, positions=positions)
-    return notes, sa_hz, {
+    notes = frames_to_notes(frames, sa_hz, prepared=True, positions=positions, sa_curve=sa_curve)
+    cal = {
         "sa_pin_hz": sa_pin,
         "sa_refine": sa_info,
+        "sa_drift": drift_info,
         "positions": positions,
         "swaras": pos_meta,
     }
+    if sa_curve:
+        cal["sa_curve"] = sa_curve
+    return notes, sa_hz, cal

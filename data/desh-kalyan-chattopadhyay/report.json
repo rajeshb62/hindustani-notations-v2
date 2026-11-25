@@ -1,26 +1,26 @@
 {
  "slug": "desh-kalyan-chattopadhyay",
  "title": "Desh — Kalyan Chattopadhyay",
- "notes": 17164,
+ "notes": 17008,
  "removed": {
   "range": 5,
-  "octave": 24,
+  "octave": 21,
   "listener": 0,
-  "passing": 1874,
-  "waver": 1145
+  "passing": 1889,
+  "waver": 1161
  },
  "coverage": {
   "voice_seconds": 1985.4,
-  "covered": 0.948,
+  "covered": 0.949,
   "notes_outside_voice_seconds": 1.8,
   "gaps_total_seconds": 5.8,
   "longest_gaps": [
    {
-    "start": 2021.9,
+    "start": 2021.91,
     "end": 2023.55
    },
    {
-    "start": 2046.6,
+    "start": 2046.59,
     "end": 2047.77
    },
    {
@@ -41,23 +41,187 @@
    }
   ]
  },
+ "fidelity": {
+  "frames": 185392,
+  "med_abs_cents": 22.0,
+  "within_25c": 0.545,
+  "within_50c": 0.784,
+  "worst_2s_windows": [
+   {
+    "start": 544.0,
+    "end": 546.0,
+    "mean_abs_cents": 166.1
+   },
+   {
+    "start": 2184.0,
+    "end": 2186.0,
+    "mean_abs_cents": 141.8
+   },
+   {
+    "start": 2252.0,
+    "end": 2254.0,
+    "mean_abs_cents": 123.5
+   },
+   {
+    "start": 2126.0,
+    "end": 2128.0,
+    "mean_abs_cents": 119.7
+   },
+   {
+    "start": 2046.0,
+    "end": 2048.0,
+    "mean_abs_cents": 119.2
+   }
+  ]
+ },
+ "sa_drift": {
+  "residual_span_cents": 7.4,
+  "tracked": true,
+  "raw_span_cents": 21.1
+ },
  "out_of_raga": [
   {
-   "t": 244.73,
-   "dur": 0.31,
+   "t": 244.63,
+   "dur": 0.41,
    "label": "r"
   },
   {
    "t": 1345.32,
    "dur": 0.49,
    "label": "d"
-  },
-  {
-   "t": 2388.78,
-   "dur": 0.3,
-   "label": "M+"
   }
  ],
+ "sa_estimate": {
+  "sa_hz": 142.657,
+  "sa_source": "tanpura+raga-fit:desh",
+  "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/desh-kalyan-chattopadhyay/work/no_vocals.wav",
+  "tanpura_candidates": [
+   {
+    "hz": 102.283,
+    "harmonic_score": 37.292,
+    "band_energy": 1.0
+   },
+   {
+    "hz": 142.657,
+    "harmonic_score": 27.7923,
+    "band_energy": 0.2617
+   },
+   {
+    "hz": 99.591,
+    "harmonic_score": 23.8172,
+    "band_energy": 0.6352
+   },
+   {
+    "hz": 269.165,
+    "harmonic_score": 18.7648,
+    "band_energy": 0.5457
+   },
+   {
+    "hz": 104.974,
+    "harmonic_score": 17.1403,
+    "band_energy": 0.4209
+   },
+   {
+    "hz": 134.583,
+    "harmonic_score": 15.7065,
+    "band_energy": 0.1475
+   },
+   {
+    "hz": 94.208,
+    "harmonic_score": 13.4735,
+    "band_energy": 0.2081
+   },
+   {
+    "hz": 107.666,
+    "harmonic_score": 13.2723,
+    "band_energy": 0.1588
+   }
+  ],
+  "vocal_tonic_candidates": [
+   {
+    "hz": 136.938,
+    "count": 32481
+   },
+   {
+    "hz": 71.312,
+    "count": 10252
+   },
+   {
+    "hz": 134.312,
+    "count": 6773
+   },
+   {
+    "hz": 80.938,
+    "count": 6176
+   },
+   {
+    "hz": 106.312,
+    "count": 4485
+   },
+   {
+    "hz": 94.938,
+    "count": 4218
+   }
+  ],
+  "raga": "desh",
+  "raga_choice": {
+   "sa_hz": 142.657,
+   "fit": 0.8829,
+   "madhya_share": 0.648,
+   "candidates": [
+    {
+     "hz": 71.777,
+     "peak": 107.666,
+     "peak_as": "pa",
+     "fit": 0.8875
+    },
+    {
+     "hz": 142.657,
+     "peak": 142.657,
+     "peak_as": "sa",
+     "fit": 0.8829
+    },
+    {
+     "hz": 70.656,
+     "peak": 94.208,
+     "peak_as": "ma",
+     "fit": 0.8539
+    },
+    {
+     "hz": 107.666,
+     "peak": 107.666,
+     "peak_as": "sa",
+     "fit": 0.8466
+    },
+    {
+     "hz": 106.993,
+     "peak": 142.657,
+     "peak_as": "ma",
+     "fit": 0.8464
+    },
+    {
+     "hz": 80.749,
+     "peak": 107.666,
+     "peak_as": "ma",
+     "fit": 0.7915
+    },
+    {
+     "hz": 69.983,
+     "peak": 104.974,
+     "peak_as": "pa",
+     "fit": 0.791
+    },
+    {
+     "hz": 104.974,
+     "peak": 104.974,
+     "peak_as": "sa",
+     "fit": 0.7718
+    }
+   ]
+  },
+  "agreement": null,
+  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+ },
  "feedback": [
   {
    "start": 2.48,
@@ -100,11 +264,43 @@
    "text": "instruments / background only in thsi stretch no singing (the singer starts singing in the last second, there was a lag in my ending this period)"
   },
   {
+   "start": 260.93,
+   "end": 262.15,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "7% covered",
+   "text": "the couple of notes D among them that suddenly appear in this stretch in the middle of silence (no notes) are not sung, probably from bg instruments"
+  },
+  {
+   "start": 664.64,
+   "end": 667.63,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "91% covered",
+   "text": "for most of this segment except probably the last second, there is no voice, the transcription is probably of bg harmonium (last second or so voice starts back)"
+  },
+  {
+   "start": 1155.39,
+   "end": 1157.89,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "18% covered",
+   "text": "this P* in this segment is probably from bg instruments. no voice at this time"
+  },
+  {
+   "start": 1269.21,
+   "end": 1270.93,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "38% covered",
+   "text": "this P* P* imo is bg instrument.. there is no vice at this time (probably the G too)"
+  },
+  {
    "start": 1346.77,
    "end": 1353.69,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "94% of pitched frames",
+   "measured": "95% of pitched frames",
    "text": "all sargam here by singer (may be bg too?)"
   },
   {
@@ -128,7 +324,7 @@
    "end": 1736.32,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "91% of pitched frames",
+   "measured": "92% of pitched frames",
    "text": "the notes track much of the length the singers singing in this segment (as noted by note player playing here) with some small parts that are off maybe bg instrument bleeding in\nin voice in the beginning 2 seconds or so (maybe from 28:49 just before this segment starts), the singer drops his frequencies by 8 steps by about 28:49 end or 28:50, and then raises by 4-6 steps of frequency, but in the note playing in the dropping section by 8 steps in a couple of steps there is not a clean drop maybe the 2nd step downwards, then at the bottom maybe the 7th or 8th steps or immediately after the note player plays a little differently, when the drop ends and the raise starts around 28:50 the drop and raise is not clear is muddled by some raises i think, again untrained ear\nafter 28:52 or so i can tell singer transitions and note player transitions match"
   },
   {

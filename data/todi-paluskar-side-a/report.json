@@ -1,13 +1,13 @@
 {
  "slug": "todi-paluskar-side-a",
  "title": "Todi — Paluskar side A",
- "notes": 12358,
+ "notes": 12226,
  "removed": {
   "range": 10,
-  "octave": 18,
+  "octave": 20,
   "listener": 7,
-  "passing": 1608,
-  "waver": 653
+  "passing": 1615,
+  "waver": 632
  },
  "coverage": {
   "voice_seconds": 1633.3,
@@ -36,7 +36,7 @@
     "end": 16.5
    },
    {
-    "start": 386.1,
+    "start": 386.11,
     "end": 388.7
    },
    {
@@ -48,18 +48,181 @@
     "end": 1466.92
    },
    {
-    "start": 85.81,
+    "start": 85.79,
     "end": 87.96
    }
   ]
  },
- "out_of_raga": [
-  {
-   "t": 177.88,
-   "dur": 0.3,
-   "label": "R"
-  }
- ],
+ "fidelity": {
+  "frames": 149685,
+  "med_abs_cents": 19.0,
+  "within_25c": 0.593,
+  "within_50c": 0.801,
+  "worst_2s_windows": [
+   {
+    "start": 830.0,
+    "end": 832.0,
+    "mean_abs_cents": 160.8
+   },
+   {
+    "start": 958.0,
+    "end": 960.0,
+    "mean_abs_cents": 155.3
+   },
+   {
+    "start": 1064.0,
+    "end": 1066.0,
+    "mean_abs_cents": 153.6
+   },
+   {
+    "start": 1518.0,
+    "end": 1520.0,
+    "mean_abs_cents": 146.0
+   },
+   {
+    "start": 716.0,
+    "end": 718.0,
+    "mean_abs_cents": 145.7
+   }
+  ]
+ },
+ "sa_drift": {
+  "residual_span_cents": 6.5,
+  "tracked": true,
+  "raw_span_cents": 16.9
+ },
+ "out_of_raga": [],
+ "sa_estimate": {
+  "sa_hz": 161.499,
+  "sa_source": "tanpura+raga-fit:todi",
+  "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/todi-paluskar-side-a/work/no_vocals.wav",
+  "tanpura_candidates": [
+   {
+    "hz": 161.499,
+    "harmonic_score": 16.618,
+    "band_energy": 0.9774
+   },
+   {
+    "hz": 242.249,
+    "harmonic_score": 15.8168,
+    "band_energy": 0.6938
+   },
+   {
+    "hz": 244.94,
+    "harmonic_score": 11.5413,
+    "band_energy": 0.5551
+   },
+   {
+    "hz": 96.899,
+    "harmonic_score": 10.7454,
+    "band_energy": 1.0
+   },
+   {
+    "hz": 164.191,
+    "harmonic_score": 8.6111,
+    "band_energy": 0.7127
+   },
+   {
+    "hz": 121.124,
+    "harmonic_score": 8.0418,
+    "band_energy": 0.1106
+   },
+   {
+    "hz": 80.75,
+    "harmonic_score": 6.7113,
+    "band_energy": 0.115
+   },
+   {
+    "hz": 99.591,
+    "harmonic_score": 5.5842,
+    "band_energy": 0.6648
+   }
+  ],
+  "vocal_tonic_candidates": [
+   {
+    "hz": 80.938,
+    "count": 16768
+   },
+   {
+    "hz": 136.938,
+    "count": 5620
+   },
+   {
+    "hz": 86.188,
+    "count": 5462
+   },
+   {
+    "hz": 128.188,
+    "count": 5050
+   },
+   {
+    "hz": 77.438,
+    "count": 3908
+   },
+   {
+    "hz": 121.188,
+    "count": 2680
+   }
+  ],
+  "raga": "todi",
+  "raga_choice": {
+   "sa_hz": 161.499,
+   "fit": 0.8843,
+   "madhya_share": 0.713,
+   "candidates": [
+    {
+     "hz": 161.499,
+     "peak": 161.499,
+     "peak_as": "sa",
+     "fit": 0.8843
+    },
+    {
+     "hz": 161.499,
+     "peak": 242.249,
+     "peak_as": "pa",
+     "fit": 0.8843
+    },
+    {
+     "hz": 80.749,
+     "peak": 121.124,
+     "peak_as": "pa",
+     "fit": 0.8843
+    },
+    {
+     "hz": 80.75,
+     "peak": 80.75,
+     "peak_as": "sa",
+     "fit": 0.8843
+    },
+    {
+     "hz": 163.293,
+     "peak": 244.94,
+     "peak_as": "pa",
+     "fit": 0.8785
+    },
+    {
+     "hz": 164.191,
+     "peak": 164.191,
+     "peak_as": "sa",
+     "fit": 0.8706
+    },
+    {
+     "hz": 107.666,
+     "peak": 161.499,
+     "peak_as": "pa",
+     "fit": 0.7631
+    },
+    {
+     "hz": 53.833,
+     "peak": 80.75,
+     "peak_as": "pa",
+     "fit": 0.7631
+    }
+   ]
+  },
+  "agreement": null,
+  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+ },
  "feedback": [
   {
    "start": 10.03,
@@ -98,7 +261,7 @@
    "end": 89.68,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "95% of pitched frames",
+   "measured": "100% of pitched frames",
    "text": "this is voice and only voice instrument has not yet entered in this window"
   },
   {
@@ -106,7 +269,7 @@
    "end": 367.2,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "99% of pitched frames",
+   "measured": "97% of pitched frames",
    "text": "this is voice mostly maybe instrument weak in the background"
   },
   {
@@ -122,8 +285,24 @@
    "end": 399.18,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "99% of pitched frames",
+   "measured": "100% of pitched frames",
    "text": "voice + instrument (towards the end instrument becomes strong) but predominently voice dominant"
+  },
+  {
+   "start": 461.75,
+   "end": 467.82,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "95% covered",
+   "text": "this section, all but the last second or so when there is a flurry of notes, is bg instruments entirely. only in the last second or so voice starts back up"
+  },
+  {
+   "start": 507.45,
+   "end": 514.93,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "91% covered",
+   "text": "starting from S* here towards the beginning, it is entirely bg instrument no singer's voice until the last second or so when the singer's voice starts back up with a flurry of notes/ fast transitions"
   },
   {
    "start": 556.39,
@@ -146,7 +325,7 @@
    "end": 631.39,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "95% of pitched frames",
+   "measured": "94% of pitched frames",
    "text": "this set of high notes here M+*, d* are probably from bg notes and not singing"
   },
   {
@@ -166,6 +345,14 @@
    "text": "this entire stretch there is no singing, there is only bg instruments (sarangi?) and hence note transcriptions are for bg instrument/s"
   },
   {
+   "start": 658.68,
+   "end": 674.99,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "93% of pitched frames",
+   "text": "starting from ahlf a second before this segment starts, the instrument takes off and singing is faint (if at all hard to tell against the bg tanpura, it may be even stopped) and the note taking is entirely for the bg instrument (sarangi?)"
+  },
+  {
    "start": 674.3,
    "end": 678.54,
    "check": "no voice → few notes",
@@ -178,15 +365,23 @@
    "end": 682.33,
    "check": "unclassified",
    "pass": null,
-   "measured": "53% covered",
+   "measured": "54% covered",
    "text": "entire stretch except the last second or so is only instruments. no singing.\n\nexcept for the last second or so there is singing"
+  },
+  {
+   "start": 677.96,
+   "end": 681.89,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "75% covered",
+   "text": "this is entirely isntruments no singing"
   },
   {
    "start": 781.37,
    "end": 787.14,
    "check": "unclassified",
    "pass": null,
-   "measured": "86% covered",
+   "measured": "85% covered",
    "text": "for all but the last second or so, it is only bg instruments playing (sarangi?) no singing. singing starts in teh last second or so\nnotes in period before last second or so are transcribed for bg instrument/s"
   },
   {
@@ -194,7 +389,7 @@
    "end": 789.81,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "98% of pitched frames",
+   "measured": "97% of pitched frames",
    "text": "singing is prominent here, bg instrument(sarangi?) comes into play midway through this period"
   },
   {
@@ -210,7 +405,7 @@
    "end": 1009.11,
    "check": "unclassified",
    "pass": null,
-   "measured": "59% covered",
+   "measured": "69% covered",
    "text": "this N* in this stretch is likely coming from bg instrument/s (sarangi?)"
   },
   {
@@ -242,8 +437,24 @@
    "end": 1191.18,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "96% of pitched frames",
+   "measured": "97% of pitched frames",
    "text": "singing by singer. yes i can hear sarangi too in this section"
+  },
+  {
+   "start": 1416.13,
+   "end": 1417.33,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "75% covered",
+   "text": "this section is entirely bg instruments. no voice plays here"
+  },
+  {
+   "start": 1424.79,
+   "end": 1430.07,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "33% covered",
+   "text": "this section is bg instruments except the last second or so with a flurry of notes/ fast transitions voice starts back"
   },
   {
    "start": 1464.7,

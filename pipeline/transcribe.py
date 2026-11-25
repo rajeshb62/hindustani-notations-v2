@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import bisect
 import csv
 import json
@@ -38,6 +39,8 @@ class Note:
     # (absorb_passing: passed through, not meant) or "waver" (absorb_wavers:
     # a dip inside a held note). Players hide flagged notes.
     flag: str | None = None
+    # Measured entry glide duration (seconds) from raw f0 / absorbed passing run.
+    glide: float | None = None
 
 
 def load_frames(path: Path) -> list[Frame]:
@@ -212,6 +215,29 @@ def _merge_bridges(groups: list[_Group], bridge_max: float, gap_max: float) -> l
     return groups
 
 
+def sa_at(t: float, sa_hz: float, sa_curve: list[list[float]] | None = None) -> float:
+    """Interpolated Sa (Hz) at time `t` from a slow drift curve [[t, hz], ...]."""
+    if not sa_curve:
+        return sa_hz
+    if len(sa_curve) == 1 or t <= sa_curve[0][0]:
+        return sa_curve[0][1]
+    if t >= sa_curve[-1][0]:
+        return sa_curve[-1][1]
+    lo, hi = 0, len(sa_curve) - 1
+    while lo + 1 < hi:
+        mid = (lo + hi) >> 1
+        if sa_curve[mid][0] <= t:
+            lo = mid
+        else:
+            hi = mid
+    t0, h0 = sa_curve[lo]
+    t1, h1 = sa_curve[hi]
+    if t1 <= t0:
+        return h0
+    frac = (t - t0) / (t1 - t0)
+    return h0 * (h1 / h0) ** frac
+
+
 def frames_to_notes(
     frames: list[Frame],
     sa_hz: float,
@@ -223,6 +249,7 @@ def frames_to_notes(
     *,
     prepared: bool = False,
     positions: dict[str, float] | None = None,
+    sa_curve: list[list[float]] | None = None,
 ) -> list[Note]:
     # `positions`: swara cents measured for this performance (calibrate.py);
     # None = the just-intonation table.
@@ -236,7 +263,8 @@ def frames_to_notes(
     groups: list[_Group] = []
     cur: _Group | None = None
     for f in frames:
-        hit = nearest_swara(f.hz, sa_hz, positions)
+        local_sa = sa_at(f.t, sa_hz, sa_curve)
+        hit = nearest_swara(f.hz, local_sa, positions)
         # Same swara in a different octave is a different note; merging across
         # octaves over-smooths and sounded worse by ear.
         if (
@@ -262,10 +290,22 @@ def frames_to_notes(
         # confidence-weighted mean Hz
         w = [max(0.05, c) for c in g.conf]
         hz = sum(h * wi for h, wi in zip(g.hz, w)) / sum(w)
-        hit = nearest_swara(hz, sa_hz, positions)
+        local_sa = sa_at((g.t0 + g.t1) * 0.5, sa_hz, sa_curve)
+        hit = nearest_swara(hz, local_sa, positions)
         # snap quality: 1 at 0 cents, 0 at 50 cents
         snap = max(0.0, 1.0 - abs(hit.cents_off) / 50.0)
         mean_conf = sum(g.conf) / len(g.conf)
+        # Measure how long the voice spent entering this swara (>20 cents off
+        # the target swara center at the start of the group).
+        target_hz = hit.ideal_hz
+        lead_frames = 0
+        max_lead = max(1, int(len(g.hz) * 0.6))
+        for h in g.hz[:max_lead]:
+            if abs(1200.0 * math.log2(h / target_hz)) > 20.0:
+                lead_frames += 1
+            else:
+                break
+        glide = round(min(0.35, lead_frames * 0.01), 3) if lead_frames >= 2 else None
         notes.append(
             Note(
                 t=round(g.t0, 3),
@@ -277,6 +317,7 @@ def frames_to_notes(
                 octave=hit.octave,
                 label=hit.label,
                 snap_quality=round(snap, 4),
+                glide=glide,
             )
         )
     return flag_octave_flips(flag_range(notes, sa_hz), sa_hz)
@@ -491,8 +532,10 @@ def absorb_passing(notes: list[Note], raga: str | None) -> list[Note]:
         ):
             mid = (run[0].t + run[-1].t + run[-1].dur) / 2.0
             end = nxt.t + nxt.dur
+            run_dur = (run[-1].t + run[-1].dur) - run[0].t
             prev.dur = round(mid - prev.t, 3)
             nxt.t, nxt.dur = round(mid, 3), round(end - mid, 3)
+            nxt.glide = round(min(0.35, max(nxt.glide or 0.0, run_dur + (nxt.glide or 0.0) * 0.5)), 3)
             for n in run:
                 n.flag = "passing"
         i = j
@@ -533,6 +576,7 @@ def build_contour(
     sa_hz: float,
     cents_range: tuple[float, float] | None = None,
     drop: list[tuple[float, float, float | None]] | None = None,
+    sa_curve: list[list[float]] | None = None,
 ) -> dict:
     """Pitch curve for glide-faithful playback: runs of whole cents above Sa.
 
@@ -548,7 +592,8 @@ def build_contour(
     runs: list[list] = []
     prev_t = None
     for f in frames:
-        c = round(1200.0 * math.log2(f.hz / sa_hz))
+        local_sa = sa_at(f.t, sa_hz, sa_curve)
+        c = round(1200.0 * math.log2(f.hz / local_sa))
         if cents_range and not (cents_range[0] <= c <= cents_range[1]):
             continue
         if drop and _in_spans(f.t, c, drop):
@@ -561,6 +606,55 @@ def build_contour(
     return {"step": step, "runs": runs}
 
 
+def build_envelope(
+    vocals_wav: Path,
+    step: float = 0.02,
+    floor_db: float = 33.0,
+    headroom_db: float = 3.0,
+) -> dict | None:
+    """Compact vocal RMS loudness envelope (uint8 base64, 0..255) for dynamic synth playback.
+
+    Maps [p95 - floor_db, p95 + headroom_db] linearly to 0..255 at `step`-second
+    intervals, lightly smoothed (3-tap) so swells, breaths, and consonant dips
+    stay crisp without zipper noise.
+    """
+    if not vocals_wav or not vocals_wav.is_file():
+        return None
+    import numpy as np
+    import soundfile as sf
+
+    rms_chunks: list[np.ndarray] = []
+    with sf.SoundFile(str(vocals_wav)) as f:
+        sr = f.samplerate
+        hop = max(1, int(round(sr * step)))
+        block_hops = 500  # ~10 s per streaming chunk
+        tail = np.empty((0,), dtype=np.float32)
+        for block in f.blocks(blocksize=hop * block_hops, dtype="float32", always_2d=True):
+            mono = block.mean(axis=1) if block.shape[1] > 1 else block[:, 0]
+            buf = np.concatenate((tail, mono)) if tail.size else mono
+            n_frames = buf.size // hop
+            if n_frames:
+                frames = buf[: n_frames * hop].reshape(n_frames, hop)
+                rms_chunks.append(np.sqrt(np.mean(frames * frames, axis=1)))
+            tail = buf[n_frames * hop :]
+        if tail.size:
+            rms_chunks.append(np.array([float(np.sqrt(np.mean(tail * tail)))], dtype=np.float32))
+    if not rms_chunks:
+        return None
+    rms = np.concatenate(rms_chunks)
+    db = 20.0 * np.log10(rms + 1e-9)
+    ref = float(np.percentile(db, 95))
+    norm = np.clip((db - (ref - floor_db)) / (floor_db + headroom_db), 0.0, 1.0)
+    if norm.size >= 3:
+        norm = np.convolve(norm, np.array([0.2, 0.6, 0.2], dtype=np.float64), mode="same")
+    quant = np.clip(np.rint(norm * 255.0), 0, 255).astype(np.uint8)
+    return {
+        "step": round(step, 4),
+        "ref_db": round(ref, 1),
+        "b64": base64.b64encode(quant.tobytes()).decode("ascii"),
+    }
+
+
 def write_performance(
     notes: list[Note],
     dest: Path,
@@ -571,6 +665,7 @@ def write_performance(
     sa_meta: dict,
     extra: dict | None = None,
     contour: dict | None = None,
+    envelope: dict | None = None,
     calibration: dict | None = None,
     raga: str | None = None,
 ) -> None:
@@ -588,7 +683,10 @@ def write_performance(
         "swara_system": "measured" if calibration else "just",
         # Errors (flag_range / flag_octave_flips) are removed from the
         # transcription; only an audit list of what was removed is kept.
-        "notes": [{k: v for k, v in asdict(n).items() if k != "flag"} for n in kept],
+        "notes": [
+            {k: v for k, v in asdict(n).items() if k != "flag" and not (k == "glide" and v is None)}
+            for n in kept
+        ],
         "removed_notes": [[n.t, n.dur, n.label, n.flag] for n in removed],
         "stats": {
             "note_count": len(kept),
@@ -625,8 +723,12 @@ def write_performance(
         # Cents above Sa the player uses to label and synthesize each swara.
         payload["swara_positions"] = calibration["positions"]
         payload["calibration"] = calibration
+        if calibration.get("sa_curve"):
+            payload["sa_curve"] = calibration["sa_curve"]
     if contour:
         payload["contour"] = contour
+    if envelope:
+        payload["envelope"] = envelope
     if extra:
         payload["pipeline"] = extra
     # Compact separators: the contour alone is ~100k numbers.

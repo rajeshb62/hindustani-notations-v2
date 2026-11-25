@@ -224,13 +224,95 @@ def sargam_check(perf: dict, frames_csv: Path, labels: list[dict]) -> list[dict]
     return out
 
 
+def fidelity(perf: dict) -> dict | None:
+    """Measure how closely synthesized Notes mode (ideal swaras + glides) matches the raw vocal contour."""
+    contour = perf.get("contour")
+    notes = perf.get("notes") or []
+    if not contour or not contour.get("runs") or not notes:
+        return None
+    from .swara import SWARA_CENTS
+    pos = perf.get("swara_positions") or SWARA_CENTS
+    step = float(contour.get("step") or 0.01)
+
+    # Precompute each note's ideal cents and effective glide (matching player/index.html).
+    n_start = [float(n["t"]) for n in notes]
+    n_end = [float(n["t"]) + float(n["dur"]) for n in notes]
+    n_cents = [int(n["octave"]) * 1200.0 + float(pos.get(n["swara"], SWARA_CENTS[n["swara"]])) for n in notes]
+    n_glide = []
+    for i, n in enumerate(notes):
+        dur = float(n["dur"])
+        legato = i > 0 and (n_start[i] - n_end[i - 1]) <= 0.12
+        if not legato:
+            n_glide.append(0.0)
+        elif n.get("glide"):
+            n_glide.append(max(0.012, min(0.35, dur * 0.72, float(n["glide"]))))
+        else:
+            n_glide.append(max(0.012, min(0.045, dur * 0.35)))
+
+    errs: list[float] = []
+    win_errs: dict[int, list[float]] = {}
+    ni = 0
+    n_notes = len(notes)
+    for t0, run_c in contour["runs"]:
+        for k, fc in enumerate(run_c):
+            t = t0 + k * step
+            while ni < n_notes and n_end[ni] < t:
+                ni += 1
+            if ni >= n_notes or t < n_start[ni]:
+                continue
+            sc = n_cents[ni]
+            g = n_glide[ni]
+            if g > 0 and (t - n_start[ni]) < g:
+                frac = (t - n_start[ni]) / g
+                sc = n_cents[ni - 1] * (1.0 - frac) + sc * frac
+            err = abs(fc - sc)
+            errs.append(err)
+            wb = int(t // 2.0)
+            win_errs.setdefault(wb, []).append(err)
+    if not errs:
+        return None
+    worst = sorted(
+        ((st.mean(v), wb * 2.0, wb * 2.0 + 2.0) for wb, v in win_errs.items() if len(v) >= 40),
+        reverse=True,
+    )[:5]
+    return {
+        "frames": len(errs),
+        "med_abs_cents": round(st.median(errs), 1),
+        "within_25c": round(sum(e <= 25.0 for e in errs) / len(errs), 3),
+        "within_50c": round(sum(e <= 50.0 for e in errs) / len(errs), 3),
+        "worst_2s_windows": [{"start": a, "end": b, "mean_abs_cents": round(m, 1)} for m, a, b in worst],
+    }
+
+
+def sa_drift_summary(perf: dict) -> dict:
+    """Check residual 5-min Sa/Pa drift span (cents) after calibration."""
+    sp = [n for n in perf.get("notes", []) if n["swara"] in ("S", "P") and n["dur"] >= 0.15]
+    if not sp:
+        return {"residual_span_cents": 0.0, "tracked": bool(perf.get("sa_curve"))}
+    dur = max(n["t"] for n in sp)
+    meds = []
+    for k in range(int(dur // 300) + 1):
+        offs = [n["cents_off"] for n in sp if k * 300 <= n["t"] < (k + 1) * 300]
+        if len(offs) >= 5:
+            meds.append(st.median(offs))
+    span = round(max(meds) - min(meds), 1) if len(meds) >= 2 else 0.0
+    cal_drift = ((perf.get("calibration") or {}).get("sa_drift") or {})
+    return {
+        "residual_span_cents": span,
+        "tracked": bool(perf.get("sa_curve")),
+        "raw_span_cents": cal_drift.get("span_cents", span),
+    }
+
+
 def report(slug: str) -> dict:
     d = DATA / slug
     perf = json.loads((d / "performance.json").read_text())
     rep = {"slug": slug, "title": perf["title"], "notes": perf["stats"]["note_count"],
            "removed": perf["stats"].get("removed"),
            "coverage": coverage(perf, d / "work" / "vocals.wav"),
-           "out_of_raga": out_of_raga(perf)}
+           "fidelity": fidelity(perf),
+           "sa_drift": sa_drift_summary(perf),
+           "out_of_raga": out_of_raga(perf), "sa_estimate": perf.get("sa_estimate")}
     fb = d / "feedback.json"
     from .corrections import load as load_corrections
     vad = d / "work" / "f0.vad.csv"
@@ -259,7 +341,19 @@ def main() -> int:
             print("  longest gaps: " + ", ".join(f"{_fmt(g['start'])}–{_fmt(g['end'])}" for g in c["longest_gaps"][:6]))
         else:
             print("  coverage: no local voice stem (run separation first)")
+        warn = ((r.get("sa_estimate") or {}).get("voice_grid") or {}).get("warning")
+        if warn:
+            print(f"  !! {warn}")
         print(f"  notes {r['notes']} · removed as errors {r['removed']}")
+        fid = r.get("fidelity")
+        if fid:
+            w = ", ".join(f"{_fmt(x['start'])} ({x['mean_abs_cents']:.0f}¢)" for x in fid["worst_2s_windows"][:3])
+            print(f"  notes vs f0: median {fid['med_abs_cents']}¢ · ≤25¢ {100*fid['within_25c']:.0f}% · ≤50¢ {100*fid['within_50c']:.0f}%"
+                  + (f" · worst: {w}" if w else ""))
+        dr = r.get("sa_drift")
+        if dr:
+            tag = f"tracked ({dr['raw_span_cents']}¢ → {dr['residual_span_cents']}¢)" if dr["tracked"] else f"{dr['residual_span_cents']}¢"
+            print(f"  Sa drift (5-min S/P span): {tag}")
         if r["out_of_raga"] is not None:
             oor = r["out_of_raga"]
             print(f"  held notes outside the raga: {len(oor)}" + (" — " + ", ".join(f"{_fmt(x['t'])} {x['label']}" for x in oor[:6]) if oor else ""))

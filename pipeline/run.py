@@ -19,6 +19,7 @@ from .transcribe import (
     absorb_passing,
     absorb_wavers,
     build_contour,
+    build_envelope,
     error_spans,
     frames_to_notes,
     load_frames,
@@ -55,6 +56,12 @@ def write_catalog() -> None:
             }
         )
     (PLAYER / "catalog.json").write_text(json.dumps(items, indent=2))
+    from .raga import AAROH_AVAROH, NAMES, RAGAS
+
+    # Scales the player can play for a recording's raga (performance.json "raga").
+    (PLAYER / "ragas.json").write_text(json.dumps(
+        {k: {**v, "swaras": sorted(RAGAS[k], key=NAMES.index)}
+         for k, v in AAROH_AVAROH.items()}, indent=2))
 
 
 def run(
@@ -130,6 +137,7 @@ def run(
         notes, calibration = frames_to_notes(frames, sa_hz, prepared=True), None
     notes = absorb_passing(absorb_wavers(corrections.flag_listener_notes(notes, corr), raga), raga)
 
+    sa_curve = (calibration or {}).get("sa_curve")
     write_performance(
         notes,
         dest / "performance.json",
@@ -138,7 +146,8 @@ def run(
         sa_hz=sa_hz,
         sa_meta=sa_meta,
         extra={"isolate": iso, "f0": f0_meta, "vad": vad_meta},
-        contour=build_contour(frames, sa_hz, singer_range(notes, sa_hz), error_spans(notes, sa_hz)),
+        contour=build_contour(frames, sa_hz, singer_range(notes, sa_hz), error_spans(notes, sa_hz), sa_curve=sa_curve),
+        envelope=build_envelope(vocals) if vocals.exists() else None,
         calibration=calibration,
         raga=raga,
     )
