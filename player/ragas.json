@@ -1,0 +1,101 @@
+{
+  "yaman": {
+    "aaroh": "N. R G M+ P D N S'",
+    "avaroh": "S' N D P M+ G R S",
+    "note": "Sa and Pa are often skipped going up (N. R G M+ D N S')",
+    "swaras": [
+      "S",
+      "R",
+      "G",
+      "M+",
+      "P",
+      "D",
+      "N"
+    ]
+  },
+  "desh": {
+    "aaroh": "S R M P N S'",
+    "avaroh": "S' n D P M G R G N. S",
+    "note": "shuddh Ni going up, komal Ni coming down; G and D skipped going up",
+    "swaras": [
+      "S",
+      "R",
+      "G",
+      "M",
+      "P",
+      "D",
+      "n",
+      "N"
+    ]
+  },
+  "chhayanat": {
+    "aaroh": "S R G M P N D S'",
+    "avaroh": "S' N D P M+ P D P G M R S",
+    "note": "tivra Ma only as a touch in P M+ P",
+    "swaras": [
+      "S",
+      "R",
+      "G",
+      "M",
+      "M+",
+      "P",
+      "D",
+      "N"
+    ]
+  },
+  "todi": {
+    "aaroh": "S r g M+ P d N S'",
+    "avaroh": "S' N d P M+ g r S",
+    "note": "Miyan ki Todi; Pa is often skipped going up (S r g M+ d N S')",
+    "swaras": [
+      "S",
+      "r",
+      "g",
+      "M+",
+      "P",
+      "d",
+      "N"
+    ]
+  },
+  "bhairavi": {
+    "aaroh": "S r g M P d n S'",
+    "avaroh": "S' n d P M g r S",
+    "note": "all komal swaras; in practice singers touch other swaras as accents",
+    "swaras": [
+      "S",
+      "r",
+      "g",
+      "M",
+      "P",
+      "d",
+      "n"
+    ]
+  },
+  "abhogi": {
+    "aaroh": "S R g M D S'",
+    "avaroh": "S' D M g R S",
+    "note": "no Pa and no Ni; Kanada turn g M R S",
+    "swaras": [
+      "S",
+      "R",
+      "g",
+      "M",
+      "D"
+    ]
+  },
+  "bihag": {
+    "aaroh": "N. S G M P N S'",
+    "avaroh": "S' N D P M+ G M G R S",
+    "note": "R and D skipped going up; tivra Ma only in P M+ G M G",
+    "swaras": [
+      "S",
+      "R",
+      "G",
+      "M",
+      "M+",
+      "P",
+      "D",
+      "N"
+    ]
+  }
+}

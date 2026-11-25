@@ -1,0 +1,7 @@
+{
+ "source": "announcer (0:00-0:35): vilambit rachna in ektaal, madhya laya rachna in tritaal; section bounds and cycle lengths are rough, from the tabla's periodicity per minute",
+ "sections": [
+  {"start": 90, "end": 1050, "taal": "ektaal", "matras": 12, "laya": "vilambit", "cycle_s_approx": [28.5, 23.0]},
+  {"start": 1200, "end": null, "taal": "teentaal", "matras": 16, "laya": "madhya", "cycle_s_approx": [7.6, 5.1]}
+ ]
+}

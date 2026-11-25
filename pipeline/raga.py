@@ -33,7 +33,28 @@ RAGAS: dict[str, set[str]] = {
     "desh": {"S", "R", "G", "M", "P", "D", "n", "N"},
     "chhayanat": {"S", "R", "G", "M", "M+", "P", "D", "N"},  # tivra Ma as an accidental
     "shuddh-kalyan": {"S", "R", "G", "M+", "P", "D", "N"},  # M+ and N sparing
-    "bihag": {"S", "R", "G", "M", "M+", "P", "D", "N"},  # tivra Ma as an accent; R, D weak in aroh
+    "bihag": {"S", "R", "G", "M", "M+", "P", "D", "N"},
+    "abhogi": {"S", "R", "g", "M", "D"},  # Abhogi Kanada: no Pa, no Ni  # tivra Ma as an accent; R, D weak in aroh
+}
+
+# Aaroh / avaroh as commonly taught (Bhatkhande-style), for listening along in
+# the player; singers and gharanas vary, especially in vakra (zigzag) turns.
+# "." = mandra, "'" = taar. Only ragas of recordings in the catalog so far.
+AAROH_AVAROH: dict[str, dict[str, str]] = {
+    "yaman": {"aaroh": "N. R G M+ P D N S'", "avaroh": "S' N D P M+ G R S",
+              "note": "Sa and Pa are often skipped going up (N. R G M+ D N S')"},
+    "desh": {"aaroh": "S R M P N S'", "avaroh": "S' n D P M G R G N. S",
+             "note": "shuddh Ni going up, komal Ni coming down; G and D skipped going up"},
+    "chhayanat": {"aaroh": "S R G M P N D S'", "avaroh": "S' N D P M+ P D P G M R S",
+                  "note": "tivra Ma only as a touch in P M+ P"},
+    "todi": {"aaroh": "S r g M+ P d N S'", "avaroh": "S' N d P M+ g r S",
+             "note": "Miyan ki Todi; Pa is often skipped going up (S r g M+ d N S')"},
+    "bhairavi": {"aaroh": "S r g M P d n S'", "avaroh": "S' n d P M g r S",
+                 "note": "all komal swaras; in practice singers touch other swaras as accents"},
+    "abhogi": {"aaroh": "S R g M D S'", "avaroh": "S' D M g R S",
+               "note": "no Pa and no Ni; Kanada turn g M R S"},
+    "bihag": {"aaroh": "N. S G M P N S'", "avaroh": "S' N D P M+ G M G R S",
+              "note": "R and D skipped going up; tivra Ma only in P M+ G M G"},
 }
 
 

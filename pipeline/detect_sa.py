@@ -196,6 +196,17 @@ def estimate_sa(
         if voice_grid:
             chosen = voice_grid["sa_hz"]
             source = "voice-grid" + (f"+raga:{raga}" if raga else "")
+        if voice_grid and raga:
+            # A wrong raga label can pull Sa to whichever tonic fits it (SPK-89
+            # side A, listed as Bhairavi: 155.6 Hz with the label, 138.6 Hz -
+            # Abhogi, confirmed by the singer's sargam - from the voice alone).
+            alone = _sa_by_voice_grid(voiced, None)
+            if alone:
+                off = (1200.0 * math.log2(alone["sa_hz"] / voice_grid["sa_hz"]) + 600.0) % 1200.0 - 600.0
+                voice_grid["without_raga"] = {**alone, "cents_from_chosen": round(off, 1)}
+                if abs(off) > 50:
+                    voice_grid["warning"] = (f"Sa from the voice alone is {off:+.0f} cents from Sa with raga "
+                                             f"'{raga}': check the raga label")
     if raga and tanpura_cands and len(voiced) > 500:
         from .raga import RAGAS, choose_sa
 

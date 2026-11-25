@@ -55,6 +55,12 @@ SOURCES: dict[str, tuple[str, str, str, int]] = {
         "dni.ncaa.SF-SFC000980-AC",  # Hindustani Vocal Recital by Pandit Madhav Umdekar
         "SF-SFC000980-AC_SIDE_A.mp3", "SF-SFC000980-AC_SIDE_A.mp3", 29298432,
     ),
+    "abhogi-ajoy-chakraborty": (
+        # Vocal Recital by Pandit Ajoy Chakraborty (Vol. II). The archive lists
+        # Bhairavi; side A is Abhogi (S R g M D, no Pa/Ni; Sa 138.6 Hz).
+        "dni.ncaa.SPK-89-AC",
+        "SPK-89-AC_SIDE_A.mp3", "SPK-89-AC_SIDE_A.mp3", 45341568,
+    ),
 }
 
 
