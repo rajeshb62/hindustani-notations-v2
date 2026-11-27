@@ -931,8 +931,12 @@ async function loadFeedback(){
   renderFeedback();
 }
 async function saveFeedback(){
-  const r = await fetch(`/api/feedback/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(feedback)});
-  if(!r.ok) alert('Could not save feedback: ' + r.status);
+  try{
+    const r = await fetch(`/api/feedback/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(feedback)});
+    if(!r.ok) alert('Could not save feedback: ' + r.status);
+  }catch(e){
+    alert('Could not save feedback (is serve.py running?): ' + e.message);
+  }
   renderFeedback();
 }
 function renderFeedback(){
@@ -986,7 +990,7 @@ let tickUntil = -1;
 
 function samTimes(){
   const all = samTaps.slice();
-  samAuto.forEach(t => { if(!samTaps.some(x => Math.abs(x - t) < 0.5)) all.push(t); });
+  samAuto.forEach(t => { if(!samTaps.some(x => Math.abs(x - t) < 1.8)) all.push(t); });
   return all.sort((a, b) => a - b);
 }
 async function loadSams(){
@@ -996,8 +1000,12 @@ async function loadSams(){
   renderSams();
 }
 async function saveSams(){
-  const r = await fetch(`/api/sam_taps/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(samTaps)});
-  if(!r.ok) alert('Could not save sam taps: ' + r.status);
+  try{
+    const r = await fetch(`/api/sam_taps/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(samTaps)});
+    if(!r.ok) alert('Could not save sam taps: ' + r.status);
+  }catch(e){
+    alert('Could not save sam taps (is serve.py running?): ' + e.message);
+  }
 }
 function renderSams(){
   const dur = audio.duration || perf?.notes?.at(-1)?.t || 1;

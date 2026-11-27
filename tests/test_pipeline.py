@@ -352,6 +352,61 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertLess(fid["med_abs_cents"], 5.0)
         self.assertGreater(fid["within_25c"], 0.9)
 
+    def test_sam_tracker_propagates_accelerating_cycles(self):
+        import numpy as np
+        from pipeline.track_sam import track_section
+        fps = 50.0
+        dur = 80.0
+        n = int(dur * fps)
+        bayan_f = np.zeros(n)
+        dayan_f = np.zeros(n)
+        bayan_z = np.full(n, -0.5)
+        # Synthetic 16-matra teentaal accelerating from 8.0s -> 6.8s per cycle
+        true_sams = []
+        t = 4.0
+        period = 8.0
+        while t + period < dur - 1.0:
+            true_sams.append(t)
+            for m in range(16):
+                tm = t + (m / 16.0) * period
+                idx = int(round(tm * fps))
+                if idx < n:
+                    dayan_f[idx] = 2.0
+                    if m not in (9, 10, 11):  # khali has no bayan
+                        bayan_f[idx] = 4.0 if m == 0 else 2.2
+                        bayan_z[idx] = 2.5 if m == 0 else 1.0
+            t += period
+            period -= 0.12
+        feats = {"fps": fps, "dur": dur, "bayan_f": bayan_f, "dayan_f": dayan_f,
+                 "bayan_z": bayan_z, "comb": bayan_f + 0.7 * dayan_f}
+        sec = {"start": 2.0, "end": 78.0, "taal": "teentaal", "matras": 16, "cycle_s_approx": [8.0, 6.5]}
+        # Seeded with just the first 2 taps: should track all remaining accelerating Sams accurately.
+        sams = track_section(feats, sec, taps=true_sams[:2])
+        got = [s["t"] for s in sams]
+        self.assertEqual(len(got), len(true_sams))
+        max_err = max(abs(a - b) for a, b in zip(got, true_sams))
+        self.assertLess(max_err, 0.12)
+
+    def test_sam_anchor_merge_and_prune_covered_taps(self):
+        from pipeline.track_sam import _merge_anchors, prune_covered_taps
+        # New tap at 383.3 overrides old anchor at 383.95 (within 2s); distant anchor kept.
+        merged = _merge_anchors([100.0, 383.95], [383.31, 804.0], tol_s=2.0)
+        self.assertEqual(merged, [100.0, 383.31, 804.0])
+        # Manual taps within 2s of a regenerated Sam are pruned; uncovered tap stays.
+        rem = prune_covered_taps([383.95, 804.02, 1250.0], [{"t": 383.31}, {"t": 803.7}], tol_s=2.0)
+        self.assertEqual(rem, [1250.0])
+
+    def test_sam_outlier_filter_drops_off_phase_taps(self):
+        import numpy as np
+        from pipeline.track_sam import filter_outlier_anchors
+        # 6.0s cycles at 10, 16, 22, 28, [32.5, 38.5 = 4-matra early outliers!], 52, 58, 64
+        p_ts = np.array([0.0, 80.0])
+        p_vals = np.array([6.0, 6.0])
+        anchors = [10.0, 16.0, 22.0, 28.0, 32.5, 38.5, 52.0, 58.0, 64.0]
+        kept, rejected = filter_outlier_anchors(anchors, p_ts, p_vals)
+        self.assertEqual(kept, [10.0, 16.0, 22.0, 28.0, 52.0, 58.0, 64.0])
+        self.assertEqual(rejected, [32.5, 38.5])
+
 
 if __name__ == "__main__":
     unittest.main()

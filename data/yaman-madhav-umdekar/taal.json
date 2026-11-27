@@ -1,7 +1,7 @@
 {
- "source": "announcer (0:00-0:35): vilambit rachna in ektaal, madhya laya rachna in tritaal; section bounds and cycle lengths are rough, from the tabla's periodicity per minute",
+ "source": "announcer (0:00-0:35): vilambit rachna in ektaal (ati-vilambit ~57s->45.5s cycle through 20:36, verified by listener ear), madhya laya rachna in tritaal ('chedo na', starts ~20:44)",
  "sections": [
-  {"start": 90, "end": 1050, "taal": "ektaal", "matras": 12, "laya": "vilambit", "cycle_s_approx": [28.5, 23.0]},
-  {"start": 1200, "end": null, "taal": "teentaal", "matras": 16, "laya": "madhya", "cycle_s_approx": [7.6, 5.1]}
+  {"start": 90, "end": 1240, "taal": "ektaal", "matras": 12, "laya": "vilambit", "cycle_s_approx": [57.2, 45.5]},
+  {"start": 1242, "end": null, "taal": "teentaal", "matras": 16, "laya": "madhya", "cycle_s_approx": [7.6, 5.0]}
  ]
 }
