@@ -28,8 +28,13 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .pill.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.22)}
 #help-btn{width:28px;height:28px;border-radius:50%;padding:0;font-size:.78rem;display:inline-flex;align-items:center;justify-content:center}
 
-/* ---- Center stage: current swara + tuning gauge ---- */
-#stage{flex:1;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px 16px}
+/* ---- Center stage: current swara + tuning gauge + quiet avartan circle ---- */
+#stage{flex:1;min-height:142px;display:flex;align-items:center;justify-content:center;position:relative;padding:8px 16px}
+#stage-row{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px)}
+#stage-main{display:flex;flex-direction:column;align-items:center}
+#avartan{display:none;width:132px;height:132px;flex-shrink:0}
+#avartan.on{display:block}
+@media (max-width:560px){#avartan{width:96px;height:96px}}
 #stage-badges{position:absolute;top:12px;right:18px;display:flex;align-items:center;gap:8px}
 #ab-badge{display:none;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1px solid rgba(255,210,122,.45);background:rgba(255,210,122,.12);color:var(--amber)}
 #ab-badge.on{display:inline-block}
@@ -55,9 +60,10 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #cents{margin-top:4px;font-size:.68rem;color:var(--dim);min-height:1em}
 #cents.bad{color:#e07a7a}
 
-/* ---- Hero Canvas pitch roll ---- */
-#roll-wrap{height:192px;border-top:1px solid var(--line);background:rgba(0,0,0,.44);position:relative;cursor:crosshair;user-select:none}
-#roll{width:100%;height:100%;display:block}
+/* ---- Collapsible Canvas pitch roll (hidden by default; expandable on demand) ---- */
+#roll-wrap{height:0;overflow:hidden;border-top:0 solid var(--line);background:rgba(0,0,0,.44);position:relative;cursor:crosshair;user-select:none;transition:height .2s ease}
+#roll-wrap.on{height:192px;border-top-width:1px}
+#roll{width:100%;height:192px;display:block}
 #roll-tip{position:absolute;pointer-events:none;display:none;background:rgba(16,14,26,.94);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:4px 8px;font-size:.68rem;color:var(--text);white-space:nowrap;z-index:4;transform:translate(-50%,-100%);margin-top:-8px}
 #roll-loop{position:absolute;top:8px;right:10px;display:none;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-radius:999px;background:rgba(16,14,26,.9);border:1px solid rgba(255,210,122,.45);font-size:.66rem;color:var(--amber);z-index:5}
 #roll-loop.on{display:inline-flex}
@@ -103,10 +109,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .fbm{position:absolute;top:0;height:5px;min-width:3px;border-radius:2px;background:rgba(244,132,95,.75);cursor:pointer}
 .fbm.sel{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
 .fbm.live{background:rgba(255,210,122,.45)}
-#sam-marks{position:relative;height:6px;margin-top:2px}
-.smk{position:absolute;top:0;width:2px;height:6px;margin-left:-1px;background:rgba(157,224,184,.9);cursor:pointer}
-.smk.auto{background:rgba(157,224,184,.35)}
-#time-row{display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:.68rem;color:var(--dim);letter-spacing:.03em}
+#time-row{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-size:.68rem;color:var(--dim);letter-spacing:.03em}
 #loop-span{color:var(--amber);display:none;align-items:center;gap:4px}
 #loop-span.on{display:inline-flex}
 #loop-clear{background:none;border:none;color:var(--dim);font-size:.75rem;padding:0 2px}
@@ -168,18 +171,23 @@ button{font-family:inherit;cursor:pointer;color:inherit}
       <div id="ab-badge"></div>
       <div id="samflash">SAM</div>
     </div>
-    <div id="swara-box">
-      <div id="oct-a">●</div>
-      <div id="note">—</div>
-      <div id="oct-b">●</div>
+    <div id="stage-row">
+      <canvas id="avartan" width="132" height="132" aria-label="Avartan cycle"></canvas>
+      <div id="stage-main">
+        <div id="swara-box">
+          <div id="oct-a">●</div>
+          <div id="note">—</div>
+          <div id="oct-b">●</div>
+        </div>
+        <div id="meta">Load a performance…</div>
+        <div id="gauge-row">
+          <span>−50¢</span>
+          <div id="gauge"><div id="gdot"></div></div>
+          <span>+50¢</span>
+        </div>
+        <div id="cents"></div>
+      </div>
     </div>
-    <div id="meta">Load a performance…</div>
-    <div id="gauge-row">
-      <span>−50¢</span>
-      <div id="gauge"><div id="gdot"></div></div>
-      <span>+50¢</span>
-    </div>
-    <div id="cents"></div>
   </div>
 
   <div id="roll-wrap">
@@ -206,7 +214,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         <input id="scrub" type="range" min="0" max="100" step="0.01" value="0"/>
       </div>
       <div id="fb-marks"></div>
-      <div id="sam-marks" title="Sam: bright = tapped by you, faint = filled in"></div>
       <div id="time-row">
         <span id="time">0:00 / 0:00</span>
         <span id="loop-span"><span id="loop-txt"></span><button id="loop-clear" title="Clear loop">✕</button></span>
@@ -227,7 +234,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
       <a href="#" id="fb-list" style="color:var(--accent);text-decoration:none">Feedback (0)</a>
     </div>
     <div id="foot-right">
-      <button class="pill ghost" id="tick" title="T: soft tick on every sam">Sam tick: off</button>
+      <button class="pill ghost" id="roll-toggle" title="P: show / hide pitch roll">Pitch roll ▾</button>
       <span id="sam-count">Sam 0</span>
     </div>
   </div>
@@ -250,7 +257,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
       <div class="help-row"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
       <div class="help-row"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
       <div class="help-row"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
-      <div class="help-row"><span class="kbd">T</span><span class="help-desc">Toggle Sam tick</span></div>
+      <div class="help-row"><span class="kbd">P</span><span class="help-desc">Show / hide pitch roll</span></div>
       <div class="help-row"><span class="kbd">A</span><span class="help-desc">Toggle Aaroh / Avaroh</span></div>
       <div class="help-row"><span class="kbd">?</span><span class="help-desc">Show / hide shortcuts</span></div>
     </div>
@@ -657,12 +664,22 @@ function seek(t){
   savePos();
 }
 
-// ---- Hero Canvas pitch roll (±3.5 s window, swara labels, hover, drag-to-loop) ----
+// ---- Collapsible Canvas pitch roll (±3.5 s window, swara labels, hover, drag-to-loop) ----
 const ROLL_HALF = 3.5;
+let rollOpen = false;
 let rollCenterC = 600;
 let rollDrag = null;   // {x0, t0, t1, moved}
 
+function toggleRoll(){
+  rollOpen = !rollOpen;
+  $('roll-wrap').classList.toggle('on', rollOpen);
+  $('roll-toggle').classList.toggle('on', rollOpen);
+  $('roll-toggle').textContent = rollOpen ? 'Pitch roll ▴' : 'Pitch roll ▾';
+  if(rollOpen) drawRoll(tnow());
+}
+
 function drawRoll(t){
+  if(!rollOpen) return;
   const cv = $('roll');
   if(!cv || !perf) return;
   const dpr = window.devicePixelRatio || 1;
@@ -865,6 +882,7 @@ function tick(){
   const i = findNote(t);
   showNote(i);
   drawRoll(t);
+  drawAvartan(t);
   $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
   $('time').textContent = `${fmt(t)} / ${fmt(audio.duration||0)}`;
   $('samflash').classList.toggle('on', samTimes().some(s => t >= s && t - s < 0.35));
@@ -903,6 +921,7 @@ function updateABBadge(){
 
 async function setMode(next){
   schedStop();
+  tickUntil = -1;
   mode = next;
   $('mode-seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
   updateABBadge();
@@ -982,21 +1001,180 @@ function feedbackKey(){
 }
 function closeDialog(){ $('fb-dialog').classList.remove('on'); renderFeedback(); }
 
-// ---- Sam ----
+// ---- Sam & Avartan circle ----
+const TAAL_RING = {
+  teentaal: {label: 'Teentaal', matras: 16, khali: new Set([9]),    tali: new Set([5, 13])},
+  tritaal:  {label: 'Teentaal', matras: 16, khali: new Set([9]),    tali: new Set([5, 13])},
+  ektaal:   {label: 'Ektaal',   matras: 12, khali: new Set([3, 7]), tali: new Set([5, 9, 11])},
+  jhaptaal: {label: 'Jhaptaal', matras: 10, khali: new Set([6]),    tali: new Set([3, 8])},
+  rupak:    {label: 'Rupak',    matras: 7,  khali: new Set([1]),    tali: new Set([4, 6])},
+  dadra:    {label: 'Dadra',    matras: 6,  khali: new Set([4]),    tali: new Set([])},
+  keherwa:  {label: 'Keherwa',  matras: 8,  khali: new Set([5]),    tali: new Set([])},
+  chautaal: {label: 'Chautaal', matras: 12, khali: new Set([3, 7]), tali: new Set([5, 9, 11])},
+};
 let samTaps = [];
 let samAuto = [];
-let tickOn = false;
+let taalSections = [];
+let samTimesCache = [];
 let tickUntil = -1;
+let dhaNoiseBuf = null;
 
-function samTimes(){
+function rebuildSamCache(){
   const all = samTaps.slice();
   samAuto.forEach(t => { if(!samTaps.some(x => Math.abs(x - t) < 1.8)) all.push(t); });
-  return all.sort((a, b) => a - b);
+  all.sort((a, b) => a - b);
+  samTimesCache = all;
 }
+function samTimes(){ return samTimesCache; }
+
+function sectionForTime(t){
+  for(const sec of taalSections){
+    const s = sec.start ?? 0;
+    const e = sec.end ?? (audio.duration || 1e9);
+    if(t >= s - 1.5 && t <= e + 1.5) return sec;
+  }
+  return null;
+}
+
+function drawAvartan(t){
+  const cv = $('avartan');
+  if(!cv) return;
+  const sams = samTimes();
+  if(sams.length < 2){
+    cv.classList.remove('on');
+    return;
+  }
+  cv.classList.add('on');
+  const size = cv.clientWidth || 132;
+  const dpr = window.devicePixelRatio || 1;
+  if(cv.width !== Math.round(size * dpr) || cv.height !== Math.round(size * dpr)){
+    cv.width = Math.round(size * dpr);
+    cv.height = Math.round(size * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, size, size);
+
+  const cx = size * 0.5, cy = size * 0.5;
+  const r = size * 0.5 - 15;
+  const ang = frac => -Math.PI * 0.5 + frac * Math.PI * 2;
+
+  // Find latest Sam <= t
+  let lo = 0, hi = sams.length - 1, si = -1;
+  while(lo <= hi){ const mid = (lo + hi) >> 1; if(sams[mid] <= t){ si = mid; lo = mid + 1; } else hi = mid - 1; }
+
+  const sec = sectionForTime(t) || (si >= 0 ? sectionForTime(sams[si]) : taalSections[0]);
+  const ring = TAAL_RING[(sec?.taal || '').toLowerCase()] || null;
+  const matras = sec?.matras || ring?.matras || 0;
+  const label = ring ? ring.label : (sec?.taal ? sec.taal[0].toUpperCase() + sec.taal.slice(1) : 'Avartan');
+
+  let u = null;
+  if(si >= 0){
+    const s0 = sams[si];
+    const s1 = si + 1 < sams.length ? sams[si + 1] : null;
+    const sec0 = sectionForTime(s0);
+    const sec1 = s1 !== null ? sectionForTime(s1) : null;
+    const maxGap = sec0?.cycle_s_approx ? Math.max(...sec0.cycle_s_approx) * 1.45 : 75;
+    if(s1 !== null && sec0 === sec1 && (s1 - s0) <= maxGap && (s1 - s0) >= 2.0){
+      u = Math.max(0, Math.min(0.9999, (t - s0) / (s1 - s0)));
+    } else if(si > 0 && sectionForTime(sams[si - 1]) === sec0){
+      const prevDur = s0 - sams[si - 1];
+      if(prevDur >= 2.0 && prevDur <= maxGap && t - s0 < prevDur * 1.02){
+        u = Math.max(0, Math.min(0.9999, (t - s0) / prevDur));
+      }
+    }
+  }
+
+  const active = u !== null;
+  g.globalAlpha = active ? 1 : 0.32;
+
+  // Base faint circle
+  g.strokeStyle = 'rgba(255,255,255,0.10)';
+  g.lineWidth = 2;
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+
+  // Clean subtle arc from 12 o'clock Sam clockwise to current position
+  if(active){
+    g.strokeStyle = 'rgba(157,224,184,0.46)';
+    g.lineWidth = 2.6;
+    g.lineCap = 'round';
+    g.beginPath(); g.arc(cx, cy, r, ang(0), ang(u)); g.stroke();
+  }
+
+  // Subtle matra dots around the rim (Khali hollow amber, Tali slightly brighter)
+  if(matras >= 4){
+    for(let m = 2; m <= matras; m++){
+      const a = ang((m - 1) / matras);
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      if(ring && ring.khali.has(m)){
+        g.fillStyle = '#08070f';
+        g.strokeStyle = 'rgba(255,210,122,0.78)';
+        g.lineWidth = 1.4;
+        g.beginPath(); g.arc(x, y, 3.0, 0, Math.PI * 2); g.fill(); g.stroke();
+      } else if(ring && ring.tali.has(m)){
+        g.fillStyle = 'rgba(236,228,220,0.48)';
+        g.beginPath(); g.arc(x, y, 2.2, 0, Math.PI * 2); g.fill();
+      } else {
+        g.fillStyle = 'rgba(236,228,220,0.20)';
+        g.beginPath(); g.arc(x, y, 1.4, 0, Math.PI * 2); g.fill();
+      }
+    }
+  }
+
+  // Sam point at 12 o'clock (soft pulse on crossing Sam)
+  const sx = cx, sy = cy - r;
+  if(active){
+    const samDist = Math.min(u, 1 - u);
+    const pulse = Math.max(0, 1 - samDist / 0.06);
+    if(pulse > 0.01){
+      g.fillStyle = `rgba(157,224,184,${0.32 * pulse})`;
+      g.beginPath(); g.arc(sx, sy, 6 + 6 * pulse, 0, Math.PI * 2); g.fill();
+    }
+  }
+  g.fillStyle = '#9de0b8';
+  g.beginPath(); g.arc(sx, sy, 3.6, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(157,224,184,0.85)';
+  g.font = '700 9px "Space Grotesk", sans-serif';
+  g.textAlign = 'center';
+  g.fillText('×', sx, sy - 6.5);
+
+  // Moving bead
+  if(active){
+    const ba = ang(u);
+    const bx = cx + Math.cos(ba) * r, by = cy + Math.sin(ba) * r;
+    g.fillStyle = '#d4c09e';
+    g.shadowColor = 'rgba(212,192,158,0.6)';
+    g.shadowBlur = 7;
+    g.beginPath(); g.arc(bx, by, 4.2, 0, Math.PI * 2); g.fill();
+    g.shadowBlur = 0;
+  }
+
+  // Quiet center label
+  const beforeFirst = si < 0;
+  g.fillStyle = 'rgba(212,192,158,0.84)';
+  g.font = '600 11px "Space Grotesk", sans-serif';
+  g.textAlign = 'center';
+  g.fillText(beforeFirst ? 'Alap' : label, cx, matras && !beforeFirst ? cy - 2 : cy + 3);
+  if(matras && !beforeFirst){
+    g.fillStyle = 'rgba(236,228,220,0.42)';
+    g.font = '500 9.5px "Space Grotesk", sans-serif';
+    g.fillText(`${matras} matras`, cx, cy + 12);
+  }
+  g.globalAlpha = 1;
+}
+
 async function loadSams(){
-  samTaps = []; samAuto = [];
+  samTaps = []; samAuto = []; taalSections = [];
+  let samData = null, taalData = null;
   try{ const r = await fetch(`./data/${slug}/sam_taps.json`); if(r.ok) samTaps = await r.json(); }catch(e){}
-  try{ const r = await fetch(`./data/${slug}/sam.json`); if(r.ok) samAuto = ((await r.json()).sams || []).map(x => x.t); }catch(e){}
+  try{ const r = await fetch(`./data/${slug}/sam.json`); if(r.ok) samData = await r.json(); }catch(e){}
+  try{ const r = await fetch(`./data/${slug}/taal.json`); if(r.ok) taalData = await r.json(); }catch(e){}
+  if(samData && Array.isArray(samData.sams)) samAuto = samData.sams.map(x => x.t);
+  if(taalData && Array.isArray(taalData.sections) && taalData.sections.length){
+    taalSections = taalData.sections;
+  } else if(samData && Array.isArray(samData.sections) && samData.sections.length){
+    taalSections = samData.sections;
+  }
   renderSams();
 }
 async function saveSams(){
@@ -1008,14 +1186,7 @@ async function saveSams(){
   }
 }
 function renderSams(){
-  const dur = audio.duration || perf?.notes?.at(-1)?.t || 1;
-  const box = $('sam-marks'); box.innerHTML = '';
-  const tapped = new Set(samTaps);
-  samTimes().forEach(t => {
-    const d = document.createElement('div'); d.className = 'smk' + (tapped.has(t) ? '' : ' auto');
-    d.style.left = (100 * t / dur) + '%'; d.title = 'sam ' + fmtPrecise(t);
-    d.onclick = () => seek(Math.max(0, t - 2)); box.appendChild(d);
-  });
+  rebuildSamCache();
   $('sam-count').textContent = `Sam ${samTaps.length}` + (samAuto.length ? ` (+${samAuto.length} filled)` : '');
   samNoteIdx = new Set();
   samTimes().forEach(t => {
@@ -1025,6 +1196,7 @@ function renderSams(){
   });
   ribbonAnchor = -999;
   renderRibbon(idx >= 0 ? idx : lastValidIdx);
+  drawAvartan(tnow());
   tickUntil = -1;
 }
 function samKey(remove){
@@ -1039,25 +1211,75 @@ function samKey(remove){
   }
   renderSams(); saveSams();
 }
-function toggleTick(){
-  tickOn = !tickOn;
-  $('tick').textContent = 'Sam tick: ' + (tickOn ? 'on' : 'off');
-  $('tick').classList.toggle('on', tickOn);
-  tickUntil = -1;
+function getDhaNoiseBuf(){
+  if(dhaNoiseBuf && dhaNoiseBuf.sampleRate === ctx.sampleRate) return dhaNoiseBuf;
+  const len = Math.max(1, Math.round(ctx.sampleRate * 0.025));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const ch = buf.getChannelData(0);
+  for(let i = 0; i < len; i++){
+    const env = Math.pow(1 - i / len, 2.2);
+    ch[i] = (Math.random() * 2 - 1) * env;
+  }
+  dhaNoiseBuf = buf;
+  return buf;
 }
-function playTick(at){
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = 'triangle'; o.frequency.setValueAtTime(1600, at); o.frequency.exponentialRampToValueAtTime(900, at + 0.05);
-  g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.35, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
-  o.connect(g); g.connect(master); o.start(at); o.stop(at + 0.1);
+function playSamDha(at){
+  // Warm, organic tabla "Dha" (bayan low resonant thump + subtle Sa-tuned dayan ring + soft palm tap).
+  const lvl = synthLevel();
+  const sa = currentSa(tnow());
+  // Put dayan in a natural tabla tuning octave (~220..360 Hz) aligned to this recording's Sa.
+  let dayanHz = sa;
+  while(dayanHz < 200) dayanHz *= 2;
+  while(dayanHz > 400) dayanHz *= 0.5;
+  const bayanBase = Math.max(88, Math.min(124, dayanHz * 0.36));
+
+  // 1. Bayan ("Ge"): warm resonant thump with subtle 2nd harmonic so laptop speakers project it clearly
+  const bOsc = ctx.createOscillator(), bOsc2 = ctx.createOscillator();
+  const bH2g = ctx.createGain(), bLp = ctx.createBiquadFilter(), bGain = ctx.createGain();
+  bOsc.type = 'sine'; bOsc2.type = 'sine';
+  bOsc.frequency.setValueAtTime(bayanBase * 1.45, at);
+  bOsc.frequency.exponentialRampToValueAtTime(bayanBase * 0.94, at + 0.055);
+  bOsc.frequency.exponentialRampToValueAtTime(bayanBase * 1.08, at + 0.17);
+  bOsc2.frequency.setValueAtTime(bayanBase * 2.9, at);
+  bOsc2.frequency.exponentialRampToValueAtTime(bayanBase * 1.88, at + 0.055);
+  bOsc2.frequency.exponentialRampToValueAtTime(bayanBase * 2.16, at + 0.17);
+  bH2g.gain.setValueAtTime(0.36, at);
+  bLp.type = 'lowpass'; bLp.frequency.setValueAtTime(460, at);
+  bGain.gain.setValueAtTime(0.0001, at);
+  bGain.gain.linearRampToValueAtTime(Math.min(0.92, lvl * 2.5), at + 0.007);
+  bGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.32);
+  bOsc.connect(bLp); bOsc2.connect(bH2g); bH2g.connect(bLp);
+  bLp.connect(bGain); bGain.connect(master);
+  bOsc.start(at); bOsc.stop(at + 0.34);
+  bOsc2.start(at); bOsc2.stop(at + 0.34);
+
+  // 2. Dayan ("Ta"): crisp pitched skin ring tuned to Sa
+  const dOsc = ctx.createOscillator(), dGain = ctx.createGain();
+  dOsc.type = 'sine';
+  dOsc.frequency.setValueAtTime(dayanHz * 1.012, at);
+  dOsc.frequency.exponentialRampToValueAtTime(dayanHz, at + 0.03);
+  dGain.gain.setValueAtTime(0.0001, at);
+  dGain.gain.linearRampToValueAtTime(Math.min(0.42, lvl * 0.85), at + 0.004);
+  dGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.25);
+  dOsc.connect(dGain); dGain.connect(master);
+  dOsc.start(at); dOsc.stop(at + 0.27);
+
+  // 3. Soft hand/skin attack transient (band-limited warm thud, no harsh click)
+  const nSrc = ctx.createBufferSource(), nBp = ctx.createBiquadFilter(), nGain = ctx.createGain();
+  nSrc.buffer = getDhaNoiseBuf();
+  nBp.type = 'bandpass'; nBp.frequency.setValueAtTime(480, at); nBp.Q.setValueAtTime(1.1, at);
+  nGain.gain.setValueAtTime(Math.min(0.36, lvl * 0.72), at);
+  nSrc.connect(nBp); nBp.connect(nGain); nGain.connect(master);
+  nSrc.start(at);
 }
 function driveTicks(t){
-  if(!tickOn || !playing || !ctx) return;
+  // Automatically sound the soft tabla Dha on every Sam in Notes mode (Recording already has live tabla).
+  if(mode !== 'notes' || !playing || !ctx) return;
   if(tickUntil < t - 0.1 || tickUntil > t + 5) tickUntil = t;
   const until = t + lookahead() * rate;
   const now = ctx.currentTime;
   for(const s of samTimes()){
-    if(s >= tickUntil && s < until) playTick(Math.max(now + 0.005, now + (s - t) / rate));
+    if(s >= tickUntil && s < until) playSamDha(Math.max(now + 0.005, now + (s - t) / rate));
   }
   tickUntil = Math.max(tickUntil, until);
 }
@@ -1294,13 +1516,21 @@ async function init(){
   $('roll-loop-x').onclick=clearLoop;
   $('roll-loop-ab').onclick=()=>setLoopMode(loopMode === 'ab' ? 'loop' : 'ab');
   $('speed').onclick=cycleSpeed;
-  $('tick').onclick=toggleTick;
+  $('roll-toggle').onclick=toggleRoll;
   $('raga').onclick=()=>$('raga-panel').classList.toggle('on');
   $('help-btn').onclick=()=>$('help-dialog').classList.toggle('on');
   $('help-close').onclick=()=>$('help-dialog').classList.remove('on');
   $('help-dialog').onclick=e=>{ if(e.target===$('help-dialog')) $('help-dialog').classList.remove('on'); };
   $('fb-cancel').onclick=closeDialog;
   $('fb-list').onclick=e=>{ e.preventDefault(); $('fb-panel').classList.toggle('on'); };
+  document.addEventListener('click', e=>{
+    const panel = $('fb-panel');
+    if(!panel.classList.contains('on')) return;
+    const path = e.composedPath ? e.composedPath() : [];
+    const inside = path.includes(panel) || path.includes($('fb-list')) || path.includes($('fb-dialog'))
+      || panel.contains(e.target) || $('fb-list').contains(e.target);
+    if(!inside) panel.classList.remove('on');
+  });
   $('fb-text').addEventListener('keydown', e=>{
     if(e.key==='Escape'){ e.preventDefault(); closeDialog(); }
     if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); $('fb-save').click(); }
@@ -1320,6 +1550,7 @@ async function init(){
     if(e.key==='Escape'){
       const modalOpen = $('help-dialog').classList.contains('on') || $('fb-dialog').classList.contains('on');
       if(modalOpen){ $('help-dialog').classList.remove('on'); closeDialog(); }
+      else if($('fb-panel').classList.contains('on')){ $('fb-panel').classList.remove('on'); }
       else if(loopMode !== 'off'){ clearLoop(); }
       return;
     }
@@ -1335,7 +1566,7 @@ async function init(){
     if(e.key==='[') setLoopEdge('start');
     if(e.key===']') setLoopEdge('end');
     if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
-    if(e.key==='t'||e.key==='T') toggleTick();
+    if(e.key==='p'||e.key==='P'){ e.preventDefault(); toggleRoll(); }
     if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');
   });
   requestAnimationFrame(tick);
