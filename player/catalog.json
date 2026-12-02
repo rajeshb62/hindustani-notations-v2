@@ -3,8 +3,8 @@
     "id": "abhogi-ajoy-chakraborty",
     "title": "Abhogi \u2014 Ajoy Chakraborty",
     "path": "./data/abhogi-ajoy-chakraborty/performance.json",
-    "sa_hz": 138.38581532213297,
-    "notes": 10474
+    "sa_hz": 138.37582383516497,
+    "notes": 10256
   },
   {
     "id": "desh-kalyan-chattopadhyay",
@@ -19,6 +19,13 @@
     "path": "./data/iccr-1854-side-b/performance.json",
     "sa_hz": 171.99061197970184,
     "notes": 14097
+  },
+  {
+    "id": "marwa-maya-motagaonkar",
+    "title": "Marwa \u2014 Dr. Maya Motagaonkar",
+    "path": "./data/marwa-maya-motagaonkar/performance.json",
+    "sa_hz": 217.4943559947309,
+    "notes": 13728
   },
   {
     "id": "pt-jasraj-side-a",

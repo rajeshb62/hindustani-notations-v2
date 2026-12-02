@@ -1,0 +1,8 @@
+{
+ "source": "verified by ear and tabla autocorrelation: vilambit ektaal ('kaase kahoon', 12 matras, ~66.5s->57.4s cycle, 1:55-30:00), madhya ektaal ('kaase kahoon', 12 matras, ~13.3s->11.5s cycle, 30:30-37:59), and announced by Pandit Ajoy Chakraborty at 38:00-38:40 as a Jhaptaal Sadra ('pinaakadhara shankara', 10 matras, ~6.6s->5.6s cycle, 39:12-end)",
+ "sections": [
+  {"start": 115, "end": 1795, "taal": "ektaal", "matras": 12, "laya": "vilambit", "cycle_s_approx": [67.0, 58.5]},
+  {"start": 1830, "end": 2279, "taal": "ektaal", "matras": 12, "laya": "madhya", "cycle_s_approx": [13.3, 11.4]},
+  {"start": 2352, "end": null, "taal": "jhaptaal", "matras": 10, "laya": "madhya", "cycle_s_approx": [6.7, 5.5]}
+ ]
+}

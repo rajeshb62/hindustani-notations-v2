@@ -61,6 +61,12 @@ SOURCES: dict[str, tuple[str, str, str, int]] = {
         "dni.ncaa.SPK-89-AC",
         "SPK-89-AC_SIDE_A.mp3", "SPK-89-AC_SIDE_A.mp3", 45341568,
     ),
+    "marwa-maya-motagaonkar": (
+        # Vocal Recital by Dr. Maya Motagaonkar (Vol. I) — Raga Marwa
+        # (dry close-mic vocal + tanpura + tabla, no harmonium/sarangi).
+        "dni.ncaa.SKSS-F65-AC",
+        "SKSS-F65-AC_SIDE_A.mp3", "SKSS-F65-AC_SIDE_A.mp3", 45077760,
+    ),
 }
 
 

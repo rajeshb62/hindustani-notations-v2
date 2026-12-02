@@ -36,6 +36,104 @@ class VoiceGate(unittest.TestCase):
         self.assertTrue(all(0.85 <= k <= 2.15 for k in kept), (min(kept), max(kept)))
         self.assertGreater(meta["kept"], 95)
 
+    def test_steady_pitch_rescue_keeps_loud_sargam_and_skips_bleed_or_scatter(self):
+        import numpy as np
+        from pipeline.vad_filter import _rescued
+
+        # 350 ms span on D (233 Hz) with low-conf middle frames (rapid "da-da-da")
+        rows = [(0.00, 233.0, 0.70)]
+        for k in range(1, 35):
+            # Half of middle frames match pitch (234 Hz), one is consonant scatter (180 Hz)
+            hz_k = 180.0 if k == 17 else 234.0
+            rows.append((k * 0.01, hz_k, 0.33))
+        rows.append((0.35, 233.5, 0.65))
+
+        # Loud active singing (-3 dB): steady frames rescued, consonant scatter dropped
+        loud = np.full(40, -3.0)
+        got_loud = _rescued(rows, loud)
+        self.assertIn(10, got_loud)
+        self.assertIn(25, got_loud)
+        self.assertNotIn(17, got_loud)
+
+        # Quiet harmonium bleed (-12 dB): pass 2 must not rescue wide steady gaps
+        quiet = np.full(40, -12.0)
+        got_quiet = _rescued(rows, quiet)
+        self.assertNotIn(15, got_quiet)
+        self.assertNotIn(20, got_quiet)
+
+    def test_fallback_csv_fills_loud_low_conf_gaps_only(self):
+        import csv, tempfile
+        import numpy as np, soundfile as sf
+        from pathlib import Path
+        from pipeline.vad_filter import filter_f0
+
+        sr = 16000
+        t = np.arange(0, 2.0, 1.0 / sr)
+        # 0.0-1.0s loud singing (0 dB), 1.0-2.0s quiet bleed (-14 dB)
+        amp = np.where(t < 1.0, 0.4, 0.4 * 10 ** (-14 / 20))
+        y = amp * np.sin(2 * np.pi * 220 * t)
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            sf.write(td / "vocals.wav", y, sr)
+            with (td / "primary.csv").open("w", newline="") as f:
+                w = csv.writer(f); w.writerow(["time", "frequency", "confidence"])
+                for k in range(200):
+                    # Drop primary confidence in [0.40..0.60] (loud) and [1.40..1.60] (quiet)
+                    c = 0.20 if (40 <= k < 60 or 140 <= k < 160) else 0.85
+                    w.writerow([f"{k * 0.01:.2f}", "220.0", f"{c:.2f}"])
+            with (td / "fallback.csv").open("w", newline="") as f:
+                w = csv.writer(f); w.writerow(["time", "frequency", "confidence"])
+                for k in range(200):
+                    w.writerow([f"{k * 0.01:.2f}", "220.0", "0.90"])
+            meta = filter_f0(td / "primary.csv", td / "vocals.wav", td / "out.csv", fallback_csv=td / "fallback.csv")
+            with (td / "out.csv").open() as f:
+                kept_t = {round(float(r["time"]), 2) for r in csv.DictReader(f)}
+        self.assertGreaterEqual(meta["filled_fallback"], 18)
+        self.assertIn(0.50, kept_t)      # loud gap filled by fallback
+        self.assertNotIn(1.50, kept_t)   # quiet bleed gap NOT filled by fallback
+
+    def test_octave_doubling_fix_halves_2x_harmonic_and_preserves_true_high_note(self):
+        import numpy as np
+        from pipeline.vad_filter import _fix_octave_doubling
+
+        sr = 16000
+        t = np.arange(0, 0.5, 1 / sr)
+        rows = [(0.10 + k * 0.01, 312.0, 0.85) for k in range(30)]
+
+        # True fundamental is 156 Hz (strong 2nd harmonic 312 Hz + clear 1st 156 & 3rd 468 Hz),
+        # mis-tracked by CREPE as 312 Hz.
+        y_doubled = (
+            0.08 * np.sin(2 * np.pi * 156 * t)
+            + 0.45 * np.sin(2 * np.pi * 312 * t)
+            + 0.25 * np.sin(2 * np.pi * 468 * t)
+            + 0.12 * np.sin(2 * np.pi * 624 * t)
+        ).astype(np.float32)
+        fixed, n_halved = _fix_octave_doubling(rows, y_doubled, sr, sa_hz=138.4)
+        self.assertEqual(n_halved, len(rows))
+        self.assertAlmostEqual(fixed[15][1], 156.0, places=1)
+
+        # True high note at 312 Hz (only harmonics 312, 624, 936 Hz): must NOT be halved.
+        y_true_high = (
+            0.40 * np.sin(2 * np.pi * 312 * t)
+            + 0.30 * np.sin(2 * np.pi * 624 * t)
+            + 0.15 * np.sin(2 * np.pi * 936 * t)
+        ).astype(np.float32)
+        kept, n_halved_high = _fix_octave_doubling(rows, y_true_high, sr, sa_hz=138.4)
+        self.assertEqual(n_halved_high, 0)
+        self.assertAlmostEqual(kept[15][1], 312.0, places=1)
+
+        # Female singer on Sa (236 Hz) with tanpura Pa bleed at 1.5*f (354 Hz) and no 0.5*f:
+        # must NOT be halved.
+        f_rows = [(0.10 + k * 0.01, 236.0, 0.90) for k in range(30)]
+        y_female = (
+            0.40 * np.sin(2 * np.pi * 236 * t)
+            + 0.08 * np.sin(2 * np.pi * 354 * t)
+            + 0.25 * np.sin(2 * np.pi * 472 * t)
+        ).astype(np.float32)
+        f_kept, n_halved_f = _fix_octave_doubling(f_rows, y_female, sr, sa_hz=236.0)
+        self.assertEqual(n_halved_f, 0)
+        self.assertAlmostEqual(f_kept[15][1], 236.0, places=1)
+
 
 class Grouping(unittest.TestCase):
     def test_short_ornament_survives(self):
@@ -406,6 +504,98 @@ class DynamicsAndGlide(unittest.TestCase):
         kept, rejected = filter_outlier_anchors(anchors, p_ts, p_vals)
         self.assertEqual(kept, [10.0, 16.0, 22.0, 28.0, 52.0, 58.0, 64.0])
         self.assertEqual(rejected, [32.5, 38.5])
+
+    def test_serve_detects_only_genuinely_new_feedback(self):
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("player_serve", Path("player/serve.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        old = [{"start": 10.0, "end": 12.0, "text": "historical"}]
+        added = old + [{"id": "a1", "start": 20.0, "end": 22.0, "text": "extra sa", "status": "new"}]
+        self.assertTrue(mod.has_new_feedback(old, added))
+        # Re-saving identical list or deleting a historical item should NOT re-trigger.
+        self.assertFalse(mod.has_new_feedback(added, added))
+        self.assertFalse(mod.has_new_feedback(added, [added[1]]))
+        # Marking an item applied should NOT re-trigger.
+        applied = [old[0], {**added[1], "status": "applied", "resolution": "fixed"}]
+        self.assertFalse(mod.has_new_feedback(added, applied))
+
+    def test_syllable_onset_splitting_and_detection(self):
+        import tempfile
+        from pathlib import Path
+        import numpy as np, soundfile as sf
+        from pipeline.transcribe import Note, detect_syllable_onsets, split_on_onsets
+
+        # 1) split_on_onsets splits a held note at interior onsets, marks onset=True, clears glide,
+        # ignores onsets too close to edges, and leaves flagged notes untouched.
+        n_held = Note(1.0, 0.80, 220.0, 0.8, 0.0, "S", 0, "S", 1.0, glide=0.05)
+        n_flag = Note(2.0, 0.80, 440.0, 0.8, 0.0, "S", 1, "S'", 1.0, flag="range")
+        got = split_on_onsets([n_held, n_flag], [1.03, 1.35, 1.60, 2.40], min_part=0.07)
+        live = [x for x in got if x.flag is None]
+        self.assertEqual([(x.t, x.dur, x.onset, x.glide) for x in live], [
+            (1.0, 0.35, False, 0.05),
+            (1.35, 0.25, True, None),
+            (1.6, 0.2, True, None),
+        ])
+        self.assertEqual(len([x for x in got if x.flag == "range"]), 1)
+
+        # 2) detect_syllable_onsets finds a clear consonant dip + attack and stays silent on a steady vowel.
+        sr = 16000
+        t = np.arange(0, 1.6, 1.0 / sr)
+        tone = 0.4 * (np.sin(2 * np.pi * 300 * t) + 0.5 * np.sin(2 * np.pi * 600 * t) + 0.3 * np.sin(2 * np.pi * 900 * t))
+        # Dip around 0.80s (30ms closure) then sharp attack back to full vowel
+        env = np.where((t >= 0.77) & (t < 0.81), 0.05, 1.0)
+        with tempfile.TemporaryDirectory() as td:
+            wav_split = Path(td) / "split.wav"
+            wav_steady = Path(td) / "steady.wav"
+            sf.write(wav_split, tone * env, sr)
+            sf.write(wav_steady, tone, sr)
+            on_split = detect_syllable_onsets(wav_split)
+            on_steady = detect_syllable_onsets(wav_steady)
+        self.assertTrue(any(0.78 <= x <= 0.86 for x in on_split), on_split)
+        self.assertEqual(on_steady, [])
+
+    def test_find_mukhda_recovers_cycle_period_and_pins_sam_phase(self):
+        import numpy as np
+        from pipeline.find_mukhda import estimate_cycle_period, find_mukhda_matches, snap_mukhda_to_sam
+
+        # Synthetic 150 s section with a recurring 4 s melodic mukhda every 20 s (at 10, 30, 50, 70, 90, 110, 130)
+        dt = 0.1
+        n = 1500
+        cents = np.full(n, 0.0)
+        voiced = np.ones(n, dtype=bool)
+        # Non-repeating background variation + distinct 4 s mukhda contour [0..900c] every 20 s
+        rng = np.random.default_rng(42)
+        cents = rng.uniform(100, 500, size=n)
+        motif = np.concatenate([np.full(10, 100.0), np.full(10, 400.0), np.full(10, 900.0), np.full(10, 0.0)])
+        m_starts = [10.0, 30.0, 50.0, 70.0, 90.0, 110.0, 130.0]
+        for ms in m_starts:
+            idx = int(ms / dt)
+            cents[idx : idx + len(motif)] = motif
+
+        found = find_mukhda_matches(cents, voiced, dt, 0.0, 150.0, win_s=4.0, min_sep_s=12.0, search_intro_s=40.0)
+        self.assertIsNotNone(found)
+        self.assertGreaterEqual(len(found["matches"]), 6)
+        T = estimate_cycle_period(found["matches"], 10.0, 35.0)
+        self.assertAlmostEqual(T, 20.0, delta=0.3)
+
+        # Synthetic tabla Dha spikes right at mukhda_start + 3.0s (Sam)
+        fps = 50.0
+        nf = int(150 * fps)
+        bayan_z = np.zeros(nf)
+        comb = np.zeros(nf)
+        for ms in m_starts:
+            k = int(round((ms + 3.0) * fps))
+            bayan_z[k - 1 : k + 2] = 5.0
+            comb[k - 1 : k + 2] = 6.0
+        feats = {"fps": fps, "bayan_z": bayan_z, "comb": comb}
+        delta, snapped = snap_mukhda_to_sam(found["matches"], feats, 4.0, T)
+        # Blind snap should land within 0.2s of true Sam (ms + 3.0)
+        self.assertTrue(all(any(abs(s - (ms + 3.0)) < 0.2 for ms in m_starts) for s in snapped), snapped)
+        # 1-tap phase pin at 33.0s should lock all mukhda matches to ms + 3.0s
+        _, pinned = snap_mukhda_to_sam(found["matches"], feats, 4.0, T, seed_tap=33.0)
+        self.assertTrue(all(any(abs(s - (ms + 3.0)) < 0.2 for ms in m_starts) for s in pinned), pinned)
 
 
 if __name__ == "__main__":

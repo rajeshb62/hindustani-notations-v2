@@ -19,3 +19,6 @@ data/**/*.mp3
 
 # Pitch tracks from before a re-separation (kept locally for comparison)
 data/*/work/*.demucs.csv
+
+# Local secrets / webhook config (never commit)
+.local/

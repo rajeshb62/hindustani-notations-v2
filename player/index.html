@@ -13,7 +13,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow:hidden}
-#app{max-width:1040px;margin:0 auto;height:100vh;display:flex;flex-direction:column}
+#ambient-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;max-width:1040px;margin:0 auto;height:100vh;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer;color:inherit}
 
 /* ---- Top header bar ---- */
@@ -43,11 +44,12 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #samflash.on{opacity:1;transition:none}
 
 #swara-box{display:flex;flex-direction:column;align-items:center}
-#note{font-family:'EB Garamond',Georgia,serif;font-size:clamp(64px,11vw,116px);font-weight:700;line-height:.96}
+#note{font-family:'EB Garamond',Georgia,serif;font-size:clamp(64px,11vw,116px);font-weight:700;line-height:.96;text-shadow:0 4px 26px rgba(8,7,15,.72);transition:text-shadow .45s ease}
+#note.sam-glow{text-shadow:0 0 34px rgba(255,212,138,.48),0 4px 26px rgba(8,7,15,.72);transition:text-shadow .12s ease}
 #note.komal{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
-#oct-a,#oct-b{height:16px;font-size:12px;line-height:16px;opacity:0;letter-spacing:3px}
+#oct-a,#oct-b{height:16px;font-size:12px;line-height:16px;opacity:0;letter-spacing:3px;text-shadow:0 2px 10px rgba(8,7,15,.7)}
 #oct-a.on,#oct-b.on{opacity:1}
-#meta{margin-top:6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,228,220,.65);text-align:center}
+#meta{margin-top:6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,228,220,.74);text-align:center;text-shadow:0 2px 14px rgba(8,7,15,.75)}
 
 /* Center-zero tuning gauge (-50c .. 0 .. +50c) */
 #gauge-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.64rem;color:var(--dim)}
@@ -93,12 +95,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #play:hover{background:rgba(255,255,255,.16)}
 #rw{height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(212,192,158,.3);background:transparent;color:var(--accent);font-size:.68rem;font-weight:700;flex-shrink:0}
 
-/* Segmented Recording | Notes switch */
-.seg{display:inline-flex;border-radius:999px;border:1px solid rgba(212,192,158,.32);background:rgba(255,255,255,.03);padding:2px;gap:2px;flex-shrink:0}
-.seg button{border:none;background:transparent;color:var(--dim);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px;transition:background .12s,color .12s}
-.seg button:hover{color:var(--text)}
-.seg button.on{background:rgba(212,192,158,.18);color:var(--text)}
-.seg button[data-mode="notes"].on{background:rgba(82,183,136,.22);color:var(--green)}
+/* Single-button Recording ↔ Notes toggle (fixed min-width so transport bar never shifts) */
+#mode{min-width:138px;text-align:center;flex-shrink:0}
 
 #scrub-wrap{flex:1;min-width:180px;position:relative}
 #scrub-track{position:relative;display:flex;align-items:center}
@@ -133,6 +131,11 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .fbi{display:flex;gap:10px;align-items:flex-start;padding:7px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 .fbi:hover{background:rgba(255,255,255,.04)}
 .fbi .r{color:var(--accent);white-space:nowrap;min-width:110px}
+.fbi .tb{flex:1;min-width:0}
+.fbi .st{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle}
+.fbi .st.new{background:rgba(255,210,122,.14);color:var(--amber);border:1px solid rgba(255,210,122,.35)}
+.fbi .st.done{background:rgba(82,183,136,.14);color:var(--green);border:1px solid rgba(82,183,136,.35)}
+.fbi .res{margin-top:3px;font-size:.68rem;color:var(--dim)}
 .fbi .x{margin-left:auto;color:var(--dim);background:none;border:none;font-size:.9rem}
 .fbi.sel{background:rgba(255,210,122,.08)}
 
@@ -156,6 +159,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 </style>
 </head>
 <body>
+<canvas id="ambient-bg" aria-hidden="true"></canvas>
 <div id="app">
   <div id="hdr">
     <select id="catalog" title="Select performance"></select>
@@ -219,10 +223,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         <span id="loop-span"><span id="loop-txt"></span><button id="loop-clear" title="Clear loop">✕</button></span>
       </div>
     </div>
-    <div class="seg" id="mode-seg" role="group" aria-label="Hearing mode">
-      <button data-mode="audio" class="on" title="Hear original recording (1)">Recording</button>
-      <button data-mode="notes" title="Hear synthesized sargam notes (2)">Notes</button>
-    </div>
+    <button class="pill" id="mode" title="Click or press N to toggle Recording ↔ Notes (1 = Recording, 2 = Notes)">Hearing: Recording</button>
     <button class="pill" id="loop" title="L: loop range · again: Loop A/B (recording ↔ notes) · again: off">Loop: off</button>
     <button class="pill" id="speed" title="Playback speed (pitch preserved)">1×</button>
     <label id="vol-wrap">Vol<input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"/></label>
@@ -588,7 +589,7 @@ function schedStart(t){
   initFlute(notes.length ? notes[0].ideal : currentSa());
   let lo=0, hi=notes.length;
   while(lo<hi){ const mid=(lo+hi)>>1; if(notes[mid].t + notes[mid].dur <= t) lo=mid+1; else hi=mid; }
-  sched = {i: lo, lastFreq: null, lastEnd: null, minAt: ctx.currentTime + 0.025};
+  sched = {i: lo, lastFreq: null, lastEnd: null, lastGainAt: 0, minAt: ctx.currentTime + 0.025};
 }
 
 function pump(t){
@@ -598,19 +599,37 @@ function pump(t){
   while(sched.i < notes.length && notes[sched.i].t < t + lookahead() * rate){
     const n = notes[sched.i];
     const at = Math.max(sched.minAt, now + (n.t - t) / rate);
+    const end = n.t + n.dur;
+    const endAt = Math.max(at + 0.03, now + (end - t) / rate);
     const legato = sched.lastEnd !== null && n.t - sched.lastEnd <= LEGATO_GAP;
     if(legato){
-      const g = glideFor(n) / rate;
-      f1.setValueAtTime(sched.lastFreq, at); f1.linearRampToValueAtTime(n.ideal, at + g);
+      if(n.onset){
+        // Gentle tongue/consonant re-articulation for repeated-syllable splits.
+        f1.setValueAtTime(n.ideal, at);
+        const dipStart = Math.max(sched.minAt, sched.lastGainAt + 0.002, at - 0.014 / rate);
+        const dipAt = Math.max(dipStart + 0.004, at);
+        const dipEnd = Math.min(dipAt + 0.022 / rate, endAt - 0.004);
+        if(dipEnd > dipAt + 0.004){
+          gain.setValueAtTime(lvl, dipStart);
+          gain.linearRampToValueAtTime(lvl * 0.22, dipAt);
+          gain.linearRampToValueAtTime(lvl, dipEnd);
+          sched.lastGainAt = dipEnd;
+        }
+      } else {
+        const g = glideFor(n) / rate;
+        f1.setValueAtTime(sched.lastFreq, at); f1.linearRampToValueAtTime(n.ideal, at + g);
+      }
     } else {
       f1.setValueAtTime(n.ideal, at);
-      gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(lvl, at + 0.03);
+      const attackEnd = at + 0.03;
+      gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(lvl, attackEnd);
+      sched.lastGainAt = attackEnd;
     }
-    const end = n.t + n.dur;
     const next = notes[sched.i + 1];
     if(!next || next.t - end > LEGATO_GAP){
-      const endAt = Math.max(at + 0.03, now + (end - t) / rate);
-      gain.setValueAtTime(lvl, endAt); gain.linearRampToValueAtTime(0.0001, endAt + 0.06);
+      const relStart = Math.max(endAt, sched.lastGainAt + 0.002);
+      gain.setValueAtTime(lvl, relStart); gain.linearRampToValueAtTime(0.0001, relStart + 0.06);
+      sched.lastGainAt = relStart + 0.06;
     }
     sched.lastFreq = n.ideal; sched.lastEnd = end; sched.i++;
   }
@@ -875,12 +894,668 @@ function initRollPointer(){
   cv.addEventListener('pointerleave', () => { if(!rollDrag) tip.style.display = 'none'; });
 }
 
+// ---- Calm full-viewport ambient scenic canvas (seeded by live pitch roll & avartan) ----
+const AMBIENT_THEMES = {
+  dusk: {
+    sky: ['#08070f', '#151025', '#341e34', '#7a3f3a', '#ba744b'],
+    sunColor: '#f6d298', sunGlow: 'rgba(240, 174, 102, 0.28)',
+    sunX: 0.72, sunY: 0.48, sunR: 28, stars: 0.48,
+    farHill: '#1d1429', midHill: '#140e1f', nearBank: '#0b0812',
+    mist: 'rgba(218, 152, 114, 0.11)',
+    waterTop: '#1b1222', waterBot: '#08070f',
+    shimmer: 'rgba(244, 188, 122, 0.26)', lantern: '#ffcf7d',
+    birdFill: '#0e0a16', birdRim: 'rgba(248, 206, 146, 0.72)',
+    landmark: 'ghat', clouds: 'rgba(224, 162, 128, 0.09)', fireflies: '#f8cb82'
+  },
+  night: {
+    sky: ['#060710', '#0a1123', '#111e36', '#1a2f4b', '#223d5a'],
+    sunColor: '#e8effc', sunGlow: 'rgba(182, 210, 248, 0.22)',
+    sunX: 0.76, sunY: 0.27, sunR: 22, stars: 0.82,
+    farHill: '#0e1b30', midHill: '#0a1424', nearBank: '#070c16',
+    mist: 'rgba(158, 192, 228, 0.10)',
+    waterTop: '#0f1f36', waterBot: '#08070f',
+    shimmer: 'rgba(204, 224, 250, 0.24)', lantern: '#ffe09a',
+    birdFill: '#d8e4f2', birdRim: 'rgba(255, 255, 255, 0.85)',
+    landmark: 'pier', clouds: 'rgba(166, 194, 226, 0.07)', fireflies: '#bfe8d0'
+  },
+  dawn: {
+    sky: ['#090b16', '#1b2036', '#42364d', '#865b5a', '#c48f6b'],
+    sunColor: '#fae6ba', sunGlow: 'rgba(248, 210, 152, 0.30)',
+    sunX: 0.26, sunY: 0.50, sunR: 26, stars: 0.16,
+    farHill: '#342c3e', midHill: '#231e2c', nearBank: '#13101a',
+    mist: 'rgba(244, 212, 178, 0.14)',
+    waterTop: '#332833', waterBot: '#08070f',
+    shimmer: 'rgba(248, 218, 168, 0.28)', lantern: '#ffe49e',
+    birdFill: '#16121e', birdRim: 'rgba(252, 226, 182, 0.72)',
+    landmark: 'banyan', clouds: 'rgba(242, 206, 176, 0.11)', fireflies: '#fae6b0'
+  }
+};
+const RAGA_PRAHAR = {
+  marwa: 'dusk', yaman: 'dusk', chhayanat: 'dusk', puriya: 'dusk', shree: 'dusk',
+  abhogi: 'night', bihag: 'night', desh: 'night', darbari: 'night', malkauns: 'night', bageshri: 'night',
+  todi: 'dawn', bhairavi: 'dawn', bhairav: 'dawn', bilaskhani: 'dawn', ahir: 'dawn'
+};
+const AMB_STARS = Array.from({length: 68}, (_, i) => ({
+  x: ((i * 197.3) % 1000) / 1000,
+  y: ((i * 89.7) % 480) / 1000,
+  r: 0.55 + (i % 3) * 0.42,
+  tw: (i * 1.7) % 6.28
+}));
+const AMB_CLOUDS = Array.from({length: 6}, (_, i) => ({
+  u: i / 6,
+  y: 0.15 + (i % 3) * 0.11,
+  w: 130 + (i % 3) * 55,
+  h: 20 + (i % 2) * 10
+}));
+const AMB_MOTES = Array.from({length: 20}, (_, i) => ({
+  u: ((i * 313) % 1000) / 1000,
+  y: 0.54 + ((i * 71) % 150) / 1000,
+  ph: i * 1.3,
+  r: 1.0 + (i % 3) * 0.45
+}));
+const amb = {
+  alt: 0.48, vel: 0, env: 0.35, flapPh: 0,
+  wallT: 0, lastWall: 0, lastAudioT: -1,
+  cMin: -420, cMax: 1280,
+  trail: [],
+  sparks: [],
+  lastSamIdx: -999
+};
+
+function initAmbientRange(){
+  let lo = -420, hi = 1280;
+  const vals = [];
+  const runs = perf?.contour?.runs;
+  if(runs && runs.length){
+    const stride = Math.max(1, Math.floor(runs.length / 400));
+    for(let ri = 0; ri < runs.length; ri += stride){
+      const arr = runs[ri][1];
+      for(let k = 0; k < arr.length; k += 8) vals.push(arr[k]);
+    }
+  } else if(notes.length){
+    for(let i = 0; i < notes.length; i++) vals.push(notes[i].idealCents);
+  }
+  if(vals.length >= 20){
+    vals.sort((a, b) => a - b);
+    lo = vals[Math.floor(vals.length * 0.03)] - 90;
+    hi = vals[Math.floor(vals.length * 0.97)] + 90;
+    if(hi - lo < 1200){
+      const mid = (lo + hi) * 0.5;
+      lo = mid - 600; hi = mid + 600;
+    }
+  }
+  amb.cMin = lo; amb.cMax = hi;
+  amb.trail.length = 0;
+  amb.lastAudioT = -1;
+}
+
+function sampleContourCents(t){
+  const c = perf?.contour;
+  if(c && c.runs && c.runs.length){
+    const runs = c.runs, step = c.step || 0.01;
+    let lo = 0, hi = runs.length - 1, ri = -1;
+    while(lo <= hi){
+      const mid = (lo + hi) >> 1;
+      if(runs[mid][0] <= t){ ri = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    if(ri >= 0){
+      const [rt0, arr] = runs[ri];
+      const k = Math.round((t - rt0) / step);
+      if(k >= 0 && k < arr.length) return arr[k];
+    }
+  }
+  const ni = findNote(t);
+  return ni >= 0 ? notes[ni].idealCents : null;
+}
+
+function ambientAvartan(t){
+  const sams = samTimes();
+  if(sams.length >= 2){
+    let lo = 0, hi = sams.length - 1, si = -1;
+    while(lo <= hi){ const mid = (lo + hi) >> 1; if(sams[mid] <= t){ si = mid; lo = mid + 1; } else hi = mid - 1; }
+    if(si >= 0){
+      const s0 = sams[si];
+      const s1 = si + 1 < sams.length ? sams[si + 1] : null;
+      const sec0 = sectionForTime(s0);
+      const sec1 = s1 !== null ? sectionForTime(s1) : null;
+      const maxGap = sec0?.cycle_s_approx ? Math.max(...sec0.cycle_s_approx) * 1.45 : 85;
+      if(s1 !== null && sec0 === sec1 && (s1 - s0) <= maxGap && (s1 - s0) >= 2.0){
+        const dur = s1 - s0;
+        const frac = Math.max(0, Math.min(1, (t - s0) / dur));
+        const signed = frac > 0.5 ? frac - 1 : frac;
+        return {cyclePos: si + frac, signed, dtSam: signed * dur, cycleDur: dur, samIdx: frac > 0.5 ? si + 1 : si, hasSam: true};
+      } else if(si > 0 && sectionForTime(sams[si - 1]) === sec0){
+        const prevDur = s0 - sams[si - 1];
+        if(prevDur >= 2.0 && prevDur <= maxGap && t - s0 < prevDur * 1.02){
+          const frac = Math.max(0, Math.min(1, (t - s0) / prevDur));
+          const signed = frac > 0.5 ? frac - 1 : frac;
+          return {cyclePos: si + frac, signed, dtSam: signed * prevDur, cycleDur: prevDur, samIdx: si, hasSam: true};
+        }
+      }
+      const gapDur = si > 0 ? Math.max(12, Math.min(80, sams[si] - sams[si - 1])) : 50;
+      return {cyclePos: si + (t - s0) / gapDur, signed: 0.5, dtSam: 99, cycleDur: gapDur, samIdx: -1, hasSam: false};
+    }
+    const firstSam = sams[0];
+    const firstCyc = Math.max(12, Math.min(95, sams[1] - sams[0]));
+    const cyclePos = (t - firstSam) / firstCyc;
+    const hasSam = cyclePos > -0.5;
+    return {cyclePos, signed: hasSam ? cyclePos : 0.5, dtSam: hasSam ? (t - firstSam) : 99, cycleDur: firstCyc, samIdx: 0, hasSam};
+  }
+  return {cyclePos: t * 0.018, signed: 0.5, dtSam: 99, cycleDur: 55, samIdx: -1, hasSam: false};
+}
+
+function ambRidgeY(u, base, amp, seed){
+  const a = u * Math.PI * 2;
+  return base
+    - Math.sin(a * 2 + seed) * amp * 0.52
+    - Math.sin(a * 5 + seed * 1.9) * amp * 0.28
+    - Math.sin(a * 9 + seed * 0.6) * amp * 0.14
+    - Math.cos(a * 3 - seed) * amp * 0.22;
+}
+
+function drawAmbHill(g, W, waterY, cyclePos, speedMul, baseY, amp, seed, color){
+  g.beginPath();
+  g.moveTo(0, waterY);
+  const steps = 88;
+  for(let i = 0; i <= steps; i++){
+    const x = (i / steps) * W;
+    const u = (((x / (W * 1.45) + cyclePos * speedMul) % 1) + 1) % 1;
+    g.lineTo(x, ambRidgeY(u, baseY, amp, seed));
+  }
+  g.lineTo(W, waterY);
+  g.closePath();
+  g.fillStyle = color;
+  g.fill();
+}
+
+function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
+  g.save();
+  if(T.landmark === 'ghat'){
+    g.fillStyle = T.nearBank;
+    g.beginPath();
+    g.moveTo(lx - 82, waterY + 2);
+    g.quadraticCurveTo(lx - 26, waterY - 18, lx, waterY - 18);
+    g.quadraticCurveTo(lx + 38, waterY - 18, lx + 86, waterY + 2);
+    g.closePath();
+    g.fill();
+    for(let s = 0; s < 3; s++) g.fillRect(lx - 32 + s * 3, waterY - 12 + s * 4, 64 - s * 6, 3.5);
+    g.beginPath();
+    g.moveTo(lx - 13, waterY - 17);
+    g.lineTo(lx - 11, waterY - 34);
+    g.quadraticCurveTo(lx - 9, waterY - 52, lx, waterY - 62);
+    g.quadraticCurveTo(lx + 9, waterY - 52, lx + 11, waterY - 34);
+    g.lineTo(lx + 13, waterY - 17);
+    g.closePath();
+    g.fill();
+    g.beginPath(); g.moveTo(lx, waterY - 62); g.lineTo(lx, waterY - 70);
+    g.strokeStyle = T.nearBank; g.lineWidth = 1.6; g.stroke();
+    g.fillRect(lx - 28, waterY - 26, 2.2, 12);
+    for(const [ox, oy, rx, ry] of [[-33,-29,8,6],[-26,-34,9,7],[-20,-28,7,5]]){
+      g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    }
+    g.fillRect(lx + 24, waterY - 24, 2.2, 11);
+    for(const [ox, oy, rx, ry] of [[20,-27,8,6],[27,-31,9,6.5],[33,-26,7,5]]){
+      g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    }
+    const gRad = 26 + samGlow * 74;
+    const lg = g.createRadialGradient(lx, waterY - 26, 1, lx, waterY - 26, gRad);
+    lg.addColorStop(0, `rgba(255, 236, 178, ${0.84 + samGlow * 0.16})`);
+    lg.addColorStop(0.32, `rgba(255, 190, 102, ${0.30 + samGlow * 0.44})`);
+    lg.addColorStop(1, 'rgba(255, 160, 70, 0)');
+    g.fillStyle = lg; g.beginPath(); g.arc(lx, waterY - 26, gRad, 0, Math.PI * 2); g.fill();
+    g.fillStyle = T.lantern;
+    g.beginPath(); g.arc(lx, waterY - 24, 2.5 + samGlow * 0.8, Math.PI, 0); g.lineTo(lx + 2.5 + samGlow * 0.8, waterY - 18); g.lineTo(lx - 2.5 - samGlow * 0.8, waterY - 18); g.closePath(); g.fill();
+    for(let k = 0; k < 9; k++){
+      const ry = waterY + 5 + k * 7;
+      const rw = (12 - k * 0.9) + Math.sin(wt * 2.1 + k) * 2.4 + samGlow * (14 - k * 0.9);
+      g.fillStyle = `rgba(255, 208, 128, ${(0.24 - k * 0.022) * (0.7 + samGlow * 1.15)})`;
+      g.fillRect(lx - rw / 2, ry, rw, 1.9 + samGlow * 0.6);
+    }
+  } else if(T.landmark === 'pier'){
+    g.fillStyle = T.nearBank;
+    g.beginPath();
+    g.moveTo(lx - 68, waterY + 2);
+    g.quadraticCurveTo(lx - 30, waterY - 14, lx - 14, waterY - 10);
+    g.lineTo(lx - 14, waterY + 2);
+    g.closePath(); g.fill();
+    g.fillRect(lx - 18, waterY - 10, 46, 3.5);
+    for(const px of [-10, 4, 20]) g.fillRect(lx + px, waterY - 10, 2.5, 12);
+    g.fillRect(lx + 21, waterY - 36, 2, 27);
+    g.fillRect(lx + 21, waterY - 36, 8, 1.8);
+    const gRad = 26 + samGlow * 72;
+    const lg = g.createRadialGradient(lx + 28, waterY - 30, 1, lx + 28, waterY - 30, gRad);
+    lg.addColorStop(0, 'rgba(255, 244, 196, 0.94)');
+    lg.addColorStop(0.32, `rgba(255, 212, 134, ${0.30 + samGlow * 0.46})`);
+    lg.addColorStop(1, 'rgba(255, 206, 126, 0)');
+    g.fillStyle = lg; g.beginPath(); g.arc(lx + 28, waterY - 30, gRad, 0, Math.PI * 2); g.fill();
+    g.fillStyle = T.lantern; g.beginPath(); g.arc(lx + 28, waterY - 30, 2.6 + samGlow * 0.9, 0, Math.PI * 2); g.fill();
+    for(let k = 0; k < 8; k++){
+      const ry = waterY + 5 + k * 7;
+      const rw = (10 - k * 0.8) + Math.sin(wt * 2.0 + k) * 2.2 + samGlow * (13 - k * 0.9);
+      g.fillStyle = `rgba(255, 228, 162, ${(0.22 - k * 0.022) * (0.7 + samGlow * 1.15)})`;
+      g.fillRect(lx + 28 - rw / 2, ry, rw, 1.8 + samGlow * 0.6);
+    }
+  } else {
+    g.fillStyle = T.nearBank;
+    g.beginPath();
+    g.moveTo(lx - 86, waterY + 2);
+    g.quadraticCurveTo(lx - 20, waterY - 24, lx, waterY - 24);
+    g.quadraticCurveTo(lx + 26, waterY - 24, lx + 86, waterY + 2);
+    g.closePath(); g.fill();
+    // Soft golden dawn crepuscular sunbeams fanning gently behind the banyan tree on Sam
+    if(samGlow > 0.04){
+      g.save();
+      g.translate(lx, waterY - 46);
+      for(let r = -2; r <= 2; r++){
+        const ang = -Math.PI * 0.5 + r * 0.30;
+        const len = 85 + samGlow * 105;
+        const spread = 0.085;
+        const rg = g.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
+        rg.addColorStop(0, `rgba(255, 232, 168, ${samGlow * (0.24 - Math.abs(r) * 0.04)})`);
+        rg.addColorStop(1, 'rgba(255, 220, 148, 0)');
+        g.fillStyle = rg;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(Math.cos(ang - spread) * len, Math.sin(ang - spread) * len);
+        g.lineTo(Math.cos(ang + spread) * len, Math.sin(ang + spread) * len);
+        g.closePath();
+        g.fill();
+      }
+      g.restore();
+    }
+    const gRad = 40 + samGlow * 82;
+    const lg = g.createRadialGradient(lx, waterY - 46, 2, lx, waterY - 46, gRad);
+    lg.addColorStop(0, `rgba(255, 240, 192, ${0.32 + samGlow * 0.48})`);
+    lg.addColorStop(0.45, `rgba(255, 214, 138, ${0.12 + samGlow * 0.28})`);
+    lg.addColorStop(1, 'rgba(255, 220, 148, 0)');
+    g.fillStyle = lg; g.beginPath(); g.arc(lx, waterY - 46, gRad, 0, Math.PI * 2); g.fill();
+    g.fillStyle = T.nearBank;
+    g.fillRect(lx - 4, waterY - 46, 8, 25);
+    g.fillRect(lx - 14, waterY - 42, 1.6, 18);
+    g.fillRect(lx + 11, waterY - 41, 1.6, 17);
+    for(const [ox, oy, rx, ry] of [[-18,-46,16,10],[0,-54,22,13],[18,-46,15,10],[-8,-51,14,10],[10,-50,14,10]]){
+      g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    }
+    if(samGlow > 0.05){
+      for(let k = 0; k < 7; k++){
+        const ry = waterY + 6 + k * 7;
+        const rw = (18 - k * 1.4) + samGlow * 22;
+        g.fillStyle = `rgba(255, 228, 164, ${samGlow * (0.28 - k * 0.032)})`;
+        g.fillRect(lx - rw / 2, ry, rw, 1.8);
+      }
+    }
+  }
+  // 3 outward-only luminous water ripples radiating cleanly as Sam lands
+  if(rippleProg >= 0 && rippleProg < 1){
+    for(let k = 0; k < 3; k++){
+      const p = rippleProg - k * 0.17;
+      if(p <= 0 || p >= 1) continue;
+      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.72) * (0.58 - k * 0.14);
+      g.beginPath();
+      g.ellipse(lx, waterY + 12, 14 + p * 126, 3.5 + p * 21, 0, 0, Math.PI * 2);
+      g.strokeStyle = `rgba(255, 232, 176, ${Math.max(0, al)})`;
+      g.lineWidth = 1.6 - k * 0.3; g.stroke();
+    }
+  }
+  g.restore();
+}
+
+function drawAmbBird(g, x, y, tilt, flapVal, glideFactor, scale, fill, rim, alpha){
+  g.save();
+  g.globalAlpha = alpha;
+  g.translate(x, y);
+  g.rotate(tilt);
+  g.scale(scale, scale);
+
+  const beat = flapVal * (1 - glideFactor * 0.65);
+  const upFar = 10 + beat * 15;
+  const upNear = 4 + beat * 19;
+
+  // Far wing
+  g.save();
+  g.globalAlpha = alpha * 0.78;
+  g.beginPath();
+  g.moveTo(4, -2);
+  g.quadraticCurveTo(-2, -10 - upFar * 0.65, -13, -13 - upFar * 0.85);
+  g.quadraticCurveTo(-22, -15 - upFar, -29, -8 - upFar * 0.72);
+  g.quadraticCurveTo(-20, -6 - upFar * 0.45, -11, -5 - upFar * 0.35);
+  g.quadraticCurveTo(-4, -2, -5, 1);
+  g.closePath();
+  g.fillStyle = fill; g.fill();
+  g.restore();
+
+  // Body + arched neck + tail
+  g.beginPath();
+  g.moveTo(22, -3.5);
+  g.quadraticCurveTo(17, -6.2, 13, -5.2);
+  g.quadraticCurveTo(9, -3.5, 4, -2.2);
+  g.quadraticCurveTo(-4, -3.2, -12, -1.2);
+  g.lineTo(-24, -4.2);
+  g.quadraticCurveTo(-19, 0.2, -23.5, 3.6);
+  g.lineTo(-11, 2.5);
+  g.quadraticCurveTo(-1, 5.0, 9, 0.8);
+  g.quadraticCurveTo(14, -1.6, 22, -3.5);
+  g.closePath();
+  g.fillStyle = fill; g.fill();
+
+  if(rim && rim !== 'transparent'){
+    g.beginPath();
+    g.moveTo(20, -2.8);
+    g.quadraticCurveTo(10, 2.8, -10, 2.2);
+    g.strokeStyle = rim; g.lineWidth = 1.05; g.stroke();
+  }
+
+  // Near wing
+  const wristX = -3, wristY = -4 - upNear * 0.58;
+  const tipX = -26, tipY = -2 - upNear * 1.08;
+  g.beginPath();
+  g.moveTo(6, -0.5);
+  g.quadraticCurveTo(2, wristY - 3, wristX, wristY);
+  g.quadraticCurveTo(-14, wristY - 4 - upNear * 0.32, tipX, tipY);
+  g.quadraticCurveTo(tipX + 5, tipY + 5.5 + beat * 2, -14, wristY + 7.5 + beat * 3);
+  g.quadraticCurveTo(-6, 4.5 - upNear * 0.15, -7, 1.8);
+  g.closePath();
+  g.fillStyle = fill; g.fill();
+
+  if(rim && rim !== 'transparent'){
+    g.beginPath();
+    g.moveTo(6, -0.6);
+    g.quadraticCurveTo(2, wristY - 3, wristX, wristY);
+    g.quadraticCurveTo(-14, wristY - 4 - upNear * 0.32, tipX, tipY);
+    g.strokeStyle = rim; g.lineWidth = 0.9; g.stroke();
+  }
+  g.restore();
+}
+
+function drawAmbientBg(t){
+  const cv = $('ambient-bg');
+  if(!cv) return;
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  const W = window.innerWidth, H = window.innerHeight;
+  if(!W || !H) return;
+  if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const now = performance.now();
+  const dt = amb.lastWall ? Math.min(0.05, Math.max(0.001, (now - amb.lastWall) / 1000)) : 0.016;
+  amb.lastWall = now;
+  amb.wallT += dt;
+
+  // Pick prahar sky automatically from raga
+  const ragaKey = (perf?.raga || '').toLowerCase();
+  const T = AMBIENT_THEMES[RAGA_PRAHAR[ragaKey] || 'dusk'];
+
+  // Update organic flight physics from live pitch contour + loudness envelope
+  const jumped = amb.lastAudioT >= 0 && Math.abs(t - amb.lastAudioT) > 0.7;
+  amb.lastAudioT = t;
+  const cents = perf ? sampleContourCents(t) : null;
+  const rawEnv = perf ? Math.max(0, Math.min(1, (envMult(t) - 0.12) / 0.95)) : 0.25;
+  amb.env += (rawEnv - amb.env) * Math.min(1, dt * 6.5);
+
+  let targetAlt;
+  if(cents !== null){
+    targetAlt = Math.max(0.06, Math.min(0.94, (cents - amb.cMin) / Math.max(1, amb.cMax - amb.cMin)));
+  } else {
+    targetAlt = amb.alt * 0.992 + 0.48 * 0.008;
+  }
+  if(jumped){
+    amb.alt = targetAlt;
+    amb.vel = 0;
+    amb.trail.length = 0;
+  } else {
+    const stepDt = playing ? dt : dt * 0.28;
+    const acc = (targetAlt - amb.alt) * 24.0 - amb.vel * 7.8;
+    amb.vel += acc * stepDt;
+    amb.alt = Math.max(0.04, Math.min(0.96, amb.alt + amb.vel * stepDt));
+    const climbEffort = Math.max(0, amb.vel * 1.45);
+    const activeSing = (playing && cents !== null) ? amb.env : 0.12;
+    const flapHz = playing ? (0.42 + climbEffort * 1.3 + activeSing * 0.62) : 0.28;
+    amb.flapPh += flapHz * Math.PI * 2 * dt;
+  }
+
+  // Align horizon gracefully with #stage so the sky sits behind the main listening area
+  const stageEl = $('stage');
+  const sr = stageEl ? stageEl.getBoundingClientRect() : {top: 52, bottom: H * 0.72};
+  const skyTop = Math.max(46, sr.top + 18);
+  const waterY = Math.max(H * 0.56, Math.min(H * 0.76, sr.bottom - 14));
+  const skyLow = Math.max(skyTop + 60, waterY - 22);
+
+  const av = ambientAvartan(t);
+  const cyclePos = av.cyclePos;
+  // Time-based Sam energy envelope so Sam feels equally radiant in 60s Vilambit AND 3.5s Tarana!
+  const preWin = Math.min(2.0, av.cycleDur * 0.26);
+  const postWin = Math.min(2.4, av.cycleDur * 0.44);
+  let samGlow = 0;
+  if(av.hasSam){
+    if(av.dtSam < 0 && av.dtSam > -preWin){
+      samGlow = 0.5 * (1 + Math.cos(Math.PI * (-av.dtSam) / preWin));
+    } else if(av.dtSam >= 0 && av.dtSam < postWin){
+      samGlow = 0.5 * (1 + Math.cos(Math.PI * av.dtSam / postWin));
+    }
+  }
+  const rippleProg = (av.hasSam && av.dtSam >= 0 && av.dtSam < postWin) ? (av.dtSam / postWin) : -1;
+
+  // Place bird in open sky left of center so it complements the foreground swara/Avartan peacefully
+  const birdX = W >= 820 ? Math.max(100, Math.min(W * 0.28, W * 0.5 - 245)) : W * 0.22;
+  const birdY = skyLow - amb.alt * (skyLow - skyTop) + Math.sin(amb.wallT * 1.7) * 2.4 - samGlow * 4.5;
+  const tilt = Math.max(-0.32, Math.min(0.26, -amb.vel * 0.34 - samGlow * 0.05));
+  const glideFactor = amb.vel < 0.04
+    ? Math.min(0.88, 0.48 + Math.abs(amb.vel) * 0.85) * (1 - samGlow * 0.45)
+    : Math.max(0.06, 0.36 - amb.vel * 0.75);
+  const flapVal = Math.sin(amb.flapPh);
+
+  // Sync subtle foreground swara golden glow on Sam
+  const noteEl = $('note');
+  if(noteEl) noteEl.classList.toggle('sam-glow', av.hasSam && av.dtSam >= -0.05 && av.dtSam < Math.min(0.85, postWin * 0.55));
+
+  // Spawn serene rising golden embers/fireflies from landmark + wingtips once per Sam crossing
+  if(playing && av.hasSam && av.dtSam >= 0 && av.dtSam < 0.25 && av.samIdx !== amb.lastSamIdx){
+    amb.lastSamIdx = av.samIdx;
+    const lx0 = birdX - av.signed * (W * 2.4);
+    for(let k = 0; k < 10; k++){
+      const fromBird = k < 4;
+      amb.sparks.push({
+        x: (fromBird ? birdX - 8 : lx0) + (Math.random() - 0.5) * (fromBird ? 28 : 44),
+        y: (fromBird ? birdY : waterY - 28) + (Math.random() - 0.5) * 14,
+        vx: (fromBird ? -18 - Math.random() * 14 : (Math.random() - 0.5) * 16),
+        vy: -16 - Math.random() * 24,
+        age: 0,
+        life: 1.2 + Math.random() * 0.9,
+        r: 1.2 + Math.random() * 1.5
+      });
+    }
+    if(amb.sparks.length > 40) amb.sparks.splice(0, amb.sparks.length - 40);
+  }
+  if(jumped) amb.sparks.length = 0;
+
+  // Record tiny air-mote history for subtle wingtip dust
+  if(!amb.trail.length || now - amb.trail[amb.trail.length - 1].ms > 90){
+    amb.trail.push({ms: now, y: birdY});
+    if(amb.trail.length > 16) amb.trail.shift();
+  }
+
+  // 1. Sky + warm liquid-gold Sam horizon breath
+  const skyG = g.createLinearGradient(0, 0, 0, waterY);
+  T.sky.forEach((c, idx) => skyG.addColorStop(idx / (T.sky.length - 1), c));
+  g.fillStyle = skyG;
+  g.fillRect(0, 0, W, waterY + 2);
+  if(samGlow > 0.02){
+    const breathG = g.createRadialGradient(birdX, waterY - 12, 18, birdX, waterY - 12, Math.max(W * 0.52, 340));
+    breathG.addColorStop(0, `rgba(255, 214, 138, ${samGlow * 0.22})`);
+    breathG.addColorStop(0.55, `rgba(244, 174, 98, ${samGlow * 0.09})`);
+    breathG.addColorStop(1, 'rgba(244, 174, 98, 0)');
+    g.fillStyle = breathG;
+    g.fillRect(0, 0, W, waterY + 2);
+  }
+
+  // 2. Twinkling stars
+  if(T.stars > 0.05){
+    g.save();
+    for(const s of AMB_STARS){
+      const tw = 0.45 + 0.55 * Math.sin(amb.wallT * 1.4 + s.tw);
+      g.fillStyle = `rgba(255, 248, 232, ${T.stars * tw * 0.55})`;
+      g.beginPath(); g.arc(s.x * W, s.y * waterY, s.r, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+
+  // 3. Sun / Moon + halo (swells gently on Sam)
+  const sx = W * T.sunX, sy = waterY * (T.sunY / 0.71);
+  const haloR = T.sunR * (5.6 + samGlow * 2.2);
+  const halo = g.createRadialGradient(sx, sy, T.sunR * 0.4, sx, sy, haloR);
+  halo.addColorStop(0, T.sunGlow);
+  halo.addColorStop(1, 'rgba(255,220,160,0)');
+  g.fillStyle = halo;
+  g.beginPath(); g.arc(sx, sy, haloR, 0, Math.PI * 2); g.fill();
+  g.fillStyle = T.sunColor;
+  g.beginPath(); g.arc(sx, sy, T.sunR * (1 + samGlow * 0.06), 0, Math.PI * 2); g.fill();
+
+  // 4. Feathered atmospheric clouds (continuous unwrapped cyclePos — zero jump at Sam!)
+  g.save();
+  for(const cl of AMB_CLOUDS){
+    const cx = (((cl.u - cyclePos * 0.35) % 1) + 1) % 1 * (W + 260) - 130;
+    const cy = cl.y * waterY;
+    const rad = cl.w * 0.78;
+    g.save();
+    g.translate(cx, cy);
+    g.scale(1, cl.h / rad);
+    const cg = g.createRadialGradient(0, 0, rad * 0.05, 0, 0, rad);
+    cg.addColorStop(0, T.clouds);
+    cg.addColorStop(1, 'rgba(255, 220, 190, 0)');
+    g.fillStyle = cg;
+    g.beginPath(); g.arc(0, 0, rad, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  g.restore();
+
+  // 5. Continuous parallax ridges (unwrapped cyclePos — completely seamless across Sam!)
+  drawAmbHill(g, W, waterY, cyclePos, 0.5, waterY - 52, 40, 1.1, T.farHill);
+  const mistG = g.createLinearGradient(0, waterY - 68, 0, waterY);
+  mistG.addColorStop(0, 'rgba(255,255,255,0)');
+  mistG.addColorStop(1, T.mist);
+  g.fillStyle = mistG; g.fillRect(0, waterY - 68, W, 68);
+  drawAmbHill(g, W, waterY, cyclePos, 1.0, waterY - 24, 26, 3.4, T.midHill);
+  drawAmbHill(g, W, waterY, cyclePos, 1.5, waterY - 5, 11, 5.2, T.nearBank);
+
+  // 6. Calm mirror river
+  const waterG = g.createLinearGradient(0, waterY, 0, H);
+  waterG.addColorStop(0, T.waterTop);
+  waterG.addColorStop(0.65, T.waterBot);
+  waterG.addColorStop(1, '#08070f');
+  g.fillStyle = waterG;
+  g.fillRect(0, waterY, W, H - waterY);
+
+  g.save();
+  for(let k = 0; k < 12; k++){
+    const ry = waterY + 6 + k * 8.5;
+    const rw = (T.sunR * 2.1 - k * 2.4) + Math.sin(amb.wallT * 1.8 + k * 0.9) * 8;
+    if(rw <= 2) continue;
+    g.fillStyle = T.shimmer;
+    g.globalAlpha = Math.max(0.05, 0.46 - k * 0.034);
+    g.fillRect(sx - rw / 2, ry, rw, 1.7);
+  }
+  g.restore();
+
+  // 7. Sam landmark passing right beneath the bird every Avartan (wrap far offscreen at ±1.2W)
+  if(av.hasSam){
+    const lx = birdX - av.signed * (W * 2.4);
+    if(lx > -160 && lx < W + 160){
+      drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, amb.wallT);
+    }
+  }
+
+  // 8. Soft drifting fireflies / dusk motes
+  g.save();
+  for(const m of AMB_MOTES){
+    const mx = (((m.u - cyclePos * 1.4) % 1) + 1) % 1 * W;
+    const my = m.y * H + Math.sin(amb.wallT * 1.2 + m.ph) * 8;
+    const al = 0.18 + 0.48 * (0.5 + 0.5 * Math.sin(amb.wallT * 2.1 + m.ph));
+    g.fillStyle = T.fireflies;
+    g.globalAlpha = al * (T === AMBIENT_THEMES.night ? 0.72 : 0.38);
+    g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+
+  // 9. Delicate sunlit dust motes behind wingtips (zero graph lines)
+  if(playing && amb.trail.length > 2){
+    g.save();
+    for(let k = 1; k <= Math.min(6, amb.trail.length - 1); k++){
+      const tr = amb.trail[amb.trail.length - 1 - k * 2] || amb.trail[0];
+      const wx = birdX - 20 - k * 14 + Math.sin(amb.wallT * 2.8 + k * 2.1) * 3.5;
+      const wy = tr.y + Math.cos(amb.wallT * 2.1 + k * 1.7) * 4.5;
+      const fade = (1 - k / 7) * (0.22 + amb.env * 0.36);
+      g.fillStyle = T.fireflies;
+      g.globalAlpha = fade;
+      g.beginPath(); g.arc(wx, wy, 0.95 + (1 - k / 7) * 1.0, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+
+  // 10. Faint mirror reflection when bird dips close to water
+  const distWater = Math.max(0, waterY - birdY);
+  const reflAlpha = Math.max(0, 0.22 - (distWater / H) * 0.34);
+  if(reflAlpha > 0.015){
+    g.save();
+    g.translate(0, waterY * 2);
+    g.scale(1, -0.52);
+    drawAmbBird(g, birdX + Math.sin(amb.wallT * 2.6) * 1.5, birdY, tilt, flapVal, glideFactor, 1.02, T.birdFill, 'transparent', reflAlpha);
+    g.restore();
+  }
+
+  // 11. The Bird + radiant Sam golden aura & rising golden firefly/incense motes
+  if(samGlow > 0.04){
+    const sg = g.createRadialGradient(birdX, birdY, 3, birdX, birdY, 56 + samGlow * 54);
+    sg.addColorStop(0, `rgba(255, 234, 178, ${samGlow * 0.34})`);
+    sg.addColorStop(0.45, `rgba(255, 198, 118, ${samGlow * 0.14})`);
+    sg.addColorStop(1, 'rgba(255, 198, 118, 0)');
+    g.fillStyle = sg;
+    g.beginPath(); g.arc(birdX, birdY, 56 + samGlow * 54, 0, Math.PI * 2); g.fill();
+  }
+  drawAmbBird(g, birdX, birdY, tilt, flapVal, glideFactor, 1.12 + samGlow * 0.05, T.birdFill, samGlow > 0.25 ? 'rgba(255, 236, 186, 0.96)' : T.birdRim, 0.96);
+
+  if(amb.sparks.length){
+    g.save();
+    for(let k = amb.sparks.length - 1; k >= 0; k--){
+      const sp = amb.sparks[k];
+      sp.age += dt;
+      if(sp.age >= sp.life){ amb.sparks.splice(k, 1); continue; }
+      sp.x += sp.vx * dt + Math.sin(amb.wallT * 3.0 + k) * 6 * dt;
+      sp.y += sp.vy * dt;
+      sp.vy *= Math.pow(0.55, dt);
+      const p = sp.age / sp.life;
+      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.5) * 0.85;
+      const rad = sp.r * (1.1 - p * 0.4);
+      const sg = g.createRadialGradient(sp.x, sp.y, 0.2, sp.x, sp.y, rad * 3.2);
+      sg.addColorStop(0, `rgba(255, 242, 198, ${al})`);
+      sg.addColorStop(1, 'rgba(255, 200, 118, 0)');
+      g.fillStyle = sg;
+      g.beginPath(); g.arc(sp.x, sp.y, rad * 3.2, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+
+  // 12. Subtle dark veil & top/bottom blend into the full black background so foreground controls stay crisp
+  const topFade = g.createLinearGradient(0, 0, 0, 90);
+  topFade.addColorStop(0, 'rgba(8, 7, 15, 0.55)');
+  topFade.addColorStop(1, 'rgba(8, 7, 15, 0)');
+  g.fillStyle = topFade; g.fillRect(0, 0, W, 90);
+
+  const botFade = g.createLinearGradient(0, H - 150, 0, H);
+  botFade.addColorStop(0, 'rgba(8, 7, 15, 0)');
+  botFade.addColorStop(1, 'rgba(8, 7, 15, 0.72)');
+  g.fillStyle = botFade; g.fillRect(0, H - 150, W, 150);
+}
+
 let lastSaveWall = 0;
 function tick(){
   checkLoop();
   const t = tnow();
   const i = findNote(t);
   showNote(i);
+  drawAmbientBg(t);
   drawRoll(t);
   drawAvartan(t);
   $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
@@ -923,7 +1598,8 @@ async function setMode(next){
   schedStop();
   tickUntil = -1;
   mode = next;
-  $('mode-seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  $('mode').textContent = 'Hearing: ' + (mode === 'audio' ? 'Recording' : 'Notes');
+  $('mode').classList.toggle('on', mode === 'notes');
   updateABBadge();
   applyMix();
   if(mode==='audio'){
@@ -972,8 +1648,13 @@ function renderFeedback(){
   const panel = $('fb-panel'); panel.innerHTML = '';
   feedback.forEach((f, k) => {
     const row = document.createElement('div'); row.className = 'fbi' + (isSel(f) ? ' sel' : '');
-    row.innerHTML = `<span class="r">${fmtPrecise(f.start)} – ${fmtPrecise(f.end)}</span><span class="t"></span><button class="x" title="Delete">✕</button>`;
+    const stHtml = f.status === 'new'
+      ? '<span class="st new">pending</span>'
+      : (f.status === 'applied' || f.status === 'reviewed' ? `<span class="st done">${f.status}</span>` : '');
+    row.innerHTML = `<span class="r">${fmtPrecise(f.start)} – ${fmtPrecise(f.end)}</span><span class="tb"><span class="t"></span>${stHtml}<div class="res"></div></span><button class="x" title="Delete">✕</button>`;
     row.querySelector('.t').textContent = f.text;
+    const resEl = row.querySelector('.res');
+    if(f.resolution) resEl.textContent = '→ ' + f.resolution; else resEl.style.display = 'none';
     row.onclick = () => select(f);
     row.querySelector('.x').onclick = ev => { ev.stopPropagation(); if(confirm('Delete this feedback?')){ feedback.splice(k, 1); saveFeedback(); } };
     panel.appendChild(row);
@@ -995,7 +1676,8 @@ function feedbackKey(){
   $('fb-save').onclick = () => {
     const text = $('fb-text').value.trim(); closeDialog();
     if(!text) return;
-    feedback.push({start: +a.toFixed(2), end: +b.toFixed(2), text, mode, created: new Date().toISOString()});
+    const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    feedback.push({id, start: +a.toFixed(2), end: +b.toFixed(2), text, mode, status: 'new', created: new Date().toISOString()});
     feedback.sort((x, y) => x.start - y.start); saveFeedback();
   };
 }
@@ -1440,8 +2122,55 @@ function cycleSpeed(){
   schedStop(); drive(tnow());
 }
 
+let lastStatus = null;
+async function reloadPerfInPlace(){
+  if(!slug) return;
+  try{
+    const res = await fetch(`./data/${slug}/performance.json`);
+    if(!res.ok) return;
+    perf = await res.json();
+    decodeEnvelope(perf.envelope);
+    baseSa = perf.sa_hz;
+    POS = perf.swara_positions || TABLE_POS;
+    const shift = perf.calibration?.sa_refine?.shift_cents;
+    const drift = perf.calibration?.sa_drift;
+    $('sa-src').textContent = 'Sa ' + baseSa.toFixed(1) + ' Hz'
+      + (shift ? ` (${shift>0?'+':''}${shift.toFixed(0)}¢)` : '')
+      + (drift?.applied ? ` · drift ${drift.span_cents}¢` : '')
+      + ' · ' + (perf.stats?.note_count||0) + ' notes';
+    remap();
+    initAmbientRange();
+    renderSams();
+    if(playing && mode === 'notes') drive(tnow());
+  }catch(e){}
+}
+async function pollUpdates(){
+  if(READONLY || !slug || document.hidden) return;
+  try{
+    const r = await fetch(`/api/status/${slug}`);
+    if(!r.ok) return;
+    const st = await r.json();
+    if(!lastStatus || lastStatus.slug !== slug){
+      lastStatus = {slug, ...st};
+      return;
+    }
+    const prev = lastStatus;
+    lastStatus = {slug, ...st};
+    if(st.perf_mtime && st.perf_mtime !== prev.perf_mtime){
+      await reloadPerfInPlace();
+    }
+    if((st.sam_mtime && st.sam_mtime !== prev.sam_mtime) || (st.taps_mtime && st.taps_mtime !== prev.taps_mtime)){
+      await loadSams();
+    }
+    if(st.fb_mtime && st.fb_mtime !== prev.fb_mtime){
+      await loadFeedback();
+    }
+  }catch(e){}
+}
+
 async function loadPerf(url){
   if(playing) await toggle();
+  lastStatus = null;
   const res=await fetch(url);
   if(!res.ok) throw new Error('Could not load '+url+' ('+res.status+')');
   perf=await res.json();
@@ -1461,6 +2190,7 @@ async function loadPerf(url){
   audio.src = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
   applyMix();
   remap();
+  initAmbientRange();
   if(droneGain) syncDrone();
   $('meta').textContent = perf.title + ' · press play';
   audio.playbackRate = rate;
@@ -1508,7 +2238,7 @@ async function init(){
 
   $('play').onclick=toggle;
   $('rw').onclick=()=>seek(Math.max(0,tnow()-5));
-  $('mode-seg').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $('mode').onclick=()=>setMode(nextMode());
   $('vol').oninput=()=>applyMix();
   $('fb').onclick=feedbackKey;
   $('loop').onclick=cycleLoop;
@@ -1536,6 +2266,7 @@ async function init(){
     if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); $('fb-save').click(); }
   });
   setInterval(()=>{ if(fbStart!==null) renderFeedback(); }, 250);
+  setInterval(pollUpdates, 4000);
   $('scrub').oninput=e=>{
     if(!audio.duration) return;
     const tt = (e.target.value/100)*audio.duration;

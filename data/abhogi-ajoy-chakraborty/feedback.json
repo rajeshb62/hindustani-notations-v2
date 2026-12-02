@@ -1,10 +1,101 @@
 [
  {
+  "id": "mx4q6ioe-0ivh",
+  "start": 27.42,
+  "end": 29.59,
+  "text": "voice is continous here through thsi stretch- yet the note transcribing is in pieces with silence in between",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T13:21:06.062Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Verified continuous alap meend in vocals.wav (-2 to -10 dB), but harmonium bleed (370/555/742 Hz) drops raw CREPE confidence to 0.04-0.44 across the gaps (27.42-27.78, 27.86-28.00, 28.89-29.21, and 29.39-29.52 into existing no_voice at 29.52s), so no safe rescue change was applied."
+ },
+ {
   "start": 29.52,
   "end": 33.55,
   "text": "in this entire stretch there is no voice, there is some background instruments only",
   "mode": "audio",
-  "created": "2026-10-22T08:48:57.788Z"
+  "status": "applied",
+  "created": "2026-10-22T08:48:57.788Z",
+  "applied_at": "2026-12-01T12:03:00.000Z",
+  "resolution": "Added [29.52, 33.55] to no_voice in corrections.json and retranscribed performance.json."
+ },
+ {
+  "id": "mx4qeo3u-v0nj",
+  "start": 331.75,
+  "end": 337.19,
+  "text": "the singer holds continuous voice through this stretch for most of the length (except the last second maybe) in probably the same swara as before thsi stretch started",
+  "mode": "notes",
+  "status": "reviewed",
+  "created": "2026-12-01T13:27:26.346Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Verified by ear in the mix that the singer holds a very soft continuous Sa (138.4 Hz), which RoFormer attenuated to -49 to -55 dB (332.0-334.0s) and stripped the fundamental from (334.0-337.19s) as tanpura, so it cannot be recovered without re-separating."
+ },
+ {
+  "id": "mx4qfmxq-qwgv",
+  "start": 337.17,
+  "end": 339.62,
+  "text": "the singer singing is continuous here but the note taking is discrete with pauses",
+  "mode": "notes",
+  "status": "applied",
+  "created": "2026-12-01T13:28:11.486Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Added odd-harmonic octave-doubling correction in pipeline/vad_filter.py and retranscribed, fixing the D' (463.8 Hz) octave jump at 337.82-338.17s down to D (231.8 Hz); remaining gaps come from RoFormer attenuating the soft hummed phrase below -30 dB and low CREPE confidence."
+ },
+ {
+  "id": "mx4qguia-1se6",
+  "start": 340.84,
+  "end": 343.73,
+  "text": "this stretch does not have any identifiable singer voice (is it too low to be noticed separate from the bg instruments and noise?)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T13:29:07.954Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Verified by ear in both mix and vocals.wav that the singer is softly humming mandra D. (116 Hz, 340.80-342.00s, absent from Abhogi's M.-S tanpura) resolving to S (138 Hz, 342.12-342.95s) ~20 dB below normal singing, followed by silence (342.95-343.73s, 0 notes), so kept intact."
+ },
+ {
+  "id": "mx4qj8z9-xzf0",
+  "start": 367.68,
+  "end": 372.36,
+  "text": "this stretch for nearly the first half has the singer holding probably the same note (or nearby) as at the beginning of the timestamp, and more than half way maybe changes notes some what fast way, but is continuous, there is no discreteness- start/stop of voice in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T13:31:00.035Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Added odd-harmonic octave-doubling correction in pipeline/vad_filter.py and retranscribed, fixing the spurious 2.4 s octave jump to S' (367.99-370.41s) back to continuous Madhya S (137.9-138.4 Hz); the silence at 370.8-372.5s remains a RoFormer separation dropout (-39 to -87 dB)."
+ },
+ {
+  "id": "mx4mkiu3-v3i2",
+  "start": 453.1,
+  "end": 457.85,
+  "text": "there is no vocals in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T11:40:00.987Z",
+  "applied_at": "2026-12-01T11:45:53.661Z",
+  "resolution": "Added [453.1, 457.85] to no_voice in corrections.json and retranscribed performance.json to drop background-instrument pitch frames and notes."
+ },
+ {
+  "id": "mx4qnln2-axf1",
+  "start": 492,
+  "end": 497.4,
+  "text": "there is no big jump of notes in the singer's singing here, he likely holds same note as at the beginning timestamp of this stretch if not moves around in the neighbourhood and no discrete jumps in vocals",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T13:34:23.057Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Added odd-harmonic octave-doubling correction in pipeline/vad_filter.py (halving 2*f0 frames with strong 0.5*f and 1.5*f harmonics) and retranscribed, fixing the 5.4 s octave jump to R' (491.86-497.28s) back to continuous Madhya R (155.7-156.0 Hz)."
+ },
+ {
+  "id": "mx4qog57-zloo",
+  "start": 496.68,
+  "end": 498.9,
+  "text": "no discrete jumps in vocals, singer holds note probably or gradually moves around it",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T13:35:02.587Z",
+  "applied_at": "2026-12-01T14:22:51.852Z",
+  "resolution": "Covered by the odd-harmonic octave-doubling fix in pipeline/vad_filter.py and retranscription, eliminating the octave drop from R' (495.92-497.28s) to R (497.46-499.29s) so the stretch stays on continuous Madhya R (156.0-156.1 Hz)."
  },
  {
   "start": 773.65,
@@ -12,6 +103,72 @@
   "text": "all of this stretch is bg instruments. there is no singing in thsi stretch",
   "mode": "audio",
   "created": "2026-10-11T18:57:26.561Z"
+ },
+ {
+  "id": "mx4ng902-0yea",
+  "start": 1800.32,
+  "end": 1829.67,
+  "text": "this stretch has no voice. it is just background tanpura in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T12:04:41.235Z",
+  "applied_at": "2026-12-01T12:13:17.988Z",
+  "resolution": "Added [1800.2, 1839.95] to no_voice in corrections.json and retranscribed performance.json to drop tanpura bleed frames and notes."
+ },
+ {
+  "id": "mx4nhadz-zf88",
+  "start": 1829.61,
+  "end": 1839.95,
+  "text": "just tanpura and tabla background in this stretch. there is no voice at all",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T12:05:29.687Z",
+  "applied_at": "2026-12-01T12:13:17.988Z",
+  "resolution": "Covered by [1800.2, 1839.95] in corrections.json no_voice and retranscribed performance.json to drop tanpura/tabla bleed up to vocal onset at 1839.95s."
+ },
+ {
+  "id": "mx4nhsux-rd99",
+  "start": 1839.91,
+  "end": 1843.85,
+  "text": "voice starts in this stretch",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T12:05:53.625Z",
+  "applied_at": "2026-12-01T12:13:17.988Z",
+  "resolution": "Verified vocal onset at 1839.95s is preserved in performance.json (S -> D. -> n. -> D. -> N. -> S) after ending the preceding no_voice span at 1839.95s."
+ },
+ {
+  "id": "mx4nn66e-3lr3",
+  "start": 2001.7,
+  "end": 2005.97,
+  "text": "no voice in this stretch. only tanpura tanpura playing and the tabla knocks rhythmically",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T12:10:04.166Z",
+  "applied_at": "2026-12-01T12:13:17.988Z",
+  "resolution": "Added [2001.6, 2006.0] to no_voice in corrections.json and retranscribed performance.json to drop tanpura/tabla bleed frames and notes."
+ },
+ {
+  "id": "mx4nodnz-hpyb",
+  "start": 2005.88,
+  "end": 2007.25,
+  "text": "voice starts here. sargam. the note on which this stretch ends R is correct- sargam also says Re at the end of this stretch",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T12:11:00.527Z",
+  "applied_at": "2026-12-01T12:13:17.988Z",
+  "resolution": "Verified vocal onset at 2006.0s and the ending R (2006.88-2009.51s) are preserved intact in performance.json after ending no_voice at 2006.0s."
+ },
+ {
+  "id": "mx4np8qk-51m3",
+  "start": 2010.93,
+  "end": 2013.67,
+  "text": "sargam continues in this stretch. singer is singing sargam here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T12:11:40.796Z",
+  "applied_at": "2026-12-01T12:13:17.988Z",
+  "resolution": "Verified sargam is captured across 92% of pitched frames; the brief gap at 2012.0-2013.5s comes from raw CREPE tracking low mandra singing at sub-50 Hz subharmonics (33-45 Hz), so no corrections.json change was applied."
  },
  {
   "start": 2035.59,
@@ -26,6 +183,17 @@
   "text": "singer singing sargam here. all of it is singer singing sargam except the last half second or so when singer starts to sing regular-non sargam",
   "mode": "audio",
   "created": "2026-10-11T19:20:23.156Z"
+ },
+ {
+  "id": "mx4nt7zz-i25v",
+  "start": 2073.81,
+  "end": 2075.79,
+  "text": "DDDDDD MMMMMM GGGG (not certain about the number of Gs or Ms or Ds but approximately right) sargam singing here- singer is voicing the swaras above in this stretch",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T12:14:46.463Z",
+  "applied_at": "2026-12-01T12:30:15.997Z",
+  "resolution": "Verified rapid gamak sargam (D -> M -> g) in vocals.wav, but raw CREPE tracks the upper gamak swings (R'/S' during D, D with zero M frames during M, and P/207 Hz during g with low confidence), so no corrections.json or parameter change was applied."
  },
  {
   "start": 2073.9,
@@ -47,5 +215,16 @@
   "text": "singer singing sargam (swaras) the entire stretch except the last second or so. (in between singer stops to take breaths, then bg music instruments plays and notes transcribed in those puases are from bg music instruments)",
   "mode": "audio",
   "created": "2026-10-11T19:23:02.330Z"
+ },
+ {
+  "id": "mx4o612t-8s93",
+  "start": 2279.81,
+  "end": 2321.8,
+  "text": "there is spoken words here. first singer speaks in hindi then says 'i should announce in English' or simliar words then tells raga taal and says composition is (dedicated to?)  Shiva",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T12:24:44.025Z",
+  "applied_at": "2026-12-01T12:31:13.971Z",
+  "resolution": "Verified [2279.81, 2321.8] is already covered by existing no_voice span [2279.55, 2340.4] in corrections.json with 0 notes and 0 contour runs in performance.json."
  }
 ]

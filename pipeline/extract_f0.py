@@ -1,4 +1,4 @@
-"""Pitch track: CREPE when installed, otherwise librosa pYIN. Optional agreement."""
+"""Pitch track: TorchFCPE when installed, then CREPE, else librosa pYIN."""
 
 from __future__ import annotations
 
@@ -17,6 +17,68 @@ def _write_csv(path: Path, times: np.ndarray, freqs: np.ndarray, conf: np.ndarra
                 w.writerow([f"{t:.4f}", 0.0, 0.0])
             else:
                 w.writerow([f"{t:.4f}", f"{hz:.4f}", f"{float(c):.4f}"])
+
+
+def extract_fcpe(
+    wav_path: Path,
+    out_csv: Path,
+    sr: int = 16000,
+    hop: int = 160,
+    threshold: float = 0.015,
+    chunk_s: float = 60.0,
+    pad_s: float = 1.0,
+) -> Path:
+    """Fast Conformer vocal F0 (TorchFCPE) in overlapped 60 s chunks on MPS/CUDA/CPU."""
+    import librosa
+    import torch
+    import torchfcpe
+
+    device = (
+        "cuda"
+        if torch.cuda.is_available()
+        else "mps"
+        if torch.backends.mps.is_available()
+        else "cpu"
+    )
+    y, file_sr = librosa.load(wav_path, sr=sr, mono=True)
+    model = torchfcpe.spawn_bundled_infer_model(device=device)
+    n_total = len(y)
+    all_hz: list[np.ndarray] = []
+    all_cf: list[np.ndarray] = []
+    pos = 0
+    with torch.no_grad():
+        while pos < n_total:
+            end = min(n_total, pos + int(chunk_s * file_sr))
+            c0 = max(0, pos - int(pad_s * file_sr))
+            c1 = min(n_total, end + int(pad_s * file_sr))
+            seg = torch.from_numpy(y[c0:c1]).float().unsqueeze(0).unsqueeze(-1).to(device)
+            n_frames = max(1, int(round((c1 - c0) / hop)))
+            f0, uv = model.infer(
+                seg,
+                sr=file_sr,
+                decoder_mode="local_argmax",
+                threshold=threshold,
+                f0_min=55.0,
+                f0_max=1100.0,
+                interp_uv=False,
+                output_interp_target_length=n_frames,
+                retur_uv=True,
+            )
+            f0_np = f0.squeeze().detach().cpu().numpy()
+            uv_np = uv.squeeze().detach().cpu().numpy()
+            f_start = int(round((pos - c0) / hop))
+            f_len = int(round((end - pos) / hop))
+            f0_sl = f0_np[f_start : f_start + f_len]
+            uv_sl = uv_np[f_start : f_start + f_len]
+            voiced = (f0_sl > 50.0) & (uv_sl < 0.5)
+            all_hz.append(np.where(voiced, f0_sl, 0.0))
+            all_cf.append(np.where(voiced, 0.90, 0.0))
+            pos = end
+    hz = np.concatenate(all_hz) if all_hz else np.empty((0,), dtype=np.float32)
+    cf = np.concatenate(all_cf) if all_cf else np.empty((0,), dtype=np.float32)
+    times = np.arange(len(hz), dtype=np.float64) * (hop / file_sr)
+    _write_csv(out_csv, times, hz, cf)
+    return out_csv
 
 
 def extract_pyin(wav_path: Path, out_csv: Path, sr: int = 16000, hop: int = 160) -> Path:
@@ -52,25 +114,29 @@ def extract_crepe(wav_path: Path, out_csv: Path) -> Path:
 
 def extract_f0(wav_path: Path, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    used = []
-    crepe_csv = out_dir / "f0_crepe.csv"
-    pyin_csv = out_dir / "f0_pyin.csv"
-    try:
-        extract_crepe(wav_path, crepe_csv)
-        used.append("crepe")
-    except Exception as exc:
-        crepe_csv = None
-        crepe_err = str(exc)
-    else:
-        crepe_err = None
-    extract_pyin(wav_path, pyin_csv)
-    used.append("pyin")
+    used: list[str] = []
+    errors: dict[str, str] = {}
+    primary: Path | None = None
 
-    primary = crepe_csv if crepe_csv and crepe_csv.exists() else pyin_csv
+    for name, fname, fn in (
+        ("fcpe", "f0_fcpe.csv", extract_fcpe),
+        ("crepe", "f0_crepe.csv", extract_crepe),
+        ("pyin", "f0_pyin.csv", extract_pyin),
+    ):
+        csv_path = out_dir / fname
+        try:
+            fn(wav_path, csv_path)
+            used.append(name)
+            primary = csv_path
+            break
+        except Exception as exc:
+            errors[name] = str(exc)
+
+    if primary is None:
+        raise RuntimeError(f"All pitch trackers failed: {errors}")
+
     return {
         "primary_csv": str(primary),
-        "crepe_csv": None if crepe_csv is None else str(crepe_csv),
-        "pyin_csv": str(pyin_csv),
         "trackers": used,
-        "crepe_error": crepe_err,
+        **({"errors": errors} if errors else {}),
     }

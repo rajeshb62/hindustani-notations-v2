@@ -1,117 +1,117 @@
 {
  "slug": "abhogi-ajoy-chakraborty",
  "title": "Abhogi — Ajoy Chakraborty",
- "notes": 10474,
+ "notes": 12150,
  "removed": {
-  "range": 112,
-  "octave": 53,
+  "range": 126,
+  "octave": 81,
   "listener": 0,
-  "passing": 1057,
-  "waver": 914
+  "passing": 1577,
+  "waver": 1130
  },
  "coverage": {
   "voice_seconds": 2649.5,
-  "covered": 0.837,
-  "notes_outside_voice_seconds": 1.6,
-  "gaps_total_seconds": 49.5,
+  "covered": 0.859,
+  "notes_outside_voice_seconds": 2.8,
+  "gaps_total_seconds": 140.8,
   "longest_gaps": [
+   {
+    "start": 1800.23,
+    "end": 1831.78
+   },
+   {
+    "start": 2323.38,
+    "end": 2331.9
+   },
+   {
+    "start": 2279.53,
+    "end": 2286.7
+   },
    {
     "start": 773.66,
     "end": 779.1
    },
    {
+    "start": 2334.17,
+    "end": 2339.42
+   },
+   {
+    "start": 2311.74,
+    "end": 2316.75
+   },
+   {
+    "start": 2001.2,
+    "end": 2006.0
+   },
+   {
+    "start": 453.11,
+    "end": 457.87
+   },
+   {
+    "start": 1536.6,
+    "end": 1540.98
+   },
+   {
+    "start": 29.4,
+    "end": 33.54
+   },
+   {
+    "start": 1831.93,
+    "end": 1835.84
+   },
+   {
+    "start": 2299.5,
+    "end": 2303.05
+   },
+   {
+    "start": 2289.45,
+    "end": 2292.67
+   },
+   {
+    "start": 2305.61,
+    "end": 2308.64
+   },
+   {
     "start": 1969.15,
     "end": 1972.06
-   },
-   {
-    "start": 540.92,
-    "end": 543.62
-   },
-   {
-    "start": 2671.64,
-    "end": 2672.84
-   },
-   {
-    "start": 2798.84,
-    "end": 2799.88
-   },
-   {
-    "start": 2675.11,
-    "end": 2676.12
-   },
-   {
-    "start": 552.29,
-    "end": 553.28
-   },
-   {
-    "start": 1470.64,
-    "end": 1471.58
-   },
-   {
-    "start": 673.33,
-    "end": 674.26
-   },
-   {
-    "start": 1538.37,
-    "end": 1539.29
-   },
-   {
-    "start": 2677.03,
-    "end": 2677.92
-   },
-   {
-    "start": 2011.98,
-    "end": 2012.84
-   },
-   {
-    "start": 1523.84,
-    "end": 1524.69
-   },
-   {
-    "start": 2147.26,
-    "end": 2148.11
-   },
-   {
-    "start": 1325.9,
-    "end": 1326.73
    }
   ]
  },
  "fidelity": {
-  "frames": 206899,
-  "med_abs_cents": 11.0,
-  "within_25c": 0.734,
-  "within_50c": 0.873,
+  "frames": 218486,
+  "med_abs_cents": 12.0,
+  "within_25c": 0.702,
+  "within_50c": 0.843,
   "worst_2s_windows": [
    {
-    "start": 2592.0,
-    "end": 2594.0,
-    "mean_abs_cents": 160.6
+    "start": 2090.0,
+    "end": 2092.0,
+    "mean_abs_cents": 155.7
    },
    {
-    "start": 2540.0,
-    "end": 2542.0,
-    "mean_abs_cents": 145.2
-   },
-   {
-    "start": 2370.0,
-    "end": 2372.0,
-    "mean_abs_cents": 145.2
+    "start": 1020.0,
+    "end": 1022.0,
+    "mean_abs_cents": 150.1
    },
    {
     "start": 2830.0,
     "end": 2832.0,
-    "mean_abs_cents": 144.1
+    "mean_abs_cents": 145.3
    },
    {
-    "start": 1618.0,
-    "end": 1620.0,
-    "mean_abs_cents": 140.6
+    "start": 2824.0,
+    "end": 2826.0,
+    "mean_abs_cents": 143.0
+   },
+   {
+    "start": 2832.0,
+    "end": 2834.0,
+    "mean_abs_cents": 138.6
    }
   ]
  },
  "sa_drift": {
-  "residual_span_cents": 4.2,
+  "residual_span_cents": 4.0,
   "tracked": true,
   "raw_span_cents": 13.1
  },
@@ -122,13 +122,13 @@
    "label": "N."
   },
   {
-   "t": 635.53,
-   "dur": 0.3,
+   "t": 635.51,
+   "dur": 0.32,
    "label": "n."
   },
   {
-   "t": 855.83,
-   "dur": 0.31,
+   "t": 855.84,
+   "dur": 0.3,
    "label": "G"
   },
   {
@@ -137,18 +137,23 @@
    "label": "n."
   },
   {
-   "t": 1536.81,
-   "dur": 0.51,
-   "label": "P'"
+   "t": 1321.34,
+   "dur": 0.35,
+   "label": "N"
   },
   {
-   "t": 1539.35,
-   "dur": 0.31,
-   "label": "P'"
+   "t": 1409.63,
+   "dur": 0.3,
+   "label": "n"
   },
   {
-   "t": 1586.15,
-   "dur": 0.45,
+   "t": 1459.23,
+   "dur": 0.35,
+   "label": "n"
+  },
+  {
+   "t": 1586.13,
+   "dur": 0.52,
    "label": "P"
   },
   {
@@ -157,73 +162,18 @@
    "label": "P"
   },
   {
-   "t": 2279.63,
-   "dur": 0.37,
+   "t": 2120.07,
+   "dur": 0.34,
    "label": "G"
   },
   {
-   "t": 2283.24,
-   "dur": 0.49,
-   "label": "N."
+   "t": 2275.32,
+   "dur": 0.33,
+   "label": "G"
   },
   {
-   "t": 2289.79,
-   "dur": 0.65,
-   "label": "d."
-  },
-  {
-   "t": 2291.99,
-   "dur": 0.67,
-   "label": "n."
-  },
-  {
-   "t": 2294.26,
-   "dur": 0.75,
-   "label": "n."
-  },
-  {
-   "t": 2297.12,
-   "dur": 0.32,
-   "label": "P."
-  },
-  {
-   "t": 2297.66,
-   "dur": 0.68,
-   "label": "d."
-  },
-  {
-   "t": 2301.31,
-   "dur": 0.41,
-   "label": "n."
-  },
-  {
-   "t": 2304.18,
-   "dur": 0.71,
-   "label": "N."
-  },
-  {
-   "t": 2309.73,
-   "dur": 0.62,
-   "label": "N."
-  },
-  {
-   "t": 2315.94,
-   "dur": 0.43,
-   "label": "d."
-  },
-  {
-   "t": 2317.23,
-   "dur": 0.36,
-   "label": "N."
-  },
-  {
-   "t": 2318.67,
-   "dur": 0.36,
-   "label": "d."
-  },
-  {
-   "t": 2335.3,
-   "dur": 0.3,
+   "t": 2424.64,
+   "dur": 0.34,
    "label": "G"
   },
   {
@@ -238,12 +188,12 @@
   },
   {
    "t": 2536.04,
-   "dur": 0.46,
+   "dur": 0.45,
    "label": "G"
   },
   {
    "t": 2553.76,
-   "dur": 0.44,
+   "dur": 0.4,
    "label": "G'"
   },
   {
@@ -267,154 +217,109 @@
    "label": "P."
   },
   {
+   "t": 2636.13,
+   "dur": 0.31,
+   "label": "G"
+  },
+  {
+   "t": 2666.05,
+   "dur": 0.36,
+   "label": "G"
+  },
+  {
    "t": 2666.44,
    "dur": 0.46,
    "label": "G"
+  },
+  {
+   "t": 2681.59,
+   "dur": 0.3,
+   "label": "r'"
+  },
+  {
+   "t": 2717.44,
+   "dur": 0.42,
+   "label": "r'"
   }
  ],
  "sa_estimate": {
   "sa_hz": 138.591,
   "sa_source": "user-pin",
-  "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/bhairavi-ajoy-chakraborty/work/no_vocals.wav",
-  "tanpura_candidates": [
-   {
-    "hz": 199.182,
-    "harmonic_score": 29.9408,
-    "band_energy": 1.0
-   },
-   {
-    "hz": 99.591,
-    "harmonic_score": 16.7547,
-    "band_energy": 0.0809
-   },
-   {
-    "hz": 277.24,
-    "harmonic_score": 13.703,
-    "band_energy": 0.3812
-   },
-   {
-    "hz": 201.874,
-    "harmonic_score": 12.0741,
-    "band_energy": 0.5167
-   },
-   {
-    "hz": 196.49,
-    "harmonic_score": 12.0467,
-    "band_energy": 0.5127
-   },
-   {
-    "hz": 139.966,
-    "harmonic_score": 11.4168,
-    "band_energy": 0.3332
-   },
-   {
-    "hz": 137.274,
-    "harmonic_score": 10.2757,
-    "band_energy": 0.3039
-   },
-   {
-    "hz": 207.257,
-    "harmonic_score": 10.2607,
-    "band_energy": 0.2541
-   }
-  ],
-  "vocal_tonic_candidates": [
-   {
-    "hz": 138.688,
-    "count": 32693
-   },
-   {
-    "hz": 78.312,
-    "count": 16822
-   },
-   {
-    "hz": 92.312,
-    "count": 12455
-   },
-   {
-    "hz": 116.812,
-    "count": 11717
-   },
-   {
-    "hz": 81.812,
-    "count": 6784
-   },
-   {
-    "hz": 70.438,
-    "count": 5979
-   }
-  ],
-  "raga": "bhairavi",
-  "raga_choice": {
-   "sa_hz": 155.443,
-   "fit": 0.9482,
-   "madhya_share": 0.6,
-   "candidates": [
-    {
-     "hz": 155.443,
-     "peak": 207.257,
-     "peak_as": "ma",
-     "fit": 0.9482
-    },
-    {
-     "hz": 102.956,
-     "peak": 137.274,
-     "peak_as": "ma",
-     "fit": 0.8304
-    },
-    {
-     "hz": 207.257,
-     "peak": 207.257,
-     "peak_as": "sa",
-     "fit": 0.8205
-    },
-    {
-     "hz": 207.93,
-     "peak": 277.24,
-     "peak_as": "ma",
-     "fit": 0.8141
-    },
-    {
-     "hz": 132.788,
-     "peak": 199.182,
-     "peak_as": "pa",
-     "fit": 0.8026
-    },
-    {
-     "hz": 66.394,
-     "peak": 99.591,
-     "peak_as": "pa",
-     "fit": 0.8026
-    },
-    {
-     "hz": 130.993,
-     "peak": 196.49,
-     "peak_as": "pa",
-     "fit": 0.795
-    },
-    {
-     "hz": 104.975,
-     "peak": 139.966,
-     "peak_as": "ma",
-     "fit": 0.7829
-    }
-   ]
-  },
-  "agreement": null,
-  "voice_grid": {
-   "sa_hz": 155.563,
-   "score": 1.137
-  },
-  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+  "tanpura_candidates": [],
+  "vocal_tonic_candidates": []
  },
  "feedback": [
   {
-   "start": 29.52,
-   "end": 33.55,
+   "start": 27.42,
+   "end": 29.59,
    "check": "unclassified",
    "pass": null,
-   "measured": "65% covered",
+   "measured": "86% covered",
+   "text": "voice is continous here through thsi stretch- yet the note transcribing is in pieces with silence in between"
+  },
+  {
+   "start": 29.52,
+   "end": 33.55,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
    "text": "in this entire stretch there is no voice, there is some background instruments only"
+  },
+  {
+   "start": 331.75,
+   "end": 337.19,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "94% of pitched frames",
+   "text": "the singer holds continuous voice through this stretch for most of the length (except the last second maybe) in probably the same swara as before thsi stretch started"
+  },
+  {
+   "start": 337.17,
+   "end": 339.62,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "94% of pitched frames",
+   "text": "the singer singing is continuous here but the note taking is discrete with pauses"
+  },
+  {
+   "start": 340.84,
+   "end": 343.73,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "100% of pitched frames",
+   "text": "this stretch does not have any identifiable singer voice (is it too low to be noticed separate from the bg instruments and noise?)"
+  },
+  {
+   "start": 367.68,
+   "end": 372.36,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "97% of pitched frames",
+   "text": "this stretch for nearly the first half has the singer holding probably the same note (or nearby) as at the beginning of the timestamp, and more than half way maybe changes notes some what fast way, but is continuous, there is no discreteness- start/stop of voice in this stretch"
+  },
+  {
+   "start": 453.1,
+   "end": 457.85,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
+   "text": "there is no vocals in this stretch only bg instruments"
+  },
+  {
+   "start": 492,
+   "end": 497.4,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "98% of pitched frames",
+   "text": "there is no big jump of notes in the singer's singing here, he likely holds same note as at the beginning timestamp of this stretch if not moves around in the neighbourhood and no discrete jumps in vocals"
+  },
+  {
+   "start": 496.68,
+   "end": 498.9,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "100% of pitched frames",
+   "text": "no discrete jumps in vocals, singer holds note probably or gradually moves around it"
   },
   {
    "start": 773.65,
@@ -425,11 +330,59 @@
    "text": "all of this stretch is bg instruments. there is no singing in thsi stretch"
   },
   {
+   "start": 1800.32,
+   "end": 1829.67,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
+   "text": "this stretch has no voice. it is just background tanpura in this stretch"
+  },
+  {
+   "start": 1829.61,
+   "end": 1839.95,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
+   "text": "just tanpura and tabla background in this stretch. there is no voice at all"
+  },
+  {
+   "start": 1839.91,
+   "end": 1843.85,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "99% covered",
+   "text": "voice starts in this stretch"
+  },
+  {
+   "start": 2001.7,
+   "end": 2005.97,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
+   "text": "no voice in this stretch. only tanpura tanpura playing and the tabla knocks rhythmically"
+  },
+  {
+   "start": 2005.88,
+   "end": 2007.25,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "91% of pitched frames",
+   "text": "voice starts here. sargam. the note on which this stretch ends R is correct- sargam also says Re at the end of this stretch"
+  },
+  {
+   "start": 2010.93,
+   "end": 2013.67,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "93% of pitched frames",
+   "text": "sargam continues in this stretch. singer is singing sargam here"
+  },
+  {
    "start": 2035.59,
    "end": 2081.96,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "93% of pitched frames",
+   "measured": "94% of pitched frames",
    "text": "all of this stretch except the last second or so is sargam- singer singing swars"
   },
   {
@@ -437,15 +390,23 @@
    "end": 2082.06,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "90% of pitched frames",
+   "measured": "93% of pitched frames",
    "text": "singer singing sargam here. all of it is singer singing sargam except the last half second or so when singer starts to sing regular-non sargam"
+  },
+  {
+   "start": 2073.81,
+   "end": 2075.79,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "94% of pitched frames",
+   "text": "DDDDDD MMMMMM GGGG (not certain about the number of Gs or Ms or Ds but approximately right) sargam singing here- singer is voicing the swaras above in this stretch"
   },
   {
    "start": 2073.9,
    "end": 2075.34,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "82% of pitched frames",
+   "measured": "92% of pitched frames",
    "text": "dadadadadadamamamamamamagaga (singer singing these swars in this stretch) (i may be off in the number of das and mas and gas by a couple, but roughly this is hte length of each swar stretch da ma ga in this section)"
   },
   {
@@ -453,7 +414,7 @@
    "end": 2096.37,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "91% of pitched frames",
+   "measured": "92% of pitched frames",
    "text": "singer singing sargam (swaras) this entire stretch"
   },
   {
@@ -461,8 +422,16 @@
    "end": 2127.74,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "95% of pitched frames",
+   "measured": "96% of pitched frames",
    "text": "singer singing sargam (swaras) the entire stretch except the last second or so. (in between singer stops to take breaths, then bg music instruments plays and notes transcribed in those puases are from bg music instruments)"
+  },
+  {
+   "start": 2279.81,
+   "end": 2321.8,
+   "check": "no voice → few notes",
+   "pass": true,
+   "measured": "0% covered",
+   "text": "there is spoken words here. first singer speaks in hindi then says 'i should announce in English' or simliar words then tells raga taal and says composition is (dedicated to?)  Shiva"
   }
  ]
 }

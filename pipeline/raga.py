@@ -55,6 +55,8 @@ AAROH_AVAROH: dict[str, dict[str, str]] = {
                "note": "no Pa and no Ni; Kanada turn g M R S"},
     "bihag": {"aaroh": "N. S G M P N S'", "avaroh": "S' N D P M+ G M G R S",
               "note": "R and D skipped going up; tivra Ma only in P M+ G M G"},
+    "marwa": {"aaroh": "N. r G M+ D N S'", "avaroh": "S' N D M+ G r S",
+              "note": "no Pa; komal Re and shuddh Dha are the resting pillars, Sa is avoided or lightly touched"},
 }
 
 

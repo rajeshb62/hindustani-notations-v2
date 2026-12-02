@@ -312,6 +312,110 @@
    "text": "this part is all voice- but not singing- it is announcer announcing the singer, raag, accompaniment persons, taal and so on. it is spoken words and no note transcription is required here"
   },
   {
+   "start": 57.9,
+   "end": 59.15,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "14% covered",
+   "text": "there is no voice in this section. just bg instruments"
+  },
+  {
+   "start": 76.84,
+   "end": 78.28,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "35% covered",
+   "text": "no vocals in this section. only bg instruments"
+  },
+  {
+   "start": 89.28,
+   "end": 90.16,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "18% covered",
+   "text": "no vocals in this section. only bg instruments"
+  },
+  {
+   "start": 89.28,
+   "end": 90,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "22% covered",
+   "text": "no voice in this section only bg instruments"
+  },
+  {
+   "start": 99.76,
+   "end": 100.97,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "69% covered",
+   "text": "is there a sam in this section when there is mandra ni?"
+  },
+  {
+   "start": 128.48,
+   "end": 128.98,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "92% covered",
+   "text": "there is no sam here. no dha sound here"
+  },
+  {
+   "start": 156.86,
+   "end": 157.98,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "74% covered",
+   "text": "is there a sam here where there is a mandra ni (and section where mandra ni goes back and forth with sa)?"
+  },
+  {
+   "start": 184.99,
+   "end": 185.8,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "98% covered",
+   "text": "there is no sam here the tabla is going throuh a set of smaller matras (? basically short duration clustered together sounds) here"
+  },
+  {
+   "start": 213.81,
+   "end": 214.98,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "96% covered",
+   "text": "yes this is a sam noted correctly"
+  },
+  {
+   "start": 214.63,
+   "end": 215.8,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "98% covered",
+   "text": "in this section where there is a mandra ni is there sam?"
+  },
+  {
+   "start": 271.7,
+   "end": 272.34,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "98% covered",
+   "text": "in this section where there is a mandra ni is there sam?"
+  },
+  {
+   "start": 299.03,
+   "end": 299.96,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "100% covered",
+   "text": "not a sam no dha on tabla smaller sounds and more clustered together sounds on tabla"
+  },
+  {
+   "start": 326.92,
+   "end": 327.81,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "97% covered",
+   "text": "no sam here, t sounds (tan? tin? tim? dont know what they are called) on the tabla"
+  },
+  {
    "start": 355.97,
    "end": 361.23,
    "check": "unclassified",
@@ -320,12 +424,212 @@
    "text": "voice continues in this stretch- the notes transcription stops in some parts of this section"
   },
   {
+   "start": 383.36,
+   "end": 383.86,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "88% covered",
+   "text": "where there is mandra ni and sa switching quickly in this section, is there sam?"
+  },
+  {
+   "start": 435.59,
+   "end": 436.63,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "93% covered",
+   "text": "there is no sam here, no dha"
+  },
+  {
+   "start": 491,
+   "end": 491.5,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "86% covered",
+   "text": "is there in thsi section when mandra ni and sa switch between the two is there sam?"
+  },
+  {
+   "start": 542.87,
+   "end": 543.6,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "96% covered",
+   "text": "does not feel like there is a dha here, no sam it feels like"
+  },
+  {
+   "start": 596.4,
+   "end": 597.48,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "89% covered",
+   "text": "this sam is correct"
+  },
+  {
+   "start": 648.81,
+   "end": 649.54,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "97% covered",
+   "text": "this sam may be sub seconds off? to my untrained ear it seems so"
+  },
+  {
+   "start": 648.9,
+   "end": 649.71,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "98% covered",
+   "text": "this here probably has another sam- im not sure, but something to consider"
+  },
+  {
+   "start": 694.82,
+   "end": 696.47,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "13% covered",
+   "text": "there is no voice singing in this section"
+  },
+  {
+   "start": 751.88,
+   "end": 753.13,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "96% of pitched frames",
+   "text": "i can ttell about this sam marker here. if in the tabla or the singing there is signifying if there is a sam... tabla may/ may not be dha.. im not sure"
+  },
+  {
+   "start": 913.09,
+   "end": 913.82,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "16% covered",
+   "text": "no vocals here"
+  },
+  {
+   "start": 1098.02,
+   "end": 1099.62,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "97% of pitched frames",
+   "text": "is there a sam here? tabla pattern seems to produce a dha (not sure) also singer is singing a variation of the singing pattern he produces when he approaches sam"
+  },
+  {
+   "start": 1190.01,
+   "end": 1190.9,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "91% of pitched frames",
+   "text": "is there a sam in this neighbourhood? singing pattern resembles what singer sings around sam and tabla lead up may be like approaching sam"
+  },
+  {
+   "start": 1200.43,
+   "end": 1201.23,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "0% covered",
+   "text": "is there a sam here?"
+  },
+  {
+   "start": 1235.68,
+   "end": 1237.04,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "87% of pitched frames",
+   "text": "this sam may be correct sam here. and singer is singing the same (bandish?) as he has been singing from beginning. this may be the last such sam.. so before this may be same taal as beginning\nafter this singer seems to sing a different khayal/ bandish/ composition so tall may change after this and not before to tritaal"
+  },
+  {
+   "start": 1241.26,
+   "end": 1243.75,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "87% covered",
+   "text": "the next bandish it seems starts here 'chedo na..'"
+  },
+  {
+   "start": 1243.62,
+   "end": 1244.59,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "88% covered",
+   "text": "there may be a sam here in this period here for the next taal type- tritaal"
+  },
+  {
+   "start": 1251.01,
+   "end": 1251.77,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "0% covered",
+   "text": "no sam here"
+  },
+  {
+   "start": 1257.57,
+   "end": 1258.5,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "0% covered",
+   "text": "no sam here"
+  },
+  {
+   "start": 1264.61,
+   "end": 1265.11,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "0% covered",
+   "text": "this may be the sam that ends previous vilambit taal and also simultaneously starts the next madhya laya tritaal"
+  },
+  {
+   "start": 1279.48,
+   "end": 1280.41,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "99% of pitched frames",
+   "text": "this sam may be right by singer signature notes.."
+  },
+  {
+   "start": 1391.46,
+   "end": 1392.18,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "100% covered",
+   "text": "is there really a sam here?"
+  },
+  {
+   "start": 1536.18,
+   "end": 1537.02,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "96% of pitched frames",
+   "text": "is there a sam here? singer singature may indicate that.. also tabla may also point to it with a dha"
+  },
+  {
+   "start": 1544.73,
+   "end": 1545.78,
+   "check": "pitched singing → notes",
+   "pass": false,
+   "measured": "66% of pitched frames",
+   "text": "is there really a sam here? neither singer note signature nor tabla sound seems to point to it"
+  },
+  {
+   "start": 1573.2,
+   "end": 1574.01,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "100% of pitched frames",
+   "text": "is there really a sam here? neither singer note signature appears nor tabla sounds seem to hint at a sam.."
+  },
+  {
    "start": 1585.69,
    "end": 1592.45,
    "check": "unclassified",
    "pass": null,
    "measured": "86% covered",
    "text": "the sung transitions and the transitions in the note player mode sound very similar in this section"
+  },
+  {
+   "start": 1648.2,
+   "end": 1648.76,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "100% covered",
+   "text": "is there really a sam here? no singer note signature nor tabla sounds seem to point to it"
   }
  ]
 }

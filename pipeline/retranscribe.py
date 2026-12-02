@@ -24,11 +24,13 @@ from .transcribe import (
     absorb_wavers,
     build_contour,
     build_envelope,
+    detect_syllable_onsets,
     error_spans,
     frames_to_notes,
     load_frames,
     prepare_frames,
     singer_range,
+    split_on_onsets,
     write_performance,
 )
 
@@ -52,6 +54,8 @@ def retranscribe(
     notes = absorb_passing(absorb_wavers(corrections.flag_listener_notes(notes, corr), raga), raga)
     sa_curve = (calibration or {}).get("sa_curve")
     vocals = dest / "work" / "vocals.wav"
+    if vocals.exists():
+        notes = split_on_onsets(notes, detect_syllable_onsets(vocals))
     write_performance(
         notes,
         dest / "performance.json",

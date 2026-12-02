@@ -41,6 +41,8 @@ class Note:
     flag: str | None = None
     # Measured entry glide duration (seconds) from raw f0 / absorbed passing run.
     glide: float | None = None
+    # True when a held swara was split at a vocal syllable/consonant re-articulation.
+    onset: bool = False
 
 
 def load_frames(path: Path) -> list[Frame]:
@@ -542,6 +544,111 @@ def absorb_passing(notes: list[Note], raga: str | None) -> list[Note]:
     return notes
 
 
+def detect_syllable_onsets(
+    vocals_wav: Path,
+    *,
+    flux_min: float = 2.2,
+    dip_min: float = 4.5,
+    rise_min: float = 5.5,
+    min_rel_db: float = -24.0,
+    sr: int = 16000,
+    hop: int = 160,
+) -> list[float]:
+    """Find vocal consonant/syllable re-articulation onsets (seconds) in vocals_wav.
+
+    Combines positive log-mel spectral flux (250-6000 Hz) with a preceding
+    loudness dip (consonant closure) and sharp vowel rise, so smooth alap
+    vibrato/meend is left untouched while repeated syllables on the same swara
+    (sargam, bol-baant, crisp bandish lyrics) are caught.
+    """
+    if not vocals_wav or not vocals_wav.is_file():
+        return []
+    import librosa
+    import numpy as np
+    from scipy.signal import find_peaks
+
+    y, file_sr = librosa.load(vocals_wav, sr=sr, mono=True)
+    if y.size < hop * 4:
+        return []
+    rms = librosa.feature.rms(y=y, frame_length=512, hop_length=hop)[0]
+    db = 20.0 * np.log10(rms + 1e-9)
+    rel_db = db - float(np.percentile(db, 95))
+    db_s = np.convolve(rel_db, [0.25, 0.5, 0.25], mode="same")
+
+    S = librosa.feature.melspectrogram(
+        y=y, sr=file_sr, n_fft=512, hop_length=hop, n_mels=40, fmin=250.0, fmax=6000.0
+    )
+    S_db = librosa.power_to_db(S, ref=np.max)
+    flux = np.maximum(0.0, np.diff(S_db, axis=1, prepend=S_db[:, :1])).mean(axis=0)
+    flux_s = np.convolve(flux, [0.2, 0.6, 0.2], mode="same")
+
+    peaks, _ = find_peaks(flux_s, height=flux_min, distance=8, prominence=1.0)
+    step = hop / file_sr
+    n = len(db_s)
+    onsets: list[float] = []
+    for p in peaks:
+        if rel_db[p] < min_rel_db:
+            continue
+        pre_min = float(db_s[max(0, p - 6) : p + 1].min())
+        pre_max = float(db_s[max(0, p - 18) : max(1, p - 1)].max())
+        post_max = float(db_s[p : min(n, p + 9)].max())
+        if (pre_max - pre_min) >= dip_min and (post_max - pre_min) >= rise_min:
+            onsets.append(round(float(p) * step, 3))
+    return onsets
+
+
+def split_on_onsets(
+    notes: list[Note],
+    onsets: list[float],
+    min_part: float = 0.07,
+) -> list[Note]:
+    """Split live held notes at detected vocal syllable onsets.
+
+    Leaves flagged error notes untouched (so error_spans is unaffected). Marks
+    each split continuation with onset=True and clears its entry glide so Notes
+    mode re-articulates the repeated swara instead of slurring across it.
+    """
+    if not onsets:
+        return notes
+    out: list[Note] = []
+    for n in notes:
+        if n.flag is not None or n.dur < 2.0 * min_part:
+            out.append(n)
+            continue
+        t0 = n.t
+        t1 = t0 + n.dur
+        lo = bisect.bisect_left(onsets, t0 + min_part)
+        hi = bisect.bisect_right(onsets, t1 - min_part)
+        cuts: list[float] = []
+        last = t0
+        for c in onsets[lo:hi]:
+            if c - last >= min_part and t1 - c >= min_part:
+                cuts.append(c)
+                last = c
+        if not cuts:
+            out.append(n)
+            continue
+        pts = [t0, *cuts, t1]
+        for k in range(len(pts) - 1):
+            out.append(
+                Note(
+                    t=round(pts[k], 3),
+                    dur=round(pts[k + 1] - pts[k], 3),
+                    hz=n.hz,
+                    conf=n.conf,
+                    cents_off=n.cents_off,
+                    swara=n.swara,
+                    octave=n.octave,
+                    label=n.label,
+                    snap_quality=n.snap_quality,
+                    flag=None,
+                    glide=n.glide if k == 0 else None,
+                    onset=n.onset if k == 0 else True,
+                )
+            )
+    return out
+
+
 def _in_spans(t: float, c: float, spans: list[tuple[float, float, float | None]]) -> bool:
     """True if a frame at time t / pitch c falls in an error span.
 
@@ -684,7 +791,11 @@ def write_performance(
         # Errors (flag_range / flag_octave_flips) are removed from the
         # transcription; only an audit list of what was removed is kept.
         "notes": [
-            {k: v for k, v in asdict(n).items() if k != "flag" and not (k == "glide" and v is None)}
+            {
+                k: v
+                for k, v in asdict(n).items()
+                if k != "flag" and not (k == "glide" and v is None) and not (k == "onset" and not v)
+            }
             for n in kept
         ],
         "removed_notes": [[n.t, n.dur, n.label, n.flag] for n in removed],

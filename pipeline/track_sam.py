@@ -676,12 +676,22 @@ def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol:
         snapped_anchors.append(_snap_tap(feats, t) if is_new else round(t, 3))
     snapped_anchors = _merge_anchors([], snapped_anchors, tol_s=merge_tol)
 
+    perf_path = d / "performance.json"
+    perf_data = json.loads(perf_path.read_text()) if perf_path.exists() else None
+
     all_sams: list[dict] = []
     kept_anchors: list[float] = []
     rejected_anchors: list[float] = []
     sec_summaries = []
     for sec in taal_cfg.get("sections", []):
-        found, sec_kept, sec_rej = track_section(feats, sec, snapped_anchors, return_anchor_audit=True)
+        sec_end = float(sec["end"]) if sec.get("end") is not None else float(feats["dur"])
+        sec_in = [a for a in snapped_anchors if float(sec["start"]) - 1.0 <= a <= sec_end + 1.0]
+        if len(sec_in) < 2 and perf_data is not None:
+            from . import find_mukhda
+            mk = find_mukhda.discover_section_anchors(perf_data, feats, sec, taps=sec_in)
+            if mk.get("anchors"):
+                sec_in = _merge_anchors(mk["anchors"], sec_in, tol_s=merge_tol)
+        found, sec_kept, sec_rej = track_section(feats, sec, sec_in, return_anchor_audit=True)
         all_sams.extend(found)
         kept_anchors.extend(sec_kept)
         rejected_anchors.extend(sec_rej)
@@ -702,15 +712,29 @@ def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol:
     all_sams.sort(key=lambda x: x["t"])
     kept_anchors = sorted(set(round(a, 3) for a in kept_anchors))
     rejected_anchors = sorted(set(round(a, 3) for a in rejected_anchors))
-    # Prune manual taps that are either covered within `merge_tol` by a regenerated Sam
-    # or explicitly rejected as off-beat outliers (within 0.6s of a rejected anchor).
-    remaining_taps = [
-        t for t in prune_covered_taps(manual_taps, all_sams, tol_s=merge_tol)
-        if not any(abs(t - r) <= 0.6 for r in rejected_anchors)
-    ]
-    pruned_count = len(manual_taps) - len(remaining_taps)
-    if taps_path.exists() and pruned_count > 0:
-        taps_path.write_text(json.dumps(remaining_taps, indent=1) + "\n")
+    # Prune manual taps that were processed in this run and are now either covered by a
+    # regenerated Sam or explicitly rejected as off-phase. Re-read taps_path first so any
+    # new taps added by the listener while track_sam was running are never overwritten.
+    if taps_path.exists():
+        current_disk_taps = json.loads(taps_path.read_text())
+        processed = set(round(float(x), 3) for x in manual_taps)
+        to_prune = {
+            round(float(t), 3)
+            for t in manual_taps
+            if (
+                any(abs(t - s["t"]) <= merge_tol for s in all_sams)
+                or any(abs(t - r) <= 0.6 for r in rejected_anchors)
+            )
+        }
+        remaining_taps = [
+            t for t in current_disk_taps
+            if not (round(float(t), 3) in processed and round(float(t), 3) in to_prune)
+        ]
+        pruned_count = len(current_disk_taps) - len(remaining_taps)
+        if pruned_count > 0:
+            taps_path.write_text(json.dumps(remaining_taps, indent=1) + "\n")
+    else:
+        pruned_count = 0
 
     payload = {
         "slug": slug,

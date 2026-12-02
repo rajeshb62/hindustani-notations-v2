@@ -300,6 +300,22 @@
    "text": "the notes transcribed here are not singing G... etc are not from singing- there is no singing in this stretch"
   },
   {
+   "start": 664.41,
+   "end": 669.94,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "9% covered",
+   "text": "no voice notes in this period just bg instruments"
+  },
+  {
+   "start": 794.95,
+   "end": 796.04,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "38% covered",
+   "text": "there is no voice singing in this period"
+  },
+  {
    "start": 962.09,
    "end": 964.17,
    "check": "no notes two octaves up",
@@ -338,6 +354,22 @@
    "pass": true,
    "measured": "99% of pitched frames",
    "text": "singer is continuously singing here no breaks"
+  },
+  {
+   "start": 1254.23,
+   "end": 1255.48,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "51% covered",
+   "text": "no vocal singing in this stretch"
+  },
+  {
+   "start": 1418.56,
+   "end": 1419.06,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "90% covered",
+   "text": "there is no voice in this short section, only background instrument/s"
   },
   {
    "start": 1640.15,

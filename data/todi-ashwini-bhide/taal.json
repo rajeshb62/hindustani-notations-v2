@@ -1,0 +1,8 @@
+{
+ "source": "tabla HPSS autocorrelation + vocal mukhda stacking (Ashwini Bhide-Deshpande, Raga Todi, SKSS-T208-AC): unaccompanied alap 0:00-1:36; Vilambit Teentaal (16 matras, ~43.0s->38.5s cycle, held komal-Re Sam landing, 1:36-24:34); Drut Teentaal chhota khayal (~4.95s->4.75s cycle, g-r-S mukhda, 24:35-27:13); Ati-Drut Teentaal tarana (~3.75s->3.45s cycle, 27:14-30:18)",
+ "sections": [
+  {"start": 96, "end": 1474, "taal": "teentaal", "matras": 16, "laya": "vilambit", "cycle_s_approx": [43.2, 38.5]},
+  {"start": 1475, "end": 1633, "taal": "teentaal", "matras": 16, "laya": "drut", "cycle_s_approx": [5.05, 4.65]},
+  {"start": 1634, "end": 1818, "taal": "teentaal", "matras": 16, "laya": "ati-drut", "cycle_s_approx": [3.85, 3.30]}
+ ]
+}

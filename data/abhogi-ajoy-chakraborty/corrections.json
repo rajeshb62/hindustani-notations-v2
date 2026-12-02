@@ -1,10 +1,45 @@
 {
- "note": "Curated by hand from this recording's listening feedback (feedback.json).",
+ "note": "Curated by hand from listening feedback (feedback.json) and direct audio verification.",
  "no_voice": [
+  {
+   "start": 29.52,
+   "end": 33.55,
+   "why": "listener: no voice, background instruments only"
+  },
+  {
+   "start": 453.1,
+   "end": 457.85,
+   "why": "listener: no vocals, background instruments only"
+  },
   {
    "start": 773.65,
    "end": 779.1,
    "why": "listener: all background instruments, no singing"
+  },
+  {
+   "start": 1536.65,
+   "end": 1540.96,
+   "why": "verified by ear: harmonium solo between vocal phrases"
+  },
+  {
+   "start": 1800.2,
+   "end": 1839.95,
+   "why": "listener: tanpura (and tabla from 1829.6) only, no voice until vocal onset at 1839.95"
+  },
+  {
+   "start": 2001.6,
+   "end": 2006.0,
+   "why": "listener: tanpura and tabla only, no voice until vocal onset at 2006.0"
+  },
+  {
+   "start": 2279.55,
+   "end": 2340.4,
+   "why": "verified by ear: spoken Hindi/English introduction and lyrics recitation before Jhaptaal Sadra"
+  },
+  {
+   "start": 2537.5,
+   "end": 2541.2,
+   "why": "verified by ear: spoken Hindi remark before Dhrupad-style bol-baant"
   }
  ],
  "drop_notes": []

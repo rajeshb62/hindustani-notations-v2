@@ -20,11 +20,13 @@ from .transcribe import (
     absorb_wavers,
     build_contour,
     build_envelope,
+    detect_syllable_onsets,
     error_spans,
     frames_to_notes,
     load_frames,
     prepare_frames,
     singer_range,
+    split_on_onsets,
     write_performance,
 )
 from .vad_filter import filter_f0
@@ -136,6 +138,8 @@ def run(
     else:
         notes, calibration = frames_to_notes(frames, sa_hz, prepared=True), None
     notes = absorb_passing(absorb_wavers(corrections.flag_listener_notes(notes, corr), raga), raga)
+    if vocals.exists():
+        notes = split_on_onsets(notes, detect_syllable_onsets(vocals))
 
     sa_curve = (calibration or {}).get("sa_curve")
     write_performance(

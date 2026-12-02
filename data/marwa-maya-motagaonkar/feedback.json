@@ -1,0 +1,90 @@
+[
+ {
+  "id": "mx54p3dg-6ci5",
+  "start": 653.59,
+  "end": 654.11,
+  "text": "this sam feels correct",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T20:07:27.317Z",
+  "applied_at": "2026-12-01T20:19:00.000Z",
+  "resolution": "Doubled Marwa taal cycle from 36s half-cycle to true Ati-Vilambit Ektaal (~73s->58s), removing the false Khali Sams at 11:29 & 12:42 and locking 10:53.8, 12:06.8, and 13:19."
+ },
+ {
+  "id": "mx54qahs-kbtu",
+  "start": 688.21,
+  "end": 689.41,
+  "text": "im not sure there is a sam here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T20:08:23.201Z",
+  "applied_at": "2026-12-01T20:19:00.000Z",
+  "resolution": "Doubled Marwa taal cycle from 36s half-cycle to true Ati-Vilambit Ektaal (~73s->58s), removing the false Khali Sams at 11:29 & 12:42 and locking 10:53.8, 12:06.8, and 13:19."
+ },
+ {
+  "id": "mx54r968-79h9",
+  "start": 726.16,
+  "end": 727.29,
+  "text": "this sam feels correct here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T20:09:08.144Z",
+  "applied_at": "2026-12-01T20:19:00.000Z",
+  "resolution": "Doubled Marwa taal cycle from 36s half-cycle to true Ati-Vilambit Ektaal (~73s->58s), removing the false Khali Sams at 11:29 & 12:42 and locking 10:53.8, 12:06.8, and 13:19."
+ },
+ {
+  "id": "mx54s898-5op8",
+  "start": 761.98,
+  "end": 762.83,
+  "text": "not sure there is a sam here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T20:09:53.612Z",
+  "applied_at": "2026-12-01T20:19:00.000Z",
+  "resolution": "Doubled Marwa taal cycle from 36s half-cycle to true Ati-Vilambit Ektaal (~73s->58s), removing the false Khali Sams at 11:29 & 12:42 and locking 10:53.8, 12:06.8, and 13:19."
+ },
+ {
+  "id": "mx54tsz9-1ym0",
+  "start": 798.03,
+  "end": 800.08,
+  "text": "there seems to be sam here but may be a little bit off",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T20:11:07.125Z",
+  "applied_at": "2026-12-01T20:19:00.000Z",
+  "resolution": "Doubled Marwa taal cycle from 36s half-cycle to true Ati-Vilambit Ektaal (~73s->58s), removing the false Khali Sams at 11:29 & 12:42 and locking 10:53.8, 12:06.8, and 13:19."
+ },
+ {
+  "id": "mx55swvs-6lq9",
+  "start": 1091.25,
+  "end": 1092.13,
+  "text": "is the sam in the second half of this stretch?",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-01T20:38:25.144Z",
+  "applied_at": "2026-12-01T21:11:02.440922Z",
+  "resolution": "Verified exact tabla Dha peak at 18:11.65 (1091.65s, 100x bayan+dayan spike) followed by 2.4s open space and held Dha mukhda; current Sam at 18:11.62 is exact within 30ms."
+ },
+ {
+  "id": "mx56rqlf-aqxg",
+  "start": 2526.33,
+  "end": 2528.99,
+  "text": "is sam actually in this stretch? seems like it",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T21:05:29.955Z",
+  "applied_at": "2026-12-01T21:11:02.440922Z",
+  "resolution": "Confirmed exact Sam at 42:08.31 (2528.31s, booming Dha + mukhda Dha arrival). Auto-retracked 40:09.74 -> 45:48.63 and nudged 41:08.39->41:09.09 and 44:54.08->44:54.74 off their 0.68s pickup stroke onto exact Sam Dha."
+ },
+ {
+  "id": "mx56umst-143n",
+  "start": 2640.78,
+  "end": 2641.39,
+  "text": "the sam here feels correct",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-01T21:07:45.005Z",
+  "applied_at": "2026-12-01T21:17:15Z",
+  "resolution": "Promoted confirmed Sam at 44:00.88 (2640.878s, booming Dha + vocal D. arrival) to a locked anchor in sam.json and locked adjacent 43:05.30 (2585.304s) and 45:48.63 (2748.633s) onto their exact Sam Dha strokes."
+ }
+]

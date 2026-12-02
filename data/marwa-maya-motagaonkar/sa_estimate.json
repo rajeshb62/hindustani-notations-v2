@@ -1,0 +1,141 @@
+{
+  "sa_hz": 217.473,
+  "sa_source": "voice-grid+raga:marwa",
+  "audio_used": "data/marwa-maya-motagaonkar/work/no_vocals.wav",
+  "tanpura_candidates": [
+    {
+      "hz": 218.024,
+      "harmonic_score": 4.6242,
+      "band_energy": 0.4065
+    },
+    {
+      "hz": 139.966,
+      "harmonic_score": 3.5576,
+      "band_energy": 1.0
+    },
+    {
+      "hz": 142.657,
+      "harmonic_score": 2.7101,
+      "band_energy": 0.7487
+    },
+    {
+      "hz": 220.715,
+      "harmonic_score": 2.5761,
+      "band_energy": 0.306
+    },
+    {
+      "hz": 164.191,
+      "harmonic_score": 2.4413,
+      "band_energy": 0.1024
+    },
+    {
+      "hz": 110.358,
+      "harmonic_score": 2.2334,
+      "band_energy": 0.2085
+    },
+    {
+      "hz": 145.349,
+      "harmonic_score": 1.8909,
+      "band_energy": 0.1088
+    },
+    {
+      "hz": 94.208,
+      "harmonic_score": 1.6678,
+      "band_energy": 0.4256
+    }
+  ],
+  "vocal_tonic_candidates": [
+    {
+      "hz": 91.438,
+      "count": 26589
+    },
+    {
+      "hz": 108.938,
+      "count": 16531
+    },
+    {
+      "hz": 115.062,
+      "count": 12178
+    },
+    {
+      "hz": 102.812,
+      "count": 6653
+    },
+    {
+      "hz": 77.438,
+      "count": 5955
+    },
+    {
+      "hz": 112.438,
+      "count": 4449
+    }
+  ],
+  "raga": "marwa",
+  "raga_choice": {
+    "sa_hz": 218.024,
+    "fit": 0.8635,
+    "madhya_share": 0.654,
+    "candidates": [
+      {
+        "hz": 218.024,
+        "peak": 218.024,
+        "peak_as": "sa",
+        "fit": 0.8635
+      },
+      {
+        "hz": 109.012,
+        "peak": 145.349,
+        "peak_as": "ma",
+        "fit": 0.8635
+      },
+      {
+        "hz": 109.461,
+        "peak": 164.191,
+        "peak_as": "pa",
+        "fit": 0.8573
+      },
+      {
+        "hz": 106.993,
+        "peak": 142.657,
+        "peak_as": "ma",
+        "fit": 0.8477
+      },
+      {
+        "hz": 220.715,
+        "peak": 220.715,
+        "peak_as": "sa",
+        "fit": 0.8331
+      },
+      {
+        "hz": 110.358,
+        "peak": 110.358,
+        "peak_as": "sa",
+        "fit": 0.833
+      },
+      {
+        "hz": 104.975,
+        "peak": 139.966,
+        "peak_as": "ma",
+        "fit": 0.5825
+      },
+      {
+        "hz": 93.311,
+        "peak": 139.966,
+        "peak_as": "pa",
+        "fit": 0.5362
+      }
+    ]
+  },
+  "agreement": null,
+  "voice_grid": {
+    "sa_hz": 217.473,
+    "score": 1.024,
+    "without_raga": {
+      "sa_hz": 182.344,
+      "score": 0.195,
+      "cents_from_chosen": -305.0
+    },
+    "warning": "Sa from the voice alone is -305 cents from Sa with raga 'marwa': check the raga label"
+  },
+  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+}

@@ -4,23 +4,180 @@
 python3 -m http.server ignores Range and returns the whole file as 200.
 Chrome then refuses currentTime changes and the playhead snaps to 0:00.
 
-Also saves listening feedback: POST /api/feedback/<slug> with the full JSON
-list writes data/<slug>/feedback.json (read back as a normal static file),
-and sam taps: POST /api/sam_taps/<slug> with a list of times (seconds)
-writes data/<slug>/sam_taps.json.
+Also handles live feedback & Sam loop:
+- POST /api/feedback/<slug> writes data/<slug>/feedback.json and (when new
+  status="new" items arrive) fires a debounced webhook to T3 Code so an agent
+  can process the feedback automatically.
+- POST /api/sam_taps/<slug> writes data/<slug>/sam_taps.json and automatically
+  runs pipeline.track_sam (debounced 15s) when taal.json + no_vocals.wav exist,
+  or fires the webhook if taal.json does not exist yet.
+- GET /api/status/<slug> reports file mtimes so the open browser tab silently
+  hot-reloads updated sam.json, feedback.json, and performance.json in place.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import re
 import mimetypes
+import os
+import re
+import subprocess
+import sys
+import threading
+import urllib.error
+import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parent
+VENV_PY = REPO_ROOT / ".venv" / "bin" / "python"
+WEBHOOK_CFG = REPO_ROOT / ".local" / "webhook.json"
+
+_state_lock = threading.Lock()
+_sam_timers: dict[str, threading.Timer] = {}
+_sam_locks: dict[str, threading.Lock] = {}
+_sam_running: set[str] = set()
+_webhook_timers: dict[tuple[str, str], threading.Timer] = {}
+
+AUTO_ENABLED = True
+SAM_DEBOUNCE_S = 15.0
+WEBHOOK_DEBOUNCE_S = 8.0
+CLI_WEBHOOK_URL: str | None = None
+
+
+def load_webhook_url() -> str | None:
+    if CLI_WEBHOOK_URL:
+        return CLI_WEBHOOK_URL.strip() or None
+    env_url = os.environ.get("T3_FEEDBACK_WEBHOOK", "").strip()
+    if env_url:
+        return env_url
+    if WEBHOOK_CFG.is_file():
+        try:
+            data = json.loads(WEBHOOK_CFG.read_text())
+            url = (data.get("url") or "").strip() if isinstance(data, dict) else ""
+            if url:
+                return url
+        except (OSError, ValueError):
+            pass
+    return None
+
+
+def has_new_feedback(old_items: list, new_items: list) -> bool:
+    """Return True when new_items introduces any status=='new' entry not already in old_items."""
+    def key_of(it: dict) -> tuple:
+        return (it.get("id") or "", round(float(it.get("start", 0)), 2),
+                round(float(it.get("end", 0)), 2), str(it.get("text", "")))
+
+    old_new = {key_of(it) for it in old_items if isinstance(it, dict) and it.get("status") == "new"}
+    cur_new = {key_of(it) for it in new_items if isinstance(it, dict) and it.get("status") == "new"}
+    return bool(cur_new - old_new)
+
+
+def _file_mtime(path: Path) -> float:
+    try:
+        return round(path.stat().st_mtime, 3)
+    except OSError:
+        return 0.0
+
+
+def status_payload(perf_dir: Path, slug: str) -> dict:
+    with _state_lock:
+        tracking = slug in _sam_running
+    return {
+        "perf_mtime": _file_mtime(perf_dir / "performance.json"),
+        "sam_mtime": _file_mtime(perf_dir / "sam.json"),
+        "taps_mtime": _file_mtime(perf_dir / "sam_taps.json"),
+        "fb_mtime": _file_mtime(perf_dir / "feedback.json"),
+        "sam_tracking": tracking,
+        "webhook_configured": bool(load_webhook_url()),
+    }
+
+
+def _run_sam_retrack(slug: str) -> None:
+    with _state_lock:
+        lock = _sam_locks.setdefault(slug, threading.Lock())
+    with lock:
+        taps_path = REPO_ROOT / "data" / slug / "sam_taps.json"
+        if not taps_path.is_file():
+            return
+        try:
+            if not json.loads(taps_path.read_text()):
+                return
+        except (OSError, ValueError):
+            return
+        with _state_lock:
+            _sam_running.add(slug)
+        py = str(VENV_PY if VENV_PY.is_file() else sys.executable)
+        print(f"[auto-sam] Re-tracking {slug} from new taps...", flush=True)
+        try:
+            res = subprocess.run(
+                [py, "-m", "pipeline.track_sam", slug],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+            if res.returncode == 0:
+                first_line = (res.stdout.strip().splitlines() or ["done"])[0]
+                print(f"[auto-sam] {first_line}", flush=True)
+            else:
+                err = (res.stderr or res.stdout or "").strip().splitlines()[-1:]
+                print(f"[auto-sam] Failed for {slug} (exit {res.returncode}): {err}", flush=True)
+        except Exception as exc:
+            print(f"[auto-sam] Error for {slug}: {exc}", flush=True)
+        finally:
+            with _state_lock:
+                _sam_running.discard(slug)
+
+
+def schedule_sam_retrack(slug: str) -> None:
+    if not AUTO_ENABLED:
+        return
+    with _state_lock:
+        prev = _sam_timers.get(slug)
+        if prev is not None:
+            prev.cancel()
+        timer = threading.Timer(SAM_DEBOUNCE_S, _run_sam_retrack, args=(slug,))
+        timer.daemon = True
+        _sam_timers[slug] = timer
+        timer.start()
+
+
+def _post_webhook(slug: str, kind: str, count: int) -> None:
+    url = load_webhook_url()
+    if not url:
+        print(f"[webhook] New {kind} on {slug} saved, but no webhook URL configured "
+              f"(set T3_FEEDBACK_WEBHOOK or {WEBHOOK_CFG.relative_to(REPO_ROOT)}).", flush=True)
+        return
+    body = json.dumps({"slug": slug, "kind": kind, "count": count}).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=body, method="POST",
+        headers={"Content-Type": "application/json", "User-Agent": "hindustani-notations-local/1"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            print(f"[webhook] Triggered T3 task for {slug} ({kind}) -> HTTP {resp.status}", flush=True)
+    except urllib.error.HTTPError as exc:
+        print(f"[webhook] HTTP {exc.code} triggering T3 task for {slug} ({kind})", flush=True)
+    except Exception as exc:
+        print(f"[webhook] Could not reach webhook for {slug}: {exc}", flush=True)
+
+
+def schedule_webhook(slug: str, kind: str, count: int) -> None:
+    if not AUTO_ENABLED:
+        return
+    key = (slug, kind)
+    with _state_lock:
+        prev = _webhook_timers.get(key)
+        if prev is not None:
+            prev.cancel()
+        timer = threading.Timer(WEBHOOK_DEBOUNCE_S, _post_webhook, args=(slug, kind, count))
+        timer.daemon = True
+        _webhook_timers[key] = timer
+        timer.start()
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -43,7 +200,25 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
+    def _send_json(self, payload: dict, status: int = 200) -> None:
+        out = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
     def do_GET(self) -> None:
+        parsed = urlparse(self.path).path
+        m = re.fullmatch(r"/api/status/([a-z0-9-]+)", parsed)
+        if m:
+            slug = m.group(1)
+            perf_dir = ROOT / "data" / slug
+            if not (perf_dir / "performance.json").is_file():
+                self.send_error(404, "Unknown performance")
+                return
+            self._send_json(status_payload(perf_dir, slug))
+            return
         path = Path(self.translate_path(self.path))
         if not path.is_file():
             self.send_error(404, "File not found")
@@ -52,7 +227,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         m = re.fullmatch(r"/api/(feedback|sam_taps)/([a-z0-9-]+)", urlparse(self.path).path)
-        perf_dir = ROOT / "data" / m.group(2) if m else None
+        slug = m.group(2) if m else None
+        perf_dir = ROOT / "data" / slug if slug else None
         if not perf_dir or not (perf_dir / "performance.json").is_file():
             self.send_error(404, "Unknown performance")
             return
@@ -73,16 +249,34 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError, KeyError, TypeError) as exc:
             self.send_error(400, f"Bad {kind}: {exc}")
             return
+
         dest = perf_dir / f"{kind}.json"
+        old_items: list = []
+        if dest.is_file():
+            try:
+                old_items = json.loads(dest.read_text())
+            except (OSError, ValueError):
+                old_items = []
         tmp = dest.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
         tmp.replace(dest)
-        out = json.dumps({"saved": len(items)}).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(out)))
-        self.end_headers()
-        self.wfile.write(out)
+
+        queued: str | None = None
+        if AUTO_ENABLED and slug:
+            if kind == "sam_taps" and items and items != old_items:
+                has_taal = (perf_dir / "taal.json").is_file()
+                has_stem = (perf_dir / "work" / "no_vocals.wav").is_file()
+                if has_taal and has_stem:
+                    schedule_sam_retrack(slug)
+                    queued = "sam_retrack"
+                else:
+                    schedule_webhook(slug, "sam_taps", len(items))
+                    queued = "webhook"
+            elif kind == "feedback" and has_new_feedback(old_items, items):
+                schedule_webhook(slug, "feedback", len(items))
+                queued = "webhook"
+
+        self._send_json({"saved": len(items), "queued": queued})
 
     def do_HEAD(self) -> None:
         path = Path(self.translate_path(self.path))
@@ -138,13 +332,24 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main() -> None:
+    global AUTO_ENABLED, SAM_DEBOUNCE_S, CLI_WEBHOOK_URL
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--bind", default="127.0.0.1")
+    p.add_argument("--webhook-url", default=None, help="T3 Code webhook URL for automatic feedback processing")
+    p.add_argument("--sam-debounce", type=float, default=15.0, help="Seconds after last Sam tap before auto re-tracking")
+    p.add_argument("--no-auto", action="store_true", help="Disable automatic Sam re-tracking and webhook triggers")
     args = p.parse_args()
+    AUTO_ENABLED = not args.no_auto
+    SAM_DEBOUNCE_S = max(1.0, args.sam_debounce)
+    CLI_WEBHOOK_URL = args.webhook_url
+
     httpd = ThreadingHTTPServer((args.bind, args.port), Handler)
     print(f"Player: http://{args.bind}:{args.port}/")
     print("Chrome needs this server (not python -m http.server) to scrub/rewind.")
+    if AUTO_ENABLED:
+        wh = "configured" if load_webhook_url() else f"not configured (put {{\"url\":\"...\"}} in {WEBHOOK_CFG.relative_to(REPO_ROOT)} or set T3_FEEDBACK_WEBHOOK)"
+        print(f"Auto-loop: Sam re-track ({SAM_DEBOUNCE_S:.0f}s debounce) · Feedback webhook: {wh}")
     httpd.serve_forever()
 
 
