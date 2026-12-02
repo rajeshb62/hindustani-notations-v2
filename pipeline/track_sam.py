@@ -24,6 +24,7 @@ from pathlib import Path
 
 import librosa
 import numpy as np
+import scipy.ndimage as ndi
 import scipy.signal as sig
 import soundfile as sf
 
@@ -158,7 +159,7 @@ def estimate_period_curve(
             ts_arr = np.array(mts, dtype=np.float64)
             ps_arr = lags_s[path] * matras
             k = min(5, len(ps_arr) if len(ps_arr) % 2 == 1 else len(ps_arr) - 1)
-            med = sig.medfilt(ps_arr, kernel_size=k) if k >= 3 else ps_arr
+            med = ndi.median_filter(ps_arr, size=k, mode="nearest") if k >= 3 else ps_arr
             sm = np.convolve(np.pad(med, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
             return ts_arr, np.clip(sm, lag_lo, lag_hi)
 
@@ -195,11 +196,11 @@ def estimate_period_curve(
     ts_arr = np.array(ts, dtype=np.float64)
     ps_arr = np.array(ps, dtype=np.float64)
     w_arr = np.maximum(0.01, np.array(confs, dtype=np.float64))
-    # Robust monotonic/smooth trend (degree-1 or 2 weighted fit, clamped to [lag_lo, lag_hi]).
+    # Robust monotonic/smooth trend (nearest-padded median avoids edge zero-drop; degree 1..3 weighted fit).
     if len(ts_arr) >= 4:
         k = min(5, len(ts_arr) if len(ts_arr) % 2 == 1 else len(ts_arr) - 1)
-        med = sig.medfilt(ps_arr, kernel_size=k) if k >= 3 else ps_arr
-        deg = 2 if len(ts_arr) >= 6 else 1
+        med = ndi.median_filter(ps_arr, size=k, mode="nearest") if k >= 3 else ps_arr
+        deg = 3 if len(ts_arr) >= 12 else (2 if len(ts_arr) >= 6 else 1)
         coef = np.polyfit(ts_arr, med, deg=deg, w=w_arr)
         smooth = np.clip(np.polyval(coef, ts_arr), lag_lo, lag_hi)
     elif len(ts_arr) >= 2:
@@ -525,39 +526,61 @@ def track_section(
     ) -> tuple[list[dict], float]:
         """Place k-1 intermediate Sams cleanly between [a, b], shaped by the p_ac tempo curve."""
         k_est = _cycle_integral(a, b, p_ts, p_vals)
-        k = max(1, int(round(k_est)))
-        if k <= 1:
+        k0 = max(1, int(round(k_est)))
+        if k0 <= 1:
             return [], (b - a)
-        out: list[dict] = []
-        t_cur = a
-        cur_tmpl = init_tmpl.copy()
-        for step_idx in range(1, k):
-            rem = k - step_idx + 1
-            # Weight this cycle's duration proportionally to the local tempo curve p_ac(t)
-            rem_avg = (b - t_cur) / rem
-            raw_ps = [_interp_period(t_cur + (r + 0.5) * rem_avg, p_ts, p_vals) for r in range(rem)]
-            p_target = (b - t_cur) * (raw_ps[0] / max(1e-6, sum(raw_ps)))
-            t_next, dt, corr = _step_cycle(feats, t_cur, p_target, +1, cur_tmpl, drift_frac=0.04)
-            # Keep remaining time feasible relative to expected remaining curve duration
-            rem_after = sum(raw_ps[1:]) * ((b - t_cur) / max(1e-6, sum(raw_ps)))
-            min_t = b - rem_after * 1.10
-            max_t = b - rem_after * 0.90
-            if not (min_t <= t_next <= max_t):
-                t_next, _ = _snap_to_onset(feats, t_cur + p_target, half_win=0.18)
-                dt = t_next - t_cur
-            out.append({
-                "t": round(t_next, 3),
-                "cycle_s": round(dt, 2),
-                "corr": round(corr, 3),
-                "taal": taal,
-                "source": "seeded",
-            })
-            if corr > 0.25:
-                vec = _resample_cycle(feats, t_cur, t_next, bins=cur_tmpl.shape[1])
-                cur_tmpl = 0.85 * cur_tmpl + 0.15 * vec
-                cur_tmpl /= np.linalg.norm(cur_tmpl) + 1e-9
-            t_cur = t_next
-        return out, (b - t_cur)
+
+        def _run_bridge(k: int) -> tuple[list[dict], float, float]:
+            out: list[dict] = []
+            t_cur = a
+            cur_tmpl = init_tmpl.copy()
+            scores: list[float] = []
+            for step_idx in range(1, k):
+                rem = k - step_idx + 1
+                # Weight this cycle's duration proportionally to the local tempo curve p_ac(t)
+                rem_avg = (b - t_cur) / rem
+                raw_ps = [_interp_period(t_cur + (r + 0.5) * rem_avg, p_ts, p_vals) for r in range(rem)]
+                p_target = (b - t_cur) * (raw_ps[0] / max(1e-6, sum(raw_ps)))
+                t_next, dt, corr = _step_cycle(feats, t_cur, p_target, +1, cur_tmpl, drift_frac=0.04)
+                # Keep remaining time feasible relative to expected remaining curve duration
+                rem_after = sum(raw_ps[1:]) * ((b - t_cur) / max(1e-6, sum(raw_ps)))
+                min_t = b - rem_after * 1.10
+                max_t = b - rem_after * 0.90
+                if not (min_t <= t_next <= max_t):
+                    t_next, _ = _snap_to_onset(feats, t_cur + p_target, half_win=0.18)
+                    dt = t_next - t_cur
+                vec = _resample_cycle(feats, t_cur, t_next, bins=init_tmpl.shape[1])
+                scores.append(float(np.sum(vec * init_tmpl)))
+                out.append({
+                    "t": round(t_next, 3),
+                    "cycle_s": round(dt, 2),
+                    "corr": round(corr, 3),
+                    "taal": taal,
+                    "source": "seeded",
+                })
+                if corr > 0.25:
+                    cur_tmpl = 0.85 * cur_tmpl + 0.15 * vec
+                    cur_tmpl /= np.linalg.norm(cur_tmpl) + 1e-9
+                t_cur = t_next
+            vec_last = _resample_cycle(feats, t_cur, b, bins=init_tmpl.shape[1])
+            scores.append(float(np.sum(vec_last * init_tmpl)))
+            return out, (b - t_cur), float(np.mean(scores))
+
+        # On long bridges (k >= 8), a tiny 1-2% bias in p_ac can flip round(k_est) by +/-1 cycle,
+        # causing a half-cycle phase wrap in the middle. Score k0-1, k0, k0+1 against the fixed
+        # theka template and pick the cycle count that stays locked in phase throughout.
+        cands = [k0]
+        if k0 >= 8:
+            for dk in (-1, 1):
+                kc = k0 + dk
+                if kc >= 2 and 0.85 * k_est <= kc <= 1.15 * k_est:
+                    cands.append(kc)
+        best_out, best_end_p, best_score = _run_bridge(k0)
+        for kc in cands[1:]:
+            o, ep, sc = _run_bridge(kc)
+            if sc > best_score + 0.02:
+                best_out, best_end_p, best_score = o, ep, sc
+        return best_out, best_end_p
 
     # Estimate local cycle period at first and last anchors (not globally from anchors[0..1]!).
     first_period: float | None = None

@@ -1097,19 +1097,19 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
     for(const [ox, oy, rx, ry] of [[20,-27,8,6],[27,-31,9,6.5],[33,-26,7,5]]){
       g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
     }
-    const gRad = 26 + samGlow * 74;
+    const gRad = 20 + samGlow * 28;
     const lg = g.createRadialGradient(lx, waterY - 26, 1, lx, waterY - 26, gRad);
-    lg.addColorStop(0, `rgba(255, 236, 178, ${0.84 + samGlow * 0.16})`);
-    lg.addColorStop(0.32, `rgba(255, 190, 102, ${0.30 + samGlow * 0.44})`);
+    lg.addColorStop(0, `rgba(255, 234, 174, ${0.72 + samGlow * 0.16})`);
+    lg.addColorStop(0.36, `rgba(255, 188, 100, ${0.22 + samGlow * 0.20})`);
     lg.addColorStop(1, 'rgba(255, 160, 70, 0)');
     g.fillStyle = lg; g.beginPath(); g.arc(lx, waterY - 26, gRad, 0, Math.PI * 2); g.fill();
     g.fillStyle = T.lantern;
-    g.beginPath(); g.arc(lx, waterY - 24, 2.5 + samGlow * 0.8, Math.PI, 0); g.lineTo(lx + 2.5 + samGlow * 0.8, waterY - 18); g.lineTo(lx - 2.5 - samGlow * 0.8, waterY - 18); g.closePath(); g.fill();
-    for(let k = 0; k < 9; k++){
-      const ry = waterY + 5 + k * 7;
-      const rw = (12 - k * 0.9) + Math.sin(wt * 2.1 + k) * 2.4 + samGlow * (14 - k * 0.9);
-      g.fillStyle = `rgba(255, 208, 128, ${(0.24 - k * 0.022) * (0.7 + samGlow * 1.15)})`;
-      g.fillRect(lx - rw / 2, ry, rw, 1.9 + samGlow * 0.6);
+    g.beginPath(); g.arc(lx, waterY - 24, 2.4 + samGlow * 0.45, Math.PI, 0); g.lineTo(lx + 2.4 + samGlow * 0.45, waterY - 18); g.lineTo(lx - 2.4 - samGlow * 0.45, waterY - 18); g.closePath(); g.fill();
+    for(let k = 0; k < 7; k++){
+      const ry = waterY + 6 + k * 7;
+      const rw = (10 - k * 0.9) + Math.sin(wt * 2.1 + k) * 2.2 + samGlow * 6;
+      g.fillStyle = `rgba(255, 206, 126, ${(0.20 - k * 0.022) * (0.75 + samGlow * 0.50)})`;
+      g.fillRect(lx - rw / 2, ry, rw, 1.7 + samGlow * 0.25);
     }
   } else if(T.landmark === 'pier'){
     g.fillStyle = T.nearBank;
@@ -1122,18 +1122,18 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
     for(const px of [-10, 4, 20]) g.fillRect(lx + px, waterY - 10, 2.5, 12);
     g.fillRect(lx + 21, waterY - 36, 2, 27);
     g.fillRect(lx + 21, waterY - 36, 8, 1.8);
-    const gRad = 26 + samGlow * 72;
+    const gRad = 20 + samGlow * 28;
     const lg = g.createRadialGradient(lx + 28, waterY - 30, 1, lx + 28, waterY - 30, gRad);
-    lg.addColorStop(0, 'rgba(255, 244, 196, 0.94)');
-    lg.addColorStop(0.32, `rgba(255, 212, 134, ${0.30 + samGlow * 0.46})`);
+    lg.addColorStop(0, `rgba(255, 242, 190, ${0.80 + samGlow * 0.14})`);
+    lg.addColorStop(0.36, `rgba(255, 210, 132, ${0.22 + samGlow * 0.20})`);
     lg.addColorStop(1, 'rgba(255, 206, 126, 0)');
     g.fillStyle = lg; g.beginPath(); g.arc(lx + 28, waterY - 30, gRad, 0, Math.PI * 2); g.fill();
-    g.fillStyle = T.lantern; g.beginPath(); g.arc(lx + 28, waterY - 30, 2.6 + samGlow * 0.9, 0, Math.PI * 2); g.fill();
-    for(let k = 0; k < 8; k++){
+    g.fillStyle = T.lantern; g.beginPath(); g.arc(lx + 28, waterY - 30, 2.5 + samGlow * 0.45, 0, Math.PI * 2); g.fill();
+    for(let k = 0; k < 7; k++){
       const ry = waterY + 5 + k * 7;
-      const rw = (10 - k * 0.8) + Math.sin(wt * 2.0 + k) * 2.2 + samGlow * (13 - k * 0.9);
-      g.fillStyle = `rgba(255, 228, 162, ${(0.22 - k * 0.022) * (0.7 + samGlow * 1.15)})`;
-      g.fillRect(lx + 28 - rw / 2, ry, rw, 1.8 + samGlow * 0.6);
+      const rw = (9 - k * 0.8) + Math.sin(wt * 2.0 + k) * 2.0 + samGlow * 6;
+      g.fillStyle = `rgba(255, 224, 156, ${(0.18 - k * 0.022) * (0.75 + samGlow * 0.50)})`;
+      g.fillRect(lx + 28 - rw / 2, ry, rw, 1.6 + samGlow * 0.25);
     }
   } else {
     g.fillStyle = T.nearBank;
@@ -1142,16 +1142,16 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
     g.quadraticCurveTo(lx - 20, waterY - 24, lx, waterY - 24);
     g.quadraticCurveTo(lx + 26, waterY - 24, lx + 86, waterY + 2);
     g.closePath(); g.fill();
-    // Soft golden dawn crepuscular sunbeams fanning gently behind the banyan tree on Sam
-    if(samGlow > 0.04){
+    // Soft dawn rays behind the banyan tree on Sam
+    if(samGlow > 0.05){
       g.save();
       g.translate(lx, waterY - 46);
       for(let r = -2; r <= 2; r++){
         const ang = -Math.PI * 0.5 + r * 0.30;
-        const len = 85 + samGlow * 105;
-        const spread = 0.085;
+        const len = 64 + samGlow * 64;
+        const spread = 0.075;
         const rg = g.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
-        rg.addColorStop(0, `rgba(255, 232, 168, ${samGlow * (0.24 - Math.abs(r) * 0.04)})`);
+        rg.addColorStop(0, `rgba(255, 232, 168, ${samGlow * (0.11 - Math.abs(r) * 0.018)})`);
         rg.addColorStop(1, 'rgba(255, 220, 148, 0)');
         g.fillStyle = rg;
         g.beginPath();
@@ -1163,10 +1163,9 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
       }
       g.restore();
     }
-    const gRad = 40 + samGlow * 82;
+    const gRad = 26 + samGlow * 26;
     const lg = g.createRadialGradient(lx, waterY - 46, 2, lx, waterY - 46, gRad);
-    lg.addColorStop(0, `rgba(255, 240, 192, ${0.32 + samGlow * 0.48})`);
-    lg.addColorStop(0.45, `rgba(255, 214, 138, ${0.12 + samGlow * 0.28})`);
+    lg.addColorStop(0, `rgba(255, 236, 184, ${0.18 + samGlow * 0.20})`);
     lg.addColorStop(1, 'rgba(255, 220, 148, 0)');
     g.fillStyle = lg; g.beginPath(); g.arc(lx, waterY - 46, gRad, 0, Math.PI * 2); g.fill();
     g.fillStyle = T.nearBank;
@@ -1176,25 +1175,17 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
     for(const [ox, oy, rx, ry] of [[-18,-46,16,10],[0,-54,22,13],[18,-46,15,10],[-8,-51,14,10],[10,-50,14,10]]){
       g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
     }
-    if(samGlow > 0.05){
-      for(let k = 0; k < 7; k++){
-        const ry = waterY + 6 + k * 7;
-        const rw = (18 - k * 1.4) + samGlow * 22;
-        g.fillStyle = `rgba(255, 228, 164, ${samGlow * (0.28 - k * 0.032)})`;
-        g.fillRect(lx - rw / 2, ry, rw, 1.8);
-      }
-    }
   }
-  // 3 outward-only luminous water ripples radiating cleanly as Sam lands
+  // Gentle outward water ripples radiating as Sam lands
   if(rippleProg >= 0 && rippleProg < 1){
-    for(let k = 0; k < 3; k++){
-      const p = rippleProg - k * 0.17;
+    for(let k = 0; k < 2; k++){
+      const p = rippleProg - k * 0.20;
       if(p <= 0 || p >= 1) continue;
-      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.72) * (0.58 - k * 0.14);
+      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.80) * (0.30 - k * 0.10);
       g.beginPath();
-      g.ellipse(lx, waterY + 12, 14 + p * 126, 3.5 + p * 21, 0, 0, Math.PI * 2);
+      g.ellipse(lx, waterY + 12, 12 + p * 84, 3 + p * 14, 0, 0, Math.PI * 2);
       g.strokeStyle = `rgba(255, 232, 176, ${Math.max(0, al)})`;
-      g.lineWidth = 1.6 - k * 0.3; g.stroke();
+      g.lineWidth = 1.2; g.stroke();
     }
   }
   g.restore();
@@ -1377,15 +1368,15 @@ function drawAmbientBg(t){
     if(amb.trail.length > 16) amb.trail.shift();
   }
 
-  // 1. Sky + warm liquid-gold Sam horizon breath
+  // 1. Sky + gentle warm Sam horizon breath
   const skyG = g.createLinearGradient(0, 0, 0, waterY);
   T.sky.forEach((c, idx) => skyG.addColorStop(idx / (T.sky.length - 1), c));
   g.fillStyle = skyG;
   g.fillRect(0, 0, W, waterY + 2);
   if(samGlow > 0.02){
-    const breathG = g.createRadialGradient(birdX, waterY - 12, 18, birdX, waterY - 12, Math.max(W * 0.52, 340));
-    breathG.addColorStop(0, `rgba(255, 214, 138, ${samGlow * 0.22})`);
-    breathG.addColorStop(0.55, `rgba(244, 174, 98, ${samGlow * 0.09})`);
+    const breathG = g.createRadialGradient(birdX, waterY - 12, 18, birdX, waterY - 12, Math.max(W * 0.44, 300));
+    breathG.addColorStop(0, `rgba(255, 214, 138, ${samGlow * 0.11})`);
+    breathG.addColorStop(0.55, `rgba(244, 174, 98, ${samGlow * 0.045})`);
     breathG.addColorStop(1, 'rgba(244, 174, 98, 0)');
     g.fillStyle = breathG;
     g.fillRect(0, 0, W, waterY + 2);

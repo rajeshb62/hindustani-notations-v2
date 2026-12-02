@@ -1,0 +1,7 @@
+{
+ "source": "tabla HPSS autocorrelation + vocal mukhda + 12-matra Ektaal Khali/Bhari stacking + listener taps (Pt. D. V. Paluskar, Raga Todi, SKSS-T206-AC Side A): unaccompanied opening 0:00-1:35; Vilambit Ektaal (12 matras, ~28.4s->20.3s cycle, r-g-r-S mukhda landing, ending on Sam at 19:02.75); Drut Ektaal chhota khayal (12 matras, ~3.55s->2.55s cycle, d-P-g-P-M+->d mukhda landing, 19:05-28:33)",
+ "sections": [
+  {"start": 95, "end": 1144, "taal": "ektaal", "matras": 12, "laya": "vilambit", "cycle_s_approx": [29.0, 20.0]},
+  {"start": 1145, "end": 1715, "taal": "ektaal", "matras": 12, "laya": "drut", "cycle_s_approx": [3.55, 2.55]}
+ ]
+}

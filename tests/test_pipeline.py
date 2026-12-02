@@ -505,6 +505,56 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertEqual(kept, [10.0, 16.0, 22.0, 28.0, 52.0, 58.0, 64.0])
         self.assertEqual(rejected, [32.5, 38.5])
 
+    def test_sam_period_curve_preserves_slow_vilambit_opening(self):
+        import numpy as np
+        from pipeline.track_sam import estimate_period_curve
+        # Synthetic accelerating vilambit (28s -> 20s over 400s): opening period must stay near ~28s,
+        # not be dragged down by zero-padded medfilt boundary artifacts.
+        fps = 50.0
+        dur = 420.0
+        comb = np.zeros(int(dur * fps), dtype=np.float64)
+        t = 10.0
+        period = 28.0
+        while t + period < dur - 5.0:
+            # Asymmetric 12-matra Ektaal-like theka accents (Sam + Bhari, silent Khali on 3,4,7,8)
+            weights = [5.0, 1.0, 0.2, 0.2, 2.2, 1.2, 0.2, 0.2, 1.6, 2.4, 2.8, 1.2]
+            for m, w in enumerate(weights):
+                idx = int(round((t + (m / 12.0) * period) * fps))
+                if idx < len(comb):
+                    comb[idx] = w
+            t += period
+            period = max(20.0, period - 0.55)
+        feats = {"fps": fps, "dur": dur, "comb": comb}
+        ts, ps = estimate_period_curve(feats, 10.0, 410.0, [29.0, 20.0], matras=12)
+        self.assertGreater(float(ps[0]), 26.0)
+        self.assertLess(float(ps[-1]), 22.5)
+
+    def test_sam_long_bridge_recovers_true_cycle_count(self):
+        import numpy as np
+        from pipeline.track_sam import track_section
+        # 20 cycles of 3.2s Ektaal bridged between anchor #0 and anchor #20.
+        fps = 50.0
+        dur = 90.0
+        n = int(dur * fps)
+        bayan_f = np.zeros(n); dayan_f = np.zeros(n); bayan_z = np.zeros(n)
+        true_sams = [4.0 + i * 3.2 for i in range(25)]
+        weights = [4.5, 1.0, 0.2, 0.2, 2.0, 1.0, 0.2, 0.2, 1.8, 2.2, 2.5, 1.0]
+        for st in true_sams:
+            for m, w in enumerate(weights):
+                idx = int(round((st + (m / 12.0) * 3.2) * fps))
+                if idx < n:
+                    bayan_f[idx] = w
+                    dayan_f[idx] = 1.5
+                    bayan_z[idx] = w - 1.2
+        feats = {"fps": fps, "dur": dur, "bayan_f": bayan_f, "dayan_f": dayan_f,
+                 "bayan_z": bayan_z, "comb": bayan_f + 0.7 * dayan_f}
+        sec = {"start": 2.0, "end": 86.0, "taal": "ektaal", "matras": 12, "cycle_s_approx": [3.5, 2.9]}
+        sams = track_section(feats, sec, taps=[true_sams[0], true_sams[1], true_sams[20], true_sams[21]])
+        got = [s["t"] for s in sams]
+        for ts in true_sams[:22]:
+            err = min(abs(g - ts) for g in got)
+            self.assertLess(err, 0.12)
+
     def test_serve_detects_only_genuinely_new_feedback(self):
         import importlib.util
         from pathlib import Path
