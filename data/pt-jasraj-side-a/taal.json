@@ -1,0 +1,38 @@
+{
+ "source": "tabla HPSS autocorrelation + 16-matra Teentaal Khali/Bhari stacking (Pt. Jasraj Side A): Madhya Teentaal 1:35-17:55; Vilambit Teentaal 18:20-35:00; Drut Teentaal 35:15-44:40",
+ "sections": [
+  {
+   "start": 95,
+   "end": 1075,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "madhya",
+   "cycle_s_approx": [
+    10.4,
+    7.2
+   ]
+  },
+  {
+   "start": 1100,
+   "end": 2100,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "vilambit",
+   "cycle_s_approx": [
+    16.0,
+    12.8
+   ]
+  },
+  {
+   "start": 2115,
+   "end": 2680,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "drut",
+   "cycle_s_approx": [
+    5.4,
+    4.6
+   ]
+  }
+ ]
+}

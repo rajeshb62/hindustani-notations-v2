@@ -1,6 +1,6 @@
 {
-  "sa_hz": 161.499,
-  "sa_source": "tanpura+raga-fit:todi",
+  "sa_hz": 161.515,
+  "sa_source": "voice-grid+raga:todi",
   "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/todi-paluskar-side-a/work/no_vocals.wav",
   "tanpura_candidates": [
     {
@@ -47,85 +47,94 @@
   "vocal_tonic_candidates": [
     {
       "hz": 80.938,
-      "count": 16768
+      "count": 17286
     },
     {
-      "hz": 136.938,
-      "count": 5620
-    },
-    {
-      "hz": 86.188,
-      "count": 5462
+      "hz": 85.312,
+      "count": 6043
     },
     {
       "hz": 128.188,
-      "count": 5050
+      "count": 5033
     },
     {
       "hz": 77.438,
-      "count": 3908
+      "count": 3423
     },
     {
       "hz": 121.188,
-      "count": 2680
+      "count": 2673
+    },
+    {
+      "hz": 115.062,
+      "count": 2296
     }
   ],
   "raga": "todi",
   "raga_choice": {
     "sa_hz": 161.499,
-    "fit": 0.8843,
-    "madhya_share": 0.713,
+    "fit": 0.8614,
+    "madhya_share": 0.72,
     "candidates": [
       {
         "hz": 161.499,
         "peak": 161.499,
         "peak_as": "sa",
-        "fit": 0.8843
+        "fit": 0.8614
       },
       {
         "hz": 161.499,
         "peak": 242.249,
         "peak_as": "pa",
-        "fit": 0.8843
+        "fit": 0.8614
       },
       {
         "hz": 80.749,
         "peak": 121.124,
         "peak_as": "pa",
-        "fit": 0.8843
+        "fit": 0.8614
       },
       {
         "hz": 80.75,
         "peak": 80.75,
         "peak_as": "sa",
-        "fit": 0.8843
+        "fit": 0.8614
       },
       {
         "hz": 163.293,
         "peak": 244.94,
         "peak_as": "pa",
-        "fit": 0.8785
+        "fit": 0.858
       },
       {
         "hz": 164.191,
         "peak": 164.191,
         "peak_as": "sa",
-        "fit": 0.8706
+        "fit": 0.8506
       },
       {
         "hz": 107.666,
         "peak": 161.499,
         "peak_as": "pa",
-        "fit": 0.7631
+        "fit": 0.7582
       },
       {
         "hz": 53.833,
         "peak": 80.75,
         "peak_as": "pa",
-        "fit": 0.7631
+        "fit": 0.7582
       }
     ]
   },
   "agreement": null,
+  "voice_grid": {
+    "sa_hz": 161.515,
+    "score": 1.072,
+    "without_raga": {
+      "sa_hz": 161.515,
+      "score": 0.211,
+      "cents_from_chosen": 0.0
+    }
+  },
   "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
 }

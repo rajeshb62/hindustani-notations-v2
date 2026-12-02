@@ -1,0 +1,308 @@
+{
+ "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Jasraj, SF-SFC000755-AC Side B)",
+ "sections": [
+  {
+   "laya": "madhya",
+   "taal": "teentaal",
+   "start": 5,
+   "end": 332,
+   "mukhda": "Maan ghate to kaa ghat jaaye",
+   "sam_word": "jaaye",
+   "devanagari": "मान घटे तो का घट जाए",
+   "spot_bol": "man ghate to ka ghat jaye",
+   "pre_sam_s": 4.5,
+   "post_sam_s": 1.6,
+   "min_score": 0.26,
+   "occurrences": [
+    {
+     "sam": 17.44,
+     "start": 13.312,
+     "end": 18.44,
+     "score": 0.389
+    },
+    {
+     "sam": 24.604,
+     "start": 21.539,
+     "end": 26.534,
+     "score": 0.51
+    },
+    {
+     "sam": 31.548,
+     "start": 28.584,
+     "end": 33.438,
+     "score": 0.427
+    },
+    {
+     "sam": 60.044,
+     "start": 56.799,
+     "end": 61.954,
+     "score": 0.342
+    },
+    {
+     "sam": 87.9,
+     "start": 83.411,
+     "end": 88.9,
+     "score": 0.3
+    },
+    {
+     "sam": 116.036,
+     "start": 114.015,
+     "end": 117.946,
+     "score": 0.419
+    },
+    {
+     "sam": 123.26,
+     "start": 120.376,
+     "end": 124.929,
+     "score": 0.366
+    },
+    {
+     "sam": 130.483,
+     "start": 126.154,
+     "end": 131.483,
+     "score": 0.322
+    },
+    {
+     "sam": 321.33,
+     "start": 319.77,
+     "end": 322.618,
+     "score": 0.4
+    },
+    {
+     "sam": 324.183,
+     "start": 319.774,
+     "end": 325.183,
+     "score": 0.429
+    }
+   ],
+   "stats": {
+    "sams_checked": 66,
+    "detected": 10,
+    "median_detected_score": 0.395,
+    "median_all_score": 0.137
+   }
+  },
+  {
+   "laya": "drut",
+   "taal": "ektaal",
+   "start": 332,
+   "end": 830,
+   "mukhda": "Baras gayo ghar gayo re",
+   "sam_word": "gayo",
+   "devanagari": "बरस गयो घर गयो रे",
+   "spot_bol": "baras gayo gar gayo",
+   "pre_sam_s": 2.5,
+   "post_sam_s": 1.0,
+   "min_score": 0.25,
+   "occurrences": [
+    {
+     "sam": 336.076,
+     "start": 333.728,
+     "end": 337.076,
+     "score": 0.745
+    },
+    {
+     "sam": 339.209,
+     "start": 336.841,
+     "end": 340.209,
+     "score": 0.299
+    },
+    {
+     "sam": 418.449,
+     "start": 416.825,
+     "end": 419.449,
+     "score": 0.38
+    },
+    {
+     "sam": 502.259,
+     "start": 500.273,
+     "end": 503.259,
+     "score": 0.255
+    },
+    {
+     "sam": 538.915,
+     "start": 536.889,
+     "end": 539.915,
+     "score": 0.355
+    },
+    {
+     "sam": 691.349,
+     "start": 688.759,
+     "end": 692.349,
+     "score": 0.272
+    }
+   ],
+   "stats": {
+    "sams_checked": 129,
+    "detected": 6,
+    "median_detected_score": 0.327,
+    "median_all_score": 0.061
+   }
+  },
+  {
+   "laya": "vilambit",
+   "taal": "ektaal",
+   "start": 930,
+   "end": 2695,
+   "mukhda": "E ri nanadiyaa",
+   "sam_word": "nanadiyaa",
+   "devanagari": "ए री ननदिया",
+   "spot_bol": "nanadiya",
+   "pre_sam_s": 8.0,
+   "post_sam_s": 2.5,
+   "min_score": 0.28,
+   "occurrences": [
+    {
+     "sam": 1073.939,
+     "start": 1066.931,
+     "end": 1074.939,
+     "score": 0.316
+    },
+    {
+     "sam": 1148.091,
+     "start": 1142.947,
+     "end": 1149.091,
+     "score": 0.323
+    },
+    {
+     "sam": 1367.632,
+     "start": 1362.087,
+     "end": 1368.632,
+     "score": 0.406
+    },
+    {
+     "sam": 1436.755,
+     "start": 1433.715,
+     "end": 1437.755,
+     "score": 0.328
+    },
+    {
+     "sam": 1470.897,
+     "start": 1463.448,
+     "end": 1471.897,
+     "score": 0.33
+    },
+    {
+     "sam": 1506.835,
+     "start": 1502.172,
+     "end": 1507.835,
+     "score": 0.347
+    },
+    {
+     "sam": 1654.639,
+     "start": 1648.433,
+     "end": 1655.639,
+     "score": 0.328
+    },
+    {
+     "sam": 1727.773,
+     "start": 1727.718,
+     "end": 1729.862,
+     "score": 0.421
+    },
+    {
+     "sam": 1765.527,
+     "start": 1761.946,
+     "end": 1766.527,
+     "score": 0.421
+    },
+    {
+     "sam": 1803.262,
+     "start": 1799.681,
+     "end": 1804.262,
+     "score": 0.548
+    },
+    {
+     "sam": 1839.579,
+     "start": 1836.96,
+     "end": 1840.579,
+     "score": 0.668
+    },
+    {
+     "sam": 2040.123,
+     "start": 2039.688,
+     "end": 2042.432,
+     "score": 0.396
+    },
+    {
+     "sam": 2105.215,
+     "start": 2102.375,
+     "end": 2107.284,
+     "score": 0.428
+    },
+    {
+     "sam": 2138.001,
+     "start": 2133.458,
+     "end": 2139.001,
+     "score": 0.485
+    },
+    {
+     "sam": 2170.108,
+     "start": 2167.509,
+     "end": 2171.108,
+     "score": 0.381
+    },
+    {
+     "sam": 2264.434,
+     "start": 2264.62,
+     "end": 2266.402,
+     "score": 0.287
+    },
+    {
+     "sam": 2295.383,
+     "start": 2291.541,
+     "end": 2296.383,
+     "score": 0.477
+    },
+    {
+     "sam": 2324.677,
+     "start": 2319.092,
+     "end": 2325.677,
+     "score": 0.379
+    },
+    {
+     "sam": 2353.431,
+     "start": 2346.263,
+     "end": 2354.431,
+     "score": 0.313
+    },
+    {
+     "sam": 2383.842,
+     "start": 2376.033,
+     "end": 2384.842,
+     "score": 0.334
+    },
+    {
+     "sam": 2504.089,
+     "start": 2503.834,
+     "end": 2505.677,
+     "score": 0.31
+    },
+    {
+     "sam": 2598.534,
+     "start": 2595.333,
+     "end": 2599.534,
+     "score": 0.475
+    },
+    {
+     "sam": 2631.18,
+     "start": 2628.54,
+     "end": 2632.18,
+     "score": 0.463
+    },
+    {
+     "sam": 2694.257,
+     "start": 2686.848,
+     "end": 2695.0,
+     "score": 0.478
+    }
+   ],
+   "stats": {
+    "sams_checked": 53,
+    "detected": 24,
+    "median_detected_score": 0.389,
+    "median_all_score": 0.26
+   }
+  }
+ ]
+}

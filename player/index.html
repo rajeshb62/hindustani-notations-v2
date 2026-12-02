@@ -21,7 +21,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #hdr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.38);flex-wrap:wrap}
 #catalog{background:#141120;color:var(--text);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:.86rem;font-weight:600;max-width:340px}
 #hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#sa-src{font-size:.7rem;color:var(--dim);letter-spacing:.02em}
 .pill{padding:6px 11px;border-radius:999px;border:1px solid rgba(212,192,158,.32);background:rgba(212,192,158,.07);color:var(--accent);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:background .12s,border-color .12s}
 .pill:hover{background:rgba(212,192,158,.14)}
 .pill.on{background:rgba(82,183,136,.17);border-color:rgba(82,183,136,.52);color:var(--green)}
@@ -40,8 +39,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #ab-badge{display:none;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1px solid rgba(255,210,122,.45);background:rgba(255,210,122,.12);color:var(--amber)}
 #ab-badge.on{display:inline-block}
 #ab-badge.notes{border-color:rgba(82,183,136,.5);background:rgba(82,183,136,.15);color:var(--green)}
-#samflash{font-size:.76rem;font-weight:700;letter-spacing:.2em;color:var(--green);opacity:0;transition:opacity .28s}
-#samflash.on{opacity:1;transition:none}
 
 #swara-box{display:flex;flex-direction:column;align-items:center}
 #note{font-family:'EB Garamond',Georgia,serif;font-size:clamp(64px,11vw,116px);font-weight:700;line-height:.96;text-shadow:0 4px 26px rgba(8,7,15,.72);transition:text-shadow .45s ease}
@@ -62,6 +59,15 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #cents{margin-top:4px;font-size:.68rem;color:var(--dim);min-height:1em}
 #cents.bad{color:#e07a7a}
 
+/* Quiet poetic bandish mukhda line (only shown when bandish.json exists) */
+#bandish-line{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);pointer-events:none;text-align:center;max-width:86vw;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.02rem,2vw,1.32rem);letter-spacing:.03em;color:rgba(236,228,220,.26);text-shadow:0 2px 18px rgba(8,7,15,.85);opacity:0;transition:opacity 1.1s ease,color 1.1s ease,transform 1.1s ease;white-space:nowrap}
+#bandish-line.present{opacity:1}
+#bandish-line.active{color:rgba(248,240,226,.88);transform:translateX(-50%) translateY(-2px);transition:opacity .45s ease,color .45s ease,transform .45s ease}
+#bandish-line .sam-w{transition:color .35s ease,text-shadow .35s ease}
+#bandish-line.active .sam-w{color:rgba(255,222,158,.96)}
+#bandish-line.sam-hit .sam-w{color:#ffe09c;text-shadow:0 0 18px rgba(255,214,132,.55);transition:color .12s ease,text-shadow .12s ease}
+#bandish-line .dev{display:inline-block;margin-left:10px;font-style:normal;font-size:.72em;letter-spacing:.02em;opacity:.46}
+
 /* ---- Collapsible Canvas pitch roll (hidden by default; expandable on demand) ---- */
 #roll-wrap{height:0;overflow:hidden;border-top:0 solid var(--line);background:rgba(0,0,0,.44);position:relative;cursor:crosshair;user-select:none;transition:height .2s ease}
 #roll-wrap.on{height:192px;border-top-width:1px}
@@ -75,19 +81,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #roll-loop .x{padding:2px 6px;border-color:transparent;background:transparent;color:var(--dim);font-size:.78rem}
 #roll-loop .x:hover{color:#fff;background:rgba(255,255,255,.1)}
 #roll-hint{position:absolute;right:10px;bottom:5px;font-size:.6rem;color:rgba(255,255,255,.24);pointer-events:none}
-
-/* ---- Virtualized bottom swara ribbon ---- */
-#tl{height:66px;border-top:1px solid var(--line);background:rgba(0,0,0,.32);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
-#track{display:flex;align-items:center;height:100%;position:relative}
-.tn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:48px;flex:0 0 48px;height:60px;cursor:pointer;opacity:.34;border-radius:6px;transition:opacity .08s,background .08s}
-.tn:hover{opacity:.75;background:rgba(255,255,255,.04)}
-.tn.cur{opacity:1;background:rgba(255,255,255,.06)}
-.tn.low{opacity:.18}
-.tn.sam{border-left:2px solid rgba(157,224,184,.85)}
-.tn .to{height:10px;font-size:7px;line-height:10px;letter-spacing:1px;opacity:.9}
-.tn .tc{font-family:'EB Garamond',serif;font-size:1.3rem;font-weight:700;line-height:1.05}
-.tn .tc.komal{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.8px}
-#tl::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:rgba(255,210,122,.22);pointer-events:none}
 
 /* ---- Dedicated transport bar ---- */
 #bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.46);flex-wrap:wrap}
@@ -165,7 +158,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <select id="catalog" title="Select performance"></select>
     <button class="pill" id="raga" title="A: this raga's aaroh and avaroh, played at this recording's Sa" style="display:none">Aaroh / Avaroh</button>
     <div id="hdr-right">
-      <span id="sa-src">Sa from the transcription</span>
       <button class="pill ghost" id="help-btn" title="Keyboard shortcuts (?)">?</button>
     </div>
   </div>
@@ -173,7 +165,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   <div id="stage">
     <div id="stage-badges">
       <div id="ab-badge"></div>
-      <div id="samflash">SAM</div>
     </div>
     <div id="stage-row">
       <canvas id="avartan" width="132" height="132" aria-label="Avartan cycle"></canvas>
@@ -192,6 +183,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         <div id="cents"></div>
       </div>
     </div>
+    <div id="bandish-line" aria-live="off"></div>
   </div>
 
   <div id="roll-wrap">
@@ -205,7 +197,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <div id="roll-hint">Click to seek · Drag to loop</div>
   </div>
 
-  <div id="tl"><div id="track"></div></div>
   <div id="raga-panel"></div>
   <div id="fb-panel"></div>
 
@@ -236,7 +227,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     </div>
     <div id="foot-right">
       <button class="pill ghost" id="roll-toggle" title="P: show / hide pitch roll">Pitch roll ▾</button>
-      <span id="sam-count">Sam 0</span>
     </div>
   </div>
 
@@ -328,8 +318,6 @@ function applyView(){
   schedStop();
   notes = allNotes;
   idx = -1;
-  ribbonAnchor = -999;
-  renderRibbon(0);
 }
 
 function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60); const s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
@@ -467,47 +455,7 @@ function findNote(t){
   return -2;
 }
 
-// ---- Virtualized swara ribbon (±22 notes around active note: zero DOM bloat) ----
-const RIBBON_HALF = 22;
-let ribbonAnchor = -999;
 let lastValidIdx = 0;
-
-function renderRibbon(centerIdx){
-  const track = $('track');
-  if(!notes.length){ track.innerHTML = ''; return; }
-  const c = Math.max(0, Math.min(notes.length - 1, centerIdx));
-  // Only rebuild the 45-chip DOM window when the playhead moves far from anchor.
-  if(Math.abs(c - ribbonAnchor) > 8 || !track.children.length){
-    ribbonAnchor = c;
-    const start = Math.max(0, c - RIBBON_HALF);
-    const end = Math.min(notes.length - 1, c + RIBBON_HALF);
-    const frag = document.createDocumentFragment();
-    for(let i = start; i <= end; i++){
-      const n = notes[i];
-      const d = document.createElement('div');
-      d.className = 'tn' + (n.conf < 0.35 ? ' low' : '') + (samNoteIdx.has(i) ? ' sam' : '');
-      d.dataset.idx = i;
-      const topDots = n.octave > 0 ? '●'.repeat(n.octave) : '';
-      const botDots = n.octave < 0 ? '●'.repeat(-n.octave) : '';
-      d.innerHTML = `<div class="to" style="color:${n.color}">${topDots}</div>`
-        + `<div class="tc${n.komal ? ' komal' : ''}" style="color:${n.color}">${n.swara}</div>`
-        + `<div class="to" style="color:${n.color}">${botDots}</div>`;
-      d.onclick = () => seek(n.t);
-      frag.appendChild(d);
-    }
-    track.innerHTML = '';
-    track.appendChild(frag);
-    track.dataset.start = start;
-  }
-  const start = parseInt(track.dataset.start || '0', 10);
-  const kids = track.children;
-  for(let k = 0; k < kids.length; k++){
-    kids[k].classList.toggle('cur', start + k === centerIdx && idx >= 0);
-  }
-  const localPos = c - start;
-  const centerOffset = (kids.length / 2 - localPos - 0.5) * 48;
-  track.style.transform = `translateX(${centerOffset}px)`;
-}
 
 function showNote(i){
   if(i===idx) return;
@@ -519,7 +467,6 @@ function showNote(i){
     cents.textContent=''; cents.className='';
     $('oct-a').className=''; $('oct-b').className='';
     gdot.className='';
-    renderRibbon(lastValidIdx);
     return;
   }
   lastValidIdx = i;
@@ -541,7 +488,6 @@ function showNote(i){
   gdot.className = 'on' + (Math.abs(off) > 25 ? ' bad' : '');
   cents.textContent = `${off>=0?'+':''}${off.toFixed(1)} ¢  ·  ${n.hz.toFixed(1)} Hz  ·  ${(n.conf*100).toFixed(0)}% conf`;
   cents.className = Math.abs(off)>25 ? 'bad' : '';
-  renderRibbon(i);
 }
 
 function tnow(){ return audio.currentTime || 0; }
@@ -1279,18 +1225,21 @@ function drawAmbientBg(t){
   const ragaKey = (perf?.raga || '').toLowerCase();
   const T = AMBIENT_THEMES[RAGA_PRAHAR[ragaKey] || 'dusk'];
 
-  // Update organic flight physics from live pitch contour + loudness envelope
+  // Bird listens and follows in the singer's wake (~260ms perceptual lag + soft wing inertia)
+  // so the voice stays the hero and the bird feels like a living presence responding to the phrase.
+  const BIRD_FOLLOW_LAG_S = 0.26;
   const jumped = amb.lastAudioT >= 0 && Math.abs(t - amb.lastAudioT) > 0.7;
   amb.lastAudioT = t;
-  const cents = perf ? sampleContourCents(t) : null;
-  const rawEnv = perf ? Math.max(0, Math.min(1, (envMult(t) - 0.12) / 0.95)) : 0.25;
-  amb.env += (rawEnv - amb.env) * Math.min(1, dt * 6.5);
+  const tFollow = playing ? Math.max(0, t - BIRD_FOLLOW_LAG_S) : t;
+  const cents = perf ? sampleContourCents(tFollow) : null;
+  const rawEnv = perf ? Math.max(0, Math.min(1, (envMult(tFollow) - 0.12) / 0.95)) : 0.25;
+  amb.env += (rawEnv - amb.env) * Math.min(1, dt * 4.5);
 
   let targetAlt;
   if(cents !== null){
     targetAlt = Math.max(0.06, Math.min(0.94, (cents - amb.cMin) / Math.max(1, amb.cMax - amb.cMin)));
   } else {
-    targetAlt = amb.alt * 0.992 + 0.48 * 0.008;
+    targetAlt = amb.alt * 0.994 + 0.48 * 0.006;
   }
   if(jumped){
     amb.alt = targetAlt;
@@ -1298,12 +1247,12 @@ function drawAmbientBg(t){
     amb.trail.length = 0;
   } else {
     const stepDt = playing ? dt : dt * 0.28;
-    const acc = (targetAlt - amb.alt) * 24.0 - amb.vel * 7.8;
+    const acc = (targetAlt - amb.alt) * 14.5 - amb.vel * 6.6;
     amb.vel += acc * stepDt;
     amb.alt = Math.max(0.04, Math.min(0.96, amb.alt + amb.vel * stepDt));
-    const climbEffort = Math.max(0, amb.vel * 1.45);
+    const climbEffort = Math.max(0, amb.vel * 1.55);
     const activeSing = (playing && cents !== null) ? amb.env : 0.12;
-    const flapHz = playing ? (0.42 + climbEffort * 1.3 + activeSing * 0.62) : 0.28;
+    const flapHz = playing ? (0.40 + climbEffort * 1.35 + activeSing * 0.58) : 0.28;
     amb.flapPh += flapHz * Math.PI * 2 * dt;
   }
 
@@ -1332,7 +1281,7 @@ function drawAmbientBg(t){
   // Place bird in open sky left of center so it complements the foreground swara/Avartan peacefully
   const birdX = W >= 820 ? Math.max(100, Math.min(W * 0.28, W * 0.5 - 245)) : W * 0.22;
   const birdY = skyLow - amb.alt * (skyLow - skyTop) + Math.sin(amb.wallT * 1.7) * 2.4 - samGlow * 4.5;
-  const tilt = Math.max(-0.32, Math.min(0.26, -amb.vel * 0.34 - samGlow * 0.05));
+  const tilt = Math.max(-0.34, Math.min(0.28, -amb.vel * 0.42 - samGlow * 0.05));
   const glideFactor = amb.vel < 0.04
     ? Math.min(0.88, 0.48 + Math.abs(amb.vel) * 0.85) * (1 - samGlow * 0.45)
     : Math.max(0.06, 0.36 - amb.vel * 0.75);
@@ -1549,9 +1498,9 @@ function tick(){
   drawAmbientBg(t);
   drawRoll(t);
   drawAvartan(t);
+  drawBandish(t);
   $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
   $('time').textContent = `${fmt(t)} / ${fmt(audio.duration||0)}`;
-  $('samflash').classList.toggle('on', samTimes().some(s => t >= s && t - s < 0.35));
   if(playing && performance.now() - lastSaveWall > 1500){
     lastSaveWall = performance.now();
     savePos();
@@ -1688,6 +1637,8 @@ const TAAL_RING = {
 let samTaps = [];
 let samAuto = [];
 let taalSections = [];
+let bandishSections = [];
+let bandishRenderedKey = '';
 let samTimesCache = [];
 let tickUntil = -1;
 let dhaNoiseBuf = null;
@@ -1836,19 +1787,72 @@ function drawAvartan(t){
   g.globalAlpha = 1;
 }
 
+function drawBandish(t){
+  const el = $('bandish-line');
+  if(!el) return;
+  if(!bandishSections.length){
+    el.className = '';
+    return;
+  }
+  let sec = null;
+  for(const s of bandishSections){
+    if(t >= (s.start ?? 0) - 1.5 && t <= (s.end ?? 1e9) + 1.5){ sec = s; break; }
+  }
+  if(!sec || !sec.mukhda){
+    el.classList.remove('present', 'active', 'sam-hit');
+    return;
+  }
+  const key = `${sec.start}|${sec.mukhda}|${sec.sam_word||''}|${sec.devanagari||''}`;
+  if(key !== bandishRenderedKey){
+    bandishRenderedKey = key;
+    el.textContent = '';
+    const text = sec.mukhda;
+    const sw = sec.sam_word || '';
+    const idxSw = sw ? text.toLowerCase().lastIndexOf(sw.toLowerCase()) : -1;
+    if(idxSw >= 0){
+      if(idxSw > 0) el.appendChild(document.createTextNode(text.slice(0, idxSw)));
+      const sp = document.createElement('span');
+      sp.className = 'sam-w';
+      sp.textContent = text.slice(idxSw, idxSw + sw.length);
+      el.appendChild(sp);
+      if(idxSw + sw.length < text.length) el.appendChild(document.createTextNode(text.slice(idxSw + sw.length)));
+    } else {
+      el.appendChild(document.createTextNode(text));
+    }
+    if(sec.devanagari){
+      const dv = document.createElement('span');
+      dv.className = 'dev';
+      dv.textContent = sec.devanagari;
+      el.appendChild(dv);
+    }
+  }
+  el.classList.add('present');
+  let activeOcc = null;
+  const occs = sec.occurrences || [];
+  for(const o of occs){
+    if(t >= o.start && t <= o.end){ activeOcc = o; break; }
+  }
+  el.classList.toggle('active', !!activeOcc);
+  const hit = !!activeOcc && t >= activeOcc.sam - 0.12 && t <= activeOcc.sam + 1.15;
+  el.classList.toggle('sam-hit', hit);
+}
+
 async function loadSams(){
-  samTaps = []; samAuto = []; taalSections = [];
-  let samData = null, taalData = null;
+  samTaps = []; samAuto = []; taalSections = []; bandishSections = []; bandishRenderedKey = '';
+  let samData = null, taalData = null, bandishData = null;
   try{ const r = await fetch(`./data/${slug}/sam_taps.json`); if(r.ok) samTaps = await r.json(); }catch(e){}
   try{ const r = await fetch(`./data/${slug}/sam.json`); if(r.ok) samData = await r.json(); }catch(e){}
   try{ const r = await fetch(`./data/${slug}/taal.json`); if(r.ok) taalData = await r.json(); }catch(e){}
+  try{ const r = await fetch(`./data/${slug}/bandish.json`); if(r.ok) bandishData = await r.json(); }catch(e){}
   if(samData && Array.isArray(samData.sams)) samAuto = samData.sams.map(x => x.t);
   if(taalData && Array.isArray(taalData.sections) && taalData.sections.length){
     taalSections = taalData.sections;
   } else if(samData && Array.isArray(samData.sections) && samData.sections.length){
     taalSections = samData.sections;
   }
+  if(bandishData && Array.isArray(bandishData.sections)) bandishSections = bandishData.sections;
   renderSams();
+  drawBandish(tnow());
 }
 async function saveSams(){
   try{
@@ -1860,15 +1864,12 @@ async function saveSams(){
 }
 function renderSams(){
   rebuildSamCache();
-  $('sam-count').textContent = `Sam ${samTaps.length}` + (samAuto.length ? ` (+${samAuto.length} filled)` : '');
   samNoteIdx = new Set();
   samTimes().forEach(t => {
     let lo = 0, hi = notes.length;
     while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur <= t) lo = mid + 1; else hi = mid; }
     if(lo < notes.length && notes[lo].t - t < 1) samNoteIdx.add(lo);
   });
-  ribbonAnchor = -999;
-  renderRibbon(idx >= 0 ? idx : lastValidIdx);
   drawAvartan(tnow());
   tickUntil = -1;
 }
@@ -2123,12 +2124,6 @@ async function reloadPerfInPlace(){
     decodeEnvelope(perf.envelope);
     baseSa = perf.sa_hz;
     POS = perf.swara_positions || TABLE_POS;
-    const shift = perf.calibration?.sa_refine?.shift_cents;
-    const drift = perf.calibration?.sa_drift;
-    $('sa-src').textContent = 'Sa ' + baseSa.toFixed(1) + ' Hz'
-      + (shift ? ` (${shift>0?'+':''}${shift.toFixed(0)}¢)` : '')
-      + (drift?.applied ? ` · drift ${drift.span_cents}¢` : '')
-      + ' · ' + (perf.stats?.note_count||0) + ' notes';
     remap();
     initAmbientRange();
     renderSams();
@@ -2168,12 +2163,6 @@ async function loadPerf(url){
   decodeEnvelope(perf.envelope);
   baseSa=perf.sa_hz;
   POS = perf.swara_positions || TABLE_POS;
-  const shift = perf.calibration?.sa_refine?.shift_cents;
-  const drift = perf.calibration?.sa_drift;
-  $('sa-src').textContent = 'Sa ' + baseSa.toFixed(1) + ' Hz'
-    + (shift ? ` (${shift>0?'+':''}${shift.toFixed(0)}¢)` : '')
-    + (drift?.applied ? ` · drift ${drift.span_cents}¢` : '')
-    + ' · ' + (perf.stats?.note_count||0) + ' notes';
   const dir = url.replace(/performance\.json$/, '');
   slug = dir.split('/').filter(Boolean).pop();
   try{ localStorage.setItem('hn.lastSlug', slug); }catch(e){}
@@ -2205,7 +2194,7 @@ let READONLY = false;
 async function init(){
   try{ const r = await fetch('./config.json'); if(r.ok) READONLY = !!(await r.json()).readonly; }catch(e){}
   if(READONLY){
-    ['fb', 'fb-marks', 'fb-list', 'fb-panel', 'sam-count'].forEach(id => $(id).style.display = 'none');
+    ['fb', 'fb-marks', 'fb-list', 'fb-panel'].forEach(id => $(id).style.display = 'none');
   }
   let catalog=[];
   try{ catalog = await (await fetch('./catalog.json')).json(); }catch(e){}

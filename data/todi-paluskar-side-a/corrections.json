@@ -37,6 +37,11 @@
       "feedback": "only instrument/ background instruments, no voice"
     },
     {
+      "start": 1277.14,
+      "end": 1277.47,
+      "feedback": "breath-gap sarangi bleed (d'/M+') after |mamama da da re.. sa sa| before next phrase"
+    },
+    {
       "start": 1464.7,
       "end": 1471.33,
       "feedback": "no voice in this stretch only instruments"
@@ -68,6 +73,63 @@
         "S''"
       ],
       "feedback": "this s** here likely comes from bg instrument (sarangi?)"
+    },
+    {
+      "start": 1272.99,
+      "end": 1273.06,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between r' and S' in |mamama da da re.. sa sa|"
+    },
+    {
+      "start": 1273.57,
+      "end": 1273.63,
+      "labels": [
+        "d"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between S' and S' in |mamama da da re.. sa sa|"
+    },
+    {
+      "start": 1276.23,
+      "end": 1276.29,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between r' and S' in |mamama da da re.. sa sa|"
+    },
+    {
+      "start": 1276.91,
+      "end": 1276.97,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between S' and S' in |mamama da da re.. sa sa|"
+    },
+    {
+      "start": 1282.88,
+      "end": 1282.95,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between r' and S' in |mamama da da re.. sa sa|"
+    },
+    {
+      "start": 1283.47,
+      "end": 1283.53,
+      "labels": [
+        "n",
+        "D"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between S' and S' in |mamama da da re.. sa sa|"
+    },
+    {
+      "start": 1623.0,
+      "end": 1623.06,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "spurious FCPE consonant-release dip between N and S' in sargam"
     }
   ]
 }

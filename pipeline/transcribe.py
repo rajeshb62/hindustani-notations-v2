@@ -68,9 +68,9 @@ def _deglitch(frames: list[Frame], sa_hz: float, window_sec: float = 1.4) -> lis
         return []
     cents = [1200.0 * math.log2(f.hz / sa_hz) for f in frames]
     times = [f.t for f in frames]
-    out_cents = []
-    left = right = 0
     n = len(cents)
+    shifts = [0] * n
+    left = right = 0
     for i, t in enumerate(times):
         while left < n and times[left] < t - window_sec:
             left += 1
@@ -78,15 +78,41 @@ def _deglitch(frames: list[Frame], sa_hz: float, window_sec: float = 1.4) -> lis
             right += 1
         local = cents[left:right]
         ref = statistics.median(local) if local else cents[i]
-        cands = [cents[i] + 1200.0 * k for k in range(-3, 4)]
-        best = min(cands, key=lambda x: abs(x - ref))
-        if abs(cents[i] - ref) > 650 and abs(best - ref) + 80 < abs(cents[i] - ref):
-            out_cents.append(best)
-        else:
-            out_cents.append(cents[i])
+        best_k = min(range(-3, 4), key=lambda k: abs(cents[i] + 1200.0 * k - ref))
+        best = cents[i] + 1200.0 * best_k
+        if best_k != 0 and abs(cents[i] - ref) > 650 and abs(best - ref) + 80 < abs(cents[i] - ref):
+            shifts[i] = best_k
+
+    # Guard contiguous runs of the same non-zero shift so smooth vocal phrases
+    # moving >650 cents away from the local median (e.g. fast sargam/taans
+    # descending from S' to g or N.) are never broken by an artificial octave
+    # jump at their edges.
+    out_cents = list(cents)
+    i = 0
+    while i < n:
+        k = shifts[i]
+        if k == 0:
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and shifts[j + 1] == k and times[j + 1] - times[j] <= 0.05:
+            j += 1
+        raw_edges: list[float] = []
+        new_edges: list[float] = []
+        if i > 0 and times[i] - times[i - 1] <= 0.05 and shifts[i - 1] == 0:
+            raw_edges.append(abs(cents[i] - cents[i - 1]))
+            new_edges.append(abs((cents[i] + 1200.0 * k) - cents[i - 1]))
+        if j + 1 < n and times[j + 1] - times[j] <= 0.05 and shifts[j + 1] == 0:
+            raw_edges.append(abs(cents[j + 1] - cents[j]))
+            new_edges.append(abs(cents[j + 1] - (cents[j] + 1200.0 * k)))
+        if not raw_edges or (all(re >= 500.0 for re in raw_edges) and sum(new_edges) < sum(raw_edges)):
+            for m in range(i, j + 1):
+                out_cents[m] = cents[m] + 1200.0 * k
+        i = j + 1
+
     return [
-        Frame(f.t, sa_hz * (2 ** (c / 1200.0)), f.conf)
-        for f, c in zip(frames, out_cents)
+        Frame(f.t, sa_hz * (2 ** (c / 1200.0)), f.conf) if c != oc else f
+        for f, c, oc in zip(frames, out_cents, cents)
     ]
 
 
@@ -550,6 +576,9 @@ def detect_syllable_onsets(
     flux_min: float = 2.2,
     dip_min: float = 4.5,
     rise_min: float = 5.5,
+    nasal_flux_min: float = 3.5,
+    nasal_dip_min: float = 3.0,
+    nasal_rise_min: float = 1.0,
     min_rel_db: float = -24.0,
     sr: int = 16000,
     hop: int = 160,
@@ -559,7 +588,9 @@ def detect_syllable_onsets(
     Combines positive log-mel spectral flux (250-6000 Hz) with a preceding
     loudness dip (consonant closure) and sharp vowel rise, so smooth alap
     vibrato/meend is left untouched while repeated syllables on the same swara
-    (sargam, bol-baant, crisp bandish lyrics) are caught.
+    (sargam, bol-baant, crisp bandish lyrics) are caught. Also catches voiced
+    nasal/liquid openings (e.g. repeated "ma-ma-ma"), where total RMS dips less
+    than an unvoiced stop but upper-formant spectral flux spikes strongly.
     """
     if not vocals_wav or not vocals_wav.is_file():
         return []
@@ -592,7 +623,11 @@ def detect_syllable_onsets(
         pre_min = float(db_s[max(0, p - 6) : p + 1].min())
         pre_max = float(db_s[max(0, p - 18) : max(1, p - 1)].max())
         post_max = float(db_s[p : min(n, p + 9)].max())
-        if (pre_max - pre_min) >= dip_min and (post_max - pre_min) >= rise_min:
+        dip = pre_max - pre_min
+        rise = post_max - pre_min
+        if (dip >= dip_min and rise >= rise_min) or (
+            float(flux_s[p]) >= nasal_flux_min and dip >= nasal_dip_min and rise >= nasal_rise_min
+        ):
             onsets.append(round(float(p) * step, 3))
     return onsets
 

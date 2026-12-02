@@ -1,0 +1,188 @@
+{
+ "source": "Audited vocal stem + MMS_FA forced alignment (Dr. Maya Motagaonkar, Raga Marwa, SKSS-F65-AC Side A)",
+ "sections": [
+  {
+   "laya": "ati-vilambit",
+   "taal": "ektaal",
+   "start": 160,
+   "end": 2760,
+   "mukhda": "Raajan ke tum raaja",
+   "sam_word": "raaja",
+   "devanagari": "राजन के तुम राजा",
+   "spot_bol": "rajan ke tum",
+   "pre_sam_s": 7.5,
+   "post_sam_s": 2.5,
+   "min_score": 0.26,
+   "occurrences": [
+    {
+     "sam": 170.912,
+     "start": 163.442,
+     "end": 171.912,
+     "score": 0.366
+    },
+    {
+     "sam": 242.01,
+     "start": 235.643,
+     "end": 243.01,
+     "score": 0.393
+    },
+    {
+     "sam": 362.496,
+     "start": 356.79,
+     "end": 363.496,
+     "score": 0.64
+    },
+    {
+     "sam": 434.752,
+     "start": 428.866,
+     "end": 435.752,
+     "score": 0.45
+    },
+    {
+     "sam": 506.549,
+     "start": 501.644,
+     "end": 507.549,
+     "score": 0.353
+    },
+    {
+     "sam": 580.461,
+     "start": 574.895,
+     "end": 581.461,
+     "score": 0.492
+    },
+    {
+     "sam": 653.834,
+     "start": 650.012,
+     "end": 654.834,
+     "score": 0.681
+    },
+    {
+     "sam": 726.808,
+     "start": 722.865,
+     "end": 727.808,
+     "score": 0.561
+    },
+    {
+     "sam": 799.144,
+     "start": 795.221,
+     "end": 800.144,
+     "score": 0.465
+    },
+    {
+     "sam": 871.539,
+     "start": 866.915,
+     "end": 872.746,
+     "score": 0.334
+    },
+    {
+     "sam": 946.249,
+     "start": 940.002,
+     "end": 947.249,
+     "score": 0.342
+    },
+    {
+     "sam": 1091.619,
+     "start": 1085.572,
+     "end": 1092.619,
+     "score": 0.484
+    },
+    {
+     "sam": 1165.87,
+     "start": 1159.803,
+     "end": 1166.87,
+     "score": 0.535
+    },
+    {
+     "sam": 1238.246,
+     "start": 1232.199,
+     "end": 1239.246,
+     "score": 0.351
+    },
+    {
+     "sam": 1312.078,
+     "start": 1305.771,
+     "end": 1313.078,
+     "score": 0.418
+    },
+    {
+     "sam": 1384.573,
+     "start": 1379.328,
+     "end": 1385.573,
+     "score": 0.277
+    },
+    {
+     "sam": 1460.481,
+     "start": 1457.681,
+     "end": 1461.481,
+     "score": 0.439
+    },
+    {
+     "sam": 2228.296,
+     "start": 2223.111,
+     "end": 2229.296,
+     "score": 0.501
+    },
+    {
+     "sam": 2289.137,
+     "start": 2284.393,
+     "end": 2290.137,
+     "score": 0.344
+    },
+    {
+     "sam": 2350.418,
+     "start": 2347.497,
+     "end": 2351.418,
+     "score": 0.363
+    },
+    {
+     "sam": 2409.743,
+     "start": 2405.219,
+     "end": 2410.743,
+     "score": 0.446
+    },
+    {
+     "sam": 2469.09,
+     "start": 2466.911,
+     "end": 2470.09,
+     "score": 0.6
+    },
+    {
+     "sam": 2528.314,
+     "start": 2523.71,
+     "end": 2529.314,
+     "score": 0.382
+    },
+    {
+     "sam": 2585.304,
+     "start": 2580.48,
+     "end": 2586.304,
+     "score": 0.566
+    },
+    {
+     "sam": 2640.878,
+     "start": 2635.853,
+     "end": 2641.878,
+     "score": 0.357
+    },
+    {
+     "sam": 2694.74,
+     "start": 2692.401,
+     "end": 2695.74,
+     "score": 0.454
+    },
+    {
+     "sam": 2748.633,
+     "start": 2746.053,
+     "end": 2749.633,
+     "score": 0.33
+    }
+   ],
+   "stats": {
+    "sams_checked": 38,
+    "detected": 27,
+    "median_detected_score": 0.439,
+    "median_all_score": 0.36
+   }
+  }
+ ]
+}

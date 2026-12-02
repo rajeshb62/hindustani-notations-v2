@@ -381,6 +381,24 @@ class OctaveSlips(unittest.TestCase):
             got = [round(1200 * math.log2(f.hz / SA)) for f in _fix_octave_slips(run(cents))]
             self.assertEqual(got, cents)
 
+    def test_deglitch_preserves_smooth_wide_descent_and_fixes_abrupt_jump(self):
+        from pipeline.transcribe import _deglitch
+        # Smooth sargam descent from S' (1200c) down to N. (-100c) and back to S (0c):
+        # local 1.4s median sits high (~700c), yet _deglitch must NOT double N. up to +1100c.
+        descent = (
+            [1200] * 40
+            + [1200 - k * 50 for k in range(1, 27)]  # smooth 50c/frame descent to -100c
+            + [-100] * 20
+            + [0] * 25
+        )
+        got = [round(1200 * math.log2(f.hz / SA)) for f in _deglitch(run(descent), SA)]
+        self.assertEqual(got, descent)
+
+        # Genuine abrupt octave jump (1200c jump in & out) inside a steady phrase IS fixed.
+        glitched = [0] * 40 + [1200] * 25 + [0] * 40
+        fixed = [round(1200 * math.log2(f.hz / SA)) for f in _deglitch(run(glitched), SA)]
+        self.assertEqual(fixed, [0] * 105)
+
 
 class Contour(unittest.TestCase):
     def test_gap_splits_runs(self):

@@ -1,0 +1,38 @@
+{
+ "source": "tabla HPSS autocorrelation + vocal mukhda + Khali/Bhari stacking (Kalyan Chattopadhyay, Raga Desh, ICCR-923-AC Side A): Madhya-Vilambit Teentaal (~10.4s->9.4s) 2:00-16:55; Madhya Jhaptaal (~5.8s->4.8s) 17:00-27:40; Drut Teentaal (Badariyaa Gheri Aayi, ~5.3s->3.5s) 27:48-39:55",
+ "sections": [
+  {
+   "start": 120,
+   "end": 1015,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "vilambit",
+   "cycle_s_approx": [
+    10.8,
+    9.0
+   ]
+  },
+  {
+   "start": 1020,
+   "end": 1660,
+   "taal": "jhaptaal",
+   "matras": 10,
+   "laya": "madhya",
+   "cycle_s_approx": [
+    6.0,
+    4.8
+   ]
+  },
+  {
+   "start": 1668,
+   "end": 2395,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "drut",
+   "cycle_s_approx": [
+    5.4,
+    3.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "source": "Audited vocal stem + MMS_FA forced alignment (Vidushi Ashwini Bhide-Deshpande, Raga Todi, SKSS-T208-AC Side A)",
+ "sections": [
+  {
+   "laya": "vilambit",
+   "taal": "teentaal",
+   "start": 96,
+   "end": 1474,
+   "mukhda": "Mere man yaa hoo ratey",
+   "sam_word": "yaa",
+   "devanagari": "मेरे मन या हू रटे",
+   "spot_bol": "mere man ya",
+   "pre_sam_s": 5.5,
+   "post_sam_s": 2.0,
+   "min_score": 0.26,
+   "occurrences": [
+    {
+     "sam": 182.206,
+     "start": 179.303,
+     "end": 183.206,
+     "score": 0.619
+    },
+    {
+     "sam": 267.592,
+     "start": 264.068,
+     "end": 268.592,
+     "score": 0.457
+    },
+    {
+     "sam": 524.827,
+     "start": 523.789,
+     "end": 526.034,
+     "score": 0.423
+    },
+    {
+     "sam": 567.271,
+     "start": 566.233,
+     "end": 569.1,
+     "score": 0.561
+    },
+    {
+     "sam": 611.091,
+     "start": 607.446,
+     "end": 612.091,
+     "score": 0.363
+    },
+    {
+     "sam": 738.861,
+     "start": 736.199,
+     "end": 739.861,
+     "score": 0.29
+    },
+    {
+     "sam": 779.987,
+     "start": 778.889,
+     "end": 781.535,
+     "score": 0.495
+    },
+    {
+     "sam": 863.917,
+     "start": 862.418,
+     "end": 864.917,
+     "score": 0.284
+    },
+    {
+     "sam": 906.5,
+     "start": 904.259,
+     "end": 907.5,
+     "score": 0.499
+    },
+    {
+     "sam": 948.484,
+     "start": 945.882,
+     "end": 949.484,
+     "score": 0.322
+    },
+    {
+     "sam": 990.19,
+     "start": 988.37,
+     "end": 991.19,
+     "score": 0.534
+    },
+    {
+     "sam": 1075.695,
+     "start": 1073.053,
+     "end": 1076.695,
+     "score": 0.622
+    },
+    {
+     "sam": 1116.004,
+     "start": 1114.284,
+     "end": 1117.672,
+     "score": 0.511
+    },
+    {
+     "sam": 1158.487,
+     "start": 1156.366,
+     "end": 1159.487,
+     "score": 0.317
+    },
+    {
+     "sam": 1239.463,
+     "start": 1237.643,
+     "end": 1240.463,
+     "score": 0.496
+    },
+    {
+     "sam": 1318.444,
+     "start": 1316.303,
+     "end": 1319.444,
+     "score": 0.437
+    },
+    {
+     "sam": 1357.555,
+     "start": 1354.031,
+     "end": 1358.555,
+     "score": 0.474
+    },
+    {
+     "sam": 1395.229,
+     "start": 1393.189,
+     "end": 1396.229,
+     "score": 0.599
+    },
+    {
+     "sam": 1433.482,
+     "start": 1431.863,
+     "end": 1434.482,
+     "score": 0.306
+    },
+    {
+     "sam": 1472.374,
+     "start": 1470.594,
+     "end": 1473.374,
+     "score": 0.417
+    }
+   ],
+   "stats": {
+    "sams_checked": 34,
+    "detected": 20,
+    "median_detected_score": 0.466,
+    "median_all_score": 0.311
+   }
+  },
+  {
+   "laya": "drut",
+   "taal": "teentaal",
+   "start": 1475,
+   "end": 1665,
+   "mukhda": "Begun gun gaayiye",
+   "sam_word": "gaayiye",
+   "devanagari": "बेगुन गुन गाईये",
+   "spot_bol": "begun gun",
+   "pre_sam_s": 2.6,
+   "post_sam_s": 1.2,
+   "min_score": 0.26,
+   "occurrences": [
+    {
+     "sam": 1476.564,
+     "start": 1475.0,
+     "end": 1477.564,
+     "score": 0.539
+    },
+    {
+     "sam": 1481.673,
+     "start": 1479.989,
+     "end": 1482.673,
+     "score": 0.36
+    },
+    {
+     "sam": 1486.661,
+     "start": 1484.936,
+     "end": 1487.661,
+     "score": 0.463
+    },
+    {
+     "sam": 1491.63,
+     "start": 1489.946,
+     "end": 1492.63,
+     "score": 0.304
+    },
+    {
+     "sam": 1501.488,
+     "start": 1499.804,
+     "end": 1502.488,
+     "score": 0.581
+    },
+    {
+     "sam": 1525.932,
+     "start": 1524.187,
+     "end": 1526.932,
+     "score": 0.336
+    },
+    {
+     "sam": 1535.69,
+     "start": 1533.925,
+     "end": 1536.69,
+     "score": 0.331
+    },
+    {
+     "sam": 1550.376,
+     "start": 1548.692,
+     "end": 1551.376,
+     "score": 0.302
+    },
+    {
+     "sam": 1590.246,
+     "start": 1588.079,
+     "end": 1591.246,
+     "score": 0.312
+    },
+    {
+     "sam": 1600.083,
+     "start": 1598.378,
+     "end": 1601.083,
+     "score": 0.274
+    },
+    {
+     "sam": 1604.952,
+     "start": 1603.268,
+     "end": 1605.952,
+     "score": 0.396
+    },
+    {
+     "sam": 1609.781,
+     "start": 1608.137,
+     "end": 1610.781,
+     "score": 0.329
+    },
+    {
+     "sam": 1614.59,
+     "start": 1612.926,
+     "end": 1615.59,
+     "score": 0.292
+    },
+    {
+     "sam": 1619.36,
+     "start": 1617.676,
+     "end": 1620.36,
+     "score": 0.319
+    },
+    {
+     "sam": 1624.268,
+     "start": 1622.543,
+     "end": 1625.268,
+     "score": 0.297
+    },
+    {
+     "sam": 1662.861,
+     "start": 1661.518,
+     "end": 1663.861,
+     "score": 0.296
+    }
+   ],
+   "stats": {
+    "sams_checked": 41,
+    "detected": 16,
+    "median_detected_score": 0.324,
+    "median_all_score": 0.192
+   }
+  }
+ ]
+}

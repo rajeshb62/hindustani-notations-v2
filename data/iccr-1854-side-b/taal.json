@@ -1,0 +1,38 @@
+{
+ "source": "tabla HPSS autocorrelation + vocal mukhda + Khali/Bhari stacking (Raja Kale, Raga Chhayanat, ICCR-1854-AC Side B): Drut Teentaal 0:04-6:12; Madhya Teentaal (Ri Malaniyaa) 8:05-19:50; Drut Ektaal (Mana Maadhuri) 20:14-24:15",
+ "sections": [
+  {
+   "start": 4,
+   "end": 372,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "drut",
+   "cycle_s_approx": [
+    3.6,
+    3.2
+   ]
+  },
+  {
+   "start": 484,
+   "end": 1190,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "madhya",
+   "cycle_s_approx": [
+    6.2,
+    5.0
+   ]
+  },
+  {
+   "start": 1214,
+   "end": 1455,
+   "taal": "ektaal",
+   "matras": 12,
+   "laya": "drut",
+   "cycle_s_approx": [
+    2.7,
+    2.4
+   ]
+  }
+ ]
+}

@@ -189,6 +189,39 @@
   "created": "2026-10-05T17:22:59.334Z"
  },
  {
+  "id": "mx61bzab-w59b",
+  "start": 1270.66,
+  "end": 1273.84,
+  "text": "|mamama da da da re(re?) sa sa|",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T11:21:02.819Z",
+  "applied_at": "2026-12-02T11:35:49.000Z",
+  "resolution": "Dropped spurious FCPE consonant-release M+ (1273.01s) and d (1273.59s) dips in corrections.json and retranscribed so the held taar r' (410ms) resolves cleanly into S' S'."
+ },
+ {
+  "id": "mx61dfay-4ou6",
+  "start": 1270.68,
+  "end": 1277.36,
+  "text": "|mamama da da re.. sa sa||mamama da da re.. sa sa|",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T11:22:10.234Z",
+  "applied_at": "2026-12-02T11:35:49.000Z",
+  "resolution": "Added voiced-nasal onset splitting in pipeline/transcribe.py (splitting 1274.16-1274.71s M+ at 1274.24s and 1274.49s into three ma syllables), dropped consonant-release M+ dips (1276.25s, 1276.93s) and breath-gap sarangi bleed (1277.14-1277.47s) in corrections.json, and retranscribed."
+ },
+ {
+  "id": "mx61dy1v-a6cf",
+  "start": 1280.58,
+  "end": 1283.75,
+  "text": "|mamama da da re.. sa sa|",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T11:22:34.531Z",
+  "applied_at": "2026-12-02T11:35:49.000Z",
+  "resolution": "Dropped spurious FCPE consonant-release M+ (1282.90s) and n/D (1283.48-1283.52s) dips in corrections.json and retranscribed for a clean r' (400ms) -> S' (500ms) -> S' (150ms) ending."
+ },
+ {
   "start": 1416.13,
   "end": 1417.33,
   "text": "this section is entirely bg instruments. no voice plays here",
@@ -215,7 +248,9 @@
   "end": 1626.4,
   "text": "singer singing sargam here\n\nSa re ga ma| ma da ni sa| sa ni da ni da pa ma ga ma ga re sa|",
   "mode": "audio",
-  "status": "new",
-  "created": "2026-12-02T10:14:13.047Z"
+  "status": "applied",
+  "created": "2026-12-02T10:14:13.047Z",
+  "applied_at": "2026-12-02T11:35:49.000Z",
+  "resolution": "Guarded _deglitch in pipeline/transcribe.py against octave-shifting continuous vocal runs, fixing false +1200c doublings at 1623.77-1623.83s (G'/g'->G/g) and 1625.99-1626.18s (N/n->mandra N./n.), dropped the 1623.02s consonant M+ dip, and retranscribed."
  }
 ]
