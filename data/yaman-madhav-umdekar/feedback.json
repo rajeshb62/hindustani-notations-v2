@@ -146,6 +146,16 @@
   "created": "2026-11-26T06:23:50.666Z"
  },
  {
+  "id": "claude-sargam-1",
+  "start": 609.0,
+  "end": 613.0,
+  "text": "sargam sung here (confirmed by ear, Sargam label correct)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T18:55:00Z",
+  "resolution": "Listener confirmed the Sargam phase label by ear (2026-12-03); no change needed."
+ },
+ {
   "start": 648.81,
   "end": 649.54,
   "text": "this sam may be sub seconds off? to my untrained ear it seems so",
@@ -195,6 +205,16 @@
   "resolution": "Verified mandra-saptak Yaman sargam across [1063.94, 1098.83] is cleanly tracked in performance.json (275 notes, 87.0% total time / 94.3% excluding 3 silent breath pauses, 0 missed vocal segments, 0 octave jumps), so no corrections.json change was needed."
  },
  {
+  "id": "claude-sargam-2",
+  "start": 1074.0,
+  "end": 1082.0,
+  "text": "sargam sung here (confirmed by ear, Sargam label correct)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T18:55:00Z",
+  "resolution": "Listener confirmed the Sargam phase label by ear (2026-12-03); no change needed."
+ },
+ {
   "start": 1098.02,
   "end": 1099.62,
   "text": "is there a sam here? tabla pattern seems to produce a dha (not sure) also singer is singing a variation of the singing pattern he produces when he approaches sam",
@@ -217,6 +237,16 @@
   "text": "is there a sam here?",
   "mode": "audio",
   "created": "2026-11-27T06:58:09.159Z"
+ },
+ {
+  "id": "claude-sargam-3",
+  "start": 1223.0,
+  "end": 1229.0,
+  "text": "sargam sung here (confirmed by ear, Sargam label correct)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T19:05:00Z",
+  "resolution": "Listener confirmed the Sargam phase label by ear (2026-12-03); no change needed."
  },
  {
   "start": 1235.68,
