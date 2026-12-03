@@ -212,10 +212,14 @@ body.menu-open #menu-sheet{display:block}
   #bandish-line.active{transform:translateY(-2px)}
   #bandish-line .dev{display:block;margin:3px 0 0;font-size:.8em;opacity:.7}
 
-  /* transport: row 1 = play, rewind, scrub + time; row 2 = Hearing toggle */
+  /* transport: row 1 = play, rewind, scrub + time; row 2 = Hearing toggle + speed
+     (+ Loop in the local app), so the speed button doesn't take a third row */
   #bar{padding:10px 12px calc(12px + env(safe-area-inset-bottom));gap:10px 10px}
   #scrub-wrap{min-width:0}
-  #mode{flex:1 0 100%;min-width:0;padding:10px 11px;font-size:.72rem}
+  #mode{flex:1 0 calc(100% - 76px);min-width:0;padding:10px 11px;font-size:.72rem}
+  #speed{flex:0 0 66px;min-width:0;padding:10px 0;text-align:center;font-size:.72rem}
+  body.local #mode{flex-basis:calc(100% - 172px)}
+  body.local #loop{flex:0 0 86px;min-width:0;padding:10px 0;text-align:center;font-size:.72rem}
 }
 </style>
 </head>

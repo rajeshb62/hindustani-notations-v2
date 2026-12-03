@@ -134,7 +134,7 @@ def run(
     else:
         vad_meta = filter_f0(primary_f0, vocals, vad_csv, sa_hz=sa_hz)
     corr = corrections.load(dest)
-    frames = corrections.drop_no_voice(prepare_frames(load_frames(vad_csv), sa_hz), corr)
+    frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(load_frames(vad_csv), corr, work / "no_vocals.wav"), sa_hz), corr)
     if calibrate:
         notes, sa_hz, calibration = calibrated_notes(frames, sa_hz)
     else:

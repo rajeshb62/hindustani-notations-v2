@@ -46,7 +46,7 @@ def retranscribe(
         sa_meta = {**sa_meta, "sa_hz": float(sa_pin), "sa_source": "user-pin"}
     base_sa = float(sa_meta.get("sa_hz") or perf["sa_hz"])
     corr = corrections.load(dest)
-    frames = corrections.drop_no_voice(prepare_frames(load_frames(dest / "work" / "f0.vad.csv"), base_sa), corr)
+    frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(load_frames(dest / "work" / "f0.vad.csv"), corr, dest / "work" / "no_vocals.wav"), base_sa), corr)
     if calibrate:
         notes, sa_hz, calibration = calibrated_notes(frames, base_sa)
     else:

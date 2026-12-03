@@ -660,6 +660,39 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertAlmostEqual(got[2], 12.0, delta=0.006)
         self.assertAlmostEqual(got[3], 16.0, delta=0.006)
 
+    def test_recover_voice_fills_gaps_only_inside_marked_ranges(self):
+        import tempfile
+        import numpy as np
+        import soundfile as sf
+        from pathlib import Path
+        from pipeline import corrections
+        from pipeline.transcribe import Frame
+        sr = 16000
+        t = np.arange(int(5.0 * sr)) / sr
+        tone = sum(np.sin(2 * np.pi * 68.0 * k * t) / k for k in (1, 2, 3)).astype("float32") * 0.2
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = Path(tmp) / "no_vocals.wav"
+            sf.write(wav, tone, sr)
+            # Voice frames at 68 Hz except two holes: 2.0-3.0 (marked) and 3.8-4.2 (not marked).
+            frames = [Frame(round(x, 2), 68.0, 0.9) for x in np.arange(1.0, 4.6, 0.01)
+                      if not (2.0 <= x < 3.0 or 3.8 <= x < 4.2)]
+            corr = {"voice_in_accompaniment": [{"start": 1.5, "end": 3.5}]}
+            out = corrections.recover_voice(frames, corr, wav)
+            new = [f for f in out if f not in frames]
+            self.assertGreater(len(new), 60)
+            self.assertTrue(all(2.0 <= f.t < 3.0 for f in new))  # the unmarked hole stays empty
+            self.assertTrue(all(abs(1200 * np.log2(f.hz / 68.0)) < 30 for f in new))
+            self.assertEqual(corrections.recover_voice(frames, {}, wav), frames)
+            # Nothing in the accompaniment either: a short hole inside a marked range with the
+            # same note on both sides is held across; a different note on one side is not.
+            sf.write(wav, np.zeros(int(5.0 * sr), dtype="float32"), sr)
+            held = [Frame(round(x, 2), 68.0, 0.9) for x in np.arange(1.0, 4.0, 0.01) if not 2.0 <= x < 2.6]
+            out = corrections.recover_voice(held, corr, wav)
+            new = [f for f in out if f not in held]
+            self.assertTrue(new and all(1.99 < f.t < 2.6 and abs(f.hz - 68.0) < 0.5 for f in new))
+            jump = [Frame(f.t, 68.0 if f.t < 2.0 else 102.0, 0.9) for f in held]
+            self.assertEqual(corrections.recover_voice(jump, corr, wav), jump)
+
     def test_tap_replaces_or_adds_one_sam_and_moves_nothing_else(self):
         from pipeline.refine_sam import apply_taps_to
         sams = [{"t": float(t), "cycle_s": 4.0, "corr": 0.5, "taal": "teentaal", "source": "seeded"}
