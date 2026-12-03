@@ -13,6 +13,7 @@ TablaRadio.com on the Internet Archive (items Dadra31, 8Beats-Kaharwa-Taal).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -36,9 +37,9 @@ CATALOG = [
     dict(id="teentaal", slug="todi-ghulam-ali", sams=(182.146, 190.228, 198.389), matras=16,
          mix="tabla", credit="Todi — Ghulam Ali"),
     dict(id="ektaal", slug="pt-jasraj-side-b", sams=(468.69, 471.75, 474.76), matras=12,
-         mix="tabla", credit="Gujari Todi — Pt. Jasraj (drut ektaal)"),
+         mix="tabla", shelf_db=-9, credit="Gujari Todi — Pt. Jasraj (drut ektaal)"),
     dict(id="jhaptaal", slug="desh-kalyan-chattopadhyay", sams=(1167.11, 1172.65, 1178.34), matras=10,
-         mix="accompaniment", credit="Desh — Kalyan Chattopadhyay"),
+         mix="percussive", credit="Desh — Kalyan Chattopadhyay"),
 ]
 
 ARCHIVE = [
@@ -67,11 +68,18 @@ def snap(y: np.ndarray, t: float, win: float = 0.12) -> float:
     return float(times[m][np.argmax(env[m])])
 
 
-def loudness_norm(y: np.ndarray, target_db: float = -20.0) -> np.ndarray:
-    rms = np.sqrt(np.mean(y ** 2)) + 1e-12
-    y = y * (10 ** (target_db / 20) / rms)
-    peak = np.abs(y).max()
-    return y * (0.95 / peak) if peak > 0.95 else y
+def loudness_norm(y: np.ndarray, target_lufs: float = -18.0) -> np.ndarray:
+    """Match perceived loudness (K-weighted LUFS), not raw RMS: bayan-heavy clips carry most
+    of their energy below 120 Hz, which RMS counts fully but ears and laptop speakers don't."""
+    import pyloudnorm
+    y = y - np.mean(y)
+    lufs = pyloudnorm.Meter(SR).integrated_loudness(np.tile(y, max(1, int(np.ceil(3.0 * SR / len(y))))))
+    y = y * 10 ** ((target_lufs - lufs) / 20)
+    # soft-knee limiter above 0.7 so loud bayan strokes don't force the whole clip down
+    t = 0.7
+    over = np.abs(y) > t
+    y[over] = np.sign(y[over]) * (t + (1 - t) * np.tanh((np.abs(y[over]) - t) / (1 - t)))
+    return y * 0.97
 
 
 def seamless(y: np.ndarray, a: int, b: int) -> np.ndarray:
@@ -104,8 +112,17 @@ def build_catalog(spec: dict, tmp: Path) -> dict:
         wav = tmp / f"{spec['id']}.wav"
         sf.write(wav, x, SR)
         y = demucs_tabla(wav, tmp / "sep")[: len(x)]
+    elif spec["mix"] == "percussive":
+        # keep stroke attacks, pull sustained harmonium/sarangi bleed down ~10 dB
+        harm, perc = librosa.decompose.hpss(librosa.stft(x.astype(np.float32)), margin=(1.0, 2.0))
+        y = librosa.istft(perc + 0.3 * harm, length=len(x))
     else:
         y = x
+    if spec.get("shelf_db"):
+        # this bayan booms around 90 Hz and hides the dayan bols; tilt it down below ~150 Hz
+        import scipy.signal
+        b_, a_ = scipy.signal.butter(2, 150 / (SR / 2))
+        y = y + (10 ** (spec["shelf_db"] / 20) - 1) * scipy.signal.filtfilt(b_, a_, y)
     sams = [snap(y, t - (s0 - pad)) for t in (s0, s1, s2)]
     a, b = int((sams[0] - PRE) * SR), int((sams[2] - PRE) * SR)
     body = loudness_norm(seamless(y, a, b))
@@ -131,13 +148,65 @@ def build_archive(spec: dict, tmp: Path) -> dict:
     k = int(0.004 * SR)                  # the sample loops end mid-ring: tiny fades stop the seam click
     y[:k] *= np.linspace(0, 1, k)
     y[-k:] *= np.linspace(1, 0, k)
-    body = loudness_norm(y)
-    dur = len(body) / SR
+    dur = len(y) / SR
     m = spec["matras"]
     lead = first - shift / SR
     beats = [lead + dur * k / m for k in range(m)]
-    return dict(file=f"{spec['id']}.flac", body=body, beats=beats, cycles=1,
+    return dict(file=f"{spec['id']}.flac", body=loudness_norm(y.copy()), raw=y, beats=beats, cycles=1,
                 source=dict(archive=spec["item"], file=spec["file"]), credit=spec["credit"])
+
+
+# Chautaal from recorded tabla strokes: (loop, matra index 1-based) for each bol we need.
+STROKES = {
+    "Dha": ("dadra", 1), "Dhi": ("dadra", 2), "Na": ("dadra", 3), "Ti": ("dadra", 5),
+    "Ge": ("keherwa", 2), "Ka": ("keherwa", 6), "Tin": ("rupak", 1),
+}
+# Dha Dha | Din Ta | KiTa Dha | Din Ta | TiTa KaTa | GaDi GaNa — khali Din (3, 7) as open Tin
+CHAUTAAL = [["Dha"], ["Dha"], ["Tin"], ["Na"], ["Ka", "Na"], ["Dha"],
+            ["Tin"], ["Na"], ["Ti", "Na"], ["Ka", "Na"], ["Ge", "Dhi"], ["Ge", "Na"]]
+
+
+def stroke(loop: dict, idx: int) -> np.ndarray:
+    """One recorded stroke: from just before its attack to the next stroke in its loop."""
+    y = np.concatenate([loop["raw"]] * 3)
+    L = len(loop["raw"]) / SR                # work in the middle copy so pre-roll never goes negative
+    b = [x + L for x in loop["beats"]]
+    t = snap(y, b[idx - 1], win=0.06)
+    nxt = b[idx] if idx < len(b) else b[0] + L
+    nxt = snap(y, nxt, win=0.06)
+    seg = y[int((t - PRE) * SR):int((nxt - PRE) * SR)].copy()
+    k = int(0.03 * SR)
+    seg[-k:] *= np.linspace(1, 0, k)
+    return seg
+
+
+def build_chautaal(loops: dict, matra: float = 0.46, cycles: int = 2) -> dict:
+    rng = np.random.default_rng(12)
+    hits = {bol: stroke(loops[src], i) for bol, (src, i) in STROKES.items()}
+    n = int(matra * cycles * len(CHAUTAAL) * SR)
+    out = np.zeros(n + SR)
+    beats = []
+    for c in range(cycles):
+        for m, bols in enumerate(CHAUTAAL):
+            t0 = (c * len(CHAUTAAL) + m) * matra
+            beats.append(t0 + PRE)
+            sub = matra / len(bols)
+            for j, bol in enumerate(bols):
+                h = hits[bol]
+                t = t0 + j * sub + rng.normal(0, 0.004) * (t0 > 0)
+                g = (1.15 if m == 0 and j == 0 else 1.0) * (0.8 if j else 1.0) * 10 ** (rng.normal(0, 0.6) / 20)
+                seg = h[:int((sub + PRE + 0.06) * SR)].copy()     # damp at the next stroke, like a hand would
+                f = int(0.025 * SR)
+                if len(seg) > f:
+                    seg[-f:] *= np.linspace(1, 0, f)
+                a = max(0, int(t * SR))
+                out[a:a + len(seg)] += g * seg
+    tail = out[n:].copy()                    # ring past the loop end wraps onto the start
+    out = out[:n]
+    out[:len(tail)] += tail[:n]
+    return dict(file="chautaal.flac", body=loudness_norm(out), beats=beats, cycles=cycles,
+                source=dict(assembled=sorted({s for s, _ in STROKES.values()})),
+                credit="Assembled from recorded tabla strokes (Vijay Khare / TablaRadio loops) — tabla, not pakhawaj")
 
 
 def main() -> None:
@@ -149,10 +218,13 @@ def main() -> None:
             manifest[spec["id"]] = build_catalog(spec, tmp)
         for spec in ARCHIVE:
             manifest[spec["id"]] = build_archive(spec, tmp)
+    manifest["chautaal"] = build_chautaal(manifest)
     for tid, r in manifest.items():
+        r.pop("raw", None)
         body = r.pop("body")
         sf.write(OUT / r["file"], body.astype(np.float32), SR, format="FLAC", subtype="PCM_16")
         r["duration"] = round(len(body) / SR, 4)
+        r["v"] = hashlib.sha1(body.astype(np.float32).tobytes()).hexdigest()[:8]   # cache-buster
         r["beats"] = [round(b, 4) for b in r["beats"]]
         print(f"{tid:9s} {r['duration']:6.2f}s  {r['cycles']} cycle(s)  {r['credit']}")
     (OUT / "thekas.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))

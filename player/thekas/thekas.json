@@ -41,7 +41,8 @@
    "t": 182.15
   },
   "credit": "Todi — Ghulam Ali",
-  "duration": 16.2423
+  "duration": 16.2423,
+  "v": "b6f1f91f"
  },
  "ektaal": {
   "file": "ektaal.flac",
@@ -77,31 +78,32 @@
    "t": 468.69
   },
   "credit": "Gujari Todi — Pt. Jasraj (drut ektaal)",
-  "duration": 6.072
+  "duration": 6.072,
+  "v": "cd8faaa2"
  },
  "jhaptaal": {
   "file": "jhaptaal.flac",
   "beats": [
    0.03,
-   0.585,
-   1.1399,
-   1.6949,
-   2.2498,
-   2.8048,
-   3.3597,
-   3.9147,
-   4.4697,
-   5.0246,
-   5.5796,
-   6.1485,
-   6.7173,
-   7.2862,
-   7.8551,
-   8.424,
-   8.9929,
-   9.5618,
-   10.1307,
-   10.6996
+   0.5855,
+   1.1411,
+   1.6966,
+   2.2521,
+   2.8077,
+   3.3632,
+   3.9188,
+   4.4743,
+   5.0298,
+   5.5854,
+   6.1537,
+   6.722,
+   7.2903,
+   7.8586,
+   8.4269,
+   8.9952,
+   9.5635,
+   10.1318,
+   10.7001
   ],
   "cycles": 2,
   "source": {
@@ -109,7 +111,8 @@
    "t": 1167.11
   },
   "credit": "Desh — Kalyan Chattopadhyay",
-  "duration": 11.2385
+  "duration": 11.2385,
+  "v": "4a849f06"
  },
  "dadra": {
   "file": "dadra.flac",
@@ -127,7 +130,8 @@
    "file": "Dadra-5 1.mp3"
   },
   "credit": "Vijay Khare · Tabla Studio (Internet Archive)",
-  "duration": 1.8055
+  "duration": 1.8055,
+  "v": "5d2a6c6f"
  },
  "rupak": {
   "file": "rupak.flac",
@@ -146,7 +150,8 @@
    "file": "Roopak-2 1.mp3"
   },
   "credit": "Vijay Khare · Tabla Studio (Internet Archive)",
-  "duration": 3.483
+  "duration": 3.483,
+  "v": "11abc094"
  },
  "keherwa": {
   "file": "keherwa.flac",
@@ -166,6 +171,47 @@
    "file": "Kaharwa-Beats-5.wav"
   },
   "credit": "TablaRadio.com (Internet Archive)",
-  "duration": 2.6544
+  "duration": 2.6544,
+  "v": "ff7457d0"
+ },
+ "chautaal": {
+  "file": "chautaal.flac",
+  "beats": [
+   0.03,
+   0.49,
+   0.95,
+   1.41,
+   1.87,
+   2.33,
+   2.79,
+   3.25,
+   3.71,
+   4.17,
+   4.63,
+   5.09,
+   5.55,
+   6.01,
+   6.47,
+   6.93,
+   7.39,
+   7.85,
+   8.31,
+   8.77,
+   9.23,
+   9.69,
+   10.15,
+   10.61
+  ],
+  "cycles": 2,
+  "source": {
+   "assembled": [
+    "dadra",
+    "keherwa",
+    "rupak"
+   ]
+  },
+  "credit": "Assembled from recorded tabla strokes (Vijay Khare / TablaRadio loops) — tabla, not pakhawaj",
+  "duration": 11.04,
+  "v": "ac030198"
  }
 }

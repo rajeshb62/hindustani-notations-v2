@@ -7,3 +7,4 @@ torchaudio
 demucs
 audio-separator[cpu]
 audioread
+pyloudnorm

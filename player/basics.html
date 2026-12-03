@@ -459,7 +459,7 @@ function loadTheka(id){
   const meta = THEKAS[id];
   if(!meta) return Promise.resolve(null);
   if(!bufCache.has(id)){
-    bufCache.set(id, fetch('/thekas/' + meta.file)
+    bufCache.set(id, fetch('/thekas/' + meta.file + '?v=' + (meta.v || ''))
       .then(r => { if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(a => ensureCtx().decodeAudioData(a))
       .catch(() => null));
@@ -606,7 +606,7 @@ TAALS.forEach(taal => {
   drawRing(cv, taal, 0);
 });
 
-fetch('/thekas/thekas.json')
+fetch('/thekas/thekas.json', {cache: 'no-store'})
   .then(r => r.ok ? r.json() : {})
   .then(j => {
     THEKAS = j || {};

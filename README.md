@@ -62,7 +62,7 @@ To check a stretch: select a feedback (or nothing, for ±4 s around the playhead
 
 ## Basics (taals, phases, ornaments)
 
-http://127.0.0.1:8765/basics — **Hear Theka** plays real tabla loops from `player/thekas/`. Teentaal, Ektaal and Jhaptaal are two avartans cut Sam-to-Sam from our own recordings (Demucs pulls the tabla forward); Dadra, Rupak and Keherwa are Vijay Khare / TablaRadio.com loops from the Internet Archive. Chautaal still uses the synth. Rebuild with `python -m pipeline.build_thekas` (needs the `no_vocals.wav` stems).
+http://127.0.0.1:8765/basics — **Hear Theka** plays real tabla loops from `player/thekas/`. Teentaal, Ektaal and Jhaptaal are two avartans cut Sam-to-Sam from our own recordings (Demucs pulls the tabla forward); Dadra, Rupak and Keherwa are Vijay Khare / TablaRadio.com loops from the Internet Archive. Chautaal is assembled from those recorded tabla strokes (no clean pakhawaj theka found yet). Clips are matched on perceived loudness (LUFS). Rebuild with `python -m pipeline.build_thekas` (needs the `no_vocals.wav` stems).
 
 ## Loop transcribed notes (standalone)
 
