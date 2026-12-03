@@ -779,11 +779,20 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("slugs", nargs="*")
     p.add_argument("--seed", default=None, help="Comma-separated seed Sam times in seconds (e.g. 128.6,157.4,186.1)")
+    p.add_argument("--no-refine", action="store_true",
+                   help="skip pipeline.refine_sam (Sams onto the Dha onset at 1 ms)")
     args = p.parse_args()
     extra = [float(x) for x in args.seed.split(",") if x.strip()] if args.seed else None
     slugs = args.slugs or sorted(d.name for d in DATA.iterdir() if (d / "taal.json").exists())
     for slug in slugs:
         res = track_recording(slug, extra_taps=extra)
+        if not args.no_refine:
+            from .refine_sam import refine_recording
+            ref = refine_recording(slug)
+            res["sams"] = ref["sams"]
+            n_ch = sum(1 for s in ref["sams"] if "t_tracked" in s)
+            n_mv = sum(1 for s in ref["sams"] if s.get("refine") == "stroke")
+            print(f"  refined {n_ch} Sams onto the Dha onset ({n_mv} moved to another stroke)")
         pruned = res.get("pruned_manual_taps", 0)
         rej = res.get("rejected_anchors") or []
         extra_msg = f", pruned {pruned} manual taps" if pruned else ""

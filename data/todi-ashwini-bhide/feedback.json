@@ -112,6 +112,15 @@
   "created": "2026-11-25T12:31:45.916Z"
  },
  {
+  "id": "mx7snniz-fqlz",
+  "start": 1311.11,
+  "end": 1313.08,
+  "text": "there is no sargam sung by singer here",
+  "mode": "audio",
+  "status": "new",
+  "created": "2026-12-03T16:53:43.259Z"
+ },
+ {
   "start": 1418.56,
   "end": 1419.06,
   "text": "there is no voice in this short section, only background instrument/s",
@@ -142,6 +151,24 @@
   "text": "the sa** that appear in this stretch (and may be a second or two before this stretch starts) are not in the singer's voice and appear out of no where (bleed? if yes maybe too low to",
   "mode": "notes",
   "created": "2026-10-02T18:14:17.451Z"
+ },
+ {
+  "id": "mx7sqpni-held",
+  "start": 1708.87,
+  "end": 1712.27,
+  "text": "it is 'begun gun ga' sahitya sung by singer till here this point",
+  "mode": "audio",
+  "status": "new",
+  "created": "2026-12-03T16:56:05.982Z"
+ },
+ {
+  "id": "mx7srbv3-j3gm",
+  "start": 1712.97,
+  "end": 1716.82,
+  "text": "'deem ta no tere na' or some such lyrics sung from here by singer",
+  "mode": "audio",
+  "status": "new",
+  "created": "2026-12-03T16:56:34.767Z"
  },
  {
   "start": 1818.08,

@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Refine tracked Sams onto the exact Dha stroke at 1 ms resolution.
+
+track_sam finds Sams on a 20 ms grid from a ~93 ms FFT, then snaps within a
+few hundred ms. Checked against the tabla waveform (Bhide Todi), that leaves
+two kinds of error:
+
+* timing: Sams on the right stroke but 0-30 ms off its attack, early on some
+  strokes and late on others;
+* wrong stroke: a propagated vilambit Sam put on a soft pickup stroke ~0.17 s
+  before the Dha (the singer's Sam syllable starts with the Dha, not the
+  pickup), or on a filler 0.3-0.45 s before it.
+
+For each Sam this pass looks at the tabla stem (work/no_vocals.wav) around it:
+
+1. Stroke onsets are the steepest rise of the log envelope (4 ms RMS) in a
+   dayan band (1.5-8 kHz) and a bayan band (50-200 Hz); fronts within 25 ms
+   are one stroke. Its onset (the start of the knock) is where the dayan
+   envelope (bayan for bayan-only strokes) first reaches 20% of the way from
+   the floor to the stroke's peak.
+2. Each stroke is scored as a Dha: dayan attack x (bayan jump + bayan
+   resonance over the next ~0.4 s, or less at fast laya).
+3. Listener taps keep their stroke and only move onto its onset. Tracked Sams
+   move to a different stroke only within 0.3 matra (max 0.65 s), only when
+   it scores clearly higher (1.6x) once weighted by how well it fits midway
+   between the neighbouring Sams, and only to a clear Dha; otherwise they
+   snap to the stroke they are on. A Sam with no stroke nearby is left where
+   it is.
+
+Writes the result back to data/<slug>/sam.json (old time kept as `t_tracked`
+on every Sam that changed) and moves matching `sam` times in bandish.json.
+
+    .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide
+    .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --dry-run
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import scipy.signal as sig
+import soundfile as sf
+
+from .run import DATA
+
+ENV_FS = 1000  # envelope rate (1 ms)
+CTX_S = 2.0  # audio context either side of the search window, for normalisation
+ON_STROKE_S = 0.045  # a Sam within this of an onset is "on" that stroke
+MOVE_RATIO = 1.6  # a different stroke must score this much higher to win
+MIN_DHA_MOVE = 2.0  # ...and be a clear Dha (fillers and noise score ~0.2-1.3, real Sam Dhas 2.4+)
+
+
+class _Tabla:
+    """Reads short windows of the tabla stem as 1 ms bayan / dayan envelopes."""
+
+    def __init__(self, wav: Path):
+        self.wav = wav
+        info = sf.info(str(wav))
+        self.sr = info.samplerate
+        self.dur = info.frames / info.samplerate
+        self.sos_b = sig.butter(4, [50, 200], "bandpass", fs=self.sr, output="sos")
+        self.sos_d = sig.butter(4, [1500, 8000], "bandpass", fs=self.sr, output="sos")
+
+    def envelopes(self, a: float, b: float) -> tuple[float, np.ndarray, np.ndarray]:
+        a = max(0.0, a)
+        b = min(self.dur, b)
+        y, _ = sf.read(str(self.wav), start=int(a * self.sr), stop=int(b * self.sr),
+                       dtype="float32", always_2d=True)
+        y = y.mean(axis=1)
+        step = max(1, self.sr // ENV_FS)
+        n_rms = max(1, int(self.sr * 0.004))
+        out = []
+        for sos in (self.sos_b, self.sos_d):
+            x = sig.sosfiltfilt(sos, y)
+            e = np.sqrt(np.convolve(x * x, np.ones(n_rms) / n_rms, mode="same"))[::step]
+            out.append(e / (np.percentile(e, 97) + 1e-9))
+        return a, out[0], out[1]
+
+
+def _fronts(env: np.ndarray) -> np.ndarray:
+    """Attack fronts: peaks of the (lightly smoothed) log-envelope slope."""
+    le = np.log(env + 1e-4)
+    slope = np.convolve(np.diff(le, prepend=le[0]), np.ones(3) / 3, mode="same")
+    pk, _ = sig.find_peaks(slope, height=np.percentile(slope, 99), distance=25)
+    return pk
+
+
+def strokes(env_b: np.ndarray, env_d: np.ndarray, res_s: float) -> list[dict]:
+    """Tabla strokes in a window: onset index and Dha score."""
+    fr = sorted([(int(p), "d") for p in _fronts(env_d)] + [(int(p), "b") for p in _fronts(env_b)])
+    clusters: list[list[tuple[int, str]]] = []
+    for p, band in fr:
+        if clusters and p - clusters[-1][0][0] <= 25:
+            clusters[-1].append((p, band))
+        else:
+            clusters.append([(p, band)])
+    n = len(env_b)
+    res_n = max(30, int(res_s * ENV_FS))
+    out: list[dict] = []
+    for c in clusters:
+        # Time the stroke by its dayan front: the zero-phase 50-200 Hz filter smears the bayan
+        # attack ~10 ms early. Bayan-only strokes (Ge) fall back to the bayan front.
+        has_d = any(band == "d" for _, band in c)
+        front = next((p for p, band in c if band == "d"), c[0][0])
+        if front < 160 or front + res_n >= n:
+            continue
+        # The log slope also fires on faint filter pre-ringing; the knock starts where the
+        # envelope crosses 20% of the way from the floor to the stroke's peak.
+        env = env_d if has_d else env_b
+        pk_i = front + int(np.argmax(env[front : front + 40]))
+        floor = float(np.median(env[front - 60 : front - 5]))
+        thr = floor + 0.2 * (float(env[pk_i]) - floor)
+        seg = env[front - 10 : pk_i + 1]
+        on = front - 10 + int(np.argmax(seg >= thr)) if (seg >= thr).any() else front
+        base_b = float(np.median(env_b[on - 150 : on - 10]))
+        d_pk = float(env_d[on : on + 35].max())
+        b_jump = max(0.0, float(env_b[on : on + 45].max()) - base_b)
+        b_res = max(0.0, float(env_b[on + 20 : on + res_n].mean()) - base_b)
+        st = {"i": on, "dha": (0.15 + d_pk) * (0.25 + b_res + 0.5 * b_jump)}
+        if out and on - out[-1]["i"] <= 10:  # two fronts of one knock
+            if st["dha"] > out[-1]["dha"]:
+                out[-1] = st
+            continue
+        out.append(st)
+    return out
+
+
+def refine_section(tabla: _Tabla, sams: list[dict], matras: int = 16) -> list[dict]:
+    """Refine one section's Sams (time-ordered). Returns new dicts; never reorders."""
+    orig = [float(s["t"]) for s in sams]
+    out = []
+    for k, s in enumerate(sams):
+        t = orig[k]
+        cyc = float(s.get("cycle_s") or 0.0)
+        if cyc <= 0 and len(orig) > 1:
+            cyc = orig[k + 1] - t if k + 1 < len(orig) else t - orig[k - 1]
+        matra = cyc / matras if cyc > 0 else 0.3
+        is_tap = s.get("source") == "tap"
+        win = min(0.65, 0.3 * matra)
+        res_s = min(0.40, 0.9 * matra)
+        a, env_b, env_d = tabla.envelopes(t - win - CTX_S, t + win + CTX_S + res_s)
+        found = strokes(env_b, env_d, res_s)
+        cands = []
+        for st in found:
+            off = a + st["i"] / ENV_FS - t
+            if abs(off) <= win:
+                cands.append({**st, "off": off})
+        new = dict(s)
+        if not cands:
+            out.append(new)
+            continue
+        on = [c for c in cands if abs(c["off"]) <= ON_STROKE_S]
+        cur = min(on, key=lambda c: abs(c["off"])) if on else None
+        choice = cur
+        if not is_tap:
+            # Fit between neighbours: a moved Sam should sit about midway between the Sams on
+            # either side (cycle-length smoothness), sigma 3% of a cycle.
+            sigma = max(0.06, 0.03 * cyc)
+            pred = 0.5 * (orig[k - 1] + orig[k + 1]) if 0 < k < len(orig) - 1 else None
+
+            def total(c: dict) -> float:
+                fit = 1.0 if pred is None else math.exp(-0.5 * ((t + c["off"] - pred) / sigma) ** 2)
+                near = math.exp(-0.5 * (c["off"] / (0.6 * win)) ** 2)
+                return c["dha"] * fit * (0.5 + 0.5 * near)
+
+            best = max(cands, key=total)
+            if best is not cur and best["dha"] >= MIN_DHA_MOVE and (
+                cur is None or total(best) >= MOVE_RATIO * total(cur)
+            ):
+                choice = best
+        if choice is None:
+            out.append(new)
+            continue
+        t_new = round(t + choice["off"], 3)
+        if abs(t_new - t) >= 0.001:
+            new["t_tracked"] = s.get("t_tracked", round(t, 3))
+            new["t"] = t_new
+            new["refine"] = "stroke" if abs(choice["off"]) > ON_STROKE_S else "onset"
+        out.append(new)
+    return out
+
+
+def refine_recording(slug: str, dry_run: bool = False) -> dict:
+    d = DATA / slug
+    sam_path = d / "sam.json"
+    data = json.loads(sam_path.read_text())
+    tabla = _Tabla(d / "work" / "no_vocals.wav")
+    sams = sorted(data["sams"], key=lambda s: s["t"])
+    sections = data.get("sections") or []
+    taal_cfg_path = d / "taal.json"
+    taal_secs = json.loads(taal_cfg_path.read_text()).get("sections", []) if taal_cfg_path.exists() else []
+
+    refined: list[dict] = []
+    done: set[int] = set()
+    for sec in sections or [{"start": 0, "end": None}]:
+        lo = float(sec.get("start") or 0) - 2.0
+        hi = float(sec["end"]) + 2.0 if sec.get("end") is not None else math.inf
+        idx = [i for i, s in enumerate(sams) if lo <= s["t"] <= hi and i not in done]
+        matras = next((int(x.get("matras", 16)) for x in taal_secs if x.get("start") == sec.get("start")), 16)
+        refined.extend(refine_section(tabla, [sams[i] for i in idx], matras=matras))
+        done.update(idx)
+    refined.extend(sams[i] for i in range(len(sams)) if i not in done)
+    refined.sort(key=lambda s: s["t"])
+
+    moved = {round(float(s["t_tracked"]), 3): s["t"] for s in refined if "t_tracked" in s}
+    data["sams"] = refined
+    data["anchors"] = sorted(moved.get(round(float(a), 3), a) for a in data.get("anchors", []))
+    data["refined"] = "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
+
+    bandish_path = d / "bandish.json"
+    bandish_moved = 0
+    bandish = None
+    if bandish_path.exists():
+        bandish = json.loads(bandish_path.read_text())
+        for sec in bandish.get("sections", []):
+            for o in sec.get("occurrences", []):
+                nt = moved.get(round(float(o["sam"]), 3))
+                if nt is not None:
+                    o["sam"] = nt
+                    o["end"] = round(max(float(o["end"]), nt + 1.0), 3)
+                    bandish_moved += 1
+
+    if not dry_run:
+        sam_path.write_text(json.dumps(data, indent=1) + "\n")
+        if bandish is not None and bandish_moved:
+            bandish_path.write_text(json.dumps(bandish, indent=1, ensure_ascii=False) + "\n")
+    return {"sams": refined, "bandish_moved": bandish_moved}
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("slugs", nargs="+")
+    p.add_argument("--dry-run", action="store_true", help="print the changes, write nothing")
+    args = p.parse_args()
+    for slug in args.slugs:
+        res = refine_recording(slug, dry_run=args.dry_run)
+        ch = [s for s in res["sams"] if "t_tracked" in s]
+        strokes_moved = [s for s in ch if s.get("refine") == "stroke"]
+        print(f"=== {slug}: {len(ch)}/{len(res['sams'])} Sams refined, "
+              f"{len(strokes_moved)} moved to another stroke, {res['bandish_moved']} bandish Sams updated ===")
+        for s in ch:
+            dt = (s["t"] - s["t_tracked"]) * 1000
+            tag = "  <== stroke" if s.get("refine") == "stroke" else ""
+            print(f"  {s['t_tracked']:9.3f} -> {s['t']:9.3f}  ({dt:+5.0f} ms) {s['source']}{tag}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

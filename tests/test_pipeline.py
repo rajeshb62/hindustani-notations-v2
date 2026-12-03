@@ -612,6 +612,54 @@ class DynamicsAndGlide(unittest.TestCase):
         max_err = max(abs(a - b) for a, b in zip(got, true_sams))
         self.assertLess(max_err, 0.12)
 
+    def test_refine_sam_moves_off_pickup_onto_dha_onset(self):
+        import tempfile
+        from pathlib import Path
+
+        import numpy as np
+        import soundfile as sf
+
+        from pipeline.refine_sam import _Tabla, refine_section
+        sr = 22050
+        dur = 20.0
+        rng = np.random.default_rng(0)
+        y = 0.002 * rng.standard_normal(int(dur * sr))
+
+        def click(t, amp):  # dry dayan knock (bright, ~15 ms)
+            i = int(t * sr)
+            n = int(0.015 * sr)
+            y[i : i + n] += amp * rng.standard_normal(n) * np.exp(-np.arange(n) / (0.003 * sr))
+
+        def dha(t):  # dayan knock + booming bayan
+            click(t, 0.5)
+            i = int(t * sr)
+            n = int(0.6 * sr)
+            y[i : i + n] += 0.6 * np.sin(2 * np.pi * 110 * np.arange(n) / sr) * np.exp(-np.arange(n) / (0.25 * sr))
+
+        # Vilambit-like cycles of 4 s (matra 0.25 s scaled so the search window is ~0.65 s).
+        dhas = [4.0, 8.0, 12.0, 16.0]
+        for t in dhas:
+            dha(t)
+        click(7.83, 0.12)  # soft pickup 170 ms before the Dha at 8.0
+        with tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "no_vocals.wav"
+            sf.write(str(wav), y.astype(np.float32), sr)
+            tabla = _Tabla(wav)
+            sams = [
+                {"t": 3.988, "cycle_s": 40.0, "source": "seeded"},  # 12 ms early on the right stroke
+                {"t": 7.83, "cycle_s": 40.0, "source": "seeded"},   # on the pickup
+                {"t": 12.0, "cycle_s": 40.0, "source": "tap"},
+                {"t": 16.4, "cycle_s": 40.0, "source": "seeded"},   # nothing within reach but the Dha
+            ]
+            out = refine_section(tabla, sams)
+        got = [s["t"] for s in out]
+        self.assertAlmostEqual(got[0], 4.0, delta=0.006)
+        self.assertAlmostEqual(got[1], 8.0, delta=0.006)
+        self.assertEqual(out[1]["refine"], "stroke")
+        self.assertAlmostEqual(out[1]["t_tracked"], 7.83)
+        self.assertAlmostEqual(got[2], 12.0, delta=0.006)
+        self.assertAlmostEqual(got[3], 16.0, delta=0.006)
+
     def test_sam_anchor_merge_and_prune_covered_taps(self):
         from pipeline.track_sam import _merge_anchors, prune_covered_taps
         # New tap at 383.3 overrides old anchor at 383.95 (within 2s); distant anchor kept.

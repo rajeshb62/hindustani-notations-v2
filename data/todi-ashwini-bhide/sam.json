@@ -1,27 +1,39 @@
 {
  "slug": "todi-ashwini-bhide",
- "taps_used": 16,
+ "taps_used": 28,
  "pruned_manual_taps": 3,
  "rejected_anchors": [
   1757.007
  ],
  "anchors": [
-  98.177,
-  182.206,
-  267.592,
-  310.474,
-  906.5,
-  948.484,
-  990.19,
-  1075.695,
-  1158.487,
-  1472.374,
-  1491.63,
-  1628.878,
-  1673.836,
-  1681.219,
-  1703.289,
-  1760.419
+  98.165,
+  182.225,
+  267.606,
+  310.484,
+  483.174,
+  526.145,
+  568.554,
+  653.599,
+  696.153,
+  781.065,
+  906.508,
+  948.486,
+  990.214,
+  1034.342,
+  1075.712,
+  1117.218,
+  1158.471,
+  1197.44,
+  1280.777,
+  1355.748,
+  1472.384,
+  1491.649,
+  1628.885,
+  1673.841,
+  1681.233,
+  1703.301,
+  1760.43,
+  1789.463
  ],
  "sections": [
   {
@@ -71,284 +83,364 @@
  ],
  "sams": [
   {
-   "t": 98.177,
+   "t": 98.165,
    "cycle_s": 42.01,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 98.177,
+   "refine": "onset"
   },
   {
-   "t": 138.824,
+   "t": 139.254,
    "cycle_s": 40.65,
    "corr": 0.231,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 138.824,
+   "refine": "stroke"
   },
   {
-   "t": 182.206,
+   "t": 182.225,
    "cycle_s": 42.51,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 182.206,
+   "refine": "onset"
   },
   {
-   "t": 224.809,
+   "t": 224.818,
    "cycle_s": 42.6,
    "corr": 0.467,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 224.809,
+   "refine": "onset"
   },
   {
-   "t": 267.592,
+   "t": 267.606,
    "cycle_s": 42.68,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 267.592,
+   "refine": "onset"
   },
   {
-   "t": 310.474,
+   "t": 310.484,
    "cycle_s": 42.78,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 310.474,
+   "refine": "onset"
   },
   {
-   "t": 353.497,
+   "t": 353.513,
    "cycle_s": 43.02,
    "corr": 0.323,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 353.497,
+   "refine": "onset"
   },
   {
-   "t": 396.738,
+   "t": 396.762,
    "cycle_s": 43.24,
    "corr": 0.5,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 396.738,
+   "refine": "onset"
   },
   {
-   "t": 439.741,
+   "t": 439.752,
    "cycle_s": 43.0,
    "corr": 0.483,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 439.741,
+   "refine": "onset"
   },
   {
-   "t": 482.384,
-   "cycle_s": 42.64,
+   "t": 483.174,
+   "cycle_s": 43.42,
    "corr": 0.461,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 482.384,
+   "refine": "theka+yaa"
   },
   {
-   "t": 524.827,
-   "cycle_s": 42.44,
-   "corr": 0.325,
+   "t": 526.145,
+   "cycle_s": 42.97,
+   "corr": 1.0,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "tap",
+   "t_tracked": 524.827,
+   "refine": "listener"
   },
   {
-   "t": 567.271,
-   "cycle_s": 42.44,
+   "t": 568.554,
+   "cycle_s": 42.41,
    "corr": 0.322,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 567.271,
+   "refine": "theka+yaa"
   },
   {
-   "t": 611.091,
-   "cycle_s": 43.82,
+   "t": 611.118,
+   "cycle_s": 42.56,
    "corr": 0.362,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 611.091,
+   "refine": "onset"
   },
   {
-   "t": 652.477,
-   "cycle_s": 41.39,
+   "t": 653.599,
+   "cycle_s": 42.48,
    "corr": 0.482,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 652.477,
+   "refine": "theka+yaa"
   },
   {
-   "t": 694.921,
-   "cycle_s": 42.44,
+   "t": 696.153,
+   "cycle_s": 42.55,
    "corr": 0.353,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 694.921,
+   "refine": "theka+yaa"
   },
   {
-   "t": 738.861,
-   "cycle_s": 43.94,
+   "t": 738.873,
+   "cycle_s": 42.72,
    "corr": 0.41,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 738.861,
+   "refine": "onset"
   },
   {
-   "t": 779.987,
-   "cycle_s": 41.13,
+   "t": 781.065,
+   "cycle_s": 42.19,
    "corr": 0.462,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 779.987,
+   "refine": "theka+yaa"
   },
   {
-   "t": 822.71,
-   "cycle_s": 42.72,
+   "t": 822.716,
+   "cycle_s": 41.65,
    "corr": 0.441,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 822.71,
+   "refine": "onset"
   },
   {
-   "t": 863.917,
+   "t": 864.337,
    "cycle_s": 41.21,
    "corr": 0.466,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 863.917,
+   "refine": "stroke"
   },
   {
-   "t": 906.5,
+   "t": 906.508,
    "cycle_s": 41.98,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 906.5,
+   "refine": "onset"
   },
   {
-   "t": 948.484,
+   "t": 948.486,
    "cycle_s": 41.78,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 948.484,
+   "refine": "onset"
   },
   {
-   "t": 990.19,
+   "t": 990.214,
    "cycle_s": 41.54,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 990.19,
+   "refine": "onset"
   },
   {
-   "t": 1031.595,
-   "cycle_s": 41.41,
+   "t": 1034.342,
+   "cycle_s": 44.13,
    "corr": 0.341,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1031.595,
+   "refine": "theka+yaa"
   },
   {
-   "t": 1075.695,
-   "cycle_s": 41.01,
+   "t": 1075.712,
+   "cycle_s": 41.37,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1075.695,
+   "refine": "onset"
   },
   {
-   "t": 1116.004,
-   "cycle_s": 40.31,
+   "t": 1117.218,
+   "cycle_s": 41.51,
    "corr": 0.381,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1116.004,
+   "refine": "theka+yaa"
   },
   {
-   "t": 1158.487,
-   "cycle_s": 40.41,
+   "t": 1158.471,
+   "cycle_s": 41.25,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1158.487,
+   "refine": "onset"
   },
   {
-   "t": 1200.132,
-   "cycle_s": 41.65,
-   "corr": 0.219,
+   "t": 1197.44,
+   "cycle_s": 38.97,
+   "corr": 1.0,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "tap",
+   "t_tracked": 1200.132,
+   "refine": "listener"
   },
   {
-   "t": 1239.463,
-   "cycle_s": 39.33,
+   "t": 1239.471,
+   "cycle_s": 42.03,
    "corr": 0.259,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1239.463,
+   "refine": "onset"
   },
   {
-   "t": 1278.674,
-   "cycle_s": 39.21,
+   "t": 1280.777,
+   "cycle_s": 41.31,
    "corr": 0.485,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1278.674,
+   "refine": "theka+yaa"
   },
   {
-   "t": 1318.444,
-   "cycle_s": 39.77,
+   "t": 1318.45,
+   "cycle_s": 37.67,
    "corr": 0.388,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1318.444,
+   "refine": "onset"
   },
   {
-   "t": 1357.555,
-   "cycle_s": 39.11,
-   "corr": 0.245,
+   "t": 1355.748,
+   "cycle_s": 37.3,
+   "corr": 1.0,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "tap",
+   "t_tracked": 1357.555,
+   "refine": "listener"
   },
   {
-   "t": 1395.229,
-   "cycle_s": 37.67,
+   "t": 1395.21,
+   "cycle_s": 39.46,
    "corr": 0.257,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1395.229,
+   "refine": "onset"
   },
   {
-   "t": 1433.482,
+   "t": 1433.791,
    "cycle_s": 38.25,
    "corr": 0.314,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1433.482,
+   "refine": "stroke"
   },
   {
-   "t": 1472.374,
+   "t": 1472.384,
    "cycle_s": 38.03,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1472.374,
+   "refine": "onset"
   },
   {
-   "t": 1476.564,
+   "t": 1476.591,
    "cycle_s": 5.11,
    "corr": 0.15,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1476.564,
+   "refine": "onset"
   },
   {
-   "t": 1481.673,
+   "t": 1481.68,
    "cycle_s": 4.99,
    "corr": 0.277,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1481.673,
+   "refine": "onset"
   },
   {
-   "t": 1486.661,
+   "t": 1486.677,
    "cycle_s": 4.97,
    "corr": 0.192,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1486.661,
+   "refine": "onset"
   },
   {
-   "t": 1491.63,
+   "t": 1491.649,
    "cycle_s": 4.9,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1491.63,
+   "refine": "onset"
   },
   {
-   "t": 1496.579,
+   "t": 1496.586,
    "cycle_s": 4.95,
    "corr": 0.326,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1496.579,
+   "refine": "onset"
   },
   {
-   "t": 1501.488,
+   "t": 1501.496,
    "cycle_s": 4.91,
    "corr": 0.572,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1501.488,
+   "refine": "onset"
   },
   {
    "t": 1506.416,
@@ -358,179 +450,229 @@
    "source": "seeded"
   },
   {
-   "t": 1511.325,
+   "t": 1511.35,
    "cycle_s": 4.91,
    "corr": 0.597,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1511.325,
+   "refine": "onset"
   },
   {
-   "t": 1516.154,
+   "t": 1516.16,
    "cycle_s": 4.83,
    "corr": 0.515,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1516.154,
+   "refine": "onset"
   },
   {
-   "t": 1521.003,
+   "t": 1521.018,
    "cycle_s": 4.85,
    "corr": 0.589,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1521.003,
+   "refine": "onset"
   },
   {
-   "t": 1525.932,
+   "t": 1525.925,
    "cycle_s": 4.93,
    "corr": 0.646,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1525.932,
+   "refine": "onset"
   },
   {
-   "t": 1530.801,
+   "t": 1530.79,
    "cycle_s": 4.87,
    "corr": 0.546,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1530.801,
+   "refine": "onset"
   },
   {
-   "t": 1535.69,
+   "t": 1535.68,
    "cycle_s": 4.89,
    "corr": 0.518,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1535.69,
+   "refine": "onset"
   },
   {
-   "t": 1540.599,
+   "t": 1540.612,
    "cycle_s": 4.91,
    "corr": 0.525,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1540.599,
+   "refine": "onset"
   },
   {
-   "t": 1545.567,
+   "t": 1545.572,
    "cycle_s": 4.97,
    "corr": 0.539,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1545.567,
+   "refine": "onset"
   },
   {
-   "t": 1550.376,
+   "t": 1550.397,
    "cycle_s": 4.81,
    "corr": 0.652,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1550.376,
+   "refine": "onset"
   },
   {
-   "t": 1555.325,
+   "t": 1555.312,
    "cycle_s": 4.95,
    "corr": 0.625,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1555.325,
+   "refine": "onset"
   },
   {
-   "t": 1560.314,
+   "t": 1560.32,
    "cycle_s": 4.99,
    "corr": 0.574,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1560.314,
+   "refine": "onset"
   },
   {
-   "t": 1565.382,
+   "t": 1565.393,
    "cycle_s": 5.07,
    "corr": 0.641,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1565.382,
+   "refine": "onset"
   },
   {
-   "t": 1570.451,
+   "t": 1570.468,
    "cycle_s": 5.07,
    "corr": 0.466,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1570.451,
+   "refine": "onset"
   },
   {
-   "t": 1575.439,
+   "t": 1575.444,
    "cycle_s": 4.99,
    "corr": 0.551,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1575.439,
+   "refine": "onset"
   },
   {
-   "t": 1580.468,
+   "t": 1580.492,
    "cycle_s": 5.03,
    "corr": 0.618,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1580.468,
+   "refine": "onset"
   },
   {
-   "t": 1585.437,
+   "t": 1585.429,
    "cycle_s": 4.97,
    "corr": 0.668,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1585.437,
+   "refine": "onset"
   },
   {
-   "t": 1590.246,
+   "t": 1590.255,
    "cycle_s": 4.81,
    "corr": 0.651,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1590.246,
+   "refine": "onset"
   },
   {
-   "t": 1595.195,
+   "t": 1595.189,
    "cycle_s": 4.95,
    "corr": 0.482,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1595.195,
+   "refine": "onset"
   },
   {
-   "t": 1600.083,
+   "t": 1600.057,
    "cycle_s": 4.89,
    "corr": 0.487,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1600.083,
+   "refine": "onset"
   },
   {
-   "t": 1604.952,
+   "t": 1604.96,
    "cycle_s": 4.87,
    "corr": 0.562,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1604.952,
+   "refine": "onset"
   },
   {
-   "t": 1609.781,
+   "t": 1609.798,
    "cycle_s": 4.83,
    "corr": 0.648,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1609.781,
+   "refine": "onset"
   },
   {
-   "t": 1614.59,
+   "t": 1614.607,
    "cycle_s": 4.81,
    "corr": 0.655,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1614.59,
+   "refine": "onset"
   },
   {
-   "t": 1619.36,
+   "t": 1619.366,
    "cycle_s": 4.77,
    "corr": 0.418,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1619.36,
+   "refine": "onset"
   },
   {
-   "t": 1624.268,
+   "t": 1624.253,
    "cycle_s": 4.91,
    "corr": 0.717,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1624.268,
+   "refine": "onset"
   },
   {
-   "t": 1628.878,
+   "t": 1628.885,
    "cycle_s": 4.47,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1628.878,
+   "refine": "onset"
   },
   {
    "t": 1636.521,
@@ -540,18 +682,22 @@
    "source": "seeded"
   },
   {
-   "t": 1640.292,
+   "t": 1640.287,
    "cycle_s": 3.63,
    "corr": 0.313,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1640.292,
+   "refine": "onset"
   },
   {
-   "t": 1643.924,
+   "t": 1643.942,
    "cycle_s": 3.75,
    "corr": 0.325,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1643.924,
+   "refine": "onset"
   },
   {
    "t": 1647.675,
@@ -561,39 +707,49 @@
    "source": "seeded"
   },
   {
-   "t": 1651.507,
+   "t": 1651.519,
    "cycle_s": 3.81,
    "corr": 0.562,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1651.507,
+   "refine": "onset"
   },
   {
-   "t": 1655.318,
+   "t": 1655.327,
    "cycle_s": 3.79,
    "corr": 0.288,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1655.318,
+   "refine": "onset"
   },
   {
-   "t": 1659.109,
+   "t": 1659.131,
    "cycle_s": 3.75,
    "corr": 0.479,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1659.109,
+   "refine": "onset"
   },
   {
-   "t": 1662.861,
+   "t": 1662.857,
    "cycle_s": 3.59,
    "corr": 0.215,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1662.861,
+   "refine": "onset"
   },
   {
-   "t": 1666.453,
+   "t": 1666.451,
    "cycle_s": 3.69,
    "corr": 0.391,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1666.453,
+   "refine": "onset"
   },
   {
    "t": 1670.144,
@@ -603,81 +759,103 @@
    "source": "seeded"
   },
   {
-   "t": 1673.836,
+   "t": 1673.841,
    "cycle_s": 3.69,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1673.836,
+   "refine": "onset"
   },
   {
-   "t": 1677.527,
+   "t": 1677.534,
    "cycle_s": 3.69,
    "corr": 0.482,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1677.527,
+   "refine": "onset"
   },
   {
-   "t": 1681.219,
+   "t": 1681.233,
    "cycle_s": 3.83,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1681.219,
+   "refine": "onset"
   },
   {
-   "t": 1684.951,
+   "t": 1684.966,
    "cycle_s": 3.73,
    "corr": 0.664,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1684.951,
+   "refine": "onset"
   },
   {
-   "t": 1688.622,
+   "t": 1688.653,
    "cycle_s": 3.67,
    "corr": 0.562,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1688.622,
+   "refine": "onset"
   },
   {
-   "t": 1692.354,
+   "t": 1692.37,
    "cycle_s": 3.73,
    "corr": 0.538,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1692.354,
+   "refine": "onset"
   },
   {
-   "t": 1696.005,
+   "t": 1696.008,
    "cycle_s": 3.65,
    "corr": 0.596,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1696.005,
+   "refine": "onset"
   },
   {
-   "t": 1699.677,
+   "t": 1699.66,
    "cycle_s": 3.67,
    "corr": 0.526,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1699.677,
+   "refine": "onset"
   },
   {
-   "t": 1703.289,
+   "t": 1703.301,
    "cycle_s": 3.51,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1703.289,
+   "refine": "onset"
   },
   {
-   "t": 1706.801,
+   "t": 1706.814,
    "cycle_s": 3.51,
    "corr": 0.247,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1706.801,
+   "refine": "onset"
   },
   {
-   "t": 1710.193,
+   "t": 1710.202,
    "cycle_s": 3.39,
    "corr": 0.549,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1710.193,
+   "refine": "onset"
   },
   {
    "t": 1713.745,
@@ -694,25 +872,31 @@
    "source": "seeded"
   },
   {
-   "t": 1720.769,
+   "t": 1720.784,
    "cycle_s": 3.45,
    "corr": 0.381,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1720.769,
+   "refine": "onset"
   },
   {
-   "t": 1724.301,
+   "t": 1724.299,
    "cycle_s": 3.53,
    "corr": 0.3,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1724.301,
+   "refine": "onset"
   },
   {
-   "t": 1728.053,
+   "t": 1728.074,
    "cycle_s": 3.75,
    "corr": -0.04,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1728.053,
+   "refine": "onset"
   },
   {
    "t": 1731.565,
@@ -722,81 +906,103 @@
    "source": "seeded"
   },
   {
-   "t": 1735.216,
+   "t": 1735.223,
    "cycle_s": 3.65,
    "corr": 0.189,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1735.216,
+   "refine": "onset"
   },
   {
-   "t": 1738.908,
+   "t": 1738.918,
    "cycle_s": 3.69,
    "corr": 0.352,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1738.908,
+   "refine": "onset"
   },
   {
-   "t": 1742.48,
+   "t": 1742.486,
    "cycle_s": 3.57,
    "corr": 0.597,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1742.48,
+   "refine": "onset"
   },
   {
-   "t": 1746.132,
+   "t": 1746.134,
    "cycle_s": 3.65,
    "corr": 0.498,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1746.132,
+   "refine": "onset"
   },
   {
-   "t": 1749.763,
+   "t": 1749.769,
    "cycle_s": 3.63,
    "corr": 0.537,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1749.763,
+   "refine": "onset"
   },
   {
-   "t": 1753.395,
+   "t": 1753.404,
    "cycle_s": 3.63,
    "corr": 0.395,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1753.395,
+   "refine": "onset"
   },
   {
-   "t": 1757.007,
+   "t": 1757.009,
    "cycle_s": 3.61,
    "corr": 0.695,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1757.007,
+   "refine": "onset"
   },
   {
-   "t": 1760.419,
+   "t": 1760.43,
    "cycle_s": 3.51,
    "corr": 1.0,
    "taal": "teentaal",
-   "source": "tap"
+   "source": "tap",
+   "t_tracked": 1760.419,
+   "refine": "onset"
   },
   {
-   "t": 1764.051,
+   "t": 1764.06,
    "cycle_s": 3.63,
    "corr": 0.445,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1764.051,
+   "refine": "onset"
   },
   {
-   "t": 1767.483,
+   "t": 1767.502,
    "cycle_s": 3.43,
    "corr": 0.507,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1767.483,
+   "refine": "onset"
   },
   {
-   "t": 1771.075,
+   "t": 1771.09,
    "cycle_s": 3.59,
    "corr": 0.212,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1771.075,
+   "refine": "onset"
   },
   {
    "t": 1774.786,
@@ -806,18 +1012,22 @@
    "source": "seeded"
   },
   {
-   "t": 1778.698,
+   "t": 1778.707,
    "cycle_s": 3.91,
    "corr": 0.181,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1778.698,
+   "refine": "onset"
   },
   {
-   "t": 1782.289,
+   "t": 1782.307,
    "cycle_s": 3.59,
    "corr": 0.285,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1782.289,
+   "refine": "onset"
   },
   {
    "t": 1785.881,
@@ -827,60 +1037,75 @@
    "source": "seeded"
   },
   {
-   "t": 1789.653,
-   "cycle_s": 3.77,
-   "corr": 0.139,
+   "t": 1789.463,
+   "cycle_s": 3.58,
+   "corr": 1.0,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "tap",
+   "t_tracked": 1789.653,
+   "refine": "listener"
   },
   {
    "t": 1793.264,
-   "cycle_s": 3.61,
+   "cycle_s": 3.8,
    "corr": 0.351,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1796.796,
+   "t": 1796.789,
    "cycle_s": 3.53,
    "corr": 0.317,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1796.796,
+   "refine": "onset"
   },
   {
-   "t": 1800.169,
+   "t": 1800.171,
    "cycle_s": 3.37,
    "corr": 0.137,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1800.169,
+   "refine": "onset"
   },
   {
-   "t": 1803.501,
+   "t": 1803.507,
    "cycle_s": 3.33,
    "corr": 0.296,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1803.501,
+   "refine": "onset"
   },
   {
-   "t": 1807.073,
+   "t": 1807.082,
    "cycle_s": 3.57,
    "corr": 0.457,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1807.073,
+   "refine": "onset"
   },
   {
-   "t": 1810.465,
+   "t": 1810.47,
    "cycle_s": 3.39,
    "corr": 0.525,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1810.465,
+   "refine": "onset"
   },
   {
-   "t": 1813.898,
+   "t": 1813.908,
    "cycle_s": 3.43,
    "corr": 0.128,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "seeded",
+   "t_tracked": 1813.898,
+   "refine": "onset"
   }
- ]
+ ],
+ "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
 }

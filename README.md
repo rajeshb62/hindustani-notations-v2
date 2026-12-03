@@ -145,6 +145,18 @@ A short (≤ 120 ms) dip to the next semitone outside the raga that returns to t
 
 **Octave slips** (`_fix_octave_slips`, in `prepare_frames`): the pitch jumps about an octave between two adjacent 10 ms frames and jumps back within 120 ms, with steady pitch on both sides for at least 30 ms and at least as long as the slip — a tracker octave error, moved back (Ghulam Ali 11:54.0: N → "S" → n was N → S' → n). 48–190 per recording, mostly 20–60 ms. The 1.4 s-median octave fix before it misses these in sargam that spans an octave.
 
+## Sam (`pipeline/track_sam.py`, `pipeline/refine_sam.py`)
+
+`track_sam` finds each cycle's Sam from the tabla stem (`work/no_vocals.wav`), seeded by listener taps and vocal-mukhda anchors, and writes `data/<slug>/sam.json`. It works on a 20 ms grid, so `refine_sam` then puts each Sam on the onset of its Dha at 1 ms: where the dayan attack starts, as the knock is heard. Taps only move onto the onset of their stroke. A tracked Sam may move to a different stroke within 0.3 matra (at most 0.65 s), but only to a clear Dha (dayan knock plus a booming bayan) that also fits midway between its neighbouring Sams. Changed Sams keep the old time as `t_tracked`. Matching `sam` times in `bandish.json` move with them.
+
+```bash
+.venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --dry-run   # list the changes
+```
+
+`track_sam` runs it automatically (`--no-refine` to skip). On Bhide's Todi, 98 Sams moved 0–31 ms onto their stroke's onset (the tracker sat a median 9 ms early).
+
+This pass only looks within a fraction of a matra, so it cannot catch a Sam that is a whole stroke-group out of phase. In Bhide's vilambit, the singer's Sam syllable ("yaa", a held komal Re) starts with the Sam Dha at every Sam confirmed by ear. Comparing the tabla's ±4 s pattern around each tracked Sam with the pattern around confirmed Sams found 6 Sams between 8:02 and 13:00 that were ~1.1 s early. Moving them onto the Dha where "yaa" starts evened that run's cycles to 42.2–43.4 s. 17:11, 18:36 and 21:18 were also moved by that check and are marked `"refine": "theka+yaa"`; 22:35.75 and 29:49.46 were placed by ear (`"listener"`). Sams that land in silence, or in a stretch of dense tabla fills, are left for a listener tap.
+
 ## Where is it weakest? (`pipeline/report.py`)
 
 ```bash
