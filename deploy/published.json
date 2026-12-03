@@ -1,0 +1,8 @@
+{
+ "_comment": "Recordings on the public site, in menu order. Add a slug only when the recording and its transcription are good enough to share; then run python3 -m pipeline.publish",
+ "tracks": [
+  "yaman-madhav-umdekar",
+  "todi-ashwini-bhide",
+  "marwa-maya-motagaonkar"
+ ]
+}

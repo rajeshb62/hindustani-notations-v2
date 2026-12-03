@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Publish the listener site (read-only player + /basics) to Vercel.
+
+The public site is a static, read-only copy of player/: no feedback panel, no
+Sam taps, no local API. It carries only the recordings listed in
+deploy/published.json, and streams their audio from the Internet Archive.
+
+    python3 -m pipeline.publish --dry-run     # build and show what would change
+    python3 -m pipeline.publish --no-deploy   # update the deploy folder only
+    python3 -m pipeline.publish               # update it and deploy to production
+
+The deploy folder (default ~/hn_deploy/yaman) is the one linked to the Vercel
+project; everything in it except .vercel/ is rebuilt on each publish.
+"""
+
+from __future__ import annotations
+
+import argparse
+import filecmp
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+from pipeline.fetch_audio import SOURCES
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_OUT = Path.home() / "hn_deploy" / "yaman"
+PROJECT = "hindustani-notations"
+SITE = "https://hindustani-notations.vercel.app"
+
+# Files the player and /basics load, copied from player/.
+PLAYER_FILES = ["index.html", "basics.html", "ragas.json"]
+# Per-recording files the player loads. feedback.json (private listening
+# notes) and everything pipeline-internal stay local.
+TRACK_FILES = ["performance.json", "bandish.json", "expression.json",
+               "sam.json", "sam_taps.json", "taal.json"]
+REQUIRED_TRACK_FILES = {"performance.json"}
+KEEP = {".vercel"}
+
+
+def published_slugs(root: Path) -> list[str]:
+    return list(json.loads((root / "deploy" / "published.json").read_text())["tracks"])
+
+
+def build(root: Path, dest: Path, slugs: list[str]) -> None:
+    """Write the complete listener site into an empty folder ``dest``."""
+    player, data = root / "player", root / "data"
+    catalog = {c["id"]: c for c in json.loads((player / "catalog.json").read_text())}
+    problems = []
+    for slug in slugs:
+        if slug not in catalog:
+            problems.append(f"{slug}: not in player/catalog.json")
+        if slug not in SOURCES:
+            problems.append(f"{slug}: no Internet Archive source in pipeline/fetch_audio.py")
+        for name in REQUIRED_TRACK_FILES:
+            if not (data / slug / name).is_file():
+                problems.append(f"{slug}: missing data/{slug}/{name}")
+    if len(set(slugs)) != len(slugs):
+        problems.append("deploy/published.json lists a recording twice")
+    if problems:
+        raise SystemExit("Cannot publish:\n  " + "\n  ".join(problems))
+
+    for name in PLAYER_FILES:
+        shutil.copy2(player / name, dest / name)
+    shutil.copytree(player / "thekas", dest / "thekas",
+                    ignore=shutil.ignore_patterns(".*"))
+    shutil.copy2(root / "deploy" / "vercel.json", dest / "vercel.json")
+    (dest / "config.json").write_text(json.dumps({"readonly": True}))
+    (dest / ".gitignore").write_text(".vercel\n")
+    (dest / "catalog.json").write_text(
+        json.dumps([catalog[s] for s in slugs], indent=2, ensure_ascii=False) + "\n")
+
+    for slug in slugs:
+        out = dest / "data" / slug
+        out.mkdir(parents=True)
+        for name in TRACK_FILES:
+            src = data / slug / name
+            if not src.is_file():
+                continue
+            if name == "performance.json":
+                perf = json.loads(src.read_text())
+                ident, file, _, _ = SOURCES[slug]
+                perf["audio"] = f"https://archive.org/download/{ident}/{file}"
+                (out / name).write_text(
+                    json.dumps(perf, ensure_ascii=False, separators=(",", ":")))
+            else:
+                shutil.copy2(src, out / name)
+
+
+def _files(base: Path) -> set[str]:
+    return {str(p.relative_to(base)) for p in base.rglob("*")
+            if p.is_file() and not (p.relative_to(base).parts[0] in KEEP or p.name == ".DS_Store")}
+
+
+def changes(built: Path, out: Path) -> tuple[list[str], list[str], list[str]]:
+    new, old = _files(built), _files(out) if out.is_dir() else set()
+    added = sorted(new - old)
+    removed = sorted(old - new)
+    changed = sorted(f for f in new & old if not filecmp.cmp(built / f, out / f, shallow=False))
+    return added, changed, removed
+
+
+def check_linked(out: Path) -> None:
+    link = out / ".vercel" / "project.json"
+    try:
+        name = json.loads(link.read_text()).get("projectName")
+    except (OSError, ValueError):
+        name = None
+    if name != PROJECT:
+        raise SystemExit(f"{out} is not linked to the Vercel project '{PROJECT}' "
+                         f"(expected {link}); run `vercel link` there first.")
+
+
+def sync(built: Path, out: Path) -> None:
+    for p in out.iterdir():
+        if p.name in KEEP:
+            continue
+        shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
+    for p in built.iterdir():
+        (shutil.copytree if p.is_dir() else shutil.copy2)(p, out / p.name)
+
+
+def verify_live(built: Path) -> list[str]:
+    """Fetch a few published files back from the site and compare them."""
+    bad = []
+    for rel in ["catalog.json", "config.json", "basics.html", "index.html", "thekas/thekas.json"]:
+        url = f"{SITE}/{rel}"
+        try:
+            req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read()
+        except OSError as exc:
+            bad.append(f"{rel}: {exc}")
+            continue
+        if body != (built / rel).read_bytes():
+            bad.append(f"{rel}: live copy differs")
+    return bad
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Vercel-linked deploy folder")
+    ap.add_argument("--dry-run", action="store_true", help="show what would change; touch nothing")
+    ap.add_argument("--no-deploy", action="store_true", help="update the deploy folder but do not deploy")
+    args = ap.parse_args(argv)
+
+    slugs = published_slugs(ROOT)
+    with tempfile.TemporaryDirectory() as tmp:
+        built = Path(tmp)
+        build(ROOT, built, slugs)
+        added, changed, removed = changes(built, args.out)
+        print(f"Recordings: {', '.join(slugs)}")
+        for label, items in (("added", added), ("changed", changed), ("removed", removed)):
+            for f in items:
+                print(f"  {label:8} {f}")
+        if not (added or changed or removed):
+            print("  deploy folder is already up to date")
+        if args.dry_run:
+            return 0
+
+        check_linked(args.out)
+        sync(built, args.out)
+        print(f"Updated {args.out}")
+        if args.no_deploy:
+            return 0
+
+        res = subprocess.run(["vercel", "--prod", "--yes"], cwd=args.out)
+        if res.returncode:
+            print("vercel deploy failed", file=sys.stderr)
+            return res.returncode
+        # The new version can take a few seconds to reach every edge after aliasing.
+        for _ in range(12):
+            bad = verify_live(built)
+            if not bad:
+                break
+            time.sleep(5)
+        if bad:
+            print("Deployed, but the live site does not match yet:\n  " + "\n  ".join(bad),
+                  file=sys.stderr)
+            return 1
+        print(f"Live at {SITE} and matches the build.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

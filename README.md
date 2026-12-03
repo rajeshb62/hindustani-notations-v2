@@ -64,6 +64,17 @@ To check a stretch: select a feedback (or nothing, for ±4 s around the playhead
 
 http://127.0.0.1:8765/basics — **Hear Theka** plays real tabla loops from `player/thekas/`. Teentaal, Ektaal and Jhaptaal are two avartans cut Sam-to-Sam from our own recordings (Demucs pulls the tabla forward); Dadra, Rupak and Keherwa are Vijay Khare / TablaRadio.com loops from the Internet Archive. Chautaal is assembled from those recorded tabla strokes (no clean pakhawaj theka found yet). Clips are matched on perceived loudness (LUFS). Rebuild with `python -m pipeline.build_thekas` (needs the `no_vocals.wav` stems).
 
+## Public site (listener)
+
+https://hindustani-notations.vercel.app is a static, read-only copy of the player and /basics: no feedback, Sam taps or local API, and audio streams from the Internet Archive. It carries only the recordings listed in `deploy/published.json`; add a slug there once its recording and transcription are good enough to share, then:
+
+```bash
+.venv/bin/python -m pipeline.publish --dry-run   # what would change
+.venv/bin/python -m pipeline.publish             # rebuild ~/hn_deploy/yaman, deploy, check the live site
+```
+
+The deploy folder is the one linked to the Vercel project; everything in it except `.vercel/` is rebuilt on each publish. `data/<slug>/feedback.json` is never published.
+
 ## Loop transcribed notes (standalone)
 
 Same server, different page. Plays ICCR Side B or Jasraj Side A as an 8-beat looping stream (quantized like the Claude Code melody generator, but from the transcription, not random):
@@ -153,6 +164,7 @@ Per performance: how much of the time the voice stem is sounding is covered by n
 ```text
 pipeline/     isolate → Sa → f0 → VAD → transcribe
 player/       listen-along UI
+deploy/       public-site config: which recordings are published, Vercel routing
 tests/        pipeline unit tests
 data/         per-performance audio + performance.json
 ```
