@@ -1031,7 +1031,7 @@ const AMB_MOTES = Array.from({length: 20}, (_, i) => ({
   r: 1.0 + (i % 3) * 0.45
 }));
 const amb = {
-  alt: 0.42, vel: 0, env: 0.35, flapPh: 0, effort: 0, cSmooth: null, velSlow: 0, tilt: 0, altPeak: 0.42, settleS: 0, flareT: 9, mode: 'flap', boutBeats: 0, glideLeft: 0, glideBlend: 0,
+  alt: 0.42, vel: 0, env: 0.35, flapPh: 0,
   wallT: 0, lastWall: 0, lastAudioT: -1,
   silentS: 0,
   cMin: -420, cMax: 1280,
@@ -1276,29 +1276,16 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
   g.restore();
 }
 
-// Wing stroke shape at phase ph: +1 wings raised, −1 fully down. Under effort the power downstroke
-// takes less of the cycle than the recovery upstroke, as in real flapping flight.
-function wingStroke(ph, eff){
-  const u = ((ph / (Math.PI * 2)) % 1 + 1) % 1;
-  const downFrac = 0.5 - eff * 0.14;
-  const down = u < downFrac;
-  return {val: down ? Math.cos(Math.PI * u / downFrac) : -Math.cos(Math.PI * (u - downFrac) / (1 - downFrac)), down};
-}
-
-function drawAmbBird(g, x, y, tilt, flapVal, glideFactor, scale, fill, rim, alpha, pose){
+function drawAmbBird(g, x, y, tilt, flapVal, glideFactor, scale, fill, rim, alpha){
   g.save();
   g.globalAlpha = alpha;
   g.translate(x, y);
-  g.rotate(tilt + 0.077);   // the drawn head→tail axis sits 4.4° nose-up; level it so tilt 0 is horizontal
+  g.rotate(tilt);
   g.scale(scale, scale);
 
-  // pose.amp widens the stroke under effort; pose.tuck (0..1, upstroke only) folds the hand wing in
-  const amp = pose ? pose.amp : 1;
-  const tuck = pose ? pose.tuck * Math.max(0, Math.sin(Math.PI * (flapVal + 1) / 2)) : 0;
-  const beat = flapVal * (1 - glideFactor * 0.65) * amp;
+  const beat = flapVal * (1 - glideFactor * 0.65);
   const upFar = 10 + beat * 15;
   const upNear = 4 + beat * 19;
-  const tipIn = tuck * 9;
 
   // Far wing
   g.save();
@@ -1306,50 +1293,37 @@ function drawAmbBird(g, x, y, tilt, flapVal, glideFactor, scale, fill, rim, alph
   g.beginPath();
   g.moveTo(4, -2);
   g.quadraticCurveTo(-2, -10 - upFar * 0.65, -13, -13 - upFar * 0.85);
-  g.quadraticCurveTo(-22 + tipIn * 0.6, -15 - upFar, -29 + tipIn, -8 - upFar * 0.72);
+  g.quadraticCurveTo(-22, -15 - upFar, -29, -8 - upFar * 0.72);
   g.quadraticCurveTo(-20, -6 - upFar * 0.45, -11, -5 - upFar * 0.35);
   g.quadraticCurveTo(-4, -2, -5, 1);
   g.closePath();
   g.fillStyle = fill; g.fill();
   g.restore();
 
-  // Head steadying: birds hold the head near level while the body pitches, so the neck and head
-  // counter-rotate about the shoulder (pose.headTurn), blending in along the neck.
-  const ha = pose ? pose.headTurn || 0 : 0;
-  const N = (x, y) => {
-    if(x <= 4 || !ha) return [x, y];
-    const a = ha * Math.min(1, (x - 4) / 9), dx = x - 4, dy = y + 2.2;
-    return [4 + dx * Math.cos(a) - dy * Math.sin(a), -2.2 + dx * Math.sin(a) + dy * Math.cos(a)];
-  };
-  const q = (cx, cy, x, y) => { const c = N(cx, cy), e = N(x, y); g.quadraticCurveTo(c[0], c[1], e[0], e[1]); };
-
   // Body + arched neck + tail
   g.beginPath();
-  g.moveTo(...N(22, -3.5));
-  q(17, -6.2, 13, -5.2);
-  q(9, -3.5, 4, -2.2);
+  g.moveTo(22, -3.5);
+  g.quadraticCurveTo(17, -6.2, 13, -5.2);
+  g.quadraticCurveTo(9, -3.5, 4, -2.2);
   g.quadraticCurveTo(-4, -3.2, -12, -1.2);
-  // Tail: fans wider and drops as it works (pose.tailFan), flicking against each wingbeat (pose.tailPump)
-  const fan = pose ? pose.tailFan || 0 : 0;
-  const drop = (pose ? pose.tailDrop || 0 : 0) * 3.5 + (pose ? pose.tailPump || 0 : 0) * 3.0;
-  g.lineTo(-24 - fan * 3, -4.2 * (1 + fan * 0.9) + drop);
-  g.quadraticCurveTo(-19 - fan * 1.5, 0.2 + drop, -23.5 - fan * 3, 3.6 * (1 + fan * 1.3) + drop);
+  g.lineTo(-24, -4.2);
+  g.quadraticCurveTo(-19, 0.2, -23.5, 3.6);
   g.lineTo(-11, 2.5);
-  q(-1, 5.0, 9, 0.8);
-  q(14, -1.6, 22, -3.5);
+  g.quadraticCurveTo(-1, 5.0, 9, 0.8);
+  g.quadraticCurveTo(14, -1.6, 22, -3.5);
   g.closePath();
   g.fillStyle = fill; g.fill();
 
   if(rim && rim !== 'transparent'){
     g.beginPath();
-    g.moveTo(...N(20, -2.8));
-    q(10, 2.8, -10, 2.2);
+    g.moveTo(20, -2.8);
+    g.quadraticCurveTo(10, 2.8, -10, 2.2);
     g.strokeStyle = rim; g.lineWidth = 1.05; g.stroke();
   }
 
   // Near wing
   const wristX = -3, wristY = -4 - upNear * 0.58;
-  const tipX = -26 + tipIn, tipY = -2 - upNear * 1.08 * (1 - tuck * 0.25);
+  const tipX = -26, tipY = -2 - upNear * 1.08;
   g.beginPath();
   g.moveTo(6, -0.5);
   g.quadraticCurveTo(2, wristY - 3, wristX, wristY);
@@ -1429,12 +1403,7 @@ function drawAmbientBg(t){
   let targetAlt;
   if(cents !== null){
     amb.silentS = 0;
-    // Busy singing gets a sharper eye: local note-to-note movement around the phrase's running
-    // centre is exaggerated with effort, so a taan in a narrow range still reads as darting flight.
-    if(amb.cSmooth === null || jumped) amb.cSmooth = cents;
-    amb.cSmooth += (cents - amb.cSmooth) * Math.min(1, dt * 2.0);
-    const cLive = amb.cSmooth + (cents - amb.cSmooth) * (1 + amb.effort * 0.5);
-    targetAlt = Math.max(0.02, Math.min(0.98, (cLive - amb.cMin) / Math.max(1, amb.cMax - amb.cMin)));
+    targetAlt = Math.max(0.02, Math.min(0.98, (cents - amb.cMin) / Math.max(1, amb.cMax - amb.cMin)));
   } else {
     amb.silentS += dt;
     // Hold the bird's absolute pitch height across normal breaths; only gently cruise after >4s silence
@@ -1443,71 +1412,18 @@ function drawAmbientBg(t){
   if(jumped){
     amb.alt = targetAlt;
     amb.vel = 0;
-    amb.velSlow = 0; amb.altPeak = targetAlt; amb.settleS = 0; amb.flareT = 9;
     amb.silentS = 0;
     amb.trail.length = 0;
     amb.meendMix = 0; amb.gamakMix = 0; amb.andolanMix = 0; amb.tihaiMix = 0;
   } else {
     const stepDt = playing ? dt : dt * 0.28;
-    // Agility rises with effort: a stiffer spring (same damping ratio) answers fast notes sooner
-    const stiff = 14.5 * (1 + amb.effort * 1.6);
-    const acc = (targetAlt - amb.alt) * stiff - amb.vel * 6.6 * Math.sqrt(stiff / 14.5);
+    const acc = (targetAlt - amb.alt) * 14.5 - amb.vel * 6.6;
     amb.vel += acc * stepDt;
     amb.alt = Math.max(0.01, Math.min(0.99, amb.alt + amb.vel * stepDt));
-    amb.velSlow += (amb.vel - amb.velSlow) * Math.min(1, dt * 1.5);   // net drift; darts cancel out
-    // Landing flare: a real descent that comes to rest on a held note (phrase settling onto Sa,
-    // onto the mukhda) gets a brief nose-up, wings-spread braking beat, like a bird touching down.
-    // Trigger: a drop of ≥ ~240c from the recent high, then the pitch holds for 0.2s (≈2 landings/min in the catalog).
-    amb.altPeak = Math.max(amb.alt, amb.altPeak - dt * 0.06);
-    amb.settleS = (playing && cents !== null && Math.abs(amb.vel) < 0.05) ? amb.settleS + dt : 0;
-    amb.flareT += dt;
-    const fell = amb.altPeak - amb.alt;
-    if(amb.settleS > 0.2 && fell > 0.14 && amb.flareT > 2.5){
-      amb.flareT = 0;
-      amb.flareAmt = Math.min(1, fell / 0.35);
-      amb.altPeak = amb.alt;
-    }
+    const climbEffort = Math.max(0, amb.vel * 1.55);
     const activeSing = (playing && cents !== null) ? amb.env : 0.12;
-    // Wing effort follows how much the voice is moving: total pitch travel over the last ~0.4s,
-    // every small movement included. Rises quickly, eases off slowly.
-    let travel = 0;
-    if(playing && perf){
-      let prev = null;
-      for(let k = 0; k <= 10; k++){
-        const c = sampleContourCents(tFollow - 0.4 + k * 0.04);
-        if(c !== null && prev !== null){
-          const d = Math.abs(c - prev);
-          if(d < 600) travel += d;   // ignore octave slips / note-boundary jumps from tracking
-        }
-        prev = c;
-      }
-    }
-    const rawEffort = Math.max(0, Math.min(1, (travel / 0.4 - 260) / 1250));
-    amb.effort += (rawEffort - amb.effort) * Math.min(1, dt * (rawEffort > amb.effort ? 6.0 : 1.8));
-    // Flap-and-glide: real birds beat in short bouts (~2–5 beats/s) and glide on still, slightly raised
-    // wings between them. "need" is how hard the bird must work: climbs, busy singing, gamak, landings.
-    const climbNeed = Math.min(1, Math.max(0, amb.velSlow) * 2.5);
-    const need = playing
-      ? Math.min(1, amb.effort * 0.8 + climbNeed + amb.gamakMix * 0.4 + activeSing * 0.15 + (amb.flareT < 0.5 ? 1 : 0))
-      : 0.05;
-    const beatHz = 2.3 + amb.effort * 2.4 + climbNeed * 0.8;
-    const GLIDE_POSE = 0.25;
-    if(amb.mode === 'glide'){
-      amb.glideLeft -= dt;
-      if(need > 0.55 || amb.glideLeft <= 0){ amb.mode = 'flap'; amb.boutBeats = 0; }
-    } else {
-      const before = amb.flapPh;
-      amb.flapPh += beatHz * Math.PI * 2 * dt;
-      if(Math.floor(amb.flapPh / (Math.PI * 2)) > Math.floor(before / (Math.PI * 2))) amb.boutBeats++;
-      const boutLen = 3 + need * 6;
-      const ws = wingStroke(amb.flapPh, amb.effort);
-      // settle into the glide on the upstroke, as the wings pass just above level
-      if(need < 0.45 && amb.boutBeats >= boutLen && !ws.down && ws.val >= GLIDE_POSE){
-        amb.mode = 'glide';
-        amb.glideLeft = (0.7 + (1 - need) * 2.0) * (0.75 + Math.random() * 0.5) * (playing ? 1 : 1.8);
-      }
-    }
-    amb.glideBlend += ((amb.mode === 'glide' ? 1 : 0) - amb.glideBlend) * Math.min(1, dt * 6);
+    const flapHz = playing ? (0.40 + climbEffort * 1.35 + activeSing * 0.58 + amb.gamakMix * 0.65) : 0.28;
+    amb.flapPh += flapHz * Math.PI * 2 * dt;
   }
 
   // Align horizon gracefully with #stage so the sky sits behind the main listening area
@@ -1534,34 +1450,12 @@ function drawAmbientBg(t){
 
   // Place bird in open sky left of center so it complements the foreground swara/Avartan peacefully
   const birdX = W >= 820 ? Math.max(100, Math.min(W * 0.28, W * 0.5 - 245)) : (W < 560 ? W * 0.16 : W * 0.22);
-  const eff = amb.effort;
-  // Hover: working hard without getting anywhere (a kestrel over a field) — body tilts up, tail fans and pumps
-  const hover = amb.effort * Math.max(0, 1 - Math.abs(amb.velSlow) * 10);   // only when truly holding position
-  const fT = amb.flareT;   // quick 0.12s rise, ~0.35s settle
-  const flare = (amb.flareAmt || 0) * (fT < 0.12 ? fT / 0.12 : Math.exp(-(fT - 0.12) / 0.35));
-  // Birds keep the body steady and let the wings take the jitter: pitch the body on the net climb,
-  // only a little on each dart, and turn it smoothly so fast passages never snap the neck.
-  // Nose follows the net climb/descent (~8° on a typical descent, up to ~20° on a steep one), soft-saturating.
-  const climbV = amb.velSlow * 0.85 + amb.vel * 0.15;
-  const tiltTarget = 0.38 * Math.tanh(-climbV * 1.5 / 0.38) - samGlow * 0.05 - hover * 0.24;
-  if(jumped) amb.tilt = tiltTarget;
-  amb.tilt += (tiltTarget - amb.tilt) * Math.min(1, dt * 3.0);
-  const tilt = Math.max(-0.55, amb.tilt - flare * 0.34);
-  // Working hard leaves no room to glide
-  const glideFactor = 0.35 * Math.min(0.92, (amb.vel < 0.04
+  const birdY = skyLow - amb.alt * (skyLow - skyTop) + Math.sin(amb.wallT * 1.7) * 2.4 - samGlow * 4.5;
+  const tilt = Math.max(-0.34, Math.min(0.28, -amb.vel * 0.42 - samGlow * 0.05));
+  const glideFactor = Math.min(0.92, (amb.vel < 0.04
     ? Math.min(0.88, 0.48 + Math.abs(amb.vel) * 0.85) * (1 - samGlow * 0.45)
-    : Math.max(0.06, 0.36 - amb.vel * 0.75)) + amb.andolanMix * 0.26) * (1 - eff * 0.85) * (1 - flare * 0.8);
-  // Power stroke: the downstroke (wings up → down) gets quicker than the recovery upstroke as effort rises.
-  // flapVal +1 = wings raised, −1 = wings fully down.
-  const ws = wingStroke(amb.flapPh, eff);
-  const downstroke = ws.down && amb.mode !== 'glide';
-  // In a glide the phase is frozen just above level; air adds a faint wobble to the held wings
-  const flapVal = ws.val + amb.glideBlend * Math.sin(amb.wallT * 1.9) * 0.06;
-  const flapAmp = 1 + eff * 0.6 + flare * 0.45;
-  // Each downstroke lifts the body a little; the bob grows with effort
-  const bob = flapVal * (1 - glideFactor * 0.65) * (0.8 + eff * 2.6);
-  const birdY = skyLow - amb.alt * (skyLow - skyTop) + Math.sin(amb.wallT * 1.7) * 2.4 * (1 - eff * 0.6) - samGlow * 4.5 + bob;
-  const wingPose = {amp: flapAmp, tuck: downstroke ? 0 : eff, tailFan: Math.max(hover, eff * 0.35, flare), tailDrop: Math.max(hover, flare), tailPump: -flapVal * Math.max(hover, flare * 0.6), headTurn: -tilt * 0.35};
+    : Math.max(0.06, 0.36 - amb.vel * 0.75)) + amb.andolanMix * 0.26);
+  const flapVal = Math.sin(amb.flapPh);
 
   // Sync subtle foreground swara cues: Sam (brightest), Pakad (warm amber), Andolan (slow breathing aura)
   const noteEl = $('note');
@@ -1765,7 +1659,7 @@ function drawAmbientBg(t){
     g.save();
     g.translate(0, waterY * 2);
     g.scale(1, -0.52);
-    drawAmbBird(g, birdX + Math.sin(amb.wallT * 2.6) * 1.5, birdY, tilt, flapVal, glideFactor, 1.02, T.birdFill, 'transparent', reflAlpha, wingPose);
+    drawAmbBird(g, birdX + Math.sin(amb.wallT * 2.6) * 1.5, birdY, tilt, flapVal, glideFactor, 1.02, T.birdFill, 'transparent', reflAlpha);
     g.restore();
   }
 
@@ -1778,7 +1672,7 @@ function drawAmbientBg(t){
     g.fillStyle = sg;
     g.beginPath(); g.arc(birdX, birdY, 56 + samGlow * 54, 0, Math.PI * 2); g.fill();
   }
-  drawAmbBird(g, birdX, birdY, tilt, flapVal, glideFactor, 1.12 + samGlow * 0.05, T.birdFill, samGlow > 0.25 ? 'rgba(255, 236, 186, 0.96)' : T.birdRim, 0.96, wingPose);
+  drawAmbBird(g, birdX, birdY, tilt, flapVal, glideFactor, 1.12 + samGlow * 0.05, T.birdFill, samGlow > 0.25 ? 'rgba(255, 236, 186, 0.96)' : T.birdRim, 0.96);
 
   if(amb.sparks.length){
     g.save();
