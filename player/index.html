@@ -175,8 +175,10 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .kbd{display:inline-block;min-width:24px;text-align:center;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.68rem;font-weight:600;color:var(--text);white-space:nowrap}
 .help-desc{color:rgba(236,228,220,.72)}
 
-/* ---- Home screen: Loop and speed controls are hidden for now (keyboard L still works) ---- */
-#loop,#speed{display:none!important}
+/* ---- Loop control: local app only, hidden on the published (read-only) site. Hidden until
+   init() confirms this is not the read-only copy, so it never flashes there. The speed
+   control (1x / 0.5x) shows on both. ---- */
+body:not(.local) #loop{display:none!important}
 
 /* ---- "More" menu: mobile only ---- */
 #more-btn{display:none;width:40px;height:40px;border-radius:50%;padding:0 0 6px;font-size:1.3rem;line-height:1;align-items:center;justify-content:center;flex-shrink:0}
@@ -2612,6 +2614,8 @@ async function init(){
   if(READONLY){
     ['fb', 'fb-marks', 'fb-list', 'fb-panel'].forEach(id => $(id).style.display = 'none');
     document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+  } else {
+    document.body.classList.add('local');
   }
   let catalog=[];
   try{ catalog = await (await fetch('./catalog.json')).json(); }catch(e){}
