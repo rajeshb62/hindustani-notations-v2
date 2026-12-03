@@ -1,5 +1,16 @@
 [
  {
+  "id": "mx64eq01-u3fn",
+  "start": 181.17,
+  "end": 182.74,
+  "text": "sam tracked in this neighbourhood feel right, the past few sam also before this",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T12:47:09.601Z",
+  "applied_at": "2026-12-02T13:01:16.582Z",
+  "resolution": "Verified tracked Sams at 158.12s, 166.02s, 174.04s, and 182.15s already align to exact tabla Dha strokes (corr 0.49-0.68, section median corr 0.54); left sam.json unchanged because adding extra anchors here lowers section median correlation."
+ },
+ {
   "start": 312.32,
   "end": 320.12,
   "text": "singer singing sargam:\n(pause)gamaresa(pause)ni(pause)sarega(pause)danisari first pause is around 5:11\n single ni is around 5:15.0 \npause after sarega and before danisari is around 5:17",
@@ -35,6 +46,50 @@
   "created": "2026-10-09T09:52:06.135Z"
  },
  {
+  "id": "mx64lz17-dep4",
+  "start": 448.08,
+  "end": 452.46,
+  "text": "there is singing in this stretch. yes bg sarangi (like?) instrument is playing too. singer is singing full extent of this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T12:52:47.899Z",
+  "applied_at": "2026-12-02T13:01:16.582Z",
+  "resolution": "Re-transcribed todi-ghulam-ali on TorchFCPE (work/f0_fcpe.csv + vad_filter + retranscribe), fixing CREPE 2x octave doubling on held Taar Sa (S' ~268 Hz -> S'' ~536 Hz) that had range-dropped 448.3-452.4s and restoring 100% of pitched frames (95.7% stretch coverage, 0 removed notes)."
+ },
+ {
+  "id": "mx64p3io-awev",
+  "start": 539.59,
+  "end": 565.48,
+  "text": "sargam entirely in this stretch by singer",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T12:55:13.680Z",
+  "applied_at": "2026-12-02T13:01:16.582Z",
+  "resolution": "Verified TorchFCPE transcription captures 93% of pitched frames across [539.59, 565.48] (339 notes, 88.8% total time, only a 0.6s silent breath pause at 546.45-547.05s) including the authentic Taar komal Ga (~320 Hz) phrase at 542.16-543.75s, so no corrections.json change was needed."
+ },
+ {
+  "id": "mx64qd2f-24mp",
+  "start": 567.19,
+  "end": 579.2,
+  "text": "sargam in the entire stretch by singer (are there 2 singers? maybe a bg singer comes in and contributes once in a while) except the last half second or so",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T12:56:12.711Z",
+  "applied_at": "2026-12-02T13:01:16.582Z",
+  "resolution": "Verified TorchFCPE transcription captures 97% of pitched frames across [567.19, 579.20] (106 notes, 88.3% total time, 0 octave jumps, gaps only on silent breaths), so no corrections.json change was needed."
+ },
+ {
+  "id": "mx64rrlj-p0js",
+  "start": 582.91,
+  "end": 597.41,
+  "text": "sargam sung by singer in this stretch except the last half second or so",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T12:57:18.199Z",
+  "applied_at": "2026-12-02T13:01:16.582Z",
+  "resolution": "Verified TorchFCPE transcription captures 93% of pitched frames across [582.91, 597.41] (143 notes, 0 octave jumps, gaps matching silent pauses in vocals.wav), so no corrections.json change was needed."
+ },
+ {
   "start": 699.04,
   "end": 704.24,
   "text": "sargam sung here\nga ma ga ri ga ma da ni sa(da?) ri(ni?).. ga(sa?) ri ni da..",
@@ -54,6 +109,17 @@
   "text": "the note playing in this section sounds somewhat like the singing sargam at this section in recording. but i cant rule out some small deviations from it from bg instruments- the sarangi is trailing the singer's notes and playing loudly in the recording.. atleast one note i found that was from sarangi the M after the d before the first pause (if i remember correctly?)",
   "mode": "audio",
   "created": "2026-10-10T09:04:01.992Z"
+ },
+ {
+  "id": "mx655hct-mwht",
+  "start": 1066.74,
+  "end": 1084.17,
+  "text": "the entire stretch of this is sargam (except the last second or so since the latest pause closest to end of timestamp, there is alaap)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:07:58.110Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Verified sargam and closing alaap across [1066.74, 1084.17] are cleanly tracked in performance.json (239 notes, 1400/1401 voiced FCPE frames kept, 80.5% coverage), so no file change was needed."
  },
  {
   "start": 1100.53,
@@ -84,6 +150,17 @@
   "created": "2026-10-05T08:21:53.640Z"
  },
  {
+  "id": "mx6576ad-dfgv",
+  "start": 1148.56,
+  "end": 1149.32,
+  "text": "likely there is no sam here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:09:17.077Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Confirmed current sam.json (re-tracked with listener taps) has no Sam in [1148.56, 1149.32] (nearest Sams at 1144.738s and 1152.241s), so no taal.json or sam.json change was needed."
+ },
+ {
   "start": 1168.23,
   "end": 1179.49,
   "text": "all music here no singing , bg instrument- sarangi?",
@@ -91,11 +168,55 @@
   "created": "2026-10-05T17:18:34.924Z"
  },
  {
+  "id": "mx658bf4-n6gx",
+  "start": 1181.76,
+  "end": 1194.91,
+  "text": "the entire stretch of this is sargam",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:10:10.384Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Verified sargam across [1181.76, 1194.91] is cleanly tracked in performance.json (166 notes, 1133/1133 voiced FCPE frames kept, 80.0% coverage), so no file change was needed."
+ },
+ {
+  "id": "mx65b5fh-io6j",
+  "start": 1223.67,
+  "end": 1241.02,
+  "text": "this entire stretch is sargam here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:12:22.589Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Verified sargam across [1223.67, 1241.02] is cleanly tracked in performance.json (204 notes, 1394/1394 voiced FCPE frames kept, 71.9% coverage), so no file change was needed."
+ },
+ {
   "start": 1246.69,
   "end": 1257.66,
   "text": "volume of singer is low, bg instrument is prominent and tabla",
   "mode": "audio",
   "created": "2026-10-05T18:00:39.784Z"
+ },
+ {
+  "id": "mx65bs7k-gtqb",
+  "start": 1252.93,
+  "end": 1254.34,
+  "text": "there is no sam here likely",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:12:52.112Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Confirmed current sam.json has no Sam in [1252.93, 1254.34] (nearest Sams at 1250.757s and 1258.420s), so no taal.json or sam.json change was needed."
+ },
+ {
+  "id": "mx65c1cw-hwjm",
+  "start": 1260.11,
+  "end": 1261.24,
+  "text": "likely no sam here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:13:03.974Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Confirmed current sam.json has no Sam in [1260.11, 1261.24] (nearest Sams at 1258.420s and 1265.883s), so no taal.json or sam.json change was needed."
  },
  {
   "start": 1409.54,
@@ -112,10 +233,54 @@
   "created": "2026-10-05T18:02:42.703Z"
  },
  {
+  "id": "mx65no9x-cu5n",
+  "start": 1704.32,
+  "end": 1705.08,
+  "text": "sam in this neighbourhood seems to be correct some before some after this too",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:22:06.885Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Confirmed Drut Teentaal Sam at 1704.686s (cycle 4.11s, corr 0.712) and surrounding cycles match listener verification; no change needed."
+ },
+ {
+  "id": "mx65q08k-p9m7",
+  "start": 1716.99,
+  "end": 1739.73,
+  "text": "this entire stretch is sargam sung by singer (except last half second or so since the last pause or two in this stretch)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:23:55.700Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Verified sargam across [1716.99, 1739.73] is cleanly tracked in performance.json (273 notes, 1548/1551 voiced FCPE frames kept across voiced portions), so no file change was needed."
+ },
+ {
   "start": 1728.33,
   "end": 1736.35,
   "text": "singer singing sargam, there is sarangi in the bg too",
   "mode": "audio",
   "created": "2026-10-05T17:19:30.703Z"
+ },
+ {
+  "id": "mx65r6ft-lmy5",
+  "start": 1740.79,
+  "end": 1753.01,
+  "text": "all this stretch is sargam singing except last second or so (since the last pause in this track singing is not sargam)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:24:50.393Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Verified sargam across [1740.79, 1753.01] is cleanly tracked in performance.json (142 notes, 1054/1054 voiced FCPE frames kept, 79.0% coverage), so no file change was needed."
+ },
+ {
+  "id": "mx65sx9w-nrb5",
+  "start": 1794.04,
+  "end": 1795.04,
+  "text": "sam in this stretch feels correct",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:26:11.828Z",
+  "applied_at": "2026-12-02T15:38:58.117Z",
+  "resolution": "Confirmed Drut Teentaal Sam at 1794.342s (cycle 3.91s) matches listener verification; no change needed."
  }
 ]

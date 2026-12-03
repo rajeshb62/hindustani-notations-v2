@@ -1,7 +1,7 @@
 {
  "slug": "iccr-1854-side-b",
- "taps_used": 10,
- "pruned_manual_taps": 0,
+ "taps_used": 18,
+ "pruned_manual_taps": 2,
  "rejected_anchors": [],
  "anchors": [
   78.222,
@@ -11,9 +11,17 @@
   492.68,
   498.627,
   504.613,
+  1131.528,
+  1136.038,
+  1140.528,
+  1144.958,
+  1149.488,
+  1153.858,
   1261.313,
   1263.828,
-  1266.502
+  1266.502,
+  1425.021,
+  1440.506
  ],
  "sections": [
   {
@@ -35,13 +43,13 @@
    "laya": "madhya",
    "start": 484,
    "end": 1190,
-   "count": 128,
+   "count": 130,
    "cycle_s_range": [
-    4.23,
-    6.49
+    4.11,
+    6.59
    ],
-   "median_corr": 0.458,
-   "mode": "seeded",
+   "median_corr": 0.48,
+   "mode": "tap",
    "rejected_anchors": []
   },
   {
@@ -51,10 +59,10 @@
    "end": 1455,
    "count": 94,
    "cycle_s_range": [
-    2.35,
-    2.87
+    2.37,
+    2.81
    ],
-   "median_corr": 0.634,
+   "median_corr": 0.662,
    "mode": "seeded",
    "rejected_anchors": []
   }
@@ -847,994 +855,1008 @@
   {
    "t": 510.54,
    "cycle_s": 5.93,
-   "corr": 0.386,
+   "corr": 0.374,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 516.586,
    "cycle_s": 6.05,
-   "corr": 0.543,
+   "corr": 0.536,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 522.632,
    "cycle_s": 6.05,
-   "corr": 0.685,
+   "corr": 0.536,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 528.659,
    "cycle_s": 6.03,
-   "corr": 0.47,
+   "corr": 0.525,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 534.625,
    "cycle_s": 5.97,
-   "corr": 0.607,
+   "corr": 0.564,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 540.711,
-   "cycle_s": 6.09,
-   "corr": 0.448,
+   "t": 540.332,
+   "cycle_s": 5.71,
+   "corr": 0.463,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 546.698,
-   "cycle_s": 5.99,
-   "corr": 0.424,
+   "t": 546.119,
+   "cycle_s": 5.79,
+   "corr": 0.671,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 552.784,
-   "cycle_s": 6.09,
-   "corr": 0.361,
+   "t": 551.766,
+   "cycle_s": 5.65,
+   "corr": 0.502,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 558.511,
-   "cycle_s": 5.73,
-   "corr": 0.512,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 564.457,
-   "cycle_s": 5.95,
-   "corr": 0.371,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 570.523,
-   "cycle_s": 6.07,
+   "t": 557.214,
+   "cycle_s": 5.45,
    "corr": 0.391,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 576.21,
+   "t": 562.821,
+   "cycle_s": 5.61,
+   "corr": 0.594,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 568.508,
    "cycle_s": 5.69,
-   "corr": 0.272,
+   "corr": 0.274,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 582.217,
-   "cycle_s": 6.01,
-   "corr": 0.46,
+   "t": 574.175,
+   "cycle_s": 5.67,
+   "corr": 0.427,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 588.243,
+   "t": 579.962,
+   "cycle_s": 5.79,
+   "corr": 0.42,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 585.569,
+   "cycle_s": 5.61,
+   "corr": 0.478,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 591.615,
+   "cycle_s": 6.05,
+   "corr": 0.599,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 597.642,
    "cycle_s": 6.03,
-   "corr": 0.466,
+   "corr": 0.478,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 594.389,
-   "cycle_s": 6.15,
-   "corr": 0.373,
+   "t": 603.588,
+   "cycle_s": 5.95,
+   "corr": 0.531,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 600.775,
-   "cycle_s": 6.39,
-   "corr": 0.401,
+   "t": 609.535,
+   "cycle_s": 5.95,
+   "corr": 0.539,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 606.841,
+   "t": 615.601,
    "cycle_s": 6.07,
-   "corr": 0.226,
+   "corr": 0.437,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 612.967,
-   "cycle_s": 6.13,
-   "corr": 0.496,
+   "t": 621.388,
+   "cycle_s": 5.79,
+   "corr": 0.727,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 618.834,
-   "cycle_s": 5.87,
-   "corr": 0.354,
+   "t": 626.955,
+   "cycle_s": 5.57,
+   "corr": 0.022,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 624.76,
-   "cycle_s": 5.93,
-   "corr": 0.387,
+   "t": 633.101,
+   "cycle_s": 6.15,
+   "corr": 0.429,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 631.006,
-   "cycle_s": 6.25,
-   "corr": 0.505,
+   "t": 638.828,
+   "cycle_s": 5.73,
+   "corr": 0.416,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 637.112,
-   "cycle_s": 6.11,
-   "corr": 0.293,
+   "t": 644.495,
+   "cycle_s": 5.67,
+   "corr": 0.598,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 643.298,
-   "cycle_s": 6.19,
-   "corr": 0.22,
+   "t": 650.322,
+   "cycle_s": 5.83,
+   "corr": 0.361,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 649.524,
-   "cycle_s": 6.23,
-   "corr": 0.491,
+   "t": 656.268,
+   "cycle_s": 5.95,
+   "corr": 0.691,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 655.909,
-   "cycle_s": 6.39,
-   "corr": 0.431,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 661.936,
-   "cycle_s": 6.03,
-   "corr": 0.554,
+   "t": 662.015,
+   "cycle_s": 5.75,
+   "corr": 0.451,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 668.002,
-   "cycle_s": 6.07,
-   "corr": 0.32,
+   "cycle_s": 5.99,
+   "corr": 0.259,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 674.068,
    "cycle_s": 6.07,
-   "corr": 0.532,
+   "corr": 0.643,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 680.114,
    "cycle_s": 6.05,
-   "corr": 0.364,
+   "corr": 0.46,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 686.48,
    "cycle_s": 6.37,
-   "corr": 0.593,
+   "corr": 0.648,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 692.766,
    "cycle_s": 6.29,
-   "corr": 0.459,
+   "corr": 0.537,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 699.111,
    "cycle_s": 6.35,
-   "corr": 0.488,
+   "corr": 0.516,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 705.457,
    "cycle_s": 6.35,
-   "corr": 0.602,
+   "corr": 0.533,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 711.862,
    "cycle_s": 6.41,
-   "corr": 0.582,
+   "corr": 0.662,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 718.148,
    "cycle_s": 6.29,
-   "corr": 0.609,
+   "corr": 0.599,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 724.633,
    "cycle_s": 6.49,
-   "corr": 0.631,
+   "corr": 0.585,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 731.098,
    "cycle_s": 6.47,
-   "corr": 0.528,
+   "corr": 0.555,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 737.484,
    "cycle_s": 6.39,
-   "corr": 0.682,
+   "corr": 0.717,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 743.67,
-   "cycle_s": 6.19,
-   "corr": 0.587,
+   "t": 743.59,
+   "cycle_s": 6.11,
+   "corr": 0.573,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 750.015,
-   "cycle_s": 6.35,
-   "corr": 0.457,
+   "cycle_s": 6.43,
+   "corr": 0.382,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 756.181,
    "cycle_s": 6.17,
-   "corr": 0.618,
+   "corr": 0.634,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 762.248,
-   "cycle_s": 6.07,
-   "corr": 0.429,
+   "t": 762.647,
+   "cycle_s": 6.47,
+   "corr": 0.375,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 768.673,
-   "cycle_s": 6.43,
-   "corr": 0.303,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 774.979,
-   "cycle_s": 6.31,
-   "corr": 0.526,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 781.304,
-   "cycle_s": 6.33,
-   "corr": 0.497,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 787.67,
-   "cycle_s": 6.37,
-   "corr": 0.261,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 793.936,
-   "cycle_s": 6.27,
-   "corr": 0.421,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 800.161,
-   "cycle_s": 6.23,
-   "corr": 0.307,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 806.387,
-   "cycle_s": 6.23,
-   "corr": 0.488,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 812.813,
-   "cycle_s": 6.43,
-   "corr": 0.642,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 819.078,
-   "cycle_s": 6.27,
-   "corr": 0.416,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 825.125,
-   "cycle_s": 6.05,
-   "corr": 0.451,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 831.131,
-   "cycle_s": 6.01,
-   "corr": 0.405,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 837.417,
-   "cycle_s": 6.29,
-   "corr": 0.238,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 843.842,
-   "cycle_s": 6.43,
-   "corr": 0.577,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 849.868,
    "cycle_s": 6.03,
-   "corr": 0.47,
+   "corr": 0.344,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 856.114,
-   "cycle_s": 6.25,
-   "corr": 0.214,
+   "t": 774.62,
+   "cycle_s": 5.95,
+   "corr": 0.388,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 862.36,
-   "cycle_s": 6.25,
-   "corr": 0.62,
+   "t": 780.905,
+   "cycle_s": 6.29,
+   "corr": 0.409,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 868.526,
-   "cycle_s": 6.17,
-   "corr": 0.382,
+   "t": 786.951,
+   "cycle_s": 6.05,
+   "corr": 0.509,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 874.792,
-   "cycle_s": 6.27,
-   "corr": 0.761,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 880.918,
-   "cycle_s": 6.13,
-   "corr": 0.476,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 887.104,
-   "cycle_s": 6.19,
-   "corr": 0.639,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 893.549,
-   "cycle_s": 6.45,
+   "t": 792.998,
+   "cycle_s": 6.05,
    "corr": 0.562,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 899.635,
-   "cycle_s": 6.09,
-   "corr": 0.38,
+   "t": 799.244,
+   "cycle_s": 6.25,
+   "corr": 0.427,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 905.682,
-   "cycle_s": 6.05,
-   "corr": 0.332,
+   "t": 805.589,
+   "cycle_s": 6.35,
+   "corr": 0.248,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 911.748,
-   "cycle_s": 6.07,
-   "corr": 0.48,
+   "t": 812.015,
+   "cycle_s": 6.43,
+   "corr": 0.539,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 917.854,
+   "t": 818.121,
    "cycle_s": 6.11,
-   "corr": 0.681,
+   "corr": 0.602,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 924.18,
-   "cycle_s": 6.33,
-   "corr": 0.432,
+   "t": 824.027,
+   "cycle_s": 5.91,
+   "corr": 0.219,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 930.645,
-   "cycle_s": 6.47,
-   "corr": 0.466,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 936.891,
-   "cycle_s": 6.25,
-   "corr": 0.568,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 943.137,
-   "cycle_s": 6.25,
+   "t": 830.034,
+   "cycle_s": 6.01,
    "corr": 0.607,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 949.522,
-   "cycle_s": 6.39,
-   "corr": 0.681,
+   "t": 836.14,
+   "cycle_s": 6.11,
+   "corr": 0.449,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 955.668,
-   "cycle_s": 6.15,
-   "corr": 0.5,
+   "t": 842.246,
+   "cycle_s": 6.11,
+   "corr": 0.196,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 961.794,
+   "t": 848.452,
+   "cycle_s": 6.21,
+   "corr": 0.392,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 854.278,
+   "cycle_s": 5.83,
+   "corr": 0.539,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 860.345,
+   "cycle_s": 6.07,
+   "corr": 0.411,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 866.231,
+   "cycle_s": 5.89,
+   "corr": 0.161,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 872.038,
+   "cycle_s": 5.81,
+   "corr": 0.438,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 877.845,
+   "cycle_s": 5.81,
+   "corr": 0.22,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 883.971,
    "cycle_s": 6.13,
-   "corr": 0.374,
+   "corr": 0.326,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 967.361,
-   "cycle_s": 5.57,
-   "corr": 0.419,
+   "t": 890.356,
+   "cycle_s": 6.39,
+   "corr": 0.47,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 972.091,
-   "cycle_s": 4.73,
-   "corr": 0.187,
+   "t": 896.642,
+   "cycle_s": 6.29,
+   "corr": 0.506,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 902.609,
+   "cycle_s": 5.97,
+   "corr": 0.564,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 908.376,
+   "cycle_s": 5.77,
+   "corr": 0.522,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 914.402,
+   "cycle_s": 6.03,
+   "corr": 0.491,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 920.408,
+   "cycle_s": 6.01,
+   "corr": 0.562,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 926.993,
+   "cycle_s": 6.59,
+   "corr": 0.444,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 933.399,
+   "cycle_s": 6.41,
+   "corr": 0.522,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 939.844,
+   "cycle_s": 6.45,
+   "corr": 0.51,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 946.349,
+   "cycle_s": 6.51,
+   "corr": 0.206,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 952.535,
+   "cycle_s": 6.19,
+   "corr": 0.694,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 958.482,
+   "cycle_s": 5.95,
+   "corr": 0.67,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 963.909,
+   "cycle_s": 5.43,
+   "corr": 0.528,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 968.319,
+   "cycle_s": 4.41,
+   "corr": 0.464,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 972.629,
+   "cycle_s": 4.31,
+   "corr": 0.595,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 976.84,
-   "cycle_s": 4.75,
-   "corr": 0.381,
+   "cycle_s": 4.21,
+   "corr": 0.452,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 981.649,
-   "cycle_s": 4.81,
-   "corr": 0.451,
+   "t": 981.11,
+   "cycle_s": 4.27,
+   "corr": 0.744,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 986.259,
-   "cycle_s": 4.61,
-   "corr": 0.577,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 990.748,
-   "cycle_s": 4.49,
-   "corr": 0.496,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 995.098,
-   "cycle_s": 4.35,
-   "corr": 0.337,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 999.329,
-   "cycle_s": 4.23,
-   "corr": 0.342,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1003.639,
-   "cycle_s": 4.31,
-   "corr": 0.41,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1007.989,
-   "cycle_s": 4.35,
+   "t": 985.221,
+   "cycle_s": 4.11,
    "corr": 0.601,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1012.399,
-   "cycle_s": 4.41,
-   "corr": 0.555,
+   "t": 989.711,
+   "cycle_s": 4.49,
+   "corr": 0.311,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1016.789,
-   "cycle_s": 4.39,
-   "corr": 0.415,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1021.339,
-   "cycle_s": 4.55,
-   "corr": 0.569,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1025.928,
-   "cycle_s": 4.59,
-   "corr": 0.415,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1030.658,
-   "cycle_s": 4.73,
-   "corr": 0.362,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1035.387,
-   "cycle_s": 4.73,
-   "corr": 0.395,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1040.016,
-   "cycle_s": 4.63,
-   "corr": 0.259,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1044.446,
-   "cycle_s": 4.43,
-   "corr": 0.212,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1048.876,
-   "cycle_s": 4.43,
-   "corr": 0.238,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1053.266,
-   "cycle_s": 4.39,
-   "corr": 0.272,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1057.995,
-   "cycle_s": 4.73,
-   "corr": 0.233,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1062.645,
-   "cycle_s": 4.65,
-   "corr": 0.465,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1067.354,
-   "cycle_s": 4.71,
-   "corr": 0.353,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1071.764,
-   "cycle_s": 4.41,
+   "t": 994.001,
+   "cycle_s": 4.29,
    "corr": 0.456,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1076.454,
-   "cycle_s": 4.69,
-   "corr": 0.284,
+   "t": 998.251,
+   "cycle_s": 4.25,
+   "corr": 0.479,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1080.943,
-   "cycle_s": 4.49,
-   "corr": 0.309,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1085.373,
-   "cycle_s": 4.43,
-   "corr": 0.414,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1090.043,
-   "cycle_s": 4.67,
-   "corr": 0.349,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1094.532,
-   "cycle_s": 4.49,
-   "corr": 0.346,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1099.062,
-   "cycle_s": 4.53,
-   "corr": 0.234,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1103.372,
+   "t": 1002.561,
    "cycle_s": 4.31,
-   "corr": 0.341,
+   "corr": 0.378,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1107.722,
-   "cycle_s": 4.35,
-   "corr": 0.391,
+   "t": 1006.872,
+   "cycle_s": 4.31,
+   "corr": 0.483,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1112.392,
-   "cycle_s": 4.67,
-   "corr": 0.63,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1116.782,
-   "cycle_s": 4.39,
-   "corr": 0.507,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1121.292,
-   "cycle_s": 4.51,
-   "corr": 0.42,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1125.921,
-   "cycle_s": 4.63,
-   "corr": 0.439,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1130.411,
-   "cycle_s": 4.49,
-   "corr": 0.612,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1134.961,
-   "cycle_s": 4.55,
-   "corr": 0.63,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1139.45,
-   "cycle_s": 4.49,
-   "corr": 0.76,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1144.02,
-   "cycle_s": 4.57,
-   "corr": 0.458,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1148.49,
-   "cycle_s": 4.47,
-   "corr": 0.512,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1152.92,
+   "t": 1011.302,
    "cycle_s": 4.43,
-   "corr": 0.64,
+   "corr": 0.31,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1157.29,
-   "cycle_s": 4.37,
-   "corr": 0.445,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1161.839,
-   "cycle_s": 4.55,
-   "corr": 0.488,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1166.249,
-   "cycle_s": 4.41,
-   "corr": 0.663,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1170.58,
-   "cycle_s": 4.33,
-   "corr": 0.468,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1174.91,
-   "cycle_s": 4.33,
-   "corr": 0.622,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1179.559,
+   "t": 1015.951,
    "cycle_s": 4.65,
-   "corr": 0.567,
+   "corr": 0.348,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1184.009,
-   "cycle_s": 4.45,
-   "corr": 0.706,
+   "t": 1020.501,
+   "cycle_s": 4.55,
+   "corr": 0.617,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
-   "t": 1188.339,
-   "cycle_s": 4.33,
-   "corr": 0.639,
+   "t": 1025.03,
+   "cycle_s": 4.53,
+   "corr": 0.491,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1029.5,
+   "cycle_s": 4.47,
+   "corr": 0.454,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1033.89,
+   "cycle_s": 4.39,
+   "corr": 0.296,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1038.699,
+   "cycle_s": 4.81,
+   "corr": 0.453,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1043.309,
+   "cycle_s": 4.61,
+   "corr": 0.37,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1048.078,
+   "cycle_s": 4.77,
+   "corr": 0.241,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1052.727,
+   "cycle_s": 4.65,
+   "corr": 0.266,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1057.397,
+   "cycle_s": 4.67,
+   "corr": 0.29,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1062.026,
+   "cycle_s": 4.63,
+   "corr": 0.58,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1066.616,
+   "cycle_s": 4.59,
+   "corr": 0.381,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1071.026,
+   "cycle_s": 4.41,
+   "corr": 0.461,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1075.595,
+   "cycle_s": 4.57,
+   "corr": 0.386,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1080.085,
+   "cycle_s": 4.49,
+   "corr": 0.18,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1084.815,
+   "cycle_s": 4.73,
+   "corr": 0.279,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1089.384,
+   "cycle_s": 4.57,
+   "corr": 0.225,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1094.133,
+   "cycle_s": 4.75,
+   "corr": 0.385,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1098.922,
+   "cycle_s": 4.79,
+   "corr": 0.257,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1103.771,
+   "cycle_s": 4.85,
+   "corr": 0.174,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1108.261,
+   "cycle_s": 4.49,
+   "corr": 0.578,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1112.811,
+   "cycle_s": 4.55,
+   "corr": 0.634,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1117.301,
+   "cycle_s": 4.49,
+   "corr": 0.558,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1121.79,
+   "cycle_s": 4.49,
+   "corr": 0.584,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1126.659,
+   "cycle_s": 4.87,
+   "corr": 0.44,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1131.528,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1136.038,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1140.528,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1144.958,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1149.488,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1153.858,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1158.268,
+   "cycle_s": 4.41,
+   "corr": 0.593,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1162.817,
+   "cycle_s": 4.55,
+   "corr": 0.594,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1167.187,
+   "cycle_s": 4.37,
+   "corr": 0.652,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1171.537,
+   "cycle_s": 4.35,
+   "corr": 0.675,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1176.027,
+   "cycle_s": 4.49,
+   "corr": 0.621,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1180.537,
+   "cycle_s": 4.51,
+   "corr": 0.668,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1184.967,
+   "cycle_s": 4.43,
+   "corr": 0.797,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1189.397,
+   "cycle_s": 4.43,
+   "corr": 0.481,
    "taal": "teentaal",
    "source": "seeded"
   },
   {
    "t": 1214.859,
    "cycle_s": 2.49,
-   "corr": 0.287,
+   "corr": 0.268,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1217.353,
    "cycle_s": 2.59,
-   "corr": 0.462,
+   "corr": 0.441,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1219.947,
    "cycle_s": 2.69,
-   "corr": 0.54,
+   "corr": 0.604,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1222.641,
    "cycle_s": 2.53,
-   "corr": 0.551,
+   "corr": 0.596,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1225.176,
    "cycle_s": 2.71,
-   "corr": 0.052,
+   "corr": 0.143,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1227.889,
    "cycle_s": 2.45,
-   "corr": 0.548,
+   "corr": 0.604,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1230.344,
    "cycle_s": 2.65,
-   "corr": 0.673,
+   "corr": 0.739,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1232.998,
    "cycle_s": 2.55,
-   "corr": 0.568,
+   "corr": 0.563,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1235.552,
    "cycle_s": 2.57,
-   "corr": 0.645,
+   "corr": 0.699,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1238.126,
    "cycle_s": 2.57,
-   "corr": 0.693,
+   "corr": 0.761,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1240.7,
    "cycle_s": 2.59,
-   "corr": 0.54,
+   "corr": 0.613,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1243.294,
    "cycle_s": 2.63,
-   "corr": 0.639,
+   "corr": 0.677,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1245.928,
    "cycle_s": 2.59,
-   "corr": 0.369,
+   "corr": 0.585,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1248.522,
    "cycle_s": 2.55,
-   "corr": 0.38,
+   "corr": 0.466,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1251.077,
    "cycle_s": 2.57,
-   "corr": 0.249,
+   "corr": 0.516,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1253.651,
    "cycle_s": 2.59,
-   "corr": 0.301,
+   "corr": 0.282,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1256.245,
    "cycle_s": 2.59,
-   "corr": 0.413,
+   "corr": 0.314,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
    "t": 1258.839,
    "cycle_s": 2.47,
-   "corr": 0.338,
+   "corr": 0.6,
    "taal": "ektaal",
    "source": "seeded"
   },
@@ -1860,513 +1882,513 @@
    "source": "tap"
   },
   {
-   "t": 1269.375,
-   "cycle_s": 2.87,
-   "corr": 0.214,
+   "t": 1268.916,
+   "cycle_s": 2.41,
+   "corr": 0.445,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1271.929,
-   "cycle_s": 2.55,
-   "corr": 0.31,
+   "t": 1271.49,
+   "cycle_s": 2.57,
+   "corr": 0.558,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1274.483,
-   "cycle_s": 2.55,
-   "corr": 0.456,
+   "t": 1274.064,
+   "cycle_s": 2.57,
+   "corr": 0.52,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1276.998,
+   "t": 1276.579,
    "cycle_s": 2.51,
-   "corr": 0.61,
+   "corr": 0.554,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1279.572,
+   "t": 1279.133,
+   "cycle_s": 2.55,
+   "corr": 0.66,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1281.707,
    "cycle_s": 2.57,
-   "corr": 0.652,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1282.126,
-   "cycle_s": 2.55,
-   "corr": 0.722,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1284.68,
-   "cycle_s": 2.55,
-   "corr": 0.74,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1287.195,
-   "cycle_s": 2.51,
-   "corr": 0.607,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1289.749,
-   "cycle_s": 2.55,
-   "corr": 0.736,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1292.303,
-   "cycle_s": 2.55,
-   "corr": 0.734,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1294.917,
-   "cycle_s": 2.61,
-   "corr": 0.805,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1297.491,
-   "cycle_s": 2.57,
-   "corr": 0.831,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1300.045,
-   "cycle_s": 2.55,
-   "corr": 0.806,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1302.62,
-   "cycle_s": 2.57,
-   "corr": 0.693,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1305.234,
-   "cycle_s": 2.61,
-   "corr": 0.766,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1307.788,
-   "cycle_s": 2.55,
-   "corr": 0.777,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1310.362,
-   "cycle_s": 2.57,
-   "corr": 0.799,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1312.956,
-   "cycle_s": 2.59,
-   "corr": 0.818,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1315.55,
-   "cycle_s": 2.59,
-   "corr": 0.859,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1318.064,
-   "cycle_s": 2.51,
-   "corr": 0.681,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1320.678,
-   "cycle_s": 2.61,
-   "corr": 0.637,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1323.033,
-   "cycle_s": 2.35,
-   "corr": 0.174,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1325.567,
-   "cycle_s": 2.53,
-   "corr": 0.702,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1328.181,
-   "cycle_s": 2.61,
-   "corr": 0.76,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1330.835,
-   "cycle_s": 2.65,
-   "corr": 0.532,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1333.37,
-   "cycle_s": 2.53,
-   "corr": 0.667,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1335.864,
-   "cycle_s": 2.49,
-   "corr": 0.703,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1338.398,
-   "cycle_s": 2.53,
-   "corr": 0.88,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1340.972,
-   "cycle_s": 2.57,
-   "corr": 0.853,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1343.546,
-   "cycle_s": 2.57,
-   "corr": 0.868,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1346.021,
-   "cycle_s": 2.47,
-   "corr": 0.683,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1348.515,
-   "cycle_s": 2.49,
-   "corr": 0.742,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1351.069,
-   "cycle_s": 2.55,
-   "corr": 0.773,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1353.624,
-   "cycle_s": 2.55,
-   "corr": 0.83,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1356.178,
-   "cycle_s": 2.55,
-   "corr": 0.733,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1358.752,
-   "cycle_s": 2.57,
-   "corr": 0.754,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1361.326,
-   "cycle_s": 2.57,
-   "corr": 0.774,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1363.94,
-   "cycle_s": 2.61,
-   "corr": 0.743,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1366.534,
-   "cycle_s": 2.59,
-   "corr": 0.582,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1369.068,
-   "cycle_s": 2.53,
-   "corr": 0.789,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1371.623,
-   "cycle_s": 2.55,
    "corr": 0.717,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1374.197,
-   "cycle_s": 2.57,
-   "corr": 0.816,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1376.771,
-   "cycle_s": 2.57,
-   "corr": 0.85,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1379.365,
-   "cycle_s": 2.59,
-   "corr": 0.76,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1382.019,
-   "cycle_s": 2.65,
-   "corr": 0.708,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1384.653,
-   "cycle_s": 2.63,
-   "corr": 0.877,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1387.287,
-   "cycle_s": 2.63,
-   "corr": 0.793,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1389.881,
-   "cycle_s": 2.59,
-   "corr": 0.297,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1392.555,
-   "cycle_s": 2.67,
-   "corr": -0.02,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1395.289,
-   "cycle_s": 2.73,
-   "corr": 0.088,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1397.903,
-   "cycle_s": 2.61,
-   "corr": 0.431,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1400.477,
-   "cycle_s": 2.57,
-   "corr": 0.402,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1403.071,
-   "cycle_s": 2.59,
-   "corr": 0.612,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1405.765,
-   "cycle_s": 2.69,
-   "corr": 0.536,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1408.22,
-   "cycle_s": 2.45,
-   "corr": 0.357,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1410.834,
-   "cycle_s": 2.61,
-   "corr": 0.28,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1413.368,
+   "t": 1284.241,
    "cycle_s": 2.53,
-   "corr": 0.231,
+   "corr": 0.651,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1415.902,
+   "t": 1286.776,
    "cycle_s": 2.53,
-   "corr": 0.341,
+   "corr": 0.664,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1418.416,
-   "cycle_s": 2.51,
-   "corr": 0.388,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1421.09,
-   "cycle_s": 2.67,
-   "corr": 0.394,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1423.565,
+   "t": 1289.25,
    "cycle_s": 2.47,
-   "corr": 0.322,
+   "corr": 0.705,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1426.219,
-   "cycle_s": 2.65,
-   "corr": 0.415,
+   "t": 1291.864,
+   "cycle_s": 2.61,
+   "corr": 0.539,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1428.793,
+   "t": 1294.498,
+   "cycle_s": 2.63,
+   "corr": 0.662,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1297.072,
    "cycle_s": 2.57,
-   "corr": 0.447,
+   "corr": 0.696,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1431.227,
-   "cycle_s": 2.43,
-   "corr": 0.609,
+   "t": 1299.626,
+   "cycle_s": 2.55,
+   "corr": 0.75,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1433.881,
-   "cycle_s": 2.65,
-   "corr": 0.493,
+   "t": 1302.2,
+   "cycle_s": 2.57,
+   "corr": 0.738,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1436.415,
-   "cycle_s": 2.53,
+   "t": 1304.775,
+   "cycle_s": 2.57,
+   "corr": 0.635,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1307.349,
+   "cycle_s": 2.57,
+   "corr": 0.748,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1309.903,
+   "cycle_s": 2.55,
+   "corr": 0.674,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1312.497,
+   "cycle_s": 2.59,
+   "corr": 0.741,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1315.091,
+   "cycle_s": 2.59,
+   "corr": 0.804,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1317.605,
+   "cycle_s": 2.51,
+   "corr": 0.757,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1320.239,
+   "cycle_s": 2.63,
+   "corr": 0.802,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1322.714,
+   "cycle_s": 2.47,
    "corr": 0.353,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1439.129,
-   "cycle_s": 2.71,
-   "corr": 0.601,
+   "t": 1325.128,
+   "cycle_s": 2.41,
+   "corr": 0.184,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1441.644,
-   "cycle_s": 2.51,
-   "corr": 0.678,
-   "taal": "ektaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1444.258,
+   "t": 1327.742,
    "cycle_s": 2.61,
-   "corr": 0.634,
+   "corr": 0.81,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1446.951,
-   "cycle_s": 2.69,
-   "corr": 0.571,
+   "t": 1330.376,
+   "cycle_s": 2.63,
+   "corr": 0.44,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1449.466,
-   "cycle_s": 2.51,
-   "corr": 0.583,
+   "t": 1332.951,
+   "cycle_s": 2.57,
+   "corr": 0.806,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1452.14,
+   "t": 1335.445,
+   "cycle_s": 2.49,
+   "corr": 0.733,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1337.859,
+   "cycle_s": 2.41,
+   "corr": 0.887,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1340.533,
    "cycle_s": 2.67,
-   "corr": 0.675,
+   "corr": 0.239,
    "taal": "ektaal",
    "source": "seeded"
   },
   {
-   "t": 1454.834,
+   "t": 1343.107,
+   "cycle_s": 2.57,
+   "corr": 0.806,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1345.622,
+   "cycle_s": 2.51,
+   "corr": 0.796,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1348.096,
+   "cycle_s": 2.47,
+   "corr": 0.656,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1350.63,
+   "cycle_s": 2.53,
+   "corr": 0.744,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1353.205,
+   "cycle_s": 2.57,
+   "corr": 0.828,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1355.739,
+   "cycle_s": 2.53,
+   "corr": 0.796,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1358.313,
+   "cycle_s": 2.57,
+   "corr": 0.714,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1360.887,
+   "cycle_s": 2.57,
+   "corr": 0.83,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1363.501,
+   "cycle_s": 2.61,
+   "corr": 0.843,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1366.095,
+   "cycle_s": 2.59,
+   "corr": 0.651,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1368.649,
+   "cycle_s": 2.55,
+   "corr": 0.771,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1371.164,
+   "cycle_s": 2.51,
+   "corr": 0.767,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1373.758,
+   "cycle_s": 2.59,
+   "corr": 0.705,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1376.332,
+   "cycle_s": 2.57,
+   "corr": 0.827,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1378.926,
+   "cycle_s": 2.59,
+   "corr": 0.816,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1381.58,
+   "cycle_s": 2.65,
+   "corr": 0.821,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1384.194,
+   "cycle_s": 2.61,
+   "corr": 0.85,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1386.848,
+   "cycle_s": 2.65,
+   "corr": 0.805,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1389.342,
+   "cycle_s": 2.49,
+   "corr": 0.478,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1391.877,
+   "cycle_s": 2.53,
+   "corr": 0.43,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1394.431,
+   "cycle_s": 2.55,
+   "corr": 0.72,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1397.025,
+   "cycle_s": 2.59,
+   "corr": 0.813,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1399.599,
+   "cycle_s": 2.57,
+   "corr": 0.726,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1402.073,
+   "cycle_s": 2.47,
+   "corr": 0.829,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1404.668,
+   "cycle_s": 2.59,
+   "corr": 0.157,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1407.242,
+   "cycle_s": 2.57,
+   "corr": 0.243,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1409.636,
+   "cycle_s": 2.39,
+   "corr": -0.103,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1412.111,
+   "cycle_s": 2.47,
+   "corr": 0.645,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1414.705,
+   "cycle_s": 2.59,
+   "corr": 0.53,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1417.259,
+   "cycle_s": 2.55,
+   "corr": 0.732,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1419.853,
+   "cycle_s": 2.59,
+   "corr": 0.791,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1422.407,
+   "cycle_s": 2.55,
+   "corr": 0.713,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1425.021,
+   "cycle_s": 2.63,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1427.595,
+   "cycle_s": 2.57,
+   "corr": 0.557,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1430.07,
+   "cycle_s": 2.47,
+   "corr": 0.709,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1432.883,
+   "cycle_s": 2.81,
+   "corr": 0.537,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1435.438,
+   "cycle_s": 2.55,
+   "corr": -0.073,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1437.812,
+   "cycle_s": 2.37,
+   "corr": 0.403,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1440.506,
+   "cycle_s": 2.63,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1443.04,
+   "cycle_s": 2.53,
+   "corr": 0.604,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1445.734,
    "cycle_s": 2.69,
-   "corr": 0.409,
+   "corr": 0.219,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1448.229,
+   "cycle_s": 2.49,
+   "corr": 0.656,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1450.942,
+   "cycle_s": 2.71,
+   "corr": 0.219,
+   "taal": "ektaal",
+   "source": "seeded"
+  },
+  {
+   "t": 1453.477,
+   "cycle_s": 2.53,
+   "corr": 0.502,
    "taal": "ektaal",
    "source": "seeded"
   }

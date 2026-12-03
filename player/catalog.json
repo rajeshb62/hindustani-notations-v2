@@ -10,15 +10,15 @@
     "id": "desh-kalyan-chattopadhyay",
     "title": "Desh \u2014 Kalyan Chattopadhyay",
     "path": "./data/desh-kalyan-chattopadhyay/performance.json",
-    "sa_hz": 142.64752409456813,
-    "notes": 17008
+    "sa_hz": 142.63557711094887,
+    "notes": 16726
   },
   {
     "id": "iccr-1854-side-b",
-    "title": "Chhayanat \u2014 Raja Kale",
+    "title": "Shyam Kalyan & Chhayanat \u2014 Raja Kale",
     "path": "./data/iccr-1854-side-b/performance.json",
-    "sa_hz": 171.99061197970184,
-    "notes": 14097
+    "sa_hz": 171.74788325056238,
+    "notes": 14419
   },
   {
     "id": "marwa-maya-motagaonkar",
@@ -29,17 +29,17 @@
   },
   {
     "id": "pt-jasraj-side-a",
-    "title": "Pt. Jasraj side A",
+    "title": "Abiri Todi & Ramdasi Malhar \u2014 Pt. Jasraj (Side A)",
     "path": "./data/pt-jasraj-side-a/performance.json",
-    "sa_hz": 136.5277299837082,
-    "notes": 32710
+    "sa_hz": 136.3342621857284,
+    "notes": 29941
   },
   {
     "id": "pt-jasraj-side-b",
-    "title": "Pt. Jasraj side B",
+    "title": "Gujari Todi & Abiri Todi \u2014 Pt. Jasraj (Side B)",
     "path": "./data/pt-jasraj-side-b/performance.json",
-    "sa_hz": 137.50255265860292,
-    "notes": 28239
+    "sa_hz": 137.4342644748071,
+    "notes": 24734
   },
   {
     "id": "todi-ashwini-bhide",
@@ -52,8 +52,8 @@
     "id": "todi-ghulam-ali",
     "title": "Todi \u2014 Ghulam Ali",
     "path": "./data/todi-ghulam-ali/performance.json",
-    "sa_hz": 133.8395517958809,
-    "notes": 17443
+    "sa_hz": 133.98884089536404,
+    "notes": 17784
   },
   {
     "id": "todi-paluskar-side-a",

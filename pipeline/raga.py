@@ -16,6 +16,10 @@ NAMES = ["S", "r", "R", "g", "G", "M", "M+", "P", "d", "D", "n", "N"]
 
 RAGAS: dict[str, set[str]] = {
     "todi": {"S", "r", "g", "M+", "P", "d", "N"},  # Miyan ki Todi
+    "gujari-todi": {"S", "r", "g", "M+", "d", "N"},  # Todi without Pa
+    "abiri-todi": {"S", "R", "g", "G", "M", "P", "d", "D", "n", "N"},  # Jaunpuri + Desi Todi + Dev Gandhar
+    "ramdasi-malhar": {"S", "R", "g", "G", "M", "P", "D", "n", "N"},  # both Ga & Ni; D in n D N S'
+    "shyam-kalyan": {"S", "R", "G", "M", "M+", "P", "D", "N"},  # M+ ascending, M descending
     "bhairav": {"S", "r", "G", "M", "P", "d", "N"},
     "bhairavi": {"S", "r", "g", "M", "P", "d", "n"},
     "yaman": {"S", "R", "G", "M+", "P", "D", "N"},
@@ -49,6 +53,14 @@ AAROH_AVAROH: dict[str, dict[str, str]] = {
                   "note": "tivra Ma only as a touch in P M+ P"},
     "todi": {"aaroh": "S r g M+ P d N S'", "avaroh": "S' N d P M+ g r S",
              "note": "Miyan ki Todi; Pa is often skipped going up (S r g M+ d N S')"},
+    "gujari-todi": {"aaroh": "S r g M+ d N S'", "avaroh": "S' N d M+ g r S",
+                    "note": "Todi without Pa; komal Dha and komal Re are the resting pillars"},
+    "abiri-todi": {"aaroh": "n. S R G M P d n S'", "avaroh": "S' n D d P M g R S",
+                   "note": "rare Mewati morning raga blending Jaunpuri, Desi Todi, and Dev Gandhar"},
+    "ramdasi-malhar": {"aaroh": "N. S R G M P n D N S'", "avaroh": "S' n P M G g R S",
+                       "note": "monsoon Malhar with both Gandhars and both Nishads; Dha appears in n D N S'"},
+    "shyam-kalyan": {"aaroh": "N. S R M+ P N S'", "avaroh": "S' N D P M+ P G M R S",
+                     "note": "evening Kalyan raga; tivra Ma in ascent, shuddh Ma in G M R S descent"},
     "bhairavi": {"aaroh": "S r g M P d n S'", "avaroh": "S' n d P M g r S",
                  "note": "all komal swaras; in practice singers touch other swaras as accents"},
     "abhogi": {"aaroh": "S R g M D S'", "avaroh": "S' D M g R S",
@@ -57,6 +69,38 @@ AAROH_AVAROH: dict[str, dict[str, str]] = {
               "note": "R and D skipped going up; tivra Ma only in P M+ G M G"},
     "marwa": {"aaroh": "N. r G M+ D N S'", "avaroh": "S' N D M+ G r S",
               "note": "no Pa; komal Re and shuddh Dha are the resting pillars, Sa is avoided or lightly touched"},
+}
+
+# Authentic signature pakad / chalan motifs (swara tuples, octave-agnostic) per raga.
+PAKADS: dict[str, list[tuple[str, ...]]] = {
+    "todi": [("d", "N", "S", "r", "g", "r", "S"), ("M+", "d", "M+", "g", "r", "S"), ("r", "g", "r", "g", "r", "S"), ("M+", "d", "N", "S", "r")],
+    "gujari-todi": [("M+", "d", "M+", "g", "r", "S"), ("g", "M+", "d", "N", "S"), ("d", "M+", "g", "r", "S"), ("N", "d", "M+", "g", "r")],
+    "abiri-todi": [("n", "D", "d", "P", "M"), ("P", "M", "G", "g", "R"), ("n", "S", "R", "G", "M", "P"), ("d", "P", "M", "g", "R")],
+    "ramdasi-malhar": [("P", "M", "G", "g", "R"), ("n", "D", "N", "S"), ("R", "P", "M", "G", "R"), ("S", "n", "P", "M", "R")],
+    "shyam-kalyan": [("R", "M+", "P", "G", "M", "R"), ("P", "M+", "P", "G", "M", "R"), ("S", "R", "M+", "P", "N"), ("G", "M", "R", "S", "N")],
+    "chhayanat": [("P", "R", "G", "M", "P"), ("P", "M+", "P", "D", "P"), ("G", "M", "R", "S"), ("R", "G", "M", "P", "R")],
+    "yaman": [("N", "R", "G", "M+", "D", "N"), ("P", "M+", "G", "R", "S"), ("N", "R", "G", "R", "S"), ("G", "M+", "D", "N", "S")],
+    "desh": [("R", "M", "P", "N", "S"), ("n", "D", "P", "M", "G", "R"), ("R", "G", "N", "S"), ("P", "D", "M", "G", "R")],
+    "abhogi": [("g", "M", "D", "M", "g", "R"), ("D", "S", "R", "g", "M"), ("M", "g", "R", "S"), ("S", "R", "g", "M", "D")],
+    "marwa": [("D", "M+", "G", "r", "G"), ("N", "r", "G", "M+", "D"), ("G", "M+", "D", "M+", "G", "r"), ("r", "G", "M+", "G", "r", "S")],
+    "bihag": [("N", "S", "G", "M", "P"), ("P", "M+", "G", "M", "G"), ("M", "G", "R", "S"), ("G", "M", "P", "N", "S")],
+    "bhairavi": [("g", "M", "d", "P", "g", "M", "r", "S"), ("S", "r", "g", "M", "P"), ("d", "P", "M", "g", "r", "S")],
+}
+
+# Swaras characteristically sung with slow, expressive andolan in each raga.
+ANDOLIT: dict[str, set[str]] = {
+    "todi": {"g", "d"},
+    "gujari-todi": {"g", "d"},
+    "abiri-todi": {"g", "d"},
+    "ramdasi-malhar": {"g", "n", "R"},
+    "shyam-kalyan": {"R", "G", "N"},
+    "chhayanat": {"R", "G", "M"},
+    "yaman": {"G", "N", "R"},
+    "desh": {"R", "n", "M"},
+    "abhogi": {"g", "D"},
+    "marwa": {"r", "D"},
+    "bihag": {"G", "N"},
+    "bhairavi": {"g", "d", "r"},
 }
 
 

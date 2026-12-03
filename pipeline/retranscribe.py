@@ -24,6 +24,7 @@ from .transcribe import (
     absorb_wavers,
     build_contour,
     build_envelope,
+    contour_range,
     detect_syllable_onsets,
     error_spans,
     frames_to_notes,
@@ -51,7 +52,12 @@ def retranscribe(
     else:
         notes, sa_hz, calibration = frames_to_notes(frames, base_sa, prepared=True), base_sa, None
     raga = raga or perf.get("raga")
-    notes = absorb_passing(absorb_wavers(corrections.flag_listener_notes(notes, corr), raga), raga)
+    raga_sections = None if raga and raga != perf.get("raga") else perf.get("ragas")
+    notes = absorb_passing(
+        absorb_wavers(corrections.flag_listener_notes(notes, corr), raga, raga_sections=raga_sections),
+        raga,
+        raga_sections=raga_sections,
+    )
     sa_curve = (calibration or {}).get("sa_curve")
     vocals = dest / "work" / "vocals.wav"
     if vocals.exists():
@@ -64,10 +70,11 @@ def retranscribe(
         sa_hz=sa_hz,
         sa_meta=sa_meta,
         extra=perf.get("pipeline"),
-        contour=build_contour(frames, sa_hz, singer_range(notes, sa_hz), error_spans(notes, sa_hz), sa_curve=sa_curve),
+        contour=build_contour(frames, sa_hz, contour_range(notes, sa_hz), error_spans(notes, sa_hz), sa_curve=sa_curve),
         envelope=build_envelope(vocals) if vocals.exists() else perf.get("envelope"),
         calibration=calibration,
         raga=raga,
+        raga_sections=raga_sections,
     )
     return {"slug": slug, "sa_hz": round(sa_hz, 3), "before": perf["stats"]["note_count"], "after": len(notes)}
 

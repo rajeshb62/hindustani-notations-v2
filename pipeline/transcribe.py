@@ -116,36 +116,42 @@ def _deglitch(frames: list[Frame], sa_hz: float, window_sec: float = 1.4) -> lis
     ]
 
 
-SLIP_MAX = 0.12     # longest octave slip
+SLIP_MAX = 0.12     # longest general octave slip
 SLIP_JUMP = 700.0   # a step this big between adjacent frames is not a glide
 SLIP_TOL = 450.0    # ...and after moving it an octave it must be this close
 SLIP_STEADY = 150.0 # pitch either side counts as steady below this step per frame
+HELD_SLIP_MAX = 2.5       # longest flat exact-octave flip inside a held note
+HELD_SLIP_TOL = 150.0     # exact-octave edge & flat-interior tolerance (cents)
+HELD_SLIP_OUTER_TOL = 100.0  # outer held pitches must match within this (cents)
+HELD_SLIP_MIN_SIDE = 25   # >= 250 ms steady pitch required on each side
 
 
 def _fix_octave_slips(frames: list[Frame]) -> list[Frame]:
-    """Move short octave slips back: the pitch jumps about an octave between
-    two adjacent frames and jumps back within SLIP_MAX (Ghulam Ali 11:54.0:
-    N 1101 cents -> 44, 98 -> n 1006; the singer turned on S', the tracker
-    read S). The steady pitch on each side must be at least 30 ms and at
-    least as long as the slip, so a lone stray frame, a fast slide, or the
-    wrong half of an alternating stretch is not "fixed". _deglitch compares with a 1.4 s median, which in a sargam
-    spanning an octave sits mid-range and misses these."""
+    """Move octave slips back:
+    1) Short slips (<= SLIP_MAX): the pitch jumps about an octave between two
+       adjacent frames and jumps back within SLIP_MAX (Ghulam Ali 11:54.0).
+    2) Held-note exact-octave flips (<= HELD_SLIP_MAX): an unbroken 10-30 ms
+       jump by +-1200c (+-150c) into a flat held pitch and an immediate jump
+       back to the same held pitch (+-100c) with >=250 ms steady pitch on each
+       side (e.g. FCPE 1.2s octave-halving inside a sustained S' in Jasraj B
+       44:15), which is too long for SLIP_MAX and can fool _deglitch's 1.4 s
+       median when neighboring octave glitches cluster."""
     if len(frames) < 3:
         return frames
     c = [1200.0 * math.log2(f.hz) for f in frames]
     t = [f.t for f in frames]
 
-    def slip(a: int, b: int) -> int:  # octave shift that undoes the a->b jump, or 0
+    def slip(a: int, b: int, tol: float = SLIP_TOL, min_jump: float = SLIP_JUMP) -> int:
         d = c[b] - c[a]
-        if t[b] - t[a] > 0.03 or abs(d) < SLIP_JUMP:
+        if t[b] - t[a] > 0.03 or abs(d) < min_jump:
             return 0
         k = -1 if d > 0 else 1
-        return k if abs(d + 1200.0 * k) <= SLIP_TOL else 0
+        return k if abs(d + 1200.0 * k) <= tol else 0
 
-    def held(m: int, step: int) -> int:  # frames of steady pitch from m outwards
+    def held(m: int, step: int, limit: int = 40) -> int:  # frames of steady pitch from m outwards
         n = 1
         while 0 <= m + step < len(c) and abs(t[m + step] - t[m]) <= 0.015 \
-                and abs(c[m + step] - c[m]) < SLIP_STEADY and n < 40:
+                and abs(c[m + step] - c[m]) < SLIP_STEADY and n < limit:
             m += step
             n += 1
         return n
@@ -166,8 +172,28 @@ def _fix_octave_slips(frames: list[Frame]) -> list[Frame]:
             for m in range(i, j + 1):
                 out[m] = c[m] + 1200.0 * k
             i = j + 2  # the jump back is not the start of another slip
-        else:
-            i += 1
+            continue
+
+        # Held-note exact-octave flip (longer than SLIP_MAX, strictly flat inside).
+        ek = slip(i - 1, i, tol=HELD_SLIP_TOL, min_jump=1200.0 - HELD_SLIP_TOL)
+        if ek:
+            j2 = i
+            flat = True
+            while j2 + 1 < len(c) and t[j2 + 1] - t[i] <= HELD_SLIP_MAX \
+                    and slip(j2, j2 + 1, tol=HELD_SLIP_TOL, min_jump=1200.0 - HELD_SLIP_TOL) != -ek:
+                if t[j2 + 1] - t[j2] > 0.03 or abs(c[j2 + 1] - c[i]) > HELD_SLIP_TOL:
+                    flat = False
+                    break
+                j2 += 1
+            if flat and j2 + 1 < len(c) \
+                    and slip(j2, j2 + 1, tol=HELD_SLIP_TOL, min_jump=1200.0 - HELD_SLIP_TOL) == -ek \
+                    and abs(c[j2 + 1] - c[i - 1]) <= HELD_SLIP_OUTER_TOL \
+                    and min(held(i - 1, -1, 50), held(j2 + 1, 1, 50)) >= HELD_SLIP_MIN_SIDE:
+                for m in range(i, j2 + 1):
+                    out[m] = c[m] + 1200.0 * ek
+                i = j2 + 2
+                continue
+        i += 1
     return [Frame(f.t, 2 ** (x / 1200.0), f.conf) if x != y else f for f, x, y in zip(frames, out, c)]
 
 
@@ -384,19 +410,67 @@ def singer_range(
     return (pct(0.01) - margin, pct(0.99) + margin)
 
 
-def flag_range(notes: list[Note], sa_hz: float, margin: float = 500.0) -> list[Note]:
+def flag_range(
+    notes: list[Note],
+    sa_hz: float,
+    margin: float = 500.0,
+    *,
+    extra: float = 1200.0,
+    max_step: float = 550.0,
+    max_gap: float = 0.30,
+) -> list[Note]:
     """Flag notes outside the singer's own range, whatever their length.
 
     These are an accompanying instrument (harmonium/sarangi doubling Sa an
     octave up) or the tracker locking onto the voice's 2nd harmonic — e.g.
     Jasraj side A 25:33, where held S' keeps jumping to S'' at exactly 2x.
+
+    Rare genuine Taar-Saptak climbs (e.g. a 1-second climax in a 45-minute
+    recording) sit above pct(0.99)+margin, so out-of-range notes within
+    `extra` cents that connect melodically (gap <= max_gap, step <= max_step)
+    to an in-range neighbor are kept; abrupt octave leaps stay flagged.
     """
     lo, hi = singer_range(notes, sa_hz, margin)
-    for n in notes:
-        c = 1200.0 * math.log2(n.hz / sa_hz)
-        if n.flag is None and not (lo <= c <= hi):
+    cents = [1200.0 * math.log2(n.hz / sa_hz) for n in notes]
+    out_idx: list[int] = []
+    for i, n in enumerate(notes):
+        if n.flag is None and not (lo <= cents[i] <= hi):
             n.flag = "range"
+            out_idx.append(i)
+    if out_idx and extra > 0:
+        changed = True
+        while changed:
+            changed = False
+            for i in out_idx:
+                n = notes[i]
+                if n.flag != "range":
+                    continue
+                if not (lo - extra <= cents[i] <= hi + extra):
+                    continue
+                connected = False
+                if i > 0 and notes[i - 1].flag != "range":
+                    dt = n.t - (notes[i - 1].t + notes[i - 1].dur)
+                    if dt <= max_gap and abs(cents[i] - cents[i - 1]) <= max_step:
+                        connected = True
+                if not connected and i + 1 < len(notes) and notes[i + 1].flag != "range":
+                    dt = notes[i + 1].t - (n.t + n.dur)
+                    if dt <= max_gap and abs(cents[i + 1] - cents[i]) <= max_step:
+                        connected = True
+                if connected:
+                    n.flag = None
+                    changed = True
     return notes
+
+
+def contour_range(notes: list[Note], sa_hz: float, margin: float = 500.0) -> tuple[float, float]:
+    """Cents range for build_contour: singer_range widened to cover kept notes
+    (including melodically connected high/low excursions rescued by flag_range)."""
+    lo, hi = singer_range(notes, sa_hz, margin)
+    kept = [1200.0 * math.log2(n.hz / sa_hz) for n in notes if n.flag is None]
+    if kept:
+        lo = min(lo, min(kept) - 60.0)
+        hi = max(hi, max(kept) + 60.0)
+    return (lo, hi)
 
 
 def flag_octave_flips(
@@ -463,7 +537,20 @@ PASS_MAX = 0.12   # longest out-of-raga note still read as passed through
 PASS_GAP = 0.05   # neighbours must be this close to the passing run
 
 
-def absorb_wavers(notes: list[Note], raga: str | None) -> list[Note]:
+def _raga_at(t: float, raga: str | None, raga_sections: list[dict] | None) -> str | None:
+    if raga_sections:
+        for sec in raga_sections:
+            if float(sec.get("start", 0.0)) <= t <= float(sec.get("end", 1e12)):
+                return sec.get("raga") or raga
+    return raga
+
+
+def absorb_wavers(
+    notes: list[Note],
+    raga: str | None,
+    *,
+    raga_sections: list[dict] | None = None,
+) -> list[Note]:
     """A short dip to the next semitone that is not in the raga, returning to
     the same note (Yaman N -> n 40 ms -> N, or P -> d -> P), is a waver in a
     held note, not a move: the three notes become one continuous note.
@@ -475,11 +562,10 @@ def absorb_wavers(notes: list[Note], raga: str | None) -> list[Note]:
     median depth is ~60 cents from the sung note: it barely crosses the
     labelling boundary. The pitch curve is unchanged.
     """
-    if not raga:
+    if not raga and not raga_sections:
         return notes
     from .raga import NAMES as GRID, RAGAS
 
-    scale = RAGAS[raga]
     live = [n for n in notes if n.flag is None]
 
     def step(n: Note) -> int:
@@ -489,6 +575,15 @@ def absorb_wavers(notes: list[Note], raga: str | None) -> list[Note]:
     i = 0
     while i < len(live) - 2:
         a, m, b = live[i], live[i + 1], live[i + 2]
+        rk = _raga_at(m.t, raga, raga_sections)
+        if (
+            not rk
+            or rk != _raga_at(a.t, raga, raga_sections)
+            or rk != _raga_at(b.t, raga, raga_sections)
+        ):
+            i += 1
+            continue
+        scale = RAGAS[rk]
         if (
             a.swara in scale
             and (a.swara, a.octave) == (b.swara, b.octave)
@@ -514,7 +609,12 @@ def absorb_wavers(notes: list[Note], raga: str | None) -> list[Note]:
     return [n for n in notes if id(n) not in merged]
 
 
-def absorb_passing(notes: list[Note], raga: str | None) -> list[Note]:
+def absorb_passing(
+    notes: list[Note],
+    raga: str | None,
+    *,
+    raga_sections: list[dict] | None = None,
+) -> list[Note]:
     """Out-of-raga notes the voice only passes through between two neighbouring
     raga notes (Yaman 1:44: N -> n 30 ms -> D) are absorbed into those
     neighbours: the singer means N D, not N n D.
@@ -525,24 +625,33 @@ def absorb_passing(notes: list[Note], raga: str | None) -> list[Note]:
     time is split between the neighbours at the run's midpoint. Held
     out-of-raga notes are left alone, and so is the pitch curve.
     """
-    if not raga:
+    if not raga and not raga_sections:
         return notes
     from .raga import NAMES as GRID, RAGAS
 
-    scale = RAGAS[raga]
     live = [n for n in notes if n.flag is None]
 
     def step(n: Note) -> int:  # semitone index across octaves
         return n.octave * 12 + GRID.index(n.swara)
 
-    def raga_between(a: int, b: int) -> bool:
+    def raga_between(a: int, b: int, scale: set[str]) -> bool:
         lo, hi = sorted((a, b))
         return any(GRID[k % 12] in scale for k in range(lo + 1, hi))
 
     i = 1
     while i < len(live) - 1:
+        rk = _raga_at(live[i].t, raga, raga_sections)
+        if not rk:
+            i += 1
+            continue
+        scale = RAGAS[rk]
         j = i
-        while j < len(live) and live[j].swara not in scale and live[j].dur <= PASS_MAX:
+        while (
+            j < len(live)
+            and _raga_at(live[j].t, raga, raga_sections) == rk
+            and live[j].swara not in scale
+            and live[j].dur <= PASS_MAX
+        ):
             j += 1
         if j == i or j >= len(live):
             i = max(j, i + 1)
@@ -550,10 +659,12 @@ def absorb_passing(notes: list[Note], raga: str | None) -> list[Note]:
         prev, nxt, run = live[i - 1], live[j], live[i:j]
         a, b = step(prev), step(nxt)
         if (
-            prev.swara in scale
+            _raga_at(prev.t, raga, raga_sections) == rk
+            and _raga_at(nxt.t, raga, raga_sections) == rk
+            and prev.swara in scale
             and nxt.swara in scale
             and a != b
-            and not raga_between(a, b)
+            and not raga_between(a, b, scale)
             and all(min(a, b) < step(n) < max(a, b) for n in run)
             and run[0].t - (prev.t + prev.dur) <= PASS_GAP
             and nxt.t - (run[-1].t + run[-1].dur) <= PASS_GAP
@@ -810,6 +921,7 @@ def write_performance(
     envelope: dict | None = None,
     calibration: dict | None = None,
     raga: str | None = None,
+    raga_sections: list[dict] | None = None,
 ) -> None:
     """`notes` must still include flagged errors: build the contour's
     error_spans from them first. They are dropped here."""
@@ -848,7 +960,37 @@ def write_performance(
             },
         },
     }
-    if raga:
+    if raga_sections:
+        from .raga import RAGAS
+
+        held = [n for n in notes if n.flag is None and n.dur >= 0.15]
+        total = sum(n.dur for n in held) or 1.0
+        outside: dict[str, float] = {}
+        sec_checks = []
+        for sec in raga_sections:
+            rk = sec["raga"]
+            s0, s1 = float(sec["start"]), float(sec["end"])
+            s_held = [n for n in held if s0 <= n.t <= s1]
+            s_tot = sum(n.dur for n in s_held) or 1.0
+            s_out: dict[str, float] = {}
+            for n in s_held:
+                if n.swara not in RAGAS[rk]:
+                    s_out[n.swara] = s_out.get(n.swara, 0.0) + n.dur
+                    outside[n.swara] = outside.get(n.swara, 0.0) + n.dur
+            sec_checks.append({
+                "start": s0,
+                "end": s1,
+                "raga": rk,
+                "held_time_on_raga": round(1 - sum(s_out.values()) / s_tot, 4),
+                "outside_seconds": {k: round(v, 1) for k, v in sorted(s_out.items(), key=lambda kv: -kv[1])},
+            })
+        payload["raga"] = raga or raga_sections[0]["raga"]
+        payload["ragas"] = raga_sections
+        payload["raga_check"] = {
+            "held_time_on_raga": round(1 - sum(outside.values()) / total, 4),
+            "sections": sec_checks,
+        }
+    elif raga:
         from .raga import RAGAS
 
         # Check, not constraint: how much trusted, held singing sits on the

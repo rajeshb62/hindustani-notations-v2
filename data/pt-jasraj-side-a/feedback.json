@@ -28,6 +28,39 @@
   "created": "2026-10-04T18:28:42.111Z"
  },
  {
+  "id": "mx6802dk-y3ad",
+  "start": 1083.63,
+  "end": 1084.32,
+  "text": "no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:27:44.264Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1083.63, 1084.32] to corrections.json no_voice and retranscribed, removing 6 stray notes."
+ },
+ {
+  "id": "mx688yr6-3cbm",
+  "start": 1399.81,
+  "end": 1403.93,
+  "text": "no voice in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:34:39.474Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1399.81, 1403.93] to corrections.json no_voice and retranscribed, removing 9 stray notes."
+ },
+ {
+  "id": "mx68c3fw-oc4m",
+  "start": 1494.67,
+  "end": 1517.97,
+  "text": "no singing in this stretch. bg instruments and may be a couple of times of clearing throats",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:37:05.516Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1494.67, 1517.97] to corrections.json no_voice and retranscribed, removing 37 background-instrument and throat-clearing notes."
+ },
+ {
   "start": 1584.44,
   "end": 1590.54,
   "text": "after like 1 second of singing, the rest of duration is bg instrument",
@@ -42,11 +75,44 @@
   "created": "2026-10-05T17:54:37.943Z"
  },
  {
+  "id": "mx68g77f-997a",
+  "start": 1693.33,
+  "end": 1694.65,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:40:17.019Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1693.33, 1694.65] to corrections.json no_voice and retranscribed, removing 6 stray notes."
+ },
+ {
   "start": 1727.12,
   "end": 1733.01,
   "text": "saw like 6 notes in the ui while the audio for the same mode sounds busy with note transitions, then i listened to audio recording the singer is doing note transitions fast. audio same as mode 2 to the ear (where notes show busy transition)",
   "mode": "glide",
   "created": "2026-10-05T08:42:12.671Z"
+ },
+ {
+  "id": "mx68hs2t-zso0",
+  "start": 1736.2,
+  "end": 1737.12,
+  "text": "'shabhash' or kya baat hai' cant tell which, but only spoken words in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:41:30.725Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1736.2, 1737.12] to corrections.json no_voice and retranscribed, removing 14 spoken-word notes."
+ },
+ {
+  "id": "mx68j6kj-c0u9",
+  "start": 1743.76,
+  "end": 1744.26,
+  "text": "this piece less than a second here (after last pause within this period) is spoken 'aah' not sung performance",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:42:36.163Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1743.76, 1744.26] to corrections.json no_voice and retranscribed, removing the 3 spoken 'aah' notes after the pause."
  },
  {
   "start": 1964.97,

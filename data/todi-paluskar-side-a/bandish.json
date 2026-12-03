@@ -158,7 +158,30 @@
     "detected": 23,
     "median_detected_score": 0.412,
     "median_all_score": 0.3
-   }
+   },
+   "composer": "Manrang",
+   "sthayi": [
+    {
+     "text": "Ab more Raam Raamaa re",
+     "dev": "अब मोरे राम रामा रे"
+    },
+    {
+     "text": "Birahaa Raamaa",
+     "dev": "बिरहा रामा"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Guniyan mein tum bade kahaaye",
+     "dev": "गुनियन में तुम बड़े कहाये"
+    },
+    {
+     "text": "Sabki raakho laaj",
+     "dev": "सबकी राखो लाज"
+    }
+   ],
+   "meaning": "Now, O my Rama, protect my honor — among the wise and virtuous you are celebrated as the supreme refuge.",
+   "antara_start": 462.0
   },
   {
    "laya": "drut",
@@ -599,7 +622,26 @@
     "detected": 70,
     "median_detected_score": 0.536,
     "median_all_score": 0.167
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Guni jan mein gaaje bajaawe",
+     "dev": "गुणी जन में गाजे बजावे"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Gandhaar swar grah moorchhanaa",
+     "dev": "गंधार स्वर ग्रह मूर्च्छना"
+    },
+    {
+     "text": "Sampoorna taan sunaawat",
+     "dev": "संपूर्ण तान सुनावत"
+    }
+   ],
+   "meaning": "Resounding among accomplished musicians, revealing the komal Gandhar and weaving complete, radiant taans of Raga Todi.",
+   "antara_start": 1308.0
   }
  ]
 }

@@ -1,5 +1,38 @@
 [
  {
+  "id": "mx69qhsi-dvri",
+  "start": 197.7,
+  "end": 198.91,
+  "text": "the gap shown in this stretch (what is shown as silence in the middle of this stretch) is not silence, singer is singing in the entire stretch. moreover the gap area his pitch is higher than in neighbourhood (did it some configured frequency threshold hence showing as no notes/ silence?)",
+  "mode": "notes",
+  "status": "applied",
+  "created": "2026-12-02T15:16:16.914Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Updated flag_range and contour_range in pipeline/transcribe.py to preserve melodically connected Taar-Saptak climbs past the 99th-percentile+500c cap and retranscribed, restoring all 122/122 pitch frames and 21 notes across [197.7, 198.91]."
+ },
+ {
+  "id": "mx69s8ms-7w2k",
+  "start": 267,
+  "end": 270.25,
+  "text": "i cant hear any singing in this stretch, can hear harmonium (or whatever the bg instrument is) (is there a faint voice of bg singer singing that cant be heard by naked ear? cant tell)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:17:38.356Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Confirmed vocals.wav drops 15-23 dB below accompaniment across [267.0, 270.25] (harmonium bleed, not singing), added it to corrections.json no_voice, and retranscribed to remove all 18 stray notes."
+ },
+ {
+  "id": "mx69sxqr-i76e",
+  "start": 270.33,
+  "end": 279.3,
+  "text": "probably all bol alaap in this stretch",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T15:18:10.899Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Verified bol-alaap across [270.33, 279.3] is cleanly tracked in performance.json (165 notes, 898/898 voiced FCPE frames kept, 0 false bandish occurrences), so no change was needed."
+ },
+ {
   "start": 408.6,
   "end": 416.54,
   "text": "low volume singing. there is bg instruments playing",
@@ -12,6 +45,39 @@
   "text": "singing volume reduces here and bg instrument volume exists and relatively higher than in section before this range marked with this comment",
   "mode": "audio",
   "created": "2026-10-05T17:59:26.594Z"
+ },
+ {
+  "id": "mx6a3jfc-5vig",
+  "start": 709.63,
+  "end": 712.37,
+  "text": "there is no gap of singing in this stretch (alap? bol alaap?) and the middle portion is actually very high notes higher than the neighbourhood peaks in the middle",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:26:25.561Z",
+  "applied_at": "2026-12-02T15:46:22.334Z",
+  "resolution": "Widened melodic-continuity rescue in flag_range (extra=1200c) and contour_range in pipeline/transcribe.py and retranscribed, restoring all 275/275 pitch frames and 49 notes up to 696 Hz (G'') across [709.63, 712.37] with 0 range removals."
+ },
+ {
+  "id": "mx6a50p2-21l0",
+  "start": 713.21,
+  "end": 718,
+  "text": "the middle of this stretch a wide part of it is actually very low notes (is there a configured threshold that limits notetaking for it?) lower than the ends of this period. all singing probably a brief breath gap in the middle",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:27:34.598Z",
+  "applied_at": "2026-12-02T15:46:22.334Z",
+  "resolution": "Added deep-Mandra CREPE fallback (<0.72*Sa) to pipeline/vad_filter.py for FCPE dropouts and widened flag_range melodic-continuity gap to 0.30s, then re-filtered and retranscribed to restore the held Mandra S. (~68-70 Hz) across [713.21, 718.0] up to the breath pause."
+ },
+ {
+  "id": "mx6a5jbg-1bma",
+  "start": 719.17,
+  "end": 721.99,
+  "text": "the singing peaks in terms of pitch in the middle no gaps in singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:27:58.733Z",
+  "applied_at": "2026-12-02T15:46:22.334Z",
+  "resolution": "Widened melodic-continuity rescue in flag_range (extra=1200c) and contour_range in pipeline/transcribe.py and retranscribed, restoring all 283/283 pitch frames and 54 notes up to 810 Hz (P'') across [719.17, 721.99] with 0 range removals."
  },
  {
   "start": 731.15,
@@ -28,6 +94,61 @@
   "created": "2026-10-05T17:13:42.103Z"
  },
  {
+  "id": "mx6anobw-du8h",
+  "start": 1504.89,
+  "end": 1507.87,
+  "text": "is there singing at all in this stretch? probably only bg instruments (is there voice on a loudness that is too low and cant be heard by ear?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:42:05.036Z",
+  "applied_at": "2026-12-02T15:47:56.616Z",
+  "resolution": "Confirmed vocals.wav drops 5-42 dB below accompaniment across [1504.89, 1507.87] (background-instrument bleed, no singing), added it to corrections.json no_voice, and retranscribed to remove all 13 stray notes."
+ },
+ {
+  "id": "mx6awmor-n1f3",
+  "start": 1891.99,
+  "end": 1893.33,
+  "text": "clearing of throats only (and bg instruments) in this stretch",
+  "mode": "notes",
+  "status": "applied",
+  "created": "2026-12-02T15:49:02.812Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Confirmed two-burst throat clearing across [1891.90, 1892.85] after singing ends at 1891.71s, added [1891.9, 1893.33] to corrections.json no_voice, and retranscribed to remove all 15 stray notes."
+ },
+ {
+  "id": "mx6b00dy-uxzt",
+  "start": 2041.45,
+  "end": 2042.93,
+  "text": "only bg instruments in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:51:40.535Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Confirmed vocals.wav is silent except for a brief -46 dB bleed (8-25 dB below accompaniment) across [2041.45, 2042.93], added it to corrections.json no_voice, and retranscribed to remove all 5 stray notes."
+ },
+ {
+  "id": "mx6b0io3-q8l0",
+  "start": 2048.28,
+  "end": 2053.14,
+  "text": "singer extends note in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:52:04.228Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Added RoFormer held-note accompaniment rescue to pipeline/vad_filter.py and re-filtered/retranscribed, restoring the muted ~276 Hz held S' continuously across [2047.86, 2056.59] (8.73s)."
+ },
+ {
+  "id": "mx6b18yt-j1d5",
+  "start": 2048.39,
+  "end": 2056.85,
+  "text": "singer probably extends note in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T15:52:38.309Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Added RoFormer held-note accompaniment rescue to pipeline/vad_filter.py and re-filtered/retranscribed, restoring the continuous 8.73s held S' (~276 Hz) across [2047.86, 2056.59] where vocals.wav had been zeroed."
+ },
+ {
   "start": 2109.82,
   "end": 2118.22,
   "text": "low volume singing in this section. maybe some bg instrument playing here",
@@ -35,10 +156,76 @@
   "created": "2026-10-05T17:57:18.467Z"
  },
  {
+  "id": "mx6b56bd-5drm",
+  "start": 2146.55,
+  "end": 2175.35,
+  "text": "all singing is sargam in this stretch",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T15:55:41.497Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Verified sargam across [2146.55, 2175.35] is cleanly tracked in performance.json (318 notes covering 97.8% of 2565/2566 voiced FCPE frames, 0 range removals), so no change was needed."
+ },
+ {
   "start": 2493.18,
   "end": 2502.58,
   "text": "all singing continues in this section",
   "mode": "audio",
   "created": "2026-10-05T17:12:55.552Z"
+ },
+ {
+  "id": "mx6bdqia-gexw",
+  "start": 2518.81,
+  "end": 2519.94,
+  "text": "the harshness in the middle of this stretch is from nasal noise akin to clearing throat",
+  "mode": "notes",
+  "status": "applied",
+  "created": "2026-12-02T16:02:20.915Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Added [2519.01, 2519.34] to corrections.json no_voice and retranscribed to remove the 5 harsh nasal-noise notes while preserving the surrounding sung d notes at [2518.50, 2519.00] and [2519.34, 2520.10]."
+ },
+ {
+  "id": "mx6bg3tu-auxq",
+  "start": 2638.16,
+  "end": 2639.92,
+  "text": "there is probably a sam here right in the middle of this stretch",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:04:11.490Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Verified the Vilambit Ektaal Sam grid at 2598.53s (mukhda 0.475), 2631.18s (corr 0.597, mukhda 0.463), and 2663.81s (corr 0.632) is intact while 2639.04s (+7.86s, matra ~4) is an intra-cycle Bayan stroke without periodic support on neighboring cycles, so sam.json was kept unchanged."
+ },
+ {
+  "id": "mx6bh5pf-jkm1",
+  "start": 2653.78,
+  "end": 2656.91,
+  "text": "the singer does not drop note in the middle of the stretch and holds it steady right through",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:05:00.579Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Extended _fix_octave_slips in pipeline/transcribe.py to correct flat held-note exact-octave flips up to 2.5s and retranscribed, eliminating the 1.23s FCPE octave-halving glitch (S'->S->S') into a continuous 6.57s S' across [2653.02, 2659.59]."
+ },
+ {
+  "id": "mx6bicp1-u54l",
+  "start": 2679.24,
+  "end": 2685.31,
+  "text": "there is random noise in the middle of the track no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:05:56.293Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Added [2679.24, 2685.31] to corrections.json no_voice and retranscribed to remove all 13 stray noise notes between the sung phrases ending at 2678.98s and resuming at 2685.77s."
+ },
+ {
+  "id": "mx6bjeab-1ktc",
+  "start": 2703.69,
+  "end": 2708,
+  "text": "sargam in this stretch whereever there is singing",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:06:45.012Z",
+  "applied_at": "2026-12-02T16:23:12.065Z",
+  "resolution": "Verified sargam across [2703.69, 2708.0] is cleanly tracked in performance.json (50 notes covering 85.7% of 321/321 voiced FCPE frames, 0 range removals), so no change was needed."
  }
 ]

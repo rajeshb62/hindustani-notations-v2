@@ -35,6 +35,39 @@
   "created": "2026-10-02T16:22:26.007Z"
  },
  {
+  "id": "mx6bpoo6-uk1k",
+  "start": 220.26,
+  "end": 221.35,
+  "text": "probably no sam here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:11:38.406Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 from ~10s Teentaal (2-matra subharmonic) to Ati-Vilambit Ektaal (~64-56s, 12 matras), cleared stale 10s anchor, and re-ran track_sam to remove this false intra-cycle Sam."
+ },
+ {
+  "id": "mx6bpzuz-bbj5",
+  "start": 230.54,
+  "end": 231.35,
+  "text": "probably no sam here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:11:52.908Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false ~10s subharmonic Sam."
+ },
+ {
+  "id": "mx6bqane-mfir",
+  "start": 240.39,
+  "end": 241.23,
+  "text": "probably no sam here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:12:06.890Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false ~10s subharmonic Sam."
+ },
+ {
   "start": 260.93,
   "end": 262.15,
   "text": "the couple of notes D among them that suddenly appear in this stretch in the middle of silence (no notes) are not sung, probably from bg instruments",
@@ -42,11 +75,154 @@
   "created": "2026-10-10T21:32:19.944Z"
  },
  {
+  "id": "mx6br1jz-oraj",
+  "start": 270.63,
+  "end": 272.18,
+  "text": "probably no sam here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:12:41.759Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false ~10s subharmonic Sam (real Sam now tracks at 262.04s)."
+ },
+ {
+  "id": "mx6brmzi-29hn",
+  "start": 293.35,
+  "end": 293.85,
+  "text": "no sam in the neighbourhood perhaps",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:13:09.534Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false ~10s subharmonic Sam."
+ },
+ {
+  "id": "mx6bs138-ff1v",
+  "start": 303.33,
+  "end": 304.13,
+  "text": "no sam in neighbourhood perhaps",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:13:27.812Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras), cleared stale 303.63s anchor, and re-ran track_sam to remove this false Sam."
+ },
+ {
+  "id": "mx6btuea-1bqx",
+  "start": 364.44,
+  "end": 365.81,
+  "text": "there is no sam here perhaps",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:14:52.450Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false Sam (real Sams now track at 327.68s and 388.56s)."
+ },
+ {
+  "id": "mx6c3cv6-zm1i",
+  "start": 664.54,
+  "end": 665.32,
+  "text": "there is no voice in this stretch. this is probably bg instruments (harmonium?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:22:16.291Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Confirmed vocals.wav drops 14-28 dB below accompaniment across [664.52, 665.39] (harmonium bleed), added it to corrections.json no_voice, and retranscribed to remove all 5 stray notes."
+ },
+ {
   "start": 664.64,
   "end": 667.63,
   "text": "for most of this segment except probably the last second, there is no voice, the transcription is probably of bg harmonium (last second or so voice starts back)",
   "mode": "audio",
   "created": "2026-10-10T21:40:02.388Z"
+ },
+ {
+  "id": "mx6c4zyj-wsvk",
+  "start": 695.76,
+  "end": 697.61,
+  "text": "there is no voice in this stretch is bg instruments only this is probably harmonium bleed",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:23:32.875Z",
+  "applied_at": "2026-12-02T16:37:32.051Z",
+  "resolution": "Confirmed vocals.wav drops 6-220 dB below accompaniment across [695.76, 697.61] (harmonium bleed), added it to corrections.json no_voice, and retranscribed to remove all 7 stray notes."
+ },
+ {
+  "id": "mx6c6kzq-s7wa",
+  "start": 713.4,
+  "end": 715.46,
+  "text": "no singing in this stretch bg instruments only",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:24:46.790Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 4-80 dB below accompaniment across [713.35, 715.44] (harmonium bleed), added it to corrections.json no_voice, and retranscribed to remove all 12 stray notes while keeping the 715.44s vocal entry."
+ },
+ {
+  "id": "mx6c63gy-61xa",
+  "start": 713.52,
+  "end": 714.24,
+  "text": "there is no singing here only bg instruments harmonium cn be heard for atleast part of the stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:24:24.082Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Covered by the [713.35, 715.44] no_voice entry in corrections.json (vocals.wav 3-47 dB below accompaniment across [713.52, 714.24]) and retranscribed to remove all 5 stray harmonium notes."
+ },
+ {
+  "id": "mx6c7nc2-b6ep",
+  "start": 725,
+  "end": 727.77,
+  "text": "there is no singing here (except probably last milli second or so perhaps)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:25:36.482Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 8-162 dB below accompaniment across [725.0, 727.66] before the vocal onset at 727.65s, added it to corrections.json no_voice, and retranscribed to remove all 4 stray notes."
+ },
+ {
+  "id": "mx6cac1s-tdjk",
+  "start": 830.91,
+  "end": 832.32,
+  "text": "no singing here. no vocals. only bg instruments in this stretrch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:27:41.824Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 6-156 dB below accompaniment across [830.91, 832.45] before the vocal entry at 832.45s, added it to corrections.json no_voice, and retranscribed to remove all 8 stray notes."
+ },
+ {
+  "id": "mx6cb9w5-x9f7",
+  "start": 860.94,
+  "end": 863.19,
+  "text": "no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:28:25.685Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 7-161 dB below accompaniment across [860.94, 863.19], added it to corrections.json no_voice, and retranscribed to remove all 7 stray notes."
+ },
+ {
+  "id": "mx6cbqct-06f6",
+  "start": 871.71,
+  "end": 872.59,
+  "text": "only bg instruments in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:28:47.021Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Added [871.71, 872.59] (harmonium bleed) to corrections.json no_voice and retranscribed to remove both stray notes (N, g') while preserving R' ending at 871.71s and vocal return at 872.93s."
+ },
+ {
+  "id": "mx6cc369-0mn5",
+  "start": 877.35,
+  "end": 878.15,
+  "text": "only bg instruments in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:29:03.633Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 16-159 dB below accompaniment across [877.35, 878.15], added it to corrections.json no_voice, and retranscribed to remove the stray N note."
  },
  {
   "start": 1155.39,
@@ -63,11 +239,165 @@
   "created": "2026-10-10T21:51:25.132Z"
  },
  {
+  "id": "mx6cmgor-r47z",
+  "start": 1269.28,
+  "end": 1270.94,
+  "text": "no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:37:07.707Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 6-162 dB below accompaniment across [1269.21, 1270.94], added it to corrections.json no_voice, and retranscribed to remove all 5 stray notes."
+ },
+ {
+  "id": "mx6cn3iq-7bml",
+  "start": 1271.57,
+  "end": 1281.58,
+  "text": "all singer singing in this stretch is sargam",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:37:37.298Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1271.57, 1281.58] is cleanly tracked in performance.json (105 notes, 90.4% coverage, 0 gaps >0.25s, 0 octave jumps after adjacent no_voice removed trailing 1281.53s harmonium bleed)."
+ },
+ {
+  "id": "mx6cnqnq-72h0",
+  "start": 1281.65,
+  "end": 1283.83,
+  "text": "no singer singing this here. only bg  instruments. harmonium is clearly heard",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:38:07.286Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops below accompaniment across [1281.52, 1283.85] (harmonium bleed starting at 1281.53s D'), added it to corrections.json no_voice, and retranscribed to remove all 8 stray notes."
+ },
+ {
+  "id": "mx6cp2d1-c7jk",
+  "start": 1284.41,
+  "end": 1304.97,
+  "text": "all singing in this stretch is sargam singing",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:39:09.109Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1284.41, 1304.97] is cleanly tracked in performance.json (201 notes, 86.2% coverage excluding the 1291.6-1292.48s harmonium pause removed via no_voice, 0 octave errors)."
+ },
+ {
+  "id": "mx6cplcq-y3h7",
+  "start": 1291.6,
+  "end": 1292.48,
+  "text": "no singing- singer has taken a pause in this stretch. can hear harmonium",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:39:33.722Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Added the singer's breath pause with harmonium bleed at [1291.6, 1292.48] to corrections.json no_voice and retranscribed to remove all 5 stray notes while preserving sargam before 1291.40s and after 1292.50s."
+ },
+ {
+  "id": "mx6cr9p3-i0p0",
+  "start": 1314.6,
+  "end": 1316.13,
+  "text": "sargam sung here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:40:51.927Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1314.6, 1316.13] is cleanly tracked in performance.json (19 notes, 88.2% coverage, 0 octave jumps after adjacent no_voice removed trailing 1316.11s harmonium P)."
+ },
+ {
+  "id": "mx6crivn-hgk7",
+  "start": 1316.15,
+  "end": 1317.43,
+  "text": "only bg insturments here no voice",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:41:03.827Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Added [1316.11, 1317.43] (harmonium P/S' bleed after sargam ends at 1316.10s) to corrections.json no_voice and retranscribed to remove both stray notes."
+ },
+ {
+  "id": "mx6csbd3-5qxc",
+  "start": 1318.18,
+  "end": 1327.79,
+  "text": "sargam sung here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:41:40.743Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1318.18, 1327.79] is cleanly tracked in performance.json (104 notes, 85.5% total / 89.4% post-entry coverage, 0 octave jumps), so no change was needed."
+ },
+ {
+  "id": "mx6crqp1-ayyf",
+  "start": 1318.59,
+  "end": 1321.17,
+  "text": "sargam here too singer has sung",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:41:13.957Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1318.59, 1321.17] is cleanly tracked in performance.json (27 notes, 90.7% coverage, 0 gaps, 0 octave jumps), so no change was needed."
+ },
+ {
+  "id": "mx6csxg3-f8k8",
+  "start": 1330.21,
+  "end": 1337.26,
+  "text": "sargam sung here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:42:09.363Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1330.21, 1337.26] is cleanly tracked in performance.json (69 notes, 93.6% coverage, 0 gaps >0.25s, 0 octave jumps), so no change was needed."
+ },
+ {
+  "id": "mx6ct7te-8dfp",
+  "start": 1337.5,
+  "end": 1338.62,
+  "text": "only bg instruments here harmonium heard clearly",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:42:22.802Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Confirmed vocals.wav drops 3-159 dB below accompaniment across [1337.5, 1338.62] (harmonium bleed), added it to corrections.json no_voice, and retranscribed to remove all 6 stray notes."
+ },
+ {
+  "id": "mx6ctw8o-kqe0",
+  "start": 1345.3,
+  "end": 1345.99,
+  "text": "no voice here. only bg instruments heard here. harmonium heard clearly",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:42:54.456Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Added [1345.3, 1345.99] (harmonium bleed producing stray komal d) to corrections.json no_voice and retranscribed to remove it."
+ },
+ {
   "start": 1346.77,
   "end": 1353.69,
   "text": "all sargam here by singer (may be bg too?)",
   "mode": "audio",
   "created": "2026-10-05T17:22:13.245Z"
+ },
+ {
+  "id": "mx6cwp36-ni5i",
+  "start": 1382.16,
+  "end": 1392.62,
+  "text": "sargam continues here singer is singing sargam",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T16:45:05.154Z",
+  "applied_at": "2026-12-02T16:47:24.689Z",
+  "resolution": "Verified sargam across [1382.16, 1392.62] is cleanly tracked in performance.json (127 notes, 92.5% coverage, 1018/1018 voiced frames, 0 gaps >0.25s, 0 octave jumps), so no change was needed."
+ },
+ {
+  "id": "mx6d2159-m589",
+  "start": 1619.73,
+  "end": 1623.34,
+  "text": "there is no singing here only bg instruments, can hear harmonium clearly",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T16:49:14.061Z",
+  "applied_at": "2026-12-02T16:57:13.146Z",
+  "resolution": "Confirmed harmonium bleed across [1619.68, 1623.57] (vocals.wav drops up to 150 dB below accompaniment at 1619.68-1620.25s and harmonium M' peaks in no_vocals.wav through 1623.55s before vocal R re-entry at 1623.62s), added it to corrections.json no_voice, and retranscribed to remove all 24 stray notes."
  },
  {
   "start": 1627.36,

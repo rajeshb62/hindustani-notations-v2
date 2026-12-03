@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Basics — Hindustani Listening Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08070f; --panel:#110f1b; --card:rgba(255,255,255,.032);
+  --text:#ece4dc; --dim:#8a8093; --accent:#d4c09e; --line:rgba(255,255,255,.085);
+  --green:#9de0b8; --amber:#ffd27a; --coral:#f4845f; --teal:#2ec4b6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 18% 0%, #19132b 0%, var(--bg) 56%);color:var(--text);font-family:'Space Grotesk',sans-serif;line-height:1.58;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+
+/* Sticky top bar matching player */
+#hdr{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid var(--line);background:rgba(8,7,15,.86);backdrop-filter:blur(10px);flex-wrap:wrap}
+.brand{font-family:'EB Garamond',Georgia,serif;font-size:1.18rem;font-weight:700;color:var(--text);letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(212,192,158,.32);background:rgba(212,192,158,.08);color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:background .15s,border-color .15s,color .15s}
+.pill:hover{background:rgba(212,192,158,.16)}
+.pill.ghost{border-color:var(--line);background:transparent;color:var(--dim)}
+.pill.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.24)}
+.pill.on{background:rgba(82,183,136,.18);border-color:rgba(82,183,136,.55);color:var(--green)}
+#nav-links{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+main{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+
+/* Hero intro */
+.hero{margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.hero h1{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2rem,4vw,2.75rem);font-weight:700;color:#f5ede3;line-height:1.12;margin-bottom:10px}
+.hero p{max-width:740px;color:rgba(236,228,220,.78);font-size:.95rem}
+
+section{margin-top:42px;scroll-margin-top:72px}
+.sec-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.sec-title{font-family:'EB Garamond',Georgia,serif;font-size:1.85rem;font-weight:700;color:#f4ece2;margin-bottom:8px}
+.sec-intro{max-width:760px;color:rgba(236,228,220,.74);font-size:.9rem;margin-bottom:20px}
+
+/* Quick legend row */
+.legend-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:22px}
+.legend-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.legend-item .k{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.legend-item .v{font-size:.76rem;color:var(--dim);line-height:1.45}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot.sam{background:var(--green);box-shadow:0 0 8px rgba(157,224,184,.65)}
+.dot.tali{background:rgba(236,228,220,.72)}
+.dot.khali{background:#08070f;border:2px solid var(--amber)}
+
+/* Taal cards */
+.taal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.tcard.playing{border-color:rgba(157,224,184,.5);background:rgba(157,224,184,.04)}
+.tcard-top{display:flex;align-items:center;gap:14px}
+.tcard canvas{width:96px;height:96px;flex-shrink:0}
+.tcard-meta{flex:1;min-width:0}
+.tcard-name{font-family:'EB Garamond',Georgia,serif;font-size:1.42rem;font-weight:700;color:#f5ede3;line-height:1.1}
+.tcard-sub{font-size:.72rem;color:var(--accent);letter-spacing:.04em;margin-top:3px}
+.tcard-badge{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:999px;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:rgba(212,192,158,.10);color:var(--accent);border:1px solid rgba(212,192,158,.24)}
+.tcard-desc{font-size:.8rem;color:rgba(236,228,220,.78);line-height:1.48}
+.bol-grid{display:flex;flex-wrap:wrap;gap:5px}
+.bol-cell{padding:4px 7px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:.72rem;text-align:center;min-width:44px;transition:background .1s,border-color .1s,color .1s}
+.bol-cell .num{display:block;font-size:.58rem;color:var(--dim);margin-bottom:1px}
+.bol-cell.sam{border-color:rgba(157,224,184,.42)}
+.bol-cell.sam .num{color:var(--green);font-weight:700}
+.bol-cell.khali{border-color:rgba(255,210,122,.42)}
+.bol-cell.khali .num{color:var(--amber);font-weight:700}
+.bol-cell.tali .num{color:var(--text)}
+.bol-cell.now{background:rgba(212,192,158,.22);border-color:var(--accent);color:#fff}
+.bol-cell.sam.now{background:rgba(157,224,184,.25);border-color:var(--green)}
+.bol-cell.khali.now{background:rgba(255,210,122,.22);border-color:var(--amber)}
+.tcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);font-size:.72rem;color:var(--dim)}
+
+/* Macro phase cards */
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.pcard-whisper{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:1.38rem;letter-spacing:.06em;line-height:1.15}
+.pcard-whisper.alap{color:rgba(212,192,158,.86)}
+.pcard-whisper.vistar{color:rgba(212,192,158,.58)}
+.pcard-whisper.sargam{color:rgba(196,232,210,.9)}
+.pcard-whisper.taan{color:rgba(244,212,172,.92)}
+.pcard-whisper.taar{color:rgba(255,224,158,.96)}
+.pcard-hindi{font-size:.74rem;color:var(--dim);letter-spacing:.04em}
+.pcard p{font-size:.82rem;color:rgba(236,228,220,.8);line-height:1.5}
+.pcard .cue{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);font-size:.73rem;color:var(--accent)}
+
+/* Micro artistry cards */
+.micro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.mcard-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mcard-name{font-family:'EB Garamond',Georgia,serif;font-size:1.36rem;font-weight:700;color:#f5ede3}
+.mcard-dev{font-family:'EB Garamond',Georgia,serif;font-size:.95rem;color:rgba(212,192,158,.7)}
+.mcard-svg{width:100%;height:54px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.05)}
+.mcard p{font-size:.81rem;color:rgba(236,228,220,.78);line-height:1.5}
+.mcard .visual{margin-top:auto;padding:8px 10px;border-radius:8px;background:rgba(212,192,158,.06);border:1px solid rgba(212,192,158,.18);font-size:.74rem;color:rgba(244,232,212,.9)}
+.mcard .visual b{color:var(--amber);font-weight:600}
+
+/* Reference cards for Bandish & Saptak */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rcard h3{font-family:'EB Garamond',Georgia,serif;font-size:1.3rem;color:#f5ede3;margin-bottom:8px}
+.rcard dl{display:grid;gap:8px;font-size:.81rem}
+.rcard dt{color:var(--accent);font-weight:600}
+.rcard dd{color:rgba(236,228,220,.76);margin-left:0}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <a class="pill" href="/">← Back to Player</a>
+  <span class="brand">Hindustani Listening Basics</span>
+  <nav id="nav-links">
+    <a class="pill ghost" href="#taals">Taals</a>
+    <a class="pill ghost" href="#macro">Macro Phases</a>
+    <a class="pill ghost" href="#micro">Micro Artistry</a>
+    <a class="pill ghost" href="#architecture">Bandish &amp; Saptak</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>A quiet guide to what you’re hearing &amp; seeing</h1>
+    <p>Hindustani classical vocal music unfolds like a conversation between melody (<em>raga</em>) and cyclical time (<em>taal</em>). Use this page to hear how each taal breathes, recognize the broad sections of a concert, and decode the subtle visual cues in the player.</p>
+  </div>
+
+  <!-- 1. TAALS -->
+  <section id="taals">
+    <div class="sec-eyebrow">Section 01 · Rhythmic Cycles</div>
+    <h2 class="sec-title">Taals &amp; the Avartan Circle</h2>
+    <p class="sec-intro">Instead of linear bars, Hindustani rhythm moves in circles (<strong>avartan</strong>). Every cycle returns home to beat 1 — <strong>Sam (×)</strong> — where vocalist and tabla meet with a palpable sense of resolution. Click <strong>▶ Hear</strong> on any taal below to hear its bass <em>Dha</em> (Sam/Tali) contrast against its open, un-bassed <em>Tin/Na</em> (Khali).</p>
+
+    <div class="legend-strip">
+      <div class="legend-item">
+        <div class="k"><span class="dot sam"></span> Sam (×) — Beat 1</div>
+        <div class="v">The gravitational home at 12 o’clock. The singer’s mukhda lands here; in the player, the swara and ambient sky bloom warmly in gold.</div>
+      </div>
+      <div class="legend-item">
+        <div class="k"><span class="dot tali"></span> Tali — Clapped Beat</div>
+        <div class="v">Accented subdivisions played with the bass drum (<em>bayan</em>) — warm, grounded <em>Dha</em> or <em>Dhin</em> strokes.</div>
+      </div>
+      <div class="legend-item">
+        <div class="k"><span class="dot khali"></span> Khali (0) — Empty Wave</div>
+        <div class="v">Played without the bass drum (crisp, airy <em>Tin / Ta / Na</em>). Listening for Khali is the easiest way to tell where you are in the circle!</div>
+      </div>
+      <div class="legend-item">
+        <div class="k">Laya — Tempo Scale</div>
+        <div class="v"><strong>Ati-Vilambit</strong> (45–65s/cycle) → <strong>Vilambit</strong> (15–40s) → <strong>Madhya</strong> (5–12s) → <strong>Drut</strong> (2.5–5s).</div>
+      </div>
+    </div>
+
+    <div class="taal-grid" id="taal-grid"></div>
+  </section>
+
+  <!-- 2. MACRO PHASES -->
+  <section id="macro">
+    <div class="sec-eyebrow">Section 02 · Concert Architecture</div>
+    <h2 class="sec-title">Macro Phases</h2>
+    <p class="sec-intro">In the player, a quiet italic whisper appears near the top of the stage during sustained passages (≥ 2–3 seconds) so it never flickers or competes with the voice. Here is what each phase means when you see it.</p>
+
+    <div class="phase-grid">
+      <article class="pcard">
+        <div class="pcard-whisper alap">Alap</div>
+        <div class="pcard-hindi">आलाप · Unmetered Invocation</div>
+        <p>Free-flowing exploration of the raga <strong>before the tabla enters</strong> (or during an unmetered interlude). No fixed pulse — the singer introduces the raga’s signature notes slowly, letting each pitch breathe over the tanpura drone.</p>
+        <div class="cue">In the player: Whispered at top; the Avartan circle also rests quietly on “Alap” before the first tracked Sam. Example: Bade Ghulam Ali Khan Todi 0:02–0:30.</div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-whisper vistar">Vistar</div>
+        <div class="pcard-hindi">विस्तार · Unhurried Elaboration</div>
+        <p>Calm, note-by-note unfolding <strong>inside the taal</strong>. Unlike Alap, the tabla cycle is now turning beneath the voice, while the singer builds phrases deliberately from lower notes up toward the heart of the raga — often weaving words of the bandish (<em>bol-alaap</em>).</p>
+        <div class="cue">In the player: Shown extra faint so it stays serene in the background during meditative passages.</div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-whisper sargam">Sargam</div>
+        <div class="pcard-hindi">सरगम · Sung Solfège Syllables</div>
+        <p>Singing the actual note names — <em>Sa, Re, Ga, Ma, Pa, Dha, Ni</em> — as rhythmic, crystalline phrases. Great vocalists turn sargam into playful geometric patterns that lock tightly into the taal and land squarely on Sam.</p>
+        <div class="cue">In the player: Soft sage-tinted whisper, confirmed by phonetic syllable + pitch alignment. Example: Ghulam Ali Todi 9:43–9:57, 11:39–11:59.</div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-whisper taan">Taan</div>
+        <div class="pcard-hindi">तान · Fast Virtuosic Runs</div>
+        <p>Rapid, cascading runs of swaras (often sung on open vowel <em>“aaa…”</em> — <strong>aakaar taan</strong> — at 2×, 4×, or 8× the beat), sweeping across half an octave or more while strictly obeying the raga’s grammar.</p>
+        <div class="cue">In the player: Warm amber-ivory whisper during fast, wide-spanning open-vowel runs. Example: Ghulam Ali Todi 17:47–18:04, 21:18.</div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-whisper taar">Taar Saptak</div>
+        <div class="pcard-hindi">तार सप्तक · Upper-Octave Climax</div>
+        <p>Sustained dwell in the upper octave — especially arriving and shining on upper <strong>Sa (S●)</strong> and above. In khayal, reaching Taar Sa is a moment of emotional arrival and typically marks the opening of the <em>Antara</em>.</p>
+        <div class="cue">In the player: Soft golden whisper while the bird soars high near the top of the sky. Example: Ghulam Ali Todi 7:28–7:33 (held Taar Sa).</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. MICRO ARTISTRY -->
+  <section id="micro">
+    <div class="sec-eyebrow">Section 03 · Ornaments &amp; Craft</div>
+    <h2 class="sec-title">Micro Artistry (Alankar &amp; Devices)</h2>
+    <p class="sec-intro">Rather than cluttering the screen with pop-up labels, micro-ornaments are woven directly into the existing bird, river, sky, and foreground swara — felt intuitively as the singer shapes each note.</p>
+
+    <div class="micro-grid">
+      <article class="mcard">
+        <div class="mcard-head"><span class="mcard-name">Meend</span><span class="mcard-dev">मींड</span></div>
+        <svg class="mcard-svg" viewBox="0 0 260 54" aria-hidden="true">
+          <line x1="16" y1="42" x2="244" y2="42" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/>
+          <line x1="16" y1="14" x2="244" y2="14" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/>
+          <path d="M 22 42 C 75 42, 95 14, 150 14 C 190 14, 205 34, 238 38" fill="none" stroke="#ffd27a" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="22" cy="42" r="3" fill="#e63946"/><circle cx="150" cy="14" r="3" fill="#2ec4b6"/>
+        </svg>
+        <p>A <strong>continuous, liquid glide</strong> connecting two distant notes without stepping through discrete pitches — considered the very soul of Hindustani melody. Think of silk pulled smoothly across the sky.</p>
+        <div class="visual"><b>Visual cue:</b> A delicate luminous curved wake ribbon trails behind the bird’s wingtips as it glides across the interval.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-head"><span class="mcard-name">Andolan</span><span class="mcard-dev">आंदोलन</span></div>
+        <svg class="mcard-svg" viewBox="0 0 260 54" aria-hidden="true">
+          <line x1="16" y1="27" x2="244" y2="27" stroke="rgba(255,255,255,.10)" stroke-dasharray="3 4"/>
+          <path d="M 18 27 Q 46 15, 74 27 T 130 27 T 186 27 T 242 27" fill="none" stroke="#ece4dc" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <p>A <strong>slow, tender microtonal oscillation</strong> (roughly 1.5–4 waves per second) cradling a specific expressive note of the raga — such as komal <em>Ga</em> or komal <em>Dha</em> in Todi, or komal <em>Re</em> in Marwa.</p>
+        <div class="visual"><b>Visual cue:</b> A soft, slow breathing aura pulses gently around the foreground swara while the bird hovers calmly.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-head"><span class="mcard-name">Gamak</span><span class="mcard-dev">गमक</span></div>
+        <svg class="mcard-svg" viewBox="0 0 260 54" aria-hidden="true">
+          <path d="M 18 28 Q 27 8, 36 28 T 54 28 T 72 28 T 90 28 T 108 28 T 126 28 T 144 28 T 162 28 T 180 28 T 198 28 T 216 28 T 234 28" fill="none" stroke="#f4845f" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <p>A <strong>deep, rapid, chest-resonant shake</strong> (5–8 waves/sec, wide pitch sweep) giving notes dramatic gravity, power, and momentum — especially striking in bold taans and Mewati / Gwalior singing.</p>
+        <div class="visual"><b>Visual cue:</b> Concentric acoustic ripples resonate across the mirror river beneath the bird while its wings quicken slightly.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-head"><span class="mcard-name">Pakad</span><span class="mcard-dev">पकड़</span></div>
+        <svg class="mcard-svg" viewBox="0 0 260 54" aria-hidden="true">
+          <path d="M 24 40 L 66 30 L 108 18 L 148 30 L 190 18 L 234 40" fill="none" stroke="rgba(212,192,158,.55)" stroke-width="1.6"/>
+          <circle cx="24" cy="40" r="4.5" fill="#f4845f"/><circle cx="66" cy="30" r="4.5" fill="#e9c46a"/>
+          <circle cx="108" cy="18" r="4.5" fill="#f4845f"/><circle cx="148" cy="30" r="4.5" fill="#e9c46a"/>
+          <circle cx="190" cy="18" r="4.5" fill="#f4845f"/><circle cx="234" cy="40" r="5" fill="#e63946"/>
+        </svg>
+        <p>The raga’s <strong>signature catch-phrase</strong> — a short sequence of swaras that instantly reveals the raga’s identity to an experienced listener (for example, <em>r–g–r–g–r–S</em> in Miyan ki Todi, or <em>N–R–G–R–S</em> in Yaman).</p>
+        <div class="visual"><b>Visual cue:</b> A fleeting, quiet warm-amber sheen catches the foreground swara as the signature motif unfolds.</div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-head"><span class="mcard-name">Tihai</span><span class="mcard-dev">तिहाई</span></div>
+        <svg class="mcard-svg" viewBox="0 0 260 54" aria-hidden="true">
+          <path d="M 18 40 Q 48 14, 78 36 M 92 40 Q 122 14, 152 36 M 166 40 Q 196 14, 226 30" fill="none" stroke="#ffd27a" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="234" cy="27" r="6" fill="rgba(157,224,184,.28)" stroke="#9de0b8" stroke-width="1.8"/>
+          <text x="234" y="30" text-anchor="middle" fill="#9de0b8" font-size="10" font-weight="700">×</text>
+        </svg>
+        <p>A phrase <strong>repeated identically three times</strong>, timed so its third and final landing falls with mathematical precision right onto <strong>Sam (×)</strong> — generating an unmistakable thrill of suspense and release.</p>
+        <div class="visual"><b>Visual cue:</b> Three progressively warmer golden horizon breaths build across the three pulses right into the bloom of Sam.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. BANDISH & SAPTAK -->
+  <section id="architecture">
+    <div class="sec-eyebrow">Section 04 · Lyrics &amp; Pitch Space</div>
+    <h2 class="sec-title">Bandish Structure &amp; Saptaks</h2>
+    <div class="ref-grid">
+      <div class="rcard">
+        <h3>Bandish (Sahitya)</h3>
+        <dl>
+          <div><dt>Mukhda (मुखड़ा)</dt><dd>The opening refrain line leading into Sam. Shown quietly at the bottom of the stage and brightening each time the singer returns to it. Click it (or press <strong>B</strong>) to open full lyrics.</dd></div>
+          <div><dt>Sthayi (स्थायी)</dt><dd>The foundational first verse, usually moving in the lower and middle octaves and anchoring the raga’s mood.</dd></div>
+          <div><dt>Antara (अंतरा)</dt><dd>The second verse, typically ascending to upper <strong>Sa (S●)</strong> and exploring the brighter upper register before returning home to the mukhda.</dd></div>
+        </dl>
+      </div>
+      <div class="rcard">
+        <h3>Three Saptaks (Octaves)</h3>
+        <dl>
+          <div><dt>Mandra Saptak (lower · dot below)</dt><dd>Deep, meditative notes below middle Sa. On screen, the dot appears below the swara and the bird skims low near the mirror river.</dd></div>
+          <div><dt>Madhya Saptak (middle · no dot)</dt><dd>The core conversational range of the voice from Sa through Ni — cruising across the middle sky.</dd></div>
+          <div><dt>Taar Saptak (upper · dot above)</dt><dd>Luminous high notes from upper Sa upward — dot above the swara, bird soaring near the top of the sky.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const TAALS = [
+  {
+    id: 'teentaal', name: 'Teentaal', hindi: 'तीनताल', matras: 16, vibhags: '4 + 4 + 4 + 4',
+    inCatalog: 'In catalog · 6 tracks', bpm: 155,
+    khali: new Set([9]), tali: new Set([5, 13]),
+    bols: ['Dha','Dhin','Dhin','Dha','Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Ta','Dhin','Dhin','Dha'],
+    desc: 'The king of khayal taals — symmetrical, buoyant, and unmistakable once you hear the bass drop away on beats 9–12 (Khali) and surge back on beat 13.'
+  },
+  {
+    id: 'ektaal', name: 'Ektaal', hindi: 'एकताल', matras: 12, vibhags: '2 + 2 + 2 + 2 + 2 + 2',
+    inCatalog: 'In catalog · 7 tracks', bpm: 132,
+    khali: new Set([3, 7]), tali: new Set([5, 9, 11]),
+    bols: ['Dhin','Dhin','DhaGe','TiRaKiTa','Tu','Na','Kat','Ta','DhaGe','TiRaKiTa','Dhi','Na'],
+    desc: 'Beloved for both majestic slow Vilambit khayal (up to 60 seconds per cycle!) and sparkling Drut compositions. Listen for the crisp Kat–Ta Khali at beats 7–8.'
+  },
+  {
+    id: 'jhaptaal', name: 'Jhaptaal', hindi: 'झपताल', matras: 10, vibhags: '2 + 3 + 2 + 3',
+    inCatalog: 'In catalog · 2 tracks', bpm: 138,
+    khali: new Set([6]), tali: new Set([3, 8]),
+    bols: ['Dhi','Na','Dhi','Dhi','Na','Ti','Na','Dhi','Dhi','Na'],
+    desc: 'An asymmetric, swaying 10-beat cycle (short–long, short–long). The airy Ti–Na at beat 6 marks the exact midpoint Khali.'
+  },
+  {
+    id: 'rupak', name: 'Rupak', hindi: 'रूपक', matras: 7, vibhags: '3 + 2 + 2',
+    inCatalog: 'Classic 7-beat cycle', bpm: 132,
+    khali: new Set([1]), tali: new Set([4, 6]),
+    bols: ['Tin','Tin','Na','Dhi','Na','Dhi','Na'],
+    desc: 'Unique among major taals because Beat 1 (Sam) is itself a light, open Khali stroke (Tin), giving Rupak a floating, graceful lilt.'
+  },
+  {
+    id: 'keherwa', name: 'Keherwa', hindi: 'कहरवा', matras: 8, vibhags: '4 + 4',
+    inCatalog: 'Light classical · bhajan', bpm: 150,
+    khali: new Set([5]), tali: new Set([]),
+    bols: ['Dha','Ge','Na','Ti','Na','Ka','Dhi','Na'],
+    desc: 'Crisp, driving 8-beat groove heard in bhajans, ghazals, and semi-classical pieces, rocking cleanly between its Bhari first half and Khali second half.'
+  },
+  {
+    id: 'dadra', name: 'Dadra', hindi: 'दादरा', matras: 6, vibhags: '3 + 3',
+    inCatalog: 'Thumri · dadra · folk', bpm: 145,
+    khali: new Set([4]), tali: new Set([]),
+    bols: ['Dha','Dhi','Na','Dha','Ti','Na'],
+    desc: 'A lilting, waltz-like 6-beat cycle favored in romantic thumri and dadra singing — three grounded beats answered by three lighter beats.'
+  },
+  {
+    id: 'chautaal', name: 'Chautaal', hindi: 'चौताल', matras: 12, vibhags: '2 + 2 + 2 + 2 + 2 + 2',
+    inCatalog: 'Dhrupad pakhawaj cycle', bpm: 124,
+    khali: new Set([3, 7]), tali: new Set([5, 9, 11]),
+    bols: ['Dha','Dha','Din','Ta','KiTa','Dha','Din','Ta','TiTa','KaTa','GaDi','GaNa'],
+    desc: 'Traditional 12-beat pakhawaj cycle of Dhrupad, sharing Ektaal’s 6-vibhag symmetry with bold, resonant barrel-drum syllables.'
+  }
+];
+
+let audioCtx = null;
+let activePlay = null; // {id, timer, step}
+
+function ensureCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playStroke(kind){
+  const ctx = ensureCtx();
+  const now = ctx.currentTime;
+  const master = ctx.createGain();
+  master.gain.value = 0.42;
+  master.connect(ctx.destination);
+
+  // Bass bayan for Sam / Tali / bass bols
+  if(kind === 'sam' || kind === 'bass'){
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    const f0 = kind === 'sam' ? 148 : 132;
+    const f1 = kind === 'sam' ? 92 : 98;
+    o.frequency.setValueAtTime(f0, now);
+    o.frequency.exponentialRampToValueAtTime(f1, now + 0.065);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(kind === 'sam' ? 0.95 : 0.62, now + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.001, now + (kind === 'sam' ? 0.28 : 0.19));
+    o.connect(g); g.connect(master);
+    o.start(now); o.stop(now + 0.30);
+  }
+  // Dayan ring (higher crisp pitch for Khali/open Tin/Ta, tuned Sa-like ring for Sam)
+  const d = ctx.createOscillator(), dg = ctx.createGain();
+  d.type = 'triangle';
+  const df = kind === 'khali' ? 392 : (kind === 'sam' ? 262 : (kind === 'light' ? 330 : 262));
+  d.frequency.setValueAtTime(df * 1.015, now);
+  d.frequency.exponentialRampToValueAtTime(df, now + 0.025);
+  dg.gain.setValueAtTime(0.001, now);
+  dg.gain.linearRampToValueAtTime(kind === 'khali' ? 0.48 : (kind === 'sam' ? 0.44 : 0.24), now + 0.004);
+  dg.gain.exponentialRampToValueAtTime(0.001, now + (kind === 'khali' ? 0.16 : 0.13));
+  d.connect(dg); dg.connect(master);
+  d.start(now); d.stop(now + 0.19);
+}
+
+function strokeKind(taal, beat1){
+  const bol = taal.bols[beat1 - 1].toLowerCase();
+  if(beat1 === 1 && !taal.khali.has(1)) return 'sam';
+  if(taal.khali.has(beat1)) return 'khali';
+  if(bol.startsWith('dha') || bol.startsWith('dhi') || bol.startsWith('ga') || bol.startsWith('ge')) return 'bass';
+  return 'light';
+}
+
+function drawRing(cv, taal, activeBeat){
+  const size = 96, dpr = window.devicePixelRatio || 1;
+  if(cv.width !== Math.round(size * dpr)){ cv.width = Math.round(size * dpr); cv.height = Math.round(size * dpr); }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, size, size);
+  const cx = size * 0.5, cy = size * 0.5, r = size * 0.5 - 12;
+  const ang = frac => -Math.PI * 0.5 + frac * Math.PI * 2;
+
+  g.strokeStyle = 'rgba(255,255,255,0.11)';
+  g.lineWidth = 2;
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+
+  if(activeBeat >= 1){
+    const u = (activeBeat - 1) / taal.matras;
+    if(u > 0){
+      g.strokeStyle = 'rgba(157,224,184,0.45)';
+      g.lineWidth = 2.4;
+      g.beginPath(); g.arc(cx, cy, r, ang(0), ang(u)); g.stroke();
+    }
+  }
+
+  for(let m = 1; m <= taal.matras; m++){
+    const a = ang((m - 1) / taal.matras);
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    const isNow = m === activeBeat;
+    if(m === 1){
+      if(isNow){
+        g.fillStyle = 'rgba(157,224,184,0.34)';
+        g.beginPath(); g.arc(x, y, 8.5, 0, Math.PI * 2); g.fill();
+      }
+      g.fillStyle = taal.khali.has(1) ? '#08070f' : '#9de0b8';
+      g.strokeStyle = taal.khali.has(1) ? '#ffd27a' : '#9de0b8';
+      g.lineWidth = 1.6;
+      g.beginPath(); g.arc(x, y, 3.6, 0, Math.PI * 2); g.fill(); g.stroke();
+    } else if(taal.khali.has(m)){
+      g.fillStyle = '#08070f';
+      g.strokeStyle = isNow ? '#fff2c2' : 'rgba(255,210,122,0.82)';
+      g.lineWidth = isNow ? 2.2 : 1.5;
+      g.beginPath(); g.arc(x, y, isNow ? 4.2 : 3.0, 0, Math.PI * 2); g.fill(); g.stroke();
+    } else if(taal.tali.has(m)){
+      g.fillStyle = isNow ? '#fff' : 'rgba(236,228,220,0.58)';
+      g.beginPath(); g.arc(x, y, isNow ? 4.0 : 2.3, 0, Math.PI * 2); g.fill();
+    } else {
+      g.fillStyle = isNow ? '#d4c09e' : 'rgba(236,228,220,0.22)';
+      g.beginPath(); g.arc(x, y, isNow ? 3.5 : 1.5, 0, Math.PI * 2); g.fill();
+    }
+  }
+
+  g.fillStyle = 'rgba(212,192,158,0.86)';
+  g.font = '700 13px "Space Grotesk", sans-serif';
+  g.textAlign = 'center';
+  g.fillText(String(taal.matras), cx, cy + 1);
+  g.fillStyle = 'rgba(236,228,220,0.44)';
+  g.font = '500 8.5px "Space Grotesk", sans-serif';
+  g.fillText('matras', cx, cy + 12);
+}
+
+const cardRefs = new Map();
+
+function stopActive(){
+  if(!activePlay) return;
+  clearInterval(activePlay.timer);
+  const ref = cardRefs.get(activePlay.id);
+  if(ref){
+    ref.card.classList.remove('playing');
+    ref.btn.classList.remove('on');
+    ref.btn.textContent = '▶ Hear Theka';
+    ref.cells.forEach(c => c.classList.remove('now'));
+    drawRing(ref.cv, ref.taal, 0);
+  }
+  activePlay = null;
+}
+
+function toggleTaal(taal){
+  const wasSame = activePlay && activePlay.id === taal.id;
+  stopActive();
+  if(wasSame) return;
+  const ref = cardRefs.get(taal.id);
+  if(!ref) return;
+  ref.card.classList.add('playing');
+  ref.btn.classList.add('on');
+  ref.btn.textContent = '■ Stop';
+  let beat = 1;
+  const tickBeat = () => {
+    playStroke(strokeKind(taal, beat));
+    ref.cells.forEach((c, idx) => c.classList.toggle('now', idx === beat - 1));
+    drawRing(ref.cv, taal, beat);
+    beat = (beat % taal.matras) + 1;
+  };
+  tickBeat();
+  const ms = Math.round(60000 / taal.bpm);
+  activePlay = {id: taal.id, timer: setInterval(tickBeat, ms)};
+}
+
+const grid = document.getElementById('taal-grid');
+TAALS.forEach(taal => {
+  const card = document.createElement('article');
+  card.className = 'tcard';
+  const top = document.createElement('div');
+  top.className = 'tcard-top';
+  const cv = document.createElement('canvas');
+  cv.width = 96; cv.height = 96;
+  top.appendChild(cv);
+
+  const meta = document.createElement('div');
+  meta.className = 'tcard-meta';
+  meta.innerHTML = `<div class="tcard-name">${taal.name} <span style="font-size:.82rem;color:rgba(212,192,158,.65);font-weight:500">${taal.hindi}</span></div>`
+    + `<div class="tcard-sub">${taal.matras} matras · ${taal.vibhags}</div>`
+    + `<span class="tcard-badge">${taal.inCatalog}</span>`;
+  top.appendChild(meta);
+  card.appendChild(top);
+
+  const desc = document.createElement('p');
+  desc.className = 'tcard-desc';
+  desc.textContent = taal.desc;
+  card.appendChild(desc);
+
+  const bolGrid = document.createElement('div');
+  bolGrid.className = 'bol-grid';
+  const cells = taal.bols.map((bol, idx) => {
+    const m = idx + 1;
+    const cell = document.createElement('div');
+    const cls = m === 1 ? (taal.khali.has(1) ? 'khali sam' : 'sam')
+      : taal.khali.has(m) ? 'khali'
+      : taal.tali.has(m) ? 'tali' : '';
+    cell.className = 'bol-cell ' + cls;
+    const tag = m === 1 ? (taal.khali.has(1) ? '0/×' : '× 1') : taal.khali.has(m) ? `0 · ${m}` : String(m);
+    cell.innerHTML = `<span class="num">${tag}</span>${bol}`;
+    bolGrid.appendChild(cell);
+    return cell;
+  });
+  card.appendChild(bolGrid);
+
+  const foot = document.createElement('div');
+  foot.className = 'tcard-foot';
+  const btn = document.createElement('button');
+  btn.className = 'pill';
+  btn.textContent = '▶ Hear Theka';
+  btn.onclick = () => toggleTaal(taal);
+  const khTxt = document.createElement('span');
+  khTxt.textContent = `Khali: beat ${[...taal.khali].join(', ')}`;
+  foot.appendChild(khTxt);
+  foot.appendChild(btn);
+  card.appendChild(foot);
+
+  grid.appendChild(card);
+  cardRefs.set(taal.id, {card, cv, btn, cells, taal});
+  drawRing(cv, taal, 0);
+});
+</script>
+</body>
+</html>

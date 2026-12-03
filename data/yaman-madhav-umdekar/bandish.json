@@ -74,7 +74,30 @@
     "detected": 9,
     "median_detected_score": 0.402,
     "median_all_score": 0.247
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Kahe sakhi kaise ke kariye",
+     "dev": "कहे सखी कैसे के करिये"
+    },
+    {
+     "text": "Bhariye din aiso laalan ke sang",
+     "dev": "भरिये दिन ऐसो लालन के संग"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Sun ri sakhi main kaa kahu tose",
+     "dev": "सुन री सखी मैं का कहूँ तोसे"
+    },
+    {
+     "text": "Un hi ke jaanat dhang",
+     "dev": "उन ही के जानत ढंग"
+    }
+   ],
+   "meaning": "Tell me, dear friend, what can I do? How the days pass in the company of my beloved — only he truly knows the ways of the heart.",
+   "antara_start": 918.0
   },
   {
    "laya": "madhya",
@@ -269,7 +292,17 @@
     "detected": 29,
     "median_detected_score": 0.524,
     "median_all_score": 0.124
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Chhedo na nind jaaye",
+     "dev": "छेड़ो न नींद जाये"
+    }
+   ],
+   "antara": [],
+   "meaning": "Do not tease me so, lest my sleep be broken — a bright Madhya Teentaal khayal in Raga Yaman.",
+   "antara_start": null
   }
  ]
 }

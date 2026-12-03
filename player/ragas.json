@@ -57,6 +57,67 @@
       "N"
     ]
   },
+  "gujari-todi": {
+    "aaroh": "S r g M+ d N S'",
+    "avaroh": "S' N d M+ g r S",
+    "note": "Todi without Pa; komal Dha and komal Re are the resting pillars",
+    "swaras": [
+      "S",
+      "r",
+      "g",
+      "M+",
+      "d",
+      "N"
+    ]
+  },
+  "abiri-todi": {
+    "aaroh": "n. S R G M P d n S'",
+    "avaroh": "S' n D d P M g R S",
+    "note": "rare Mewati morning raga blending Jaunpuri, Desi Todi, and Dev Gandhar",
+    "swaras": [
+      "S",
+      "R",
+      "g",
+      "G",
+      "M",
+      "P",
+      "d",
+      "D",
+      "n",
+      "N"
+    ]
+  },
+  "ramdasi-malhar": {
+    "aaroh": "N. S R G M P n D N S'",
+    "avaroh": "S' n P M G g R S",
+    "note": "monsoon Malhar with both Gandhars and both Nishads; Dha appears in n D N S'",
+    "swaras": [
+      "S",
+      "R",
+      "g",
+      "G",
+      "M",
+      "P",
+      "D",
+      "n",
+      "N"
+    ]
+  },
+  "shyam-kalyan": {
+    "aaroh": "N. S R M+ P N S'",
+    "avaroh": "S' N D P M+ P G M R S",
+    "note": "evening Kalyan raga; tivra Ma in ascent, shuddh Ma in G M R S descent",
+    "swaras": [
+      "S",
+      "R",
+      "G",
+      "M",
+      "M+",
+      "P",
+      "D",
+      "N"
+    ]
+  },
   "bhairavi": {
     "aaroh": "S r g M P d n S'",
     "avaroh": "S' n d P M g r S",

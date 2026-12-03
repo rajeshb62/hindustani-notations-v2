@@ -14,6 +14,17 @@
   "created": "2026-10-09T10:43:03.321Z"
  },
  {
+  "id": "mx66cs1j-ecdr",
+  "start": 145,
+  "end": 156.38,
+  "text": "all the singing in this period is alaap",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T13:41:38.167Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Verified alaap across [145, 156.38] is cleanly tracked in performance.json (166 notes, 883/886 voiced FCPE frames kept, 0 false bandish occurrences), so no file change was needed."
+ },
+ {
   "start": 145.21,
   "end": 150.3,
   "text": "this section is alaap fast notes",
@@ -40,6 +51,39 @@
   "text": "the singing reduces in audio volume relative to the bg harmonium, and it is possible that as a result the harmonium notes are being transcribed more than the singing",
   "mode": "audio",
   "created": "2026-10-05T17:52:09.255Z"
+ },
+ {
+  "id": "mx66zumj-xycn",
+  "start": 1204.32,
+  "end": 1208.16,
+  "text": "no singing at all in this stretch, just bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T13:59:34.603Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1204.32, 1208.16] to corrections.json no_voice and retranscribed, removing 11 background-instrument notes."
+ },
+ {
+  "id": "mx670hfl-0y57",
+  "start": 1208.2,
+  "end": 1217.02,
+  "text": "spoken words in this stretch only. there is no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-02T14:00:04.161Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Added [1208.2, 1217.02] to corrections.json no_voice and retranscribed, removing 53 spoken-word notes."
+ },
+ {
+  "id": "mx671htc-ux8n",
+  "start": 1250.41,
+  "end": 1251.49,
+  "text": "the sam in this stretch since beginning of balma feels correct",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-02T14:00:51.312Z",
+  "applied_at": "2026-12-02T15:38:00.394Z",
+  "resolution": "Confirmed Drut Ektaal Sam tracking at 1251.077s (cycle ~2.57s) matches listener verification; no change needed."
  },
  {
   "start": 1262.48,

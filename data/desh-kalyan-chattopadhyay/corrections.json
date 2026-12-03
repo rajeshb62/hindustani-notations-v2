@@ -17,6 +17,81 @@
       "feedback": "instruments / background only ... the singer starts singing in the last second"
     },
     {
+      "start": 664.52,
+      "end": 665.39,
+      "feedback": "there is no voice in this stretch, bg harmonium bleed"
+    },
+    {
+      "start": 695.76,
+      "end": 697.61,
+      "feedback": "there is no voice in this stretch, harmonium bleed"
+    },
+    {
+      "start": 713.35,
+      "end": 715.44,
+      "feedback": "no singing in this stretch, bg instruments / harmonium bleed"
+    },
+    {
+      "start": 725.0,
+      "end": 727.66,
+      "feedback": "no singing in this stretch except vocal onset at end"
+    },
+    {
+      "start": 830.91,
+      "end": 832.45,
+      "feedback": "no singing / vocals, only bg instruments"
+    },
+    {
+      "start": 860.94,
+      "end": 863.19,
+      "feedback": "no singing in this stretch, only bg instruments"
+    },
+    {
+      "start": 871.71,
+      "end": 872.59,
+      "feedback": "only bg instruments in this stretch"
+    },
+    {
+      "start": 877.35,
+      "end": 878.15,
+      "feedback": "only bg instruments in this stretch"
+    },
+    {
+      "start": 1269.21,
+      "end": 1270.94,
+      "feedback": "no singing in this stretch, bg instrument bleed"
+    },
+    {
+      "start": 1281.52,
+      "end": 1283.85,
+      "feedback": "no singing, only bg instruments / harmonium clearly heard"
+    },
+    {
+      "start": 1291.6,
+      "end": 1292.48,
+      "feedback": "no singing pause during sargam, harmonium bleed"
+    },
+    {
+      "start": 1316.11,
+      "end": 1317.43,
+      "feedback": "only bg instruments, no voice"
+    },
+    {
+      "start": 1337.5,
+      "end": 1338.62,
+      "feedback": "only bg instruments, harmonium clearly heard"
+    },
+    {
+      "start": 1345.3,
+      "end": 1345.99,
+      "feedback": "no voice, only bg instruments / harmonium clearly heard"
+    },
+    {
+      "start": 1619.68,
+      "end": 1623.57,
+      "feedback": "no singing, only bg instruments / harmonium clearly heard"
+    },
+    {
       "start": 2021.91,
       "end": 2024.77,
       "why": "listener: just background instruments, no voice"

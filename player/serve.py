@@ -90,6 +90,8 @@ def status_payload(perf_dir: Path, slug: str) -> dict:
         "perf_mtime": _file_mtime(perf_dir / "performance.json"),
         "sam_mtime": _file_mtime(perf_dir / "sam.json"),
         "taps_mtime": _file_mtime(perf_dir / "sam_taps.json"),
+        "bandish_mtime": _file_mtime(perf_dir / "bandish.json"),
+        "expr_mtime": _file_mtime(perf_dir / "expression.json"),
         "fb_mtime": _file_mtime(perf_dir / "feedback.json"),
         "sam_tracking": tracking,
         "webhook_configured": bool(load_webhook_url()),
@@ -210,6 +212,11 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path).path
+        if parsed in ("/basics", "/basics/"):
+            basics = ROOT / "basics.html"
+            if basics.is_file():
+                self._send_file(basics)
+                return
         m = re.fullmatch(r"/api/status/([a-z0-9-]+)", parsed)
         if m:
             slug = m.group(1)
@@ -279,6 +286,12 @@ class Handler(SimpleHTTPRequestHandler):
         self._send_json({"saved": len(items), "queued": queued})
 
     def do_HEAD(self) -> None:
+        parsed = urlparse(self.path).path
+        if parsed in ("/basics", "/basics/"):
+            basics = ROOT / "basics.html"
+            if basics.is_file():
+                self._send_file(basics, head_only=True)
+                return
         path = Path(self.translate_path(self.path))
         if not path.is_file():
             self.send_error(404, "File not found")

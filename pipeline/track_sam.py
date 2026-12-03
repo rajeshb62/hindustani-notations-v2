@@ -380,9 +380,10 @@ def filter_outlier_anchors(
             if k < 1:
                 continue
             err = abs(k_est - k)
-            # Tight for adjacent cycles (~0.16 cycle = ~2.5 matras in teentaal);
-            # gently relaxes over long multi-cycle gaps where tiny p(t) bias accumulates.
-            tol = min(0.28, 0.16 + 0.012 * (k - 1))
+            # Tight for nearby cycles (~0.16..0.28 cycle) so off-beat taps (e.g. 4-matra / khali)
+            # are rejected. Over very long gaps (k > 20), even a 0.5% period_curve bias integrates
+            # past 0.25 cycles, so allow bridging distant clusters as long as mean tempo agrees.
+            tol = 0.50 if k > 20 else min(0.28, 0.16 + 0.012 * (k - 1))
             # Also require average cycle length in [a, b] to stay within 15% of local period curve.
             mean_p = (pts[j] - pts[i]) / max(1e-6, k_est)
             obs_p = (pts[j] - pts[i]) / k
@@ -438,16 +439,17 @@ def track_section(
     # Build initial theka template + anchor(s)
     seeded_period: float | None = None
     if len(sec_taps) >= 2:
-        # Build a clean averaged theka template from every pair of anchors (splitting multi-cycle gaps into k sub-cycles).
+        # Build a clean averaged theka template from nearby pairs of anchors (k <= 8 so tempo drift
+        # across 10-minute gaps doesn't blur the template).
         tmpl_vecs = []
         tap_dts = []
         for a, b in zip(sec_taps, sec_taps[1:]):
             p_exp = _interp_period(0.5 * (a + b), p_ts, p_vals)
             k = max(1, int(round(_cycle_integral(a, b, p_ts, p_vals))))
             sub_p = (b - a) / k
-            if 0.75 * p_exp <= sub_p <= 1.30 * p_exp:
+            if k <= 8 and 0.75 * p_exp <= sub_p <= 1.30 * p_exp:
                 tap_dts.append(sub_p)
-                for j in range(min(k, 8)):
+                for j in range(k):
                     tmpl_vecs.append(_resample_cycle(feats, a + j * sub_p, a + (j + 1) * sub_p, bins=tmpl_bins))
         if tmpl_vecs:
             tmpl = np.mean(tmpl_vecs, axis=0)
@@ -571,7 +573,8 @@ def track_section(
         # theka template and pick the cycle count that stays locked in phase throughout.
         cands = [k0]
         if k0 >= 8:
-            for dk in (-1, 1):
+            dks = (-2, -1, 1, 2) if k0 >= 40 else (-1, 1)
+            for dk in dks:
                 kc = k0 + dk
                 if kc >= 2 and 0.85 * k_est <= kc <= 1.15 * k_est:
                     cands.append(kc)

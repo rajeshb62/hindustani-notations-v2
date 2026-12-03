@@ -140,7 +140,30 @@
     "detected": 20,
     "median_detected_score": 0.466,
     "median_all_score": 0.311
-   }
+   },
+   "composer": "Traditional (Jaipur-Atrauli)",
+   "sthayi": [
+    {
+     "text": "Mere man yaa hoo yaa hoo ratey",
+     "dev": "मेरे मन या हू या हू रट रे"
+    },
+    {
+     "text": "Jo tu apno bhalo chaahe ab",
+     "dev": "जो तू अपनो भलो चाहे अब"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Deen duni ki maayaa maangu",
+     "dev": "दीन दुनी की माया मांगू"
+    },
+    {
+     "text": "Ae kareem raheem vidyaa de rab",
+     "dev": "ए करीम रहीम विद्या दे रब"
+    }
+   ],
+   "meaning": "O my mind, repeat the sacred name ‘Yaa Hoo’ if you truly seek your own well-being; O Merciful One, grant me wisdom and grace.",
+   "antara_start": 1129.0
   },
   {
    "laya": "drut",
@@ -257,7 +280,30 @@
     "detected": 16,
     "median_detected_score": 0.324,
     "median_all_score": 0.192
-   }
+   },
+   "composer": "Sadarang (Niyamat Khan)",
+   "sthayi": [
+    {
+     "text": "Begun gun gaayiye",
+     "dev": "बेगुन गुन गाईये"
+    },
+    {
+     "text": "Allah ke saamne jab jaaoge, tab poochhenge ye baat",
+     "dev": "अल्लाह के सामने जब जाओगे, तब पूछेंगे ये बात"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Nabi ka kalmaa hardam zabaan pe rakhnaa",
+     "dev": "नबी का कलमा हरदम ज़बान पे रखना"
+    },
+    {
+     "text": "Azeez hun mohziz tumhi ho, man se apne Sadarang gaat",
+     "dev": "अज़ीज़ हूँ मोहज़िज़ तुम्ही हो, मन से अपने सदरंग गात"
+    }
+   ],
+   "meaning": "Sing the virtues of the Attributeless One; when you stand before God, this devotion is what you shall be asked of — so Sadarang sings from the heart.",
+   "antara_start": 1572.0
   }
  ]
 }

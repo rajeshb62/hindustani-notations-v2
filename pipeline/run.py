@@ -20,6 +20,7 @@ from .transcribe import (
     absorb_wavers,
     build_contour,
     build_envelope,
+    contour_range,
     detect_syllable_onsets,
     error_spans,
     frames_to_notes,
@@ -76,6 +77,7 @@ def run(
     calibrate: bool = True,
     raga: str | None = None,
     slug: str | None = None,
+    raga_sections: list[dict] | None = None,
 ) -> Path:
     slug = slug or slugify(title)
     dest = DATA / slug
@@ -137,7 +139,11 @@ def run(
         notes, sa_hz, calibration = calibrated_notes(frames, sa_hz)
     else:
         notes, calibration = frames_to_notes(frames, sa_hz, prepared=True), None
-    notes = absorb_passing(absorb_wavers(corrections.flag_listener_notes(notes, corr), raga), raga)
+    notes = absorb_passing(
+        absorb_wavers(corrections.flag_listener_notes(notes, corr), raga, raga_sections=raga_sections),
+        raga,
+        raga_sections=raga_sections,
+    )
     if vocals.exists():
         notes = split_on_onsets(notes, detect_syllable_onsets(vocals))
 
@@ -150,10 +156,11 @@ def run(
         sa_hz=sa_hz,
         sa_meta=sa_meta,
         extra={"isolate": iso, "f0": f0_meta, "vad": vad_meta},
-        contour=build_contour(frames, sa_hz, singer_range(notes, sa_hz), error_spans(notes, sa_hz), sa_curve=sa_curve),
+        contour=build_contour(frames, sa_hz, contour_range(notes, sa_hz), error_spans(notes, sa_hz), sa_curve=sa_curve),
         envelope=build_envelope(vocals) if vocals.exists() else None,
         calibration=calibration,
         raga=raga,
+        raga_sections=raga_sections,
     )
     write_catalog()
     return dest / "performance.json"

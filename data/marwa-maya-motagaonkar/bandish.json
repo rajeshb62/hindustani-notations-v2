@@ -182,7 +182,17 @@
     "detected": 27,
     "median_detected_score": 0.439,
     "median_all_score": 0.36
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Raajan ke tum raaja",
+     "dev": "राजन के तुम राजा"
+    }
+   ],
+   "antara": [],
+   "meaning": "You are the sovereign of sovereigns — a solemn twilight invocation in the austere mood of Raga Marwa.",
+   "antara_start": null
   }
  ]
 }

@@ -68,7 +68,30 @@
     "detected": 8,
     "median_detected_score": 0.256,
     "median_all_score": 0.168
-   }
+   },
+   "composer": "Pt. Jnan Prakash Ghosh",
+   "sthayi": [
+    {
+     "text": "Kaase kahun dukhwa man ki bipataa",
+     "dev": "कासे कहूँ दुखवा मन की बिपता"
+    },
+    {
+     "text": "Main kaise kahun",
+     "dev": "मैं कैसे कहूँ"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Chaahun jo sudhe howat ulat",
+     "dev": "चाहूँ जो सुधे होवत उलट"
+    },
+    {
+     "text": "Ab kaun upaaye bigadi mori poori pataa",
+     "dev": "अब कौन उपाय बिगड़ी मोरी पूरी पता"
+    }
+   ],
+   "meaning": "To whom shall I speak of the sorrow in my heart? Whatever I wish to set right turns upside down — what remedy remains now?",
+   "antara_start": 1187.0
   },
   {
    "laya": "madhya",
@@ -185,7 +208,17 @@
     "detected": 16,
     "median_detected_score": 0.276,
     "median_all_score": 0.144
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Bina darshan kaise kal pave",
+     "dev": "बिन दरशन कैसे कल पावे"
+    }
+   ],
+   "antara": [],
+   "meaning": "Without a glimpse of the beloved, how can this restless heart find peace?",
+   "antara_start": null
   }
  ]
 }

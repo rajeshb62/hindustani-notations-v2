@@ -1,19 +1,19 @@
 {
  "slug": "todi-ghulam-ali",
  "title": "Todi — Ghulam Ali",
- "notes": 17443,
+ "notes": 17784,
  "removed": {
-  "range": 30,
-  "octave": 15,
-  "listener": 1,
-  "passing": 1907,
-  "waver": 1125
+  "range": 12,
+  "octave": 2,
+  "listener": 0,
+  "passing": 2044,
+  "waver": 1104
  },
  "coverage": {
   "voice_seconds": 1544.5,
-  "covered": 0.886,
-  "notes_outside_voice_seconds": 1.7,
-  "gaps_total_seconds": 26.1,
+  "covered": 0.879,
+  "notes_outside_voice_seconds": 2.9,
+  "gaps_total_seconds": 21.8,
   "longest_gaps": [
    {
     "start": 1101.87,
@@ -24,14 +24,6 @@
     "end": 1179.07
    },
    {
-    "start": 448.26,
-    "end": 449.91
-   },
-   {
-    "start": 450.5,
-    "end": 451.77
-   },
-   {
     "start": 1112.44,
     "end": 1113.65
    },
@@ -40,79 +32,62 @@
     "end": 1170.46
    },
    {
+    "start": 97.84,
+    "end": 98.61
+   },
+   {
     "start": 1114.19,
     "end": 1114.96
    },
    {
-    "start": 451.8,
-    "end": 452.4
-   },
-   {
     "start": 1168.74,
     "end": 1169.32
-   },
-   {
-    "start": 636.41,
-    "end": 636.97
-   },
-   {
-    "start": 449.94,
-    "end": 450.47
-   },
-   {
-    "start": 453.45,
-    "end": 453.98
    }
   ]
  },
  "fidelity": {
-  "frames": 133713,
-  "med_abs_cents": 30.6,
-  "within_25c": 0.427,
-  "within_50c": 0.7,
+  "frames": 134271,
+  "med_abs_cents": 30.7,
+  "within_25c": 0.432,
+  "within_50c": 0.69,
   "worst_2s_windows": [
    {
-    "start": 636.0,
-    "end": 638.0,
-    "mean_abs_cents": 161.8
+    "start": 504.0,
+    "end": 506.0,
+    "mean_abs_cents": 149.1
+   },
+   {
+    "start": 428.0,
+    "end": 430.0,
+    "mean_abs_cents": 133.5
+   },
+   {
+    "start": 488.0,
+    "end": 490.0,
+    "mean_abs_cents": 129.1
+   },
+   {
+    "start": 1218.0,
+    "end": 1220.0,
+    "mean_abs_cents": 127.7
    },
    {
     "start": 506.0,
     "end": 508.0,
-    "mean_abs_cents": 157.3
-   },
-   {
-    "start": 504.0,
-    "end": 506.0,
-    "mean_abs_cents": 149.4
-   },
-   {
-    "start": 1452.0,
-    "end": 1454.0,
-    "mean_abs_cents": 141.4
-   },
-   {
-    "start": 398.0,
-    "end": 400.0,
-    "mean_abs_cents": 135.7
+    "mean_abs_cents": 122.6
    }
   ]
  },
  "sa_drift": {
-  "residual_span_cents": 6.8,
-  "tracked": false,
-  "raw_span_cents": 4.1
+  "residual_span_cents": 4.1,
+  "tracked": true,
+  "raw_span_cents": 7.4
  },
  "out_of_raga": [
   {
    "t": 919.67,
-   "dur": 0.3,
+   "dur": 0.31,
    "label": "D."
-  },
-  {
-   "t": 1207.26,
-   "dur": 0.4,
-   "label": "R"
   }
  ],
  "sa_estimate": {
@@ -248,11 +223,19 @@
  },
  "feedback": [
   {
+   "start": 181.17,
+   "end": 182.74,
+   "check": "unclassified",
+   "pass": null,
+   "measured": "83% covered",
+   "text": "sam tracked in this neighbourhood feel right, the past few sam also before this"
+  },
+  {
    "start": 312.32,
    "end": 320.12,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "97% of pitched frames",
+   "measured": "96% of pitched frames",
    "text": "singer singing sargam:\n(pause)gamaresa(pause)ni(pause)sarega(pause)danisari first pause is around 5:11\n single ni is around 5:15.0 \npause after sarega and before danisari is around 5:17"
   },
   {
@@ -284,15 +267,47 @@
    "end": 320.38,
    "check": "unclassified",
    "pass": null,
-   "measured": "68% covered",
+   "measured": "66% covered",
    "text": "the pause before danisari is the pause occuring at around 5:17 when the bg instrument is playing and the note player is transcribing that too in the pause so the note taking appears continuous without the pause at 5:17"
+  },
+  {
+   "start": 448.08,
+   "end": 452.46,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "100% of pitched frames",
+   "text": "there is singing in this stretch. yes bg sarangi (like?) instrument is playing too. singer is singing full extent of this stretch"
+  },
+  {
+   "start": 539.59,
+   "end": 565.48,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "93% of pitched frames",
+   "text": "sargam entirely in this stretch by singer"
+  },
+  {
+   "start": 567.19,
+   "end": 579.2,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "97% of pitched frames",
+   "text": "sargam in the entire stretch by singer (are there 2 singers? maybe a bg singer comes in and contributes once in a while) except the last half second or so"
+  },
+  {
+   "start": 582.91,
+   "end": 597.41,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "93% of pitched frames",
+   "text": "sargam sung by singer in this stretch except the last half second or so"
   },
   {
    "start": 699.04,
    "end": 704.24,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "91% of pitched frames",
+   "measured": "88% of pitched frames",
    "text": "sargam sung here\nga ma ga ri ga ma da ni sa(da?) ri(ni?).. ga(sa?) ri ni da.."
   },
   {
@@ -356,7 +371,7 @@
    "end": 1257.66,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "96% of pitched frames",
+   "measured": "98% of pitched frames",
    "text": "volume of singer is low, bg instrument is prominent and tabla"
   },
   {
@@ -364,7 +379,7 @@
    "end": 1417.81,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "96% of pitched frames",
+   "measured": "97% of pitched frames",
    "text": "singer volume is low. bg instrument is loud (sarangi?) with tabla"
   },
   {
@@ -372,7 +387,7 @@
    "end": 1621.56,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "97% of pitched frames",
+   "measured": "98% of pitched frames",
    "text": "singer volume low, sarangi? bg instrument volume is loud"
   },
   {
@@ -380,7 +395,7 @@
    "end": 1736.35,
    "check": "pitched singing → notes",
    "pass": true,
-   "measured": "86% of pitched frames",
+   "measured": "85% of pitched frames",
    "text": "singer singing sargam, there is sarangi in the bg too"
   }
  ],
@@ -390,22 +405,22 @@
    "end": 704.24,
    "syllables": 14,
    "matched": 5,
-   "agree": 4,
-   "misses": [
-    {
-     "t": 702.66,
-     "sung": "ga",
-     "transcribed": "M"
-    }
-   ]
+   "agree": 5,
+   "misses": []
   },
   {
    "start": 711.7,
    "end": 718.93,
    "syllables": 19,
-   "matched": 5,
-   "agree": 5,
-   "misses": []
+   "matched": 4,
+   "agree": 3,
+   "misses": [
+    {
+     "t": 714.68,
+     "sung": "sa",
+     "transcribed": "N"
+    }
+   ]
   }
  ]
 }

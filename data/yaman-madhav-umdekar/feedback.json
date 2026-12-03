@@ -180,8 +180,10 @@
   "end": 1098.83,
   "text": "sargam sung by singer in this stretch",
   "mode": "audio",
-  "status": "new",
-  "created": "2026-12-02T11:44:31.692Z"
+  "status": "reviewed",
+  "created": "2026-12-02T11:44:31.692Z",
+  "applied_at": "2026-12-02T13:01:16.582Z",
+  "resolution": "Verified mandra-saptak Yaman sargam across [1063.94, 1098.83] is cleanly tracked in performance.json (275 notes, 87.0% total time / 94.3% excluding 3 silent breath pauses, 0 missed vocal segments, 0 octave jumps), so no corrections.json change was needed."
  },
  {
   "start": 1098.02,

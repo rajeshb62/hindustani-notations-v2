@@ -227,6 +227,167 @@ def _fix_octave_doubling(
     return out, len(halved_idx)
 
 
+# RoFormer held-note rescue from accompaniment stem.
+# Neural vocal separators (e.g. MelBand-RoFormer) occasionally classify a long,
+# steady sustained vocal note (especially Taar Sa / Pa coinciding with tanpura
+# partials) as drone and mute vocals.wav to digital silence while leaving the
+# full held fundamental in no_vocals.wav (e.g. Jasraj side B 34:08-34:16 S').
+# When a silence gap >= HELD_MIN_GAP_S immediately follows a steady sung note,
+# rescue frames from no_vocals.wav only if the narrowband (±30c) peak already
+# bled strongly into no_vocals.wav right before the dropout AND remains far
+# above both the recording's 90th-percentile accompaniment energy at that pitch
+# and the local flanking noise floor.
+HELD_MIN_GAP_S = 0.40
+HELD_PREV_WINDOW_S = 0.60
+HELD_PREV_MIN_FRAMES = 25
+HELD_PREV_SPREAD_CENTS = 45.0
+HELD_VOCAL_LOOKBACK_S = 2.50
+HELD_VOCAL_MIN_REL_DB = -18.0
+HELD_BAND_CENTS = 30.0
+HELD_P90_BEFORE_DB = 7.0
+HELD_P90_FRAME_DB = 6.0
+HELD_P90_MEDIAN_DB = 9.0
+HELD_ABS_BELOW_REF_DB = 26.0
+HELD_LOCAL_SNR_DB = 15.0
+HELD_STEP_S = 0.05
+HELD_MAX_DIP_STEPS = 10
+HELD_MIN_EXT_STEPS = 6
+
+
+def _rescue_held_from_accompaniment(
+    rows: list[tuple[float, float, float]],
+    rel_db: np.ndarray,
+    ref_db: float,
+    no_vocals_wav: Path | None,
+    sa_hz: float | None = None,
+) -> tuple[list[tuple[float, float, float]], int]:
+    """Recover steady held vocal notes that RoFormer dropped into no_vocals.wav."""
+    if not rows or len(rows) < HELD_PREV_MIN_FRAMES or not no_vocals_wav or not no_vocals_wav.is_file():
+        return rows, 0
+
+    min_hz = max(150.0, (1.2 * sa_hz) if (sa_hz and sa_hz > 0) else 0.0)
+    cand_gaps: list[tuple[float, float, float]] = []
+    for i in range(len(rows) - 1):
+        t0, t1 = rows[i][0], rows[i + 1][0]
+        if t1 - t0 < HELD_MIN_GAP_S:
+            continue
+        prev = [r[1] for r in rows[max(0, i - 60) : i + 1] if r[0] >= t0 - HELD_PREV_WINDOW_S and r[1] > 50]
+        if len(prev) < HELD_PREV_MIN_FRAMES:
+            continue
+        med_hz = float(np.median(prev))
+        if med_hz < min_hz:
+            continue
+        spread = float(np.percentile(np.abs(1200.0 * np.log2(np.asarray(prev) / med_hz)), 80))
+        if spread > HELD_PREV_SPREAD_CENTS:
+            continue
+        if len(rel_db):
+            iv0 = max(0, int((t0 - HELD_VOCAL_LOOKBACK_S) / HOP_S))
+            iv1 = min(len(rel_db), int(t0 / HOP_S) + 1)
+            if iv1 <= iv0 or float(np.max(rel_db[iv0:iv1])) < HELD_VOCAL_MIN_REL_DB:
+                continue
+        cand_gaps.append((t0, t1, med_hz))
+
+    if not cand_gaps:
+        return rows, 0
+
+    import librosa
+
+    sr = 8000
+    y_acc, sr = librosa.load(no_vocals_wav, sr=sr, mono=True)
+    if len(y_acc) == 0:
+        return rows, 0
+    n_fft = 4096
+    hop = int(round(HELD_STEP_S * sr))
+    S = np.abs(librosa.stft(y_acc, n_fft=n_fft, hop_length=hop)) / n_fft
+    S_db = 20.0 * np.log10(S + 1e-12)
+    freqs = librosa.fft_frequencies(sr=sr, n_fft=n_fft)
+    df = freqs[1] - freqs[0]
+    n_frames = S_db.shape[1]
+    if n_frames == 0:
+        return rows, 0
+
+    abs_floor = ref_db - HELD_ABS_BELOW_REF_DB
+    band_ratio_lo = 2.0 ** (-HELD_BAND_CENTS / 1200.0)
+    band_ratio_hi = 2.0 ** (HELD_BAND_CENTS / 1200.0)
+    added: list[tuple[float, float, float]] = []
+
+    for t0, t1, med_hz in cand_gaps:
+        b_lo = max(1, int(np.floor(med_hz * band_ratio_lo / df)))
+        b_hi = min(len(freqs) - 1, int(np.ceil(med_hz * band_ratio_hi / df)))
+        band = S_db[b_lo : b_hi + 1, :]
+        band_pk = np.max(band, axis=0)
+        p90 = float(np.percentile(band_pk, 90))
+
+        fi_b0 = max(0, int((t0 - 0.5) / HELD_STEP_S))
+        fi_b1 = min(n_frames, int(t0 / HELD_STEP_S) + 1)
+        before_pk = float(np.max(band_pk[fi_b0:fi_b1])) if fi_b1 > fi_b0 else -120.0
+        if before_pk < max(p90 + HELD_P90_BEFORE_DB, abs_floor):
+            continue
+
+        fl_lo1 = max(1, int(med_hz * 0.80 / df))
+        fl_hi1 = max(fl_lo1 + 1, int(med_hz * 0.92 / df))
+        fl_lo2 = min(len(freqs) - 2, int(med_hz * 1.08 / df))
+        fl_hi2 = min(len(freqs) - 1, int(med_hz * 1.22 / df))
+        flank = np.concatenate([S_db[fl_lo1:fl_hi1, :], S_db[fl_lo2:fl_hi2, :]], axis=0)
+
+        fi0 = min(n_frames - 1, int(round(t0 / HELD_STEP_S)))
+        fi1 = min(n_frames - 1, int(round(t1 / HELD_STEP_S)))
+        frame_thresh = max(p90 + HELD_P90_FRAME_DB, abs_floor - 3.0)
+        last_good = -1
+        consec_bad = 0
+        pks: list[float] = []
+        for idx, fi in enumerate(range(fi0, fi1 + 1)):
+            pk = float(band_pk[fi])
+            snr = pk - float(np.median(flank[:, fi]))
+            pks.append(pk)
+            if pk >= frame_thresh and snr >= HELD_LOCAL_SNR_DB:
+                last_good = idx
+                consec_bad = 0
+            else:
+                consec_bad += 1
+                if consec_bad > HELD_MAX_DIP_STEPS:
+                    break
+
+        if last_good < HELD_MIN_EXT_STEPS:
+            continue
+        med_pk = float(np.median(pks[: last_good + 1]))
+        if med_pk < max(p90 + HELD_P90_MEDIAN_DB, abs_floor):
+            continue
+
+        t_ext = min(t1 - HOP_S, t0 + last_good * HELD_STEP_S)
+        # Parabolic-interpolated STFT peak frequency at each 50 ms step
+        step_hzs: list[float] = []
+        for idx in range(last_good + 1):
+            fi = fi0 + idx
+            local_i = int(np.argmax(band[:, fi]))
+            bi = b_lo + local_i
+            if 1 <= bi < len(freqs) - 1:
+                y0, y1, y2 = float(S_db[bi - 1, fi]), float(S_db[bi, fi]), float(S_db[bi + 1, fi])
+                denom = y0 - 2.0 * y1 + y2
+                delta = 0.5 * (y0 - y2) / denom if abs(denom) > 1e-6 else 0.0
+                delta = max(-0.5, min(0.5, delta))
+                f_est = (bi + delta) * df
+            else:
+                f_est = float(freqs[bi])
+            step_hzs.append(max(med_hz * band_ratio_lo, min(med_hz * band_ratio_hi, f_est)))
+
+        # Emit 10 ms frames across (t0, t_ext]
+        t_cur = round(t0 + HOP_S, 4)
+        while t_cur <= t_ext + 1e-6:
+            pos = (t_cur - t0) / HELD_STEP_S
+            k0 = min(last_good, max(0, int(pos)))
+            k1 = min(last_good, k0 + 1)
+            frac = pos - k0
+            hz_cur = step_hzs[k0] * (1.0 - frac) + step_hzs[k1] * frac
+            added.append((t_cur, hz_cur, 0.65))
+            t_cur = round(t_cur + HOP_S, 4)
+
+    if not added:
+        return rows, 0
+    merged = sorted(rows + added, key=lambda r: r[0])
+    return merged, len(added)
+
+
 def filter_f0(
     f0_csv: Path,
     vocals_wav: Path,
@@ -235,6 +396,7 @@ def filter_f0(
     conf_min: float = CONF_MIN,
     fallback_csv: Path | None = None,
     fallback_min_rel_db: float = STEADY_MIN_REL_DB,
+    no_vocals_wav: Path | None = None,
 ) -> dict:
     import librosa
 
@@ -248,7 +410,7 @@ def filter_f0(
                 rows.append((float(row["time"]), float(row["frequency"]), float(row["confidence"])))
             except (KeyError, ValueError):
                 continue
-    fallback_map: dict[float, float] = {}
+    fallback_map: dict[float, tuple[float, float]] = {}
     if fallback_csv and fallback_csv.is_file():
         with fallback_csv.open() as ffin:
             for row in csv.DictReader(ffin):
@@ -259,7 +421,7 @@ def filter_f0(
                 except (KeyError, ValueError):
                     continue
                 if fhz > 50 and fc >= conf_min:
-                    fallback_map[ft] = fhz
+                    fallback_map[ft] = (fhz, fc)
     rescue = _rescued(rows, rel_db)
     kept_rows: list[tuple[float, float, float]] = []
     dropped_silent = dropped_conf = filled_fallback = 0
@@ -269,16 +431,32 @@ def filter_f0(
         if not active[i]:
             dropped_silent += 1
         elif (c < conf_min and k not in rescue) or hz <= 50:
-            if fallback_map and rel_db[min(i, last_rel)] >= fallback_min_rel_db:
-                fhz = fallback_map.get(round(t, 2))
-                if fhz is not None:
-                    kept_rows.append((t, fhz, 0.55))
-                    filled_fallback += 1
-                    continue
+            if fallback_map:
+                fb = fallback_map.get(round(t, 2))
+                if fb is not None:
+                    fhz, fc = fb
+                    rdb = rel_db[min(i, last_rel)]
+                    is_loud = rdb >= fallback_min_rel_db
+                    # FCPE frequently drops out on deep Mandra bass (<0.72*Sa, e.g. S. at ~68 Hz),
+                    # where chest-voice SPL is naturally quieter than Madhya/Taar singing.
+                    is_deep_mandra = (
+                        hz <= 50
+                        and sa_hz is not None
+                        and sa_hz > 0
+                        and fhz < 0.72 * sa_hz
+                        and fc >= 0.50
+                        and rdb >= -26.0
+                    )
+                    if is_loud or is_deep_mandra:
+                        kept_rows.append((t, fhz, 0.55 if is_loud else min(fc, 0.75)))
+                        filled_fallback += 1
+                        continue
             dropped_conf += 1
         else:
             kept_rows.append((t, hz, c))
     kept_rows, octave_halved = _fix_octave_doubling(kept_rows, y, sr, sa_hz=sa_hz)
+    acc_wav = no_vocals_wav if no_vocals_wav is not None else vocals_wav.with_name("no_vocals.wav")
+    kept_rows, rescued_held = _rescue_held_from_accompaniment(kept_rows, rel_db, ref, acc_wav, sa_hz=sa_hz)
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     with out_csv.open("w", newline="") as fout:
         w = csv.writer(fout)
@@ -290,4 +468,6 @@ def filter_f0(
             "dropped_silent": dropped_silent, "dropped_low_conf": dropped_conf, "out": str(out_csv)}
     if fallback_csv:
         meta["filled_fallback"] = filled_fallback
+    if rescued_held:
+        meta["rescued_held_accompaniment"] = rescued_held
     return meta

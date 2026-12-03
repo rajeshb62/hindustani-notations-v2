@@ -13,32 +13,23 @@
    "pre_sam_s": 5.0,
    "post_sam_s": 3.2,
    "min_score": 0.23,
-   "occurrences": [
+   "occurrences": [],
+   "stats": {
+    "sams_checked": 15,
+    "detected": 0,
+    "median_detected_score": 0.0,
+    "median_all_score": 0.09
+   },
+   "composer": "Traditional",
+   "sthayi": [
     {
-     "sam": 395.621,
-     "start": 390.892,
-     "end": 398.65,
-     "score": 0.296
-    },
-    {
-     "sam": 910.491,
-     "start": 906.805,
-     "end": 912.437,
-     "score": 0.358
-    },
-    {
-     "sam": 919.39,
-     "start": 915.603,
-     "end": 920.474,
-     "score": 0.311
+     "text": "Saawan gheri aayi badariyaa",
+     "dev": "सावन घेरी आई बदरिया"
     }
    ],
-   "stats": {
-    "sams_checked": 89,
-    "detected": 3,
-    "median_detected_score": 0.311,
-    "median_all_score": 0.117
-   }
+   "antara": [],
+   "meaning": "The monsoon clouds of Saawan have gathered all around, awakening longing in the heart.",
+   "antara_start": null
   },
   {
    "laya": "madhya",
@@ -54,52 +45,16 @@
    "min_score": 0.24,
    "occurrences": [
     {
-     "sam": 1034.01,
-     "start": 1030.102,
-     "end": 1035.076,
-     "score": 0.286
+     "sam": 1128.016,
+     "start": 1123.466,
+     "end": 1129.016,
+     "score": 0.272
     },
     {
-     "sam": 1057.197,
-     "start": 1053.69,
-     "end": 1058.423,
-     "score": 0.26
-    },
-    {
-     "sam": 1068.971,
-     "start": 1066.447,
-     "end": 1069.971,
-     "score": 0.426
-    },
-    {
-     "sam": 1115.644,
-     "start": 1115.748,
-     "end": 1117.372,
-     "score": 0.25
-    },
-    {
-     "sam": 1126.899,
-     "start": 1122.911,
-     "end": 1127.899,
-     "score": 0.313
-    },
-    {
-     "sam": 1132.466,
-     "start": 1127.836,
-     "end": 1133.466,
-     "score": 0.33
-    },
-    {
-     "sam": 1138.393,
-     "start": 1138.216,
-     "end": 1140.261,
-     "score": 0.429
-    },
-    {
-     "sam": 1161.46,
-     "start": 1159.338,
-     "end": 1163.127,
-     "score": 0.334
+     "sam": 1139.371,
+     "start": 1138.211,
+     "end": 1140.898,
+     "score": 0.528
     },
     {
      "sam": 1178.342,
@@ -114,156 +69,142 @@
      "score": 0.406
     },
     {
-     "sam": 1223.499,
-     "start": 1219.35,
-     "end": 1224.499,
-     "score": 0.357
+     "sam": 1218.71,
+     "start": 1217.37,
+     "end": 1219.71,
+     "score": 0.256
     },
     {
-     "sam": 1273.266,
-     "start": 1274.153,
-     "end": 1275.395,
-     "score": 0.371
+     "sam": 1241.459,
+     "start": 1238.013,
+     "end": 1242.459,
+     "score": 0.244
     },
     {
-     "sam": 1300.385,
-     "start": 1296.557,
-     "end": 1301.385,
-     "score": 0.292
+     "sam": 1275.96,
+     "start": 1275.503,
+     "end": 1276.96,
+     "score": 0.436
     },
     {
-     "sam": 1305.673,
-     "start": 1301.504,
-     "end": 1306.673,
-     "score": 0.399
+     "sam": 1281.527,
+     "start": 1279.746,
+     "end": 1282.527,
+     "score": 0.42
     },
     {
-     "sam": 1310.921,
-     "start": 1306.833,
-     "end": 1311.921,
-     "score": 0.326
-    },
-    {
-     "sam": 1326.984,
-     "start": 1326.045,
-     "end": 1327.984,
-     "score": 0.286
-    },
-    {
-     "sam": 1337.68,
-     "start": 1333.552,
-     "end": 1338.68,
-     "score": 0.302
-    },
-    {
-     "sam": 1342.888,
-     "start": 1341.127,
-     "end": 1343.888,
-     "score": 0.245
-    },
-    {
-     "sam": 1353.065,
-     "start": 1350.943,
-     "end": 1354.065,
-     "score": 0.284
-    },
-    {
-     "sam": 1383.695,
-     "start": 1384.521,
-     "end": 1385.663,
-     "score": 0.326
-    },
-    {
-     "sam": 1388.684,
-     "start": 1385.458,
-     "end": 1389.684,
-     "score": 0.464
-    },
-    {
-     "sam": 1399.12,
-     "start": 1395.232,
-     "end": 1400.12,
-     "score": 0.291
-    },
-    {
-     "sam": 1409.616,
-     "start": 1406.932,
-     "end": 1411.444,
-     "score": 0.254
-    },
-    {
-     "sam": 1430.469,
-     "start": 1427.885,
-     "end": 1431.469,
-     "score": 0.362
-    },
-    {
-     "sam": 1440.227,
-     "start": 1435.978,
-     "end": 1441.227,
-     "score": 0.281
-    },
-    {
-     "sam": 1454.953,
-     "start": 1451.807,
-     "end": 1455.953,
-     "score": 0.362
-    },
-    {
-     "sam": 1470.278,
-     "start": 1467.173,
-     "end": 1471.278,
-     "score": 0.303
-    },
-    {
-     "sam": 1485.524,
-     "start": 1484.104,
-     "end": 1486.524,
-     "score": 0.268
-    },
-    {
-     "sam": 1495.481,
-     "start": 1495.946,
-     "end": 1497.309,
-     "score": 0.293
-    },
-    {
-     "sam": 1505.319,
-     "start": 1502.073,
-     "end": 1506.319,
+     "sam": 1286.656,
+     "start": 1284.915,
+     "end": 1287.656,
      "score": 0.272
     },
     {
-     "sam": 1603.077,
-     "start": 1599.089,
-     "end": 1604.077,
-     "score": 0.396
+     "sam": 1297.731,
+     "start": 1298.858,
+     "end": 1300.06,
+     "score": 0.34
     },
     {
-     "sam": 1612.735,
-     "start": 1613.321,
-     "end": 1615.205,
-     "score": 0.335
+     "sam": 1303.198,
+     "start": 1302.821,
+     "end": 1304.544,
+     "score": 0.269
     },
     {
-     "sam": 1617.644,
-     "start": 1615.261,
-     "end": 1618.644,
-     "score": 0.472
+     "sam": 1335.285,
+     "start": 1333.564,
+     "end": 1336.285,
+     "score": 0.424
     },
     {
-     "sam": 1627.162,
-     "start": 1625.08,
-     "end": 1628.162,
-     "score": 0.322
+     "sam": 1340.893,
+     "start": 1339.573,
+     "end": 1341.893,
+     "score": 0.269
+    },
+    {
+     "sam": 1389.722,
+     "start": 1388.402,
+     "end": 1390.722,
+     "score": 0.276
+    },
+    {
+     "sam": 1405.785,
+     "start": 1403.723,
+     "end": 1406.785,
+     "score": 0.281
+    },
+    {
+     "sam": 1432.464,
+     "start": 1432.608,
+     "end": 1434.894,
+     "score": 0.398
+    },
+    {
+     "sam": 1484.067,
+     "start": 1484.111,
+     "end": 1485.634,
+     "score": 0.254
+    },
+    {
+     "sam": 1493.925,
+     "start": 1489.696,
+     "end": 1494.925,
+     "score": 0.284
+    },
+    {
+     "sam": 1503.683,
+     "start": 1502.062,
+     "end": 1504.683,
+     "score": 0.302
+    },
+    {
+     "sam": 1612.216,
+     "start": 1613.303,
+     "end": 1614.726,
+     "score": 0.284
+    },
+    {
+     "sam": 1625.865,
+     "start": 1625.006,
+     "end": 1626.865,
+     "score": 0.509
+    },
+    {
+     "sam": 1634.645,
+     "start": 1634.228,
+     "end": 1635.645,
+     "score": 0.389
+    },
+    {
+     "sam": 1644.103,
+     "start": 1640.897,
+     "end": 1645.103,
+     "score": 0.311
+    },
+    {
+     "sam": 1657.892,
+     "start": 1656.371,
+     "end": 1659.359,
+     "score": 0.326
     }
    ],
    "stats": {
-    "sams_checked": 121,
-    "detected": 34,
-    "median_detected_score": 0.318,
+    "sams_checked": 120,
+    "detected": 24,
+    "median_detected_score": 0.295,
     "median_all_score": 0.151
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Saawan gheri aayi badariyaa",
+     "dev": "सावन घेरी आई बदरिया"
+    }
+   ],
+   "antara": [],
+   "meaning": "The monsoon clouds of Saawan gather overhead in Madhya Jhaptaal.",
+   "antara_start": null
   },
   {
    "laya": "drut",
@@ -452,7 +393,30 @@
     "detected": 28,
     "median_detected_score": 0.334,
     "median_all_score": 0.122
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Kaari badariyaa gheri aayi",
+     "dev": "कारी बदरिया घेरी आई"
+    },
+    {
+     "text": "Piya bin laage naa mora jiyaa",
+     "dev": "पिया बिन लागे ना मोरा जिया"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Chahun disi se daamini chamak janaayi",
+     "dev": "चहुँ दिसि से दामिनी चमक जनाई"
+    },
+    {
+     "text": "Koyal kuhu-kuhu hiya mein birahaa agan badhaayi",
+     "dev": "कोयल कुहू-कुहू हिया में बिरहा अगन बढ़ाई"
+    }
+   ],
+   "meaning": "Dark monsoon clouds have gathered and my heart finds no rest without my beloved; lightning flashes on all sides as the koel deepens the fire of longing.",
+   "antara_start": 2006.0
   }
  ]
 }

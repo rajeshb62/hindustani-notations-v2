@@ -1,7 +1,8 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Raja Kale, Raga Chhayanat, ICCR-1854-AC Side B)",
+ "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Raja Kale, Ragas Shyam Kalyan & Chhayanat, ICCR-1854-AC Side B)",
  "sections": [
   {
+   "raga": "shyam-kalyan",
    "laya": "drut",
    "taal": "teentaal",
    "start": 4,
@@ -128,9 +129,33 @@
     "detected": 18,
     "median_detected_score": 0.39,
     "median_all_score": 0.137
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Nind na aave piya bin dekhe",
+     "dev": "नींद न आवे पिया बिन देखे"
+    },
+    {
+     "text": "Aali maika kaise ke pare ab chaina",
+     "dev": "आली मैका कैसे के परे अब चैन"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Ghadi pal chhin mohe jug si laagat",
+     "dev": "घड़ी पल छिन मोहे युग सी लागत"
+    },
+    {
+     "text": "Mag jowat rahe naina",
+     "dev": "मग जोवत रहे नैन"
+    }
+   ],
+   "meaning": "Sleep will not come without seeing my beloved; every fleeting moment feels like an age as my eyes keep watching the path.",
+   "antara_start": 220.0
   },
   {
+   "raga": "chhayanat",
    "laya": "madhya",
    "taal": "teentaal",
    "start": 484,
@@ -539,9 +564,33 @@
     "detected": 65,
     "median_detected_score": 0.489,
     "median_all_score": 0.33
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "E ri malaniyaa gund laa ri",
+     "dev": "ए री मालनिया गूँथ ला री"
+    },
+    {
+     "text": "Phool harwaa saajan gare daarungi",
+     "dev": "फूल हरवा साजन गरे डारूँगी"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Chun chun kaliyaan daunaa marwaa",
+     "dev": "चुन चुन कलियाँ दौना मरवा"
+    },
+    {
+     "text": "Chandan aragajaa ang lagaaoon, piyu sang hilmil navelariya",
+     "dev": "चन्दन अरगजा अङ्ग लगाऊँ, पियु सङ्ग हिलमिल नवेलरिया"
+    }
+   ],
+   "meaning": "O gardener-maid, string me a fresh garland of blossoms to place around my beloved’s neck; gathering fragrant buds and sandalwood, I prepare to meet him.",
+   "antara_start": 851.0
   },
   {
+   "raga": "chhayanat",
    "laya": "drut",
    "taal": "ektaal",
    "start": 1214,
@@ -704,7 +753,30 @@
     "detected": 24,
     "median_detected_score": 0.381,
     "median_all_score": 0.149
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Balamaa tori preet jaani",
+     "dev": "बलमा तोरी प्रीत जानी"
+    },
+    {
+     "text": "Roko naa najar mope, laaj aayi",
+     "dev": "रोको ना नजर मोपे, लाज आई"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Tumhare milan ki aas kabahun se jaanat hun",
+     "dev": "तुम्हरे मिलन की आस कबहूँ से जानत हूँ"
+    },
+    {
+     "text": "Kaise kar aaoon paas ghadi palchhin chain naahin",
+     "dev": "कैसे कर आऊँ पास घड़ी पलछिन चैन नाहीं"
+    }
+   ],
+   "meaning": "Beloved, I have come to know your love; do not hold me in your gaze lest shyness overwhelm me — yet without meeting you there is no peace for even a moment.",
+   "antara_start": 1309.0
   }
  ]
 }

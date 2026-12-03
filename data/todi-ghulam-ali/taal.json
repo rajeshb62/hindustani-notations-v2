@@ -1,26 +1,26 @@
 {
- "source": "tabla HPSS autocorrelation + 16-matra Teentaal Khali/Bhari stacking (Ustad Bade Ghulam Ali Khan, Raga Todi, SKSS-T206-AC Side B): Madhya-Vilambit Teentaal (Allah Jaane Maula Jaane) 0:32-18:30; Drut Teentaal 18:35-29:58",
+ "source": "tabla HPSS autocorrelation + 16-matra Teentaal Khali/Bhari stacking + listener Sam taps (Ustad Bade Ghulam Ali Khan, Raga Todi, SKSS-T206-AC Side B): Madhya-Vilambit Teentaal (Allah Jaane Maula Jaane) 0:32-21:44; Drut Teentaal 21:45-29:58",
  "sections": [
   {
    "start": 32,
-   "end": 1110,
+   "end": 1304,
    "taal": "teentaal",
    "matras": 16,
    "laya": "vilambit",
    "cycle_s_approx": [
-    8.4,
-    7.2
+    8.6,
+    6.8
    ]
   },
   {
-   "start": 1115,
+   "start": 1305,
    "end": 1798,
    "taal": "teentaal",
    "matras": 16,
    "laya": "drut",
    "cycle_s_approx": [
-    4.8,
-    3.9
+    5.0,
+    4.0
    ]
   }
  ]

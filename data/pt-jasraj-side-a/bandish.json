@@ -1,7 +1,8 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Jasraj, Side A)",
+ "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Jasraj, Ragas Abiri Todi & Ramdasi Malhar, Side A)",
  "sections": [
   {
+   "raga": "abiri-todi",
    "laya": "madhya",
    "taal": "teentaal",
    "start": 95,
@@ -182,9 +183,20 @@
     "detected": 27,
     "median_detected_score": 0.327,
     "median_all_score": 0.164
-   }
+   },
+   "composer": "Traditional (Mewati Gharana)",
+   "sthayi": [
+    {
+     "text": "Brij banwaari chhailaa mohe nisidin kunja mein roke",
+     "dev": "ब्रिज बनवारी छैला मोहे निसदिन कुञ्ज में रोके"
+    }
+   ],
+   "antara": [],
+   "meaning": "O charming Krishna of Braj, day and night you playfully stop me along the forest bowers.",
+   "antara_start": null
   },
   {
+   "raga": "ramdasi-malhar",
    "laya": "vilambit",
    "taal": "teentaal",
    "start": 1100,
@@ -281,9 +293,20 @@
     "detected": 13,
     "median_detected_score": 0.333,
     "median_all_score": 0.132
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Suhaani rut gavaayi",
+     "dev": "सुहानी रुत गवाई"
+    }
+   ],
+   "antara": [],
+   "meaning": "The sweet monsoon season slips away in longing, set in the expansive monsoon mood of Ramdasi Malhar.",
+   "antara_start": null
   },
   {
+   "raga": "ramdasi-malhar",
    "laya": "drut",
    "taal": "teentaal",
    "start": 2115,
@@ -458,7 +481,17 @@
     "detected": 26,
     "median_detected_score": 0.348,
     "median_all_score": 0.196
-   }
+   },
+   "composer": "Traditional",
+   "sthayi": [
+    {
+     "text": "Maanat naahi jiyaraa mora tum bin",
+     "dev": "मानत नाही जियरा मोरा तुम बिन"
+    }
+   ],
+   "antara": [],
+   "meaning": "My restless heart will not be consoled without you.",
+   "antara_start": null
   }
  ]
 }

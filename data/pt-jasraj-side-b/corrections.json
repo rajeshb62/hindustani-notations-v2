@@ -1,0 +1,36 @@
+{
+ "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+ "no_voice": [
+  {
+   "start": 267.0,
+   "end": 270.25,
+   "feedback": "i cant hear any singing in this stretch, can hear harmonium (or whatever the bg instrument is)"
+  },
+  {
+   "start": 1504.89,
+   "end": 1507.87,
+   "feedback": "probably only bg instruments in this stretch"
+  },
+  {
+   "start": 1891.9,
+   "end": 1893.33,
+   "feedback": "clearing of throats only (and bg instruments) in this stretch"
+  },
+  {
+   "start": 2041.45,
+   "end": 2042.93,
+   "feedback": "only bg instruments in this stretch"
+  },
+  {
+   "start": 2519.01,
+   "end": 2519.34,
+   "feedback": "the harshness in the middle of this stretch is from nasal noise akin to clearing throat"
+  },
+  {
+   "start": 2679.24,
+   "end": 2685.31,
+   "feedback": "there is random noise in the middle of the track no singing in this stretch"
+  }
+ ],
+ "drop_notes": []
+}

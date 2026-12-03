@@ -92,6 +92,44 @@ class VoiceGate(unittest.TestCase):
         self.assertIn(0.50, kept_t)      # loud gap filled by fallback
         self.assertNotIn(1.50, kept_t)   # quiet bleed gap NOT filled by fallback
 
+    def test_fallback_csv_fills_deep_mandra_unvoiced_dropout(self):
+        import csv, tempfile
+        from pathlib import Path
+        import numpy as np, soundfile as sf
+        from pipeline.vad_filter import filter_f0
+
+        sr = 16000
+        t = np.arange(0, 2.0, 1.0 / sr)
+        # 0.0-1.0s loud singing (0 dB), 1.0-2.0s soft Mandra S. (-20 dB)
+        amp = np.where(t < 1.0, 0.4, 0.4 * 10 ** (-20 / 20))
+        y = amp * np.sin(2 * np.pi * np.where(t < 1.0, 200.0, 70.0) * t)
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            sf.write(td / "vocals.wav", y, sr)
+            with (td / "primary.csv").open("w", newline="") as f:
+                w = csv.writer(f); w.writerow(["time", "frequency", "confidence"])
+                for k in range(200):
+                    if 120 <= k < 160:
+                        w.writerow([f"{k * 0.01:.2f}", "0.0", "0.00"])
+                    else:
+                        w.writerow([f"{k * 0.01:.2f}", "200.0", "0.90"])
+            with (td / "fallback.csv").open("w", newline="") as f:
+                w = csv.writer(f); w.writerow(["time", "frequency", "confidence"])
+                for k in range(200):
+                    hz = 70.0 if 120 <= k < 160 else 200.0
+                    w.writerow([f"{k * 0.01:.2f}", f"{hz:.1f}", "0.80"])
+            meta = filter_f0(
+                td / "primary.csv",
+                td / "vocals.wav",
+                td / "out.csv",
+                sa_hz=137.4,
+                fallback_csv=td / "fallback.csv",
+            )
+            with (td / "out.csv").open() as f:
+                kept = {round(float(r["time"]), 2): float(r["frequency"]) for r in csv.DictReader(f)}
+        self.assertGreaterEqual(meta["filled_fallback"], 35)
+        self.assertAlmostEqual(kept[1.40], 70.0, delta=1.0)
+
     def test_octave_doubling_fix_halves_2x_harmonic_and_preserves_true_high_note(self):
         import numpy as np
         from pipeline.vad_filter import _fix_octave_doubling
@@ -133,6 +171,54 @@ class VoiceGate(unittest.TestCase):
         f_kept, n_halved_f = _fix_octave_doubling(f_rows, y_female, sr, sa_hz=236.0)
         self.assertEqual(n_halved_f, 0)
         self.assertAlmostEqual(f_kept[15][1], 236.0, places=1)
+
+    def test_rescue_held_note_from_accompaniment_and_skip_quiet_drone(self):
+        import tempfile
+        from pathlib import Path
+        import numpy as np, soundfile as sf
+        from pipeline.vad_filter import _rescue_held_from_accompaniment
+
+        sr = 8000
+        dur = 30.0
+        t = np.arange(0, dur, 1 / sr)
+        # Background accompaniment: quiet tanpura baseline at 276 Hz everywhere,
+        # plus a strong RoFormer-dropped held vocal S' (276 Hz) across [1.6..4.0]
+        # (starting before vocal dropout at t=2.0 and fading back out at t=4.0).
+        rng = np.random.default_rng(0)
+        y_acc = (
+            0.002 * np.sin(2 * np.pi * 276.0 * t)
+            + 0.0005 * rng.standard_normal(len(t))
+        )
+        held_mask = (t >= 1.6) & (t <= 4.0)
+        y_acc = np.where(held_mask, y_acc + 0.08 * np.sin(2 * np.pi * 276.0 * t), y_acc).astype(np.float32)
+
+        # Voiced frames: steady 276 Hz on [1.0..2.0], muted gap [2.0..4.5], then
+        # steady 276 Hz on [4.5..5.5], then true pause [5.5..8.0] (drone only), then resume at 8.0.
+        rows = (
+            [(round(1.0 + k * 0.01, 4), 276.0, 0.90) for k in range(101)]
+            + [(round(4.5 + k * 0.01, 4), 276.0, 0.90) for k in range(101)]
+            + [(round(8.0 + k * 0.01, 4), 200.0, 0.90) for k in range(50)]
+        )
+        rel_db = np.full(int(dur * 100) + 1, -60.0)
+        rel_db[100:201] = -3.0
+        rel_db[450:551] = -3.0
+        rel_db[800:850] = -3.0
+        ref_db = -24.0
+
+        with tempfile.TemporaryDirectory() as td:
+            acc_path = Path(td) / "no_vocals.wav"
+            sf.write(acc_path, y_acc, sr)
+            merged, n_added = _rescue_held_from_accompaniment(rows, rel_db, ref_db, acc_path, sa_hz=137.4)
+
+        self.assertGreaterEqual(n_added, 180)
+        rescued_ts = {round(r[0], 2) for r in merged}
+        # Rescued across the RoFormer-dropped held note [2.0..4.0]
+        self.assertIn(2.50, rescued_ts)
+        self.assertIn(3.50, rescued_ts)
+        # Not rescued during the quiet drone-only pause [5.5..8.0]
+        self.assertNotIn(6.50, rescued_ts)
+        self.assertNotIn(7.00, rescued_ts)
+
 
 
 class Grouping(unittest.TestCase):
@@ -176,6 +262,18 @@ class Range(unittest.TestCase):
     def test_contour_drops_out_of_range_frames(self):
         c = build_contour(run([1200, 1200, 2400, 1200]), SA, cents_range=(-500, 2000))
         self.assertEqual(c["runs"], [[0.0, [1200, 1200]], [0.03, [1200]]])
+
+    def test_melodic_high_climb_above_percentile_is_kept(self):
+        # Long body in S..S' so pct(0.99)+500 is ~1700c; a stepwise climb up to
+        # d'/N' (2000-2200c) and back must stay unflagged (unlike an octave jump).
+        body = []
+        for _ in range(60):
+            body += [0] * 30 + [702] * 30 + [1200] * 30
+        climb = [1200] * 10 + [1500] * 10 + [1800] * 10 + [2000] * 10 + [2200] * 10 + [1900] * 10 + [1500] * 10
+        notes = frames_to_notes(run(body + climb), SA, prepared=True)
+        high = [n for n in notes if n.label in ("d'", "N'", "n'")]
+        self.assertTrue(high)
+        self.assertTrue(all(n.flag is None for n in high), [(n.label, n.flag) for n in high])
 
 
 class OctaveFlips(unittest.TestCase):
@@ -381,6 +479,17 @@ class OctaveSlips(unittest.TestCase):
             got = [round(1200 * math.log2(f.hz / SA)) for f in _fix_octave_slips(run(cents))]
             self.assertEqual(got, cents)
 
+    def test_held_note_exact_octave_flip_is_restored(self):
+        from pipeline.transcribe import _fix_octave_slips
+        # Held S' (1200c) drops an exact octave to S (0c) for 1.2s and jumps straight back.
+        cents = [1200] * 40 + [10] * 120 + [1205] * 40
+        got = [round(1200 * math.log2(f.hz / SA)) for f in _fix_octave_slips(run(cents))]
+        self.assertEqual(got[40:160], [1210] * 120)
+        # Melodic phrase in the lower octave (not flat) must NOT be shifted back up.
+        melody = [1200] * 40 + [0] * 30 + [400] * 30 + [0] * 30 + [1200] * 40
+        got_m = [round(1200 * math.log2(f.hz / SA)) for f in _fix_octave_slips(run(melody))]
+        self.assertEqual(got_m, melody)
+
     def test_deglitch_preserves_smooth_wide_descent_and_fixes_abrupt_jump(self):
         from pipeline.transcribe import _deglitch
         # Smooth sargam descent from S' (1200c) down to N. (-100c) and back to S (0c):
@@ -522,6 +631,14 @@ class DynamicsAndGlide(unittest.TestCase):
         kept, rejected = filter_outlier_anchors(anchors, p_ts, p_vals)
         self.assertEqual(kept, [10.0, 16.0, 22.0, 28.0, 52.0, 58.0, 64.0])
         self.assertEqual(rejected, [32.5, 38.5])
+        # Distant valid tap clusters (~80 cycles apart) must both survive small 0.6% period_curve bias.
+        p_ts_long = np.array([0.0, 900.0])
+        p_vals_long = np.array([7.95, 7.95])  # true period is 8.0s (~0.6% bias -> 0.5 cycle error over 80 cycles)
+        early = [32.0 + i * 8.0 for i in range(5)]
+        late = [672.0 + i * 8.0 for i in range(5)]
+        kept_long, rej_long = filter_outlier_anchors(early + late, p_ts_long, p_vals_long)
+        self.assertEqual(kept_long, early + late)
+        self.assertEqual(rej_long, [])
 
     def test_sam_period_curve_preserves_slow_vilambit_opening(self):
         import numpy as np
@@ -664,6 +781,133 @@ class DynamicsAndGlide(unittest.TestCase):
         # 1-tap phase pin at 33.0s should lock all mukhda matches to ms + 3.0s
         _, pinned = snap_mukhda_to_sam(found["matches"], feats, 4.0, T, seed_tap=33.0)
         self.assertTrue(all(any(abs(s - (ms + 3.0)) < 0.2 for ms in m_starts) for s in pinned), pinned)
+
+    def test_multi_raga_absorb_wavers_and_passing(self):
+        from pipeline.transcribe import Note, absorb_passing, absorb_wavers
+
+        # Section 1 [0..50s]: gujari-todi (P is OUT of raga -> short P between M+ and d is absorbed)
+        # Section 2 [50..100s]: abiri-todi (P is IN raga -> short P between M and d is KEPT)
+        sections = [
+            {"start": 0.0, "end": 50.0, "raga": "gujari-todi"},
+            {"start": 50.0, "end": 100.0, "raga": "abiri-todi"},
+        ]
+        notes = [
+            # In gujari-todi: M+ -> short P -> d (passing)
+            Note(10.0, 0.30, 195.0, 0.9, 0.0, "M+", 0, "M+", 1.0),
+            Note(10.30, 0.05, 206.0, 0.9, 0.0, "P", 0, "P", 1.0),
+            Note(10.35, 0.30, 218.0, 0.9, 0.0, "d", 0, "d", 1.0),
+            # In gujari-todi: d -> short P (sharp, cents_off > 0) -> d (waver)
+            Note(20.0, 0.30, 218.0, 0.9, 0.0, "d", 0, "d", 1.0),
+            Note(20.30, 0.04, 208.0, 0.9, 25.0, "P", 0, "P", 1.0),
+            Note(20.34, 0.30, 218.0, 0.9, 0.0, "d", 0, "d", 1.0),
+            # In abiri-todi: M -> short P -> d (P is IN raga -> must NOT be absorbed)
+            Note(60.0, 0.30, 183.0, 0.9, 0.0, "M", 0, "M", 1.0),
+            Note(60.30, 0.05, 206.0, 0.9, 0.0, "P", 0, "P", 1.0),
+            Note(60.35, 0.30, 218.0, 0.9, 0.0, "d", 0, "d", 1.0),
+        ]
+        out = absorb_passing(absorb_wavers(notes, None, raga_sections=sections), None, raga_sections=sections)
+        kept = [(n.t, n.swara) for n in out if n.flag is None]
+        flags = [(n.t, n.swara, n.flag) for n in out if n.flag is not None]
+        self.assertIn((10.30, "P", "passing"), flags)
+        self.assertIn((20.30, "P", "waver"), flags)
+        self.assertIn((60.30, "P"), kept)
+
+    def test_expression_analyzer_detectors(self):
+        import numpy as np
+        from pipeline.analyze_performance import (
+            detect_andolans,
+            detect_gamaks,
+            detect_meends,
+            detect_pakads,
+            detect_phases,
+            detect_tihais,
+        )
+
+        step = 0.01
+        # 1. Meend (smooth 500c glide over 0.6s)
+        t_m = np.arange(0.0, 0.80, step)
+        c_m = np.linspace(0.0, 500.0, t_m.size)
+        # 2. Andolan (2.8 Hz, 56c peak-to-peak on komal Ga in Miyan ki Todi)
+        t_a = np.arange(0.0, 1.30, step)
+        c_a = 300.0 + 28.0 * np.sin(2 * np.pi * 2.8 * t_a)
+        # 3. Gamak (6.2 Hz, 180c peak-to-peak with strong voice)
+        t_g = np.arange(0.0, 1.10, step)
+        c_g = 500.0 + 90.0 * np.sin(2 * np.pi * 6.2 * t_g)
+        # 4. Tihai (3 identical 1.5s melodic motifs resolving on Sam at 20.0s)
+        t_u = np.arange(0.0, 1.50, step)
+        motif = 200.0 + 260.0 * np.sin(2 * np.pi * t_u / 1.50) + 90.0 * np.cos(4 * np.pi * t_u / 1.50)
+        c_tihai = np.concatenate([motif, motif, motif])
+
+        contour = {
+            "step": step,
+            "runs": [
+                [1.0, c_m.tolist()],
+                [5.0, c_a.tolist()],
+                [10.0, c_g.tolist()],
+                [15.65, c_tihai.tolist()],
+            ],
+        }
+        perf = {"raga": "todi", "swara_positions": {"S": 0, "r": 100, "g": 300, "M+": 600, "P": 700, "d": 800, "N": 1100}}
+        notes_a = [{"t": 4.9, "dur": 1.5, "swara": "g", "octave": 0}]
+        env_arr = np.full(1200, 0.85, dtype=np.float32)
+
+        meends = detect_meends(contour)
+        self.assertTrue(any(m["dir"] == "up" and 0.8 <= m["start"] <= 1.3 for m in meends), meends)
+
+        andolans = detect_andolans(contour, notes_a, perf)
+        self.assertTrue(any(a["swara"] == "g" and 4.8 <= a["start"] <= 5.5 for a in andolans), andolans)
+
+        gamaks = detect_gamaks(contour, env_arr, 0.02)
+        self.assertTrue(any(9.8 <= g["start"] <= 10.5 for g in gamaks), gamaks)
+
+        tihais = detect_tihais(contour, env_arr, 0.02, [20.0], 24.0)
+        self.assertEqual(len(tihais), 1, tihais)
+        self.assertAlmostEqual(tihais[0]["period_s"], 1.5, delta=0.1)
+
+        # 5. Pakad (Miyan ki Todi signature r-g-r-g-r-S)
+        pakad_notes = [
+            {"t": 1.0 + i * 0.25, "dur": 0.22, "swara": sw, "octave": 0}
+            for i, sw in enumerate(["r", "g", "r", "g", "r", "S"])
+        ]
+        pakads = detect_pakads(pakad_notes, perf)
+        self.assertEqual(len(pakads), 1, pakads)
+        self.assertEqual(pakads[0]["phrase"], "r-g-r-g-r-S")
+
+        # 6. Macro phases: alap, sargam, taar, taan
+        p_notes = []
+        # 1..8s Alap
+        for s in range(1, 8):
+            p_notes.append({"t": float(s), "dur": 0.8, "swara": "g", "octave": 0})
+        # 12..19s Sargam
+        for s in range(12, 19):
+            for k in range(8):
+                p_notes.append({"t": s + k * 0.11, "dur": 0.09, "swara": "r", "octave": 0})
+        # 22..28s Taar Saptak
+        for s in range(22, 28):
+            p_notes.append({"t": float(s), "dur": 0.85, "swara": "S", "octave": 1})
+        # 31..40s Taan (fast wide span, no consonants)
+        sws = ["S", "r", "g", "M+", "P", "d", "N", "S", "N", "d", "P", "M+"]
+        for s in range(31, 40):
+            for k, sw in enumerate(sws):
+                p_notes.append({"t": s + k * 0.08, "dur": 0.07, "swara": sw, "octave": 0})
+        n_sec = 42
+        ph = {
+            "sargam_pulses": np.zeros(n_sec, dtype=np.float32),
+            "other_pulses": np.zeros(n_sec, dtype=np.float32),
+            "match_pulses": np.zeros(n_sec, dtype=np.float32),
+            "vowel_a_frac": np.zeros(n_sec, dtype=np.float32),
+        }
+        ph["sargam_pulses"][12:19] = 2.0
+        ph["match_pulses"][12:19] = 1.0
+        phases = detect_phases(
+            {**perf, "notes": p_notes},
+            sams=[10.0, 20.0, 30.0],
+            taal_sections=[{"start": 10.0, "end": 42.0}],
+            phonetic=ph,
+            duration=42.0,
+        )
+        types = {p["type"] for p in phases}
+        self.assertTrue({"alap", "sargam", "taar", "taan"}.issubset(types), phases)
 
 
 if __name__ == "__main__":
