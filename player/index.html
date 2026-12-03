@@ -47,6 +47,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #note.andolan-glow{animation:andolanBreathe 2.1s ease-in-out infinite}
 #note.sam-glow{text-shadow:0 0 34px rgba(255,212,138,.48),0 4px 26px rgba(8,7,15,.72);transition:text-shadow .12s ease;animation:none}
 #note.komal{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+/* Ornament (kan swara, glide end, passing touch; `orn` from pipeline.phase_notes): shown small and dim */
+#note{transition:text-shadow .45s ease,transform .08s ease,opacity .08s ease}
+#note.orn{transform:scale(.6);opacity:.55}
 #oct-a,#oct-b{height:16px;font-size:12px;line-height:16px;opacity:0;letter-spacing:3px;text-shadow:0 2px 10px rgba(8,7,15,.7)}
 #oct-a.on,#oct-b.on{opacity:1}
 #meta{margin-top:6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,228,220,.74);text-align:center;text-shadow:0 2px 14px rgba(8,7,15,.75)}
@@ -379,13 +382,15 @@ function currentSa(t){
   return h0 * Math.pow(h1 / h0, (t - t0) / (t1 - t0));
 }
 
-function mapHz(hz, t){
+function mapHz(hz, t, only){
+  // `only`: restrict the name to these swaras (taan notes named from the raga, pipeline.phase_notes)
   const sa = currentSa(t);
   const cents = 1200 * Math.log2(hz/sa);
   let oct = Math.floor(cents/1200);
   let local = cents - oct*1200;
   let best='S', err=1e9, bo=oct;
   for (const [name, sc] of Object.entries(POS)){
+    if(only && !only.includes(name)) continue;
     let e = local-sc, o=oct;
     if(name==='S' && Math.abs(local-1200)<Math.abs(e)){ e=local-1200; o=oct+1; }
     if(Math.abs(e)<Math.abs(err)){ err=e; best=name; bo=o; }
@@ -398,7 +403,8 @@ function mapHz(hz, t){
 
 function remap(){
   if(!perf) return;
-  allNotes = perf.notes.map(n => ({...n, ...mapHz(n.hz, n.t + n.dur * 0.5)}));
+  const only = perf.phase_notes?.swaras || null;
+  allNotes = perf.notes.map(n => ({...n, ...mapHz(n.hz, n.t + n.dur * 0.5, n.raga_only ? only : null)}));
   applyView();
 }
 
@@ -562,6 +568,7 @@ function showNote(i){
   el.textContent = n.swara;
   el.style.color = n.color;
   el.className = n.komal ? 'komal' : '';
+  if(n.orn) el.classList.add('orn');
   $('oct-a').textContent = '●'.repeat(Math.max(1, n.octave));
   $('oct-a').style.color = n.color;
   $('oct-a').className = n.octave > 0 ? 'on' : '';
@@ -866,7 +873,7 @@ function drawRoll(t){
     const nw = Math.max(2.5, xOf(n.t + n.dur) - x);
     const y = yOf(n.idealCents);
     const isCur = (t >= n.t && t <= n.t + n.dur);
-    g.globalAlpha = isCur ? 0.78 : Math.max(0.20, Math.min(0.56, 0.22 + n.conf * 0.40));
+    g.globalAlpha = (isCur ? 0.78 : Math.max(0.20, Math.min(0.56, 0.22 + n.conf * 0.40))) * (n.orn ? 0.55 : 1);
     g.fillStyle = n.color;
     g.beginPath();
     if(g.roundRect) g.roundRect(x, y - bh * 0.5, nw, bh, 3);
@@ -876,7 +883,7 @@ function drawRoll(t){
     if(nw >= 22){
       g.globalAlpha = isCur ? 1.0 : 0.85;
       g.fillStyle = '#0a0812';
-      g.font = '700 11px "EB Garamond", serif';
+      g.font = n.orn ? '600 9px "EB Garamond", serif' : '700 11px "EB Garamond", serif';
       const lx = Math.max(x + 4, 32);
       if(lx < x + nw - 8){
         g.fillText(n.label, lx, y + 0.5);
@@ -2586,7 +2593,7 @@ async function loadPerf(url, fromStart = false){
   decodeEnvelope(perf.envelope);
   baseSa=perf.sa_hz;
   POS = perf.swara_positions || TABLE_POS;
-  const dir = url.replace(/performance\.json$/, '');
+  const dir = url.replace(/[^/]*$/, '');  // the recording's folder (performance.json or a trial file in it)
   slug = dir.split('/').filter(Boolean).pop();
   try{ localStorage.setItem('hn.lastSlug', slug); }catch(e){}
   fbStart = null; selected = null; setLoopMode('off', false);

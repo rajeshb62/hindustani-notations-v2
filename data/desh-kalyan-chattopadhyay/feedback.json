@@ -421,6 +421,17 @@
   "created": "2026-10-10T08:29:08.366Z"
  },
  {
+  "id": "mx82d3fy-exwi",
+  "start": 1896.55,
+  "end": 1903.97,
+  "text": "singer- Da ni sa ni da(sa?) ni da pa ma ga re pa ma ga re sa ni ri sa ni sa re ma pa ni sa ni sa re ma pa ni sa ni sa re ma pa ni sa ni bada(riya .. gari aayi- in brackets sung after period ends)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T21:25:26.830Z",
+  "applied_at": "2026-12-03T21:28:44.000Z",
+  "resolution": "Checked against the notes shown: all 41 sung swaras appear in order, 40 named right (the \"pa\" near 31:42.05 shows as komal Ni), plus 43 short slide flickers between them. Listener accepts the extra flickers; no change made."
+ },
+ {
   "start": 2021.91,
   "end": 2024.77,
   "text": "this section is just bg instruments, no voice",

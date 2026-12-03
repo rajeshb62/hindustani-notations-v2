@@ -1049,3 +1049,17 @@ class DynamicsAndGlide(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PhaseNotes(unittest.TestCase):
+    def test_taan_notes_named_from_raga_and_fragments_merged(self):
+        from pipeline.phase_notes import _taan
+        sa = 200.0
+        hz = lambda c: sa * 2 ** (c / 1200)
+        n = lambda t, d, c: {"t": t, "dur": d, "hz": hz(c), "conf": 0.9, "swara": "?", "label": "?"}
+        notes = [n(0.00, 0.12, 0), n(0.12, 0.03, 290), n(0.15, 0.10, 210), n(0.25, 0.10, 190), n(0.35, 0.12, 700)]
+        out = _taan(notes, sa, ["S", "R", "M", "P"], {})
+        self.assertEqual([x["label"] for x in out], ["S", "R", "P"])   # 290c is not in the raga: named Re, merged
+        self.assertTrue(all(x["raga_only"] for x in out))
+        self.assertAlmostEqual(out[1]["t"], 0.12)
+        self.assertAlmostEqual(out[1]["dur"], 0.23)
