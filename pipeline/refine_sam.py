@@ -265,7 +265,9 @@ TAP_REPLACE_FRAC = 0.25  # a tap replaces a Sam only within this fraction of a c
 
 def _section_of(t: float, taal_secs: list[dict]) -> int | None:
     for i, sec in enumerate(taal_secs):
-        if float(sec.get("start", 0)) - 2.0 <= t <= float(sec.get("end", math.inf)) + 2.0:
+        lo = float(sec.get("start") or 0)
+        hi = math.inf if sec.get("end") is None else float(sec["end"])
+        if lo - 2.0 <= t <= hi + 2.0:
             return i
     return None
 

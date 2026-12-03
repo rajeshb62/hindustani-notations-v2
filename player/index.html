@@ -2117,8 +2117,9 @@ function renderSahitya(sec, activePart){
     };
     if(sec.kind === 'tarana'){
       cols.appendChild(mkPart('sthayi', 'Tarana', [], 'Sung to syllables, not words.'));
-    } else if(!(sec.sthayi || []).length && !(sec.antara || []).length && sec.note){
-      cols.appendChild(mkPart('sthayi', 'Bandish', [], sec.note));
+    } else if(sec.kind && !(sec.sthayi || []).length && !(sec.antara || []).length){
+      // A section without its words (e.g. an unidentified chhota khayal): heading only.
+      if(sec.note) cols.appendChild(mkPart('sthayi', 'Bandish', [], sec.note));
     } else {
       const sthayiLines = (sec.sthayi && sec.sthayi.length)
         ? sec.sthayi

@@ -95,7 +95,10 @@
   "end": 327.81,
   "text": "no sam here, t sounds (tan? tin? tim? dont know what they are called) on the tabla",
   "mode": "audio",
-  "created": "2026-11-27T06:31:30.561Z"
+  "created": "2026-11-27T06:31:30.561Z",
+  "status": "applied",
+  "applied_at": "2026-12-03T18:40:00Z",
+  "resolution": "Sam moved to 5:27.65, where the tabla lead-in into Sam fits (the earlier marker was 0.2 s early)."
  },
  {
   "start": 355.97,
@@ -130,7 +133,10 @@
   "end": 543.6,
   "text": "does not feel like there is a dha here, no sam it feels like",
   "mode": "audio",
-  "created": "2026-11-27T06:43:12.810Z"
+  "created": "2026-11-27T06:43:12.810Z",
+  "status": "applied",
+  "applied_at": "2026-12-03T18:40:00Z",
+  "resolution": "Sam moved to 9:03.68, just after this stretch, where the tabla lead-in into Sam fits."
  },
  {
   "start": 596.4,
@@ -144,7 +150,10 @@
   "end": 649.54,
   "text": "this sam may be sub seconds off? to my untrained ear it seems so",
   "mode": "audio",
-  "created": "2026-11-27T06:46:36.755Z"
+  "created": "2026-11-27T06:46:36.755Z",
+  "status": "applied",
+  "applied_at": "2026-12-03T18:40:00Z",
+  "resolution": "Sam moved from 10:48.45 to 10:48.69 (tabla lead-in; confirmed by ear 2026-12-03)."
  },
  {
   "start": 648.9,
@@ -197,7 +206,10 @@
   "end": 1190.9,
   "text": "is there a sam in this neighbourhood? singing pattern resembles what singer sings around sam and tabla lead up may be like approaching sam",
   "mode": "audio",
-  "created": "2026-11-27T06:57:49.999Z"
+  "created": "2026-11-27T06:57:49.999Z",
+  "status": "applied",
+  "applied_at": "2026-12-03T18:40:00Z",
+  "resolution": "Sam placed at 19:50.61 from a listener tap (2026-12-03)."
  },
  {
   "start": 1200.43,

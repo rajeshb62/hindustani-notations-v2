@@ -698,6 +698,10 @@ class DynamicsAndGlide(unittest.TestCase):
         moved, rep3 = apply_taps_to(out, [(116.6, 116.4)], secs)
         self.assertEqual(rep3, {116.0: 116.4})
         self.assertEqual([s["t"] for s in moved], [0.0, 50.0, 99.0, 110.0, 116.4, 122.0, 128.1])
+        # A last section with no end (runs to the end of the recording).
+        open_end = [secs[0], {**secs[1], "end": None}]
+        late, _ = apply_taps_to(out, [(200.1, 200.0)], open_end)
+        self.assertEqual(late[-1]["taal"], "teentaal")
 
     def test_sam_anchor_merge_and_prune_covered_taps(self):
         from pipeline.track_sam import _merge_anchors, prune_covered_taps
