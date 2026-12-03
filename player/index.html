@@ -1421,6 +1421,7 @@ function drawAmbientBg(t){
     amb.alt = targetAlt;
     amb.vel = 0;
     amb.silentS = 0;
+    amb.lastSamIdx = -999;  // after a seek/rewind, a replayed Sam sparks again
     amb.trail.length = 0;
     amb.meendMix = 0; amb.gamakMix = 0; amb.andolanMix = 0; amb.tihaiMix = 0;
   } else {
