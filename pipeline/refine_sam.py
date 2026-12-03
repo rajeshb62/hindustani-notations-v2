@@ -32,6 +32,14 @@ on every Sam that changed) and moves matching `sam` times in bandish.json.
 
     .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide
     .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --dry-run
+
+Listener taps (data/<slug>/sam_taps.json, the S key in the player) are applied
+with --apply-taps: each tap goes on the Dha just before it (within 0.45 s; a tap
+lags the stroke) and replaces the Sam within half a cycle of it or fills a gap.
+No other Sam moves, so corrected Sams are never re-tracked. serve.py runs this
+after a tap whenever the recording already has a sam.json.
+
+    .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --apply-taps
 """
 
 from __future__ import annotations
@@ -231,11 +239,105 @@ def refine_recording(slug: str, dry_run: bool = False) -> dict:
     return {"sams": refined, "bandish_moved": bandish_moved}
 
 
+TAP_BACK_S = 0.45  # a tap lands after the stroke that was heard...
+TAP_FWD_S = 0.15  # ...or, rarely, just before it
+TAP_LAG_S = 0.15  # typical delay between hearing the Dha and pressing the key
+
+
+def place_tap(tabla: _Tabla, tap: float) -> float:
+    """The onset of the Dha the listener meant by a tap (else the tap itself)."""
+    a, env_b, env_d = tabla.envelopes(tap - TAP_BACK_S - CTX_S, tap + TAP_FWD_S + CTX_S + 0.4)
+    best, best_sc = tap, 0.0
+    for st in strokes(env_b, env_d, 0.4):
+        t = a + st["i"] / ENV_FS
+        if not (tap - TAP_BACK_S <= t <= tap + TAP_FWD_S):
+            continue
+        sc = st["dha"] * math.exp(-0.5 * ((t - (tap - TAP_LAG_S)) / 0.15) ** 2)
+        if sc > best_sc:
+            best, best_sc = t, sc
+    return round(best, 3)
+
+
+def apply_taps_to(sams: list[dict], placed: list[tuple[float, float]]) -> tuple[list[dict], dict[float, float]]:
+    """Put each (tap, Dha) into the Sam list: it replaces the Sam within half a cycle of it,
+    or fills a gap. No other Sam moves. Returns the new list and {old Sam time: new}."""
+    out = sorted((dict(s) for s in sams), key=lambda s: s["t"])
+    replaced: dict[float, float] = {}
+    for tap, t in placed:
+        near = min(out, key=lambda s: abs(s["t"] - t)) if out else None
+        half = 0.5 * float((near or {}).get("cycle_s") or 4.0)
+        entry = {"t": t, "corr": 1.0, "taal": (near or {}).get("taal", "teentaal"),
+                 "source": "tap", "refine": "listener", "t_tapped": round(tap, 3)}
+        if near is not None and abs(near["t"] - t) < half:
+            entry["t_tracked"] = near.get("t_tracked", near["t"])
+            replaced[round(float(near["t"]), 3)] = t
+            out[out.index(near)] = {**near, **entry}
+        else:
+            out.append(entry)
+        out.sort(key=lambda s: s["t"])
+    # Cycle lengths of the tapped Sams and the Sams after them.
+    tapped = {t for _, t in placed}
+    for i, s in enumerate(out):
+        if i and (s["t"] in tapped or out[i - 1]["t"] in tapped):
+            s["cycle_s"] = round(s["t"] - out[i - 1]["t"], 2)
+        elif "cycle_s" not in s:
+            s["cycle_s"] = round(s["t"] - out[i - 1]["t"], 2) if i else 0.0
+    return out, replaced
+
+
+def apply_taps(slug: str) -> dict:
+    """Apply listener taps (sam_taps.json) to sam.json without re-tracking anything else."""
+    d = DATA / slug
+    sam_path, taps_path = d / "sam.json", d / "sam_taps.json"
+    taps = json.loads(taps_path.read_text()) if taps_path.exists() else []
+    if not taps:
+        return {"placed": [], "replaced": {}}
+    data = json.loads(sam_path.read_text())
+    tabla = _Tabla(d / "work" / "no_vocals.wav")
+    placed = [(float(t), place_tap(tabla, float(t))) for t in sorted(taps)]
+    data["sams"], replaced = apply_taps_to(data["sams"], placed)
+    anchors = [replaced.get(round(float(a), 3), a) for a in data.get("anchors", [])]
+    data["anchors"] = sorted(set(anchors) | {t for _, t in placed})
+    data["taps_used"] = len(data["anchors"])
+    sam_path.write_text(json.dumps(data, indent=1) + "\n")
+
+    bandish_path = d / "bandish.json"
+    if replaced and bandish_path.exists():
+        bandish = json.loads(bandish_path.read_text())
+        hit = False
+        for sec in bandish.get("sections", []):
+            for o in sec.get("occurrences", []):
+                nt = replaced.get(round(float(o["sam"]), 3))
+                if nt is not None:
+                    o["sam"] = nt
+                    o["end"] = round(max(float(o["end"]), nt + 1.0), 3)
+                    hit = True
+        if hit:
+            bandish_path.write_text(json.dumps(bandish, indent=1, ensure_ascii=False) + "\n")
+
+    # Drop the taps just applied; keep any the listener added meanwhile.
+    done = {round(float(t), 3) for t in taps}
+    left = [t for t in json.loads(taps_path.read_text()) if round(float(t), 3) not in done]
+    taps_path.write_text(json.dumps(left, indent=1) + "\n")
+    return {"placed": placed, "replaced": replaced}
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("slugs", nargs="+")
     p.add_argument("--dry-run", action="store_true", help="print the changes, write nothing")
+    p.add_argument("--apply-taps", action="store_true",
+                   help="only apply sam_taps.json: each tap replaces or adds one Sam, nothing else moves")
     args = p.parse_args()
+    if args.apply_taps:
+        for slug in args.slugs:
+            res = apply_taps(slug)
+            print(f"=== {slug}: {len(res['placed'])} taps applied ===")
+            for tap, t in res["placed"]:
+                old = next((o for o, n in res["replaced"].items() if n == t), None)
+                what = f"replaced Sam {old:.3f}" if old is not None else "new Sam"
+                print(f"  tap {tap:9.3f} -> Dha {t:9.3f} ({what})")
+        return 0
     for slug in args.slugs:
         res = refine_recording(slug, dry_run=args.dry_run)
         ch = [s for s in res["sams"] if "t_tracked" in s]

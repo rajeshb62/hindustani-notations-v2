@@ -155,7 +155,9 @@ A short (≤ 120 ms) dip to the next semitone outside the raga that returns to t
 .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --dry-run   # list the changes
 ```
 
-`track_sam` runs it automatically (`--no-refine` to skip). On Bhide's Todi, 98 Sams moved 0–31 ms onto their stroke's onset (the tracker sat a median 9 ms early).
+`track_sam` runs it automatically (`--no-refine` to skip).
+
+A Sam tapped in the player (**S**) changes only that Sam. `serve.py` runs `pipeline.refine_sam --apply-taps` 15 s after the tap: the tap goes on the Dha just before it (taps lag the stroke by up to ~0.45 s) and replaces the Sam within half a cycle of it, or fills a gap. No other Sam moves. A full `track_sam` re-track runs only for a recording that has no `sam.json` yet, because re-tracking a recording replaces Sams that were corrected by hand. On Bhide's Todi, 98 Sams moved 0–31 ms onto their stroke's onset (the tracker sat a median 9 ms early).
 
 This pass only looks within a fraction of a matra, so it cannot catch a Sam that is a whole stroke-group out of phase. In Bhide's vilambit, the singer's Sam syllable ("yaa", a held komal Re) starts with the Sam Dha at every Sam confirmed by ear. Comparing the tabla's ±4 s pattern around each tracked Sam with the pattern around confirmed Sams found 6 Sams between 8:02 and 13:00 that were ~1.1 s early. Moving them onto the Dha where "yaa" starts evened that run's cycles to 42.2–43.4 s. 17:11, 18:36 and 21:18 were also moved by that check and are marked `"refine": "theka+yaa"`; 22:35.75 and 29:49.46 were placed by ear (`"listener"`). Sams that land in silence, or in a stretch of dense tabla fills, are left for a listener tap.
 

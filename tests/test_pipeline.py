@@ -660,6 +660,21 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertAlmostEqual(got[2], 12.0, delta=0.006)
         self.assertAlmostEqual(got[3], 16.0, delta=0.006)
 
+    def test_tap_replaces_or_adds_one_sam_and_moves_nothing_else(self):
+        from pipeline.refine_sam import apply_taps_to
+        sams = [{"t": float(t), "cycle_s": 4.0, "corr": 0.5, "taal": "teentaal", "source": "seeded"}
+                for t in (10, 14, 18, 26, 30)]
+        # 17.8: a tap near the Sam at 18 replaces it; 22.05: fills the gap between 18 and 26.
+        out, replaced = apply_taps_to(sams, [(18.0, 17.8), (22.2, 22.05)])
+        self.assertEqual([s["t"] for s in out], [10.0, 14.0, 17.8, 22.05, 26.0, 30.0])
+        self.assertEqual(replaced, {18.0: 17.8})
+        tapped = {s["t"]: s for s in out if s.get("refine") == "listener"}
+        self.assertEqual(set(tapped), {17.8, 22.05})
+        self.assertEqual(tapped[17.8]["t_tracked"], 18.0)
+        self.assertAlmostEqual(out[3]["cycle_s"], 4.25)  # 22.05 - 17.8
+        self.assertAlmostEqual(out[4]["cycle_s"], 3.95)  # 26 - 22.05
+        self.assertEqual(out[0], sams[0])  # untouched Sams are unchanged
+
     def test_sam_anchor_merge_and_prune_covered_taps(self):
         from pipeline.track_sam import _merge_anchors, prune_covered_taps
         # New tap at 383.3 overrides old anchor at 383.95 (within 2s); distant anchor kept.

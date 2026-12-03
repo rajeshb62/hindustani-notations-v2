@@ -9,8 +9,11 @@ Also handles live feedback & Sam loop:
   status="new" items arrive) fires a debounced webhook to T3 Code so an agent
   can process the feedback automatically.
 - POST /api/sam_taps/<slug> writes data/<slug>/sam_taps.json and automatically
-  runs pipeline.track_sam (debounced 15s) when taal.json + no_vocals.wav exist,
-  or fires the webhook if taal.json does not exist yet.
+  (debounced 15s) applies the taps when taal.json + no_vocals.wav exist: with
+  an existing sam.json only the tapped Sams change (pipeline.refine_sam
+  --apply-taps, so hand-corrected Sams are never re-tracked); without one,
+  pipeline.track_sam tracks the recording. Fires the webhook if taal.json
+  does not exist yet.
 - GET /api/status/<slug> reports file mtimes so the open browser tab silently
   hot-reloads updated sam.json, feedback.json, and performance.json in place.
 """
@@ -113,10 +116,13 @@ def _run_sam_retrack(slug: str) -> None:
         with _state_lock:
             _sam_running.add(slug)
         py = str(VENV_PY if VENV_PY.is_file() else sys.executable)
-        print(f"[auto-sam] Re-tracking {slug} from new taps...", flush=True)
+        has_sams = (REPO_ROOT / "data" / slug / "sam.json").is_file()
+        cmd = ([py, "-m", "pipeline.refine_sam", "--apply-taps", slug] if has_sams
+               else [py, "-m", "pipeline.track_sam", slug])
+        print(f"[auto-sam] {'Applying taps to' if has_sams else 'Tracking'} {slug}...", flush=True)
         try:
             res = subprocess.run(
-                [py, "-m", "pipeline.track_sam", slug],
+                cmd,
                 cwd=str(REPO_ROOT),
                 capture_output=True,
                 text=True,
