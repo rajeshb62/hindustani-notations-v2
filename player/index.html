@@ -2577,7 +2577,7 @@ async function pollUpdates(){
   }catch(e){}
 }
 
-async function loadPerf(url){
+async function loadPerf(url, fromStart = false){
   if(playing) await toggle();
   lastStatus = null;
   const res=await fetch(url);
@@ -2601,7 +2601,7 @@ async function loadPerf(url){
   await loadSams();
   if(!RAGAS){ try{ RAGAS = await (await fetch('./ragas.json')).json(); }catch(e){ RAGAS = {}; } }
   stopScale(false);
-  const saved = parseFloat(localStorage.getItem('hn.pos.' + slug) || '0');
+  const saved = fromStart ? 0 : parseFloat(localStorage.getItem('hn.pos.' + slug) || '0');
   renderRaga(isFinite(saved) && saved > 1 ? saved : 0, true);
   audio.addEventListener('loadedmetadata', () => {
     if(isFinite(saved) && saved > 1 && saved < (audio.duration || 0) - 2){
@@ -2643,6 +2643,19 @@ async function init(){
   }
 
   $('play').onclick=toggle;
+  // When a recording ends during normal play, the next one in the menu starts from the
+  // beginning (no autoplay past the last one, or while a loop is set).
+  audio.addEventListener('ended', async () => {
+    if(!playing || loopMode !== 'off') return;
+    audio.pause(); schedStop(); stopFlute(); playing = false; $('play').textContent = '▶';
+    try{ localStorage.removeItem('hn.pos.' + slug); }catch(e){}
+    syncDrone();
+    const sel = $('catalog');
+    if(sel.selectedIndex < 0 || sel.selectedIndex >= sel.options.length - 1) return;
+    sel.selectedIndex += 1;
+    try{ await loadPerf(sel.value, true); await toggle(); }
+    catch(err){ $('meta').textContent = 'Could not load track: ' + err.message; }
+  });
   $('rw').onclick=()=>seek(Math.max(0,tnow()-5));
   $('mode').onclick=onModeButton;
   updateModeLabel();
