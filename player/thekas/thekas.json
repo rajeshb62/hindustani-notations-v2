@@ -1,0 +1,171 @@
+{
+ "teentaal": {
+  "file": "teentaal.flac",
+  "beats": [
+   0.03,
+   0.5343,
+   1.0386,
+   1.5429,
+   2.0472,
+   2.5515,
+   3.0559,
+   3.5602,
+   4.0645,
+   4.5688,
+   5.0731,
+   5.5774,
+   6.0817,
+   6.586,
+   7.0903,
+   7.5946,
+   8.0989,
+   8.6098,
+   9.1206,
+   9.6315,
+   10.1423,
+   10.6531,
+   11.164,
+   11.6748,
+   12.1856,
+   12.6965,
+   13.2073,
+   13.7182,
+   14.229,
+   14.7398,
+   15.2507,
+   15.7615
+  ],
+  "cycles": 2,
+  "source": {
+   "slug": "todi-ghulam-ali",
+   "t": 182.15
+  },
+  "credit": "Todi — Ghulam Ali",
+  "duration": 16.2423
+ },
+ "ektaal": {
+  "file": "ektaal.flac",
+  "beats": [
+   0.03,
+   0.2849,
+   0.5399,
+   0.7948,
+   1.0497,
+   1.3047,
+   1.5596,
+   1.8146,
+   2.0695,
+   2.3244,
+   2.5794,
+   2.8343,
+   3.0892,
+   3.3403,
+   3.5914,
+   3.8424,
+   4.0935,
+   4.3446,
+   4.5956,
+   4.8467,
+   5.0978,
+   5.3488,
+   5.5999,
+   5.851
+  ],
+  "cycles": 2,
+  "source": {
+   "slug": "pt-jasraj-side-b",
+   "t": 468.69
+  },
+  "credit": "Gujari Todi — Pt. Jasraj (drut ektaal)",
+  "duration": 6.072
+ },
+ "jhaptaal": {
+  "file": "jhaptaal.flac",
+  "beats": [
+   0.03,
+   0.585,
+   1.1399,
+   1.6949,
+   2.2498,
+   2.8048,
+   3.3597,
+   3.9147,
+   4.4697,
+   5.0246,
+   5.5796,
+   6.1485,
+   6.7173,
+   7.2862,
+   7.8551,
+   8.424,
+   8.9929,
+   9.5618,
+   10.1307,
+   10.6996
+  ],
+  "cycles": 2,
+  "source": {
+   "slug": "desh-kalyan-chattopadhyay",
+   "t": 1167.11
+  },
+  "credit": "Desh — Kalyan Chattopadhyay",
+  "duration": 11.2385
+ },
+ "dadra": {
+  "file": "dadra.flac",
+  "beats": [
+   0.0232,
+   0.3241,
+   0.6251,
+   0.926,
+   1.2269,
+   1.5278
+  ],
+  "cycles": 1,
+  "source": {
+   "archive": "Dadra31",
+   "file": "Dadra-5 1.mp3"
+  },
+  "credit": "Vijay Khare · Tabla Studio (Internet Archive)",
+  "duration": 1.8055
+ },
+ "rupak": {
+  "file": "rupak.flac",
+  "beats": [
+   0.0232,
+   0.5208,
+   1.0184,
+   1.5159,
+   2.0135,
+   2.5111,
+   3.0086
+  ],
+  "cycles": 1,
+  "source": {
+   "archive": "Dadra31",
+   "file": "Roopak-2 1.mp3"
+  },
+  "credit": "Vijay Khare · Tabla Studio (Internet Archive)",
+  "duration": 3.483
+ },
+ "keherwa": {
+  "file": "keherwa.flac",
+  "beats": [
+   0.0232,
+   0.355,
+   0.6868,
+   1.0186,
+   1.3504,
+   1.6822,
+   2.014,
+   2.3458
+  ],
+  "cycles": 1,
+  "source": {
+   "archive": "8Beats-Kaharwa-Taal",
+   "file": "Kaharwa-Beats-5.wav"
+  },
+  "credit": "TablaRadio.com (Internet Archive)",
+  "duration": 2.6544
+ }
+}

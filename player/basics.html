@@ -60,6 +60,8 @@ section{margin-top:42px;scroll-margin-top:72px}
 .tcard-sub{font-size:.72rem;color:var(--accent);letter-spacing:.04em;margin-top:3px}
 .tcard-badge{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:999px;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:rgba(212,192,158,.10);color:var(--accent);border:1px solid rgba(212,192,158,.24)}
 .tcard-desc{font-size:.8rem;color:rgba(236,228,220,.78);line-height:1.48}
+.tcard-src{font-size:.68rem;color:var(--dim);font-style:italic;line-height:1.4}
+.tcard-src b{font-style:normal;font-weight:600;color:rgba(157,224,184,.85)}
 .bol-grid{display:flex;flex-wrap:wrap;gap:5px}
 .bol-cell{padding:4px 7px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:.72rem;text-align:center;min-width:44px;transition:background .1s,border-color .1s,color .1s}
 .bol-cell .num{display:block;font-size:.58rem;color:var(--dim);margin-bottom:1px}
@@ -448,9 +450,40 @@ function drawRing(cv, taal, activeBeat){
 
 const cardRefs = new Map();
 
+// Real tabla loops (built by `python -m pipeline.build_thekas`); taals without one fall back to the synth.
+let THEKAS = {};
+const bufCache = new Map();
+const fmtT = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function loadTheka(id){
+  const meta = THEKAS[id];
+  if(!meta) return Promise.resolve(null);
+  if(!bufCache.has(id)){
+    bufCache.set(id, fetch('/thekas/' + meta.file)
+      .then(r => { if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(a => ensureCtx().decodeAudioData(a))
+      .catch(() => null));
+  }
+  return bufCache.get(id);
+}
+
+function sourceLine(taal){
+  const meta = THEKAS[taal.id];
+  if(!meta) return 'Synthesized strokes — no clean recording of this theka yet.';
+  const where = meta.source && meta.source.slug ? ` at ${fmtT(meta.source.t)}` : '';
+  return `<b>Real tabla</b> · ${meta.credit}${where}`;
+}
+
+function showBeat(ref, taal, beat){
+  ref.cells.forEach((c, idx) => c.classList.toggle('now', idx === beat - 1));
+  drawRing(ref.cv, taal, beat);
+}
+
 function stopActive(){
   if(!activePlay) return;
   clearInterval(activePlay.timer);
+  cancelAnimationFrame(activePlay.raf);
+  if(activePlay.src){ try { activePlay.src.stop(); } catch(e){} }
   const ref = cardRefs.get(activePlay.id);
   if(ref){
     ref.card.classList.remove('playing');
@@ -462,25 +495,55 @@ function stopActive(){
   activePlay = null;
 }
 
-function toggleTaal(taal){
+async function toggleTaal(taal){
   const wasSame = activePlay && activePlay.id === taal.id;
   stopActive();
   if(wasSame) return;
   const ref = cardRefs.get(taal.id);
   if(!ref) return;
+  const play = {id: taal.id};
+  activePlay = play;
   ref.card.classList.add('playing');
   ref.btn.classList.add('on');
   ref.btn.textContent = '■ Stop';
+
+  const meta = THEKAS[taal.id];
+  const buf = meta ? await loadTheka(taal.id) : null;
+  if(activePlay !== play) return;   // stopped or switched while loading
+
+  if(buf){
+    const ctx = ensureCtx();
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; src.loop = true;
+    g.gain.value = 0.9;
+    src.connect(g); g.connect(ctx.destination);
+    const t0 = ctx.currentTime + 0.05;
+    src.start(t0);
+    play.src = src;
+    const dur = buf.duration, beats = meta.beats;
+    let shown = 0;
+    const frame = () => {
+      if(activePlay !== play) return;
+      const pos = (((ctx.currentTime - t0) % dur) + dur) % dur;
+      let i = beats.length - 1;
+      while(i > 0 && beats[i] > pos) i--;
+      if(pos < beats[0]) i = beats.length - 1;
+      const beat = (i % taal.matras) + 1;
+      if(beat !== shown){ shown = beat; showBeat(ref, taal, beat); }
+      play.raf = requestAnimationFrame(frame);
+    };
+    frame();
+    return;
+  }
+
   let beat = 1;
   const tickBeat = () => {
     playStroke(strokeKind(taal, beat));
-    ref.cells.forEach((c, idx) => c.classList.toggle('now', idx === beat - 1));
-    drawRing(ref.cv, taal, beat);
+    showBeat(ref, taal, beat);
     beat = (beat % taal.matras) + 1;
   };
   tickBeat();
-  const ms = Math.round(60000 / taal.bpm);
-  activePlay = {id: taal.id, timer: setInterval(tickBeat, ms)};
+  play.timer = setInterval(tickBeat, Math.round(60000 / taal.bpm));
 }
 
 const grid = document.getElementById('taal-grid');
@@ -505,6 +568,10 @@ TAALS.forEach(taal => {
   desc.className = 'tcard-desc';
   desc.textContent = taal.desc;
   card.appendChild(desc);
+  const srcLine = document.createElement('div');
+  srcLine.className = 'tcard-src';
+  srcLine.innerHTML = sourceLine(taal);
+  card.appendChild(srcLine);
 
   const bolGrid = document.createElement('div');
   bolGrid.className = 'bol-grid';
@@ -535,9 +602,17 @@ TAALS.forEach(taal => {
   card.appendChild(foot);
 
   grid.appendChild(card);
-  cardRefs.set(taal.id, {card, cv, btn, cells, taal});
+  cardRefs.set(taal.id, {card, cv, btn, cells, taal, srcLine});
   drawRing(cv, taal, 0);
 });
+
+fetch('/thekas/thekas.json')
+  .then(r => r.ok ? r.json() : {})
+  .then(j => {
+    THEKAS = j || {};
+    cardRefs.forEach(ref => { ref.srcLine.innerHTML = sourceLine(ref.taal); });
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>

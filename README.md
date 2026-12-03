@@ -60,6 +60,10 @@ While listening, press **F** to mark the start of a stretch and **F** again to m
 
 To check a stretch: select a feedback (or nothing, for ±4 s around the playhead) and press **L** — once to loop it, again to loop **A/B** (recording and notes alternate each pass), again to stop. The **1×** button slows playback to 0.75× / 0.5× with pitch preserved; notes stay in sync.
 
+## Basics (taals, phases, ornaments)
+
+http://127.0.0.1:8765/basics — **Hear Theka** plays real tabla loops from `player/thekas/`. Teentaal, Ektaal and Jhaptaal are two avartans cut Sam-to-Sam from our own recordings (Demucs pulls the tabla forward); Dadra, Rupak and Keherwa are Vijay Khare / TablaRadio.com loops from the Internet Archive. Chautaal still uses the synth. Rebuild with `python -m pipeline.build_thekas` (needs the `no_vocals.wav` stems).
+
 ## Loop transcribed notes (standalone)
 
 Same server, different page. Plays ICCR Side B or Jasraj Side A as an 8-beat looping stream (quantized like the Claude Code melody generator, but from the transcription, not random):
