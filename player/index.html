@@ -1059,10 +1059,12 @@ function initAmbientRange(){
   }
   if(vals.length >= 20){
     vals.sort((a, b) => a - b);
-    // Fixed absolute performance pitch span (4th..96th percentile, no excess padding)
-    // so Mandra skims low near the river and Taar Saptak soars high near the top of the sky.
-    lo = vals[Math.floor(vals.length * 0.04)];
-    hi = vals[Math.floor(vals.length * 0.96)];
+    // Fixed absolute performance pitch span: nearly the whole sung range (0.5th..99.5th
+    // percentile) plus a small margin, so the rare highest taar and lowest mandra notes still
+    // rise above or dip below their neighbours instead of being clipped to the same height.
+    // Mandra skims low near the river and Taar Saptak soars high near the top of the sky.
+    lo = vals[Math.floor(vals.length * 0.005)] - 80;
+    hi = vals[Math.floor(vals.length * 0.995)] + 80;
     if(hi - lo < 1100){
       const mid = (lo + hi) * 0.5;
       lo = mid - 550; hi = mid + 550;
