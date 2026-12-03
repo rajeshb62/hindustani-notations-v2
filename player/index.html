@@ -1031,7 +1031,7 @@ const AMB_MOTES = Array.from({length: 20}, (_, i) => ({
   r: 1.0 + (i % 3) * 0.45
 }));
 const amb = {
-  alt: 0.42, vel: 0, env: 0.35, flapPh: 0, effort: 0, cSmooth: null, velSlow: 0, tilt: 0, altPeak: 0.42, settleS: 0, flareT: 9,
+  alt: 0.42, vel: 0, env: 0.35, flapPh: 0, effort: 0, cSmooth: null, velSlow: 0, tilt: 0, altPeak: 0.42, settleS: 0, flareT: 9, mode: 'flap', boutBeats: 0, glideLeft: 0, glideBlend: 0,
   wallT: 0, lastWall: 0, lastAudioT: -1,
   silentS: 0,
   cMin: -420, cMax: 1280,
@@ -1276,6 +1276,15 @@ function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
   g.restore();
 }
 
+// Wing stroke shape at phase ph: +1 wings raised, −1 fully down. Under effort the power downstroke
+// takes less of the cycle than the recovery upstroke, as in real flapping flight.
+function wingStroke(ph, eff){
+  const u = ((ph / (Math.PI * 2)) % 1 + 1) % 1;
+  const downFrac = 0.5 - eff * 0.14;
+  const down = u < downFrac;
+  return {val: down ? Math.cos(Math.PI * u / downFrac) : -Math.cos(Math.PI * (u - downFrac) / (1 - downFrac)), down};
+}
+
 function drawAmbBird(g, x, y, tilt, flapVal, glideFactor, scale, fill, rim, alpha, pose){
   g.save();
   g.globalAlpha = alpha;
@@ -1458,7 +1467,6 @@ function drawAmbientBg(t){
       amb.flareAmt = Math.min(1, fell / 0.35);
       amb.altPeak = amb.alt;
     }
-    const climbEffort = Math.max(0, amb.vel * 1.55);
     const activeSing = (playing && cents !== null) ? amb.env : 0.12;
     // Wing effort follows how much the voice is moving: total pitch travel over the last ~0.4s,
     // every small movement included. Rises quickly, eases off slowly.
@@ -1476,10 +1484,30 @@ function drawAmbientBg(t){
     }
     const rawEffort = Math.max(0, Math.min(1, (travel / 0.4 - 260) / 1250));
     amb.effort += (rawEffort - amb.effort) * Math.min(1, dt * (rawEffort > amb.effort ? 6.0 : 1.8));
-    const flapHz = playing
-      ? (0.40 + climbEffort * 1.35 + activeSing * 0.58 + amb.gamakMix * 0.65 + amb.effort * 2.8)
-      : 0.28;
-    amb.flapPh += flapHz * Math.PI * 2 * dt;
+    // Flap-and-glide: real birds beat in short bouts (~2–5 beats/s) and glide on still, slightly raised
+    // wings between them. "need" is how hard the bird must work: climbs, busy singing, gamak, landings.
+    const climbNeed = Math.min(1, Math.max(0, amb.velSlow) * 2.5);
+    const need = playing
+      ? Math.min(1, amb.effort * 0.8 + climbNeed + amb.gamakMix * 0.4 + activeSing * 0.15 + (amb.flareT < 0.5 ? 1 : 0))
+      : 0.05;
+    const beatHz = 2.3 + amb.effort * 2.4 + climbNeed * 0.8;
+    const GLIDE_POSE = 0.25;
+    if(amb.mode === 'glide'){
+      amb.glideLeft -= dt;
+      if(need > 0.55 || amb.glideLeft <= 0){ amb.mode = 'flap'; amb.boutBeats = 0; }
+    } else {
+      const before = amb.flapPh;
+      amb.flapPh += beatHz * Math.PI * 2 * dt;
+      if(Math.floor(amb.flapPh / (Math.PI * 2)) > Math.floor(before / (Math.PI * 2))) amb.boutBeats++;
+      const boutLen = 3 + need * 6;
+      const ws = wingStroke(amb.flapPh, amb.effort);
+      // settle into the glide on the upstroke, as the wings pass just above level
+      if(need < 0.45 && amb.boutBeats >= boutLen && !ws.down && ws.val >= GLIDE_POSE){
+        amb.mode = 'glide';
+        amb.glideLeft = (0.7 + (1 - need) * 2.0) * (0.75 + Math.random() * 0.5) * (playing ? 1 : 1.8);
+      }
+    }
+    amb.glideBlend += ((amb.mode === 'glide' ? 1 : 0) - amb.glideBlend) * Math.min(1, dt * 6);
   }
 
   // Align horizon gracefully with #stage so the sky sits behind the main listening area
@@ -1520,17 +1548,15 @@ function drawAmbientBg(t){
   amb.tilt += (tiltTarget - amb.tilt) * Math.min(1, dt * 3.0);
   const tilt = Math.max(-0.55, amb.tilt - flare * 0.34);
   // Working hard leaves no room to glide
-  const glideFactor = Math.min(0.92, (amb.vel < 0.04
+  const glideFactor = 0.35 * Math.min(0.92, (amb.vel < 0.04
     ? Math.min(0.88, 0.48 + Math.abs(amb.vel) * 0.85) * (1 - samGlow * 0.45)
     : Math.max(0.06, 0.36 - amb.vel * 0.75)) + amb.andolanMix * 0.26) * (1 - eff * 0.85) * (1 - flare * 0.8);
   // Power stroke: the downstroke (wings up → down) gets quicker than the recovery upstroke as effort rises.
   // flapVal +1 = wings raised, −1 = wings fully down.
-  const u = ((amb.flapPh / (Math.PI * 2)) % 1 + 1) % 1;
-  const downFrac = 0.5 - eff * 0.14;
-  const downstroke = u < downFrac;
-  const flapVal = downstroke
-    ? Math.cos(Math.PI * u / downFrac)
-    : -Math.cos(Math.PI * (u - downFrac) / (1 - downFrac));
+  const ws = wingStroke(amb.flapPh, eff);
+  const downstroke = ws.down && amb.mode !== 'glide';
+  // In a glide the phase is frozen just above level; air adds a faint wobble to the held wings
+  const flapVal = ws.val + amb.glideBlend * Math.sin(amb.wallT * 1.9) * 0.06;
   const flapAmp = 1 + eff * 0.6 + flare * 0.45;
   // Each downstroke lifts the body a little; the bob grows with effort
   const bob = flapVal * (1 - glideFactor * 0.65) * (0.8 + eff * 2.6);
