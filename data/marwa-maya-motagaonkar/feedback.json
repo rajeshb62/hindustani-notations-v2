@@ -95,5 +95,16 @@
   "created": "2026-12-01T21:07:45.005Z",
   "applied_at": "2026-12-01T21:17:15Z",
   "resolution": "Promoted confirmed Sam at 44:00.88 (2640.878s, booming Dha + vocal D. arrival) to a locked anchor in sam.json and locked adjacent 43:05.30 (2585.304s) and 45:48.63 (2748.633s) onto their exact Sam Dha strokes."
+ },
+ {
+  "id": "mx7ukgpk-smm5",
+  "start": 2753.81,
+  "end": 2759.21,
+  "text": "chota khayal starts here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-03T17:47:13.688Z",
+  "applied_at": "2026-12-03T18:10:00Z",
+  "resolution": "Added a drut teentaal chhota khayal section from 45:54 (taal.json, bandish.json) with 10 Sams, 45:57.5-46:52.4, on the tabla Dha; words not shown (not verified)."
  }
 ]

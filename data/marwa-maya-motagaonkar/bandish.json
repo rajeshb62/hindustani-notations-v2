@@ -5,7 +5,7 @@
    "laya": "ati-vilambit",
    "taal": "ektaal",
    "start": 160,
-   "end": 2760,
+   "end": 2753,
    "mukhda": "Raajan ke tum raaja",
    "sam_word": "raaja",
    "devanagari": "राजन के तुम राजा",
@@ -193,6 +193,18 @@
    "antara": [],
    "meaning": "You are the sovereign of sovereigns — a solemn twilight invocation in the austere mood of Raga Marwa.",
    "antara_start": null
+  },
+  {
+   "kind": "chhota-khayal",
+   "laya": "drut",
+   "taal": "teentaal",
+   "start": 2754,
+   "end": 2818,
+   "mukhda": "Chhota khayal",
+   "sthayi": [],
+   "antara": [],
+   "note": "Words not verified, so not shown.",
+   "source": "section start from listener feedback 2026-12-03 (feedback.json 45:53.8-45:59.2); the bandish could not be identified from published Marwa bandish lists"
   }
  ]
 }

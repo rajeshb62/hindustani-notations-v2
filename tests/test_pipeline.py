@@ -675,6 +675,30 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertAlmostEqual(out[4]["cycle_s"], 3.95)  # 26 - 22.05
         self.assertEqual(out[0], sams[0])  # untouched Sams are unchanged
 
+    def test_taps_never_chain_cross_sections_or_reapply(self):
+        from pipeline.refine_sam import apply_taps_to
+        # Slow ektaal (50 s cycles) up to 100 s, then fast teentaal (6 s cycles) from 104 s.
+        secs = [{"start": 0, "end": 100, "taal": "ektaal", "cycle_s_approx": [50, 50]},
+                {"start": 104, "end": 140, "taal": "teentaal", "cycle_s_approx": [6, 6]}]
+        sams = [{"t": t, "cycle_s": 50.0, "corr": 0.5, "taal": "ektaal", "source": "tap"}
+                for t in (0.0, 50.0, 99.0)]
+        # Teentaal taps within half an ektaal cycle of 99 s, plus one Sam tapped twice.
+        placed = [(110.1, 110.0), (116.1, 116.0), (122.1, 122.0), (127.9, 127.8), (128.2, 128.1)]
+        out, replaced = apply_taps_to(sams, placed, secs)
+        self.assertEqual(replaced, {})  # the last ektaal Sam survives
+        self.assertEqual([s["t"] for s in out], [0.0, 50.0, 99.0, 110.0, 116.0, 122.0, 128.1])
+        self.assertTrue(all(s["taal"] == "teentaal" for s in out[3:]))
+        self.assertEqual(out[2], sams[2])
+        self.assertAlmostEqual(out[4]["cycle_s"], 6.0)
+        # The player re-sends the same taps: nothing changes.
+        again, rep2 = apply_taps_to(out, placed, secs)
+        self.assertEqual(again, out)
+        self.assertEqual(rep2, {})
+        # A later tap near one of them replaces it, judged against the earlier list only.
+        moved, rep3 = apply_taps_to(out, [(116.6, 116.4)], secs)
+        self.assertEqual(rep3, {116.0: 116.4})
+        self.assertEqual([s["t"] for s in moved], [0.0, 50.0, 99.0, 110.0, 116.4, 122.0, 128.1])
+
     def test_sam_anchor_merge_and_prune_covered_taps(self):
         from pipeline.track_sam import _merge_anchors, prune_covered_taps
         # New tap at 383.3 overrides old anchor at 383.95 (within 2s); distant anchor kept.

@@ -1,6 +1,6 @@
 {
  "slug": "marwa-maya-motagaonkar",
- "taps_used": 27,
+ "taps_used": 37,
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
  "anchors": [
@@ -30,7 +30,17 @@
   2585.323,
   2640.892,
   2694.753,
-  2748.644
+  2748.644,
+  2757.486,
+  2763.554,
+  2769.757,
+  2775.84,
+  2782.03,
+  2788.21,
+  2794.31,
+  2800.44,
+  2806.31,
+  2812.43
  ],
  "sections": [
   {
@@ -58,6 +68,20 @@
     73.83
    ],
    "median_corr": 0.476,
+   "mode": "tap",
+   "rejected_anchors": []
+  },
+  {
+   "taal": "teentaal",
+   "laya": "drut",
+   "start": 2754,
+   "end": 2818,
+   "count": 10,
+   "cycle_s_range": [
+    5.87,
+    6.2
+   ],
+   "median_corr": null,
    "mode": "tap",
    "rejected_anchors": []
   }
@@ -407,6 +431,92 @@
    "source": "tap",
    "t_tracked": 2748.633,
    "refine": "onset"
+  },
+  {
+   "t": 2757.486,
+   "cycle_s": 6.07,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2757.51,
+   "refine": "onset",
+   "basis": "vocal landing (Ni Sa Re Ga Ma Dha) on the even 6.1 s grid; tabla soft"
+  },
+  {
+   "t": 2763.554,
+   "cycle_s": 6.07,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2763.58,
+   "refine": "onset",
+   "t_tapped": 2763.641
+  },
+  {
+   "t": 2769.757,
+   "cycle_s": 6.2,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2769.8,
+   "refine": "onset",
+   "t_tapped": 2769.757
+  },
+  {
+   "t": 2775.84,
+   "cycle_s": 6.08,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tapped": 2775.785
+  },
+  {
+   "t": 2782.03,
+   "cycle_s": 6.19,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tapped": 2781.963
+  },
+  {
+   "t": 2788.21,
+   "cycle_s": 6.18,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tapped": 2788.125
+  },
+  {
+   "t": 2794.31,
+   "cycle_s": 6.1,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tapped": 2794.267
+  },
+  {
+   "t": 2800.44,
+   "cycle_s": 6.13,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "seeded",
+   "basis": "tabla pattern, evenly between 46:34.3 and 46:52.4 (listener tap 46:39.93 was 0.5 s early)"
+  },
+  {
+   "t": 2806.31,
+   "cycle_s": 5.87,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "seeded",
+   "basis": "strong Dha + tabla pattern (listener taps 46:45.88/46:46.18)"
+  },
+  {
+   "t": 2812.43,
+   "cycle_s": 6.12,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "seeded",
+   "basis": "tabla pattern + vocal landing (Ni Sa Re Ga Ma Dha)"
   }
  ],
  "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
