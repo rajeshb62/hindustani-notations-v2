@@ -135,7 +135,9 @@ Checked against sargam sung by the singer (Jasraj side A 0:00–0:39): the pinne
 
 ## Listener corrections (`data/<slug>/corrections.json`)
 
-Curated by hand from each recording's listening feedback, only where the feedback clearly says what is there: `no_voice` ranges (sarangi/harmonium/tanpura only — pitch dropped there before notes are formed, so neither notes nor the pitch curve play) and `drop_notes` (a specific note heard as not the singer's, audited in `removed_notes` as `listener`). Applied by `pipeline.run` and `pipeline.retranscribe`. Automatic detection of instrument-only passages was tried and parked: timbre embeddings (PANNs) and accompaniment-pitch overlap both flagged soft singing under loud accompaniment as "no voice" when checked by ear.
+Curated by hand from each recording's listening feedback, only where the feedback clearly says what is there: `no_voice` ranges (sarangi/harmonium/tanpura only — pitch dropped there before notes are formed, so neither notes nor the pitch curve play) and `drop_notes` (a specific note heard as not the singer's, audited in `removed_notes` as `listener`). `no_voice` and `drop_notes` are applied by `pipeline.run` and `pipeline.retranscribe`. Automatic detection of instrument-only passages was tried and parked: timbre embeddings (PANNs) and accompaniment-pitch overlap both flagged soft singing under loud accompaniment as "no voice" when checked by ear.
+
+`sahitya` marks ranges where the listener hears words (bandish text), not sargam. The phase labels in `expression.json` (`pipeline.analyze_performance`) call a stretch Sargam from a high rate of consonants that start sargam syllables (s r g m p d n). Bandish words are full of them ("mere man", "begun gun", tarana "dim ta na"). So no Sargam phase is formed within 2 s of sung words: the `sahitya` ranges, the bandish lines found by `pipeline.align_bandish`, and `"kind": "tarana"` sections of `bandish.json`. On Bhide's Todi this removed 5 of 6 Sargam labels, including the three the listener flagged.
 
 ## Passing notes (`absorb_passing` in `pipeline/transcribe.py`)
 

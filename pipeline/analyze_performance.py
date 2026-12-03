@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -543,8 +544,16 @@ def detect_phases(
     taal_sections: list[dict],
     phonetic: dict[str, np.ndarray],
     duration: float,
+    sahitya: list[tuple[float, float]] | None = None,
 ) -> list[dict]:
-    """Build smooth, non-flickering macro phases: alap, sargam, taar, taan, vistar."""
+    """Build smooth, non-flickering macro phases: alap, sargam, taar, taan, vistar.
+
+    `sahitya` lists ranges where words are sung (spotted bandish lines, tarana,
+    listener notes). The sargam test counts consonants that start sargam syllables
+    (s r g m p d n), and bandish words are full of them ("mere man", "begun gun",
+    tarana "dim ta na"), so no Sargam phase is formed in or next to these ranges:
+    any Sargam run within 2 s of one is classified again without the sargam test.
+    """
     n_sec = max(1, int(np.ceil(duration)))
     notes = perf.get("notes") or []
 
@@ -583,19 +592,20 @@ def detect_phases(
     op = phonetic["other_pulses"]
     mp = phonetic["match_pulses"]
 
+    words = np.zeros(n_sec, dtype=bool)
+    for a, b in sahitya or []:
+        words[max(0, int(math.floor(a))) : min(n_sec, int(math.ceil(b)))] = True
+
     # Classify each second using a 5-second centered rolling context
-    raw_lbl: list[str | None] = [None] * n_sec
-    for t in range(n_sec):
+    def classify(t: int, allow_sargam: bool) -> str | None:
         lo = max(0, t - 2)
         hi = min(n_sec, t + 3)
         w = max(1, hi - lo)
         v = float(np.mean(voiced_s[lo:hi]))
         if v < 0.22:
-            raw_lbl[t] = None
-            continue
+            return None
         if not metered[t]:
-            raw_lbl[t] = "alap"
-            continue
+            return "alap"
 
         # 1. Sargam check: phonetic sargam consonant rate + dominance + note speed / pitch match
         sp_w = float(np.sum(sp[lo:hi]))
@@ -606,19 +616,17 @@ def detect_phases(
         m_rate = mp_w / max(1.0, sp_w)
         n_rate = float(np.mean(note_cnt[lo:hi]))
 
-        if (
+        if allow_sargam and (
             (sp_rate >= 1.00 and s_share >= 0.65 and n_rate >= 8.0)
             or (sp_rate >= 0.55 and s_share >= 0.80 and n_rate >= 9.0)
             or (sp_rate >= 0.70 and s_share >= 0.58 and m_rate >= 0.20 and n_rate >= 7.5)
         ):
-            raw_lbl[t] = "sargam"
-            continue
+            return "sargam"
 
         # 2. Taar Saptak climax: sustained upper-octave dwell (>= 55% of voiced time in octave >= 1)
         taar_frac = float(np.sum(taar_s[lo:hi])) / max(0.2, float(np.sum(voiced_s[lo:hi])))
         if taar_frac >= 0.55 and float(np.sum(taar_s[lo:hi])) >= 1.4:
-            raw_lbl[t] = "taar"
-            continue
+            return "taar"
 
         # 3. Aakaar Taan: fast scalar runs with wide pitch range and low consonant clutter
         valid_lo = min_c[lo:hi]
@@ -626,12 +634,29 @@ def detect_phases(
         has_p = valid_hi > -1e8
         span_c = float(np.max(valid_hi[has_p]) - np.min(valid_lo[has_p])) if np.any(has_p) else 0.0
         if n_rate >= 10.0 and span_c >= 480.0 and (sp_rate + op_w / w) < 0.85:
-            raw_lbl[t] = "taan"
-            continue
+            return "taan"
 
         # 4. Vistar: calm, unhurried elaboration
         if n_rate <= 8.0:
-            raw_lbl[t] = "vistar"
+            return "vistar"
+        return None
+
+    raw_lbl: list[str | None] = [classify(t, not words[t]) for t in range(n_sec)]
+    if words.any():
+        # A Sargam run (gaps <= 3.5 s) within 2 s of sung words is the words, not sargam.
+        t = 0
+        while t < n_sec:
+            if raw_lbl[t] != "sargam":
+                t += 1
+                continue
+            a = b = t
+            # Same reach as the later bridging of Sargam runs (gaps up to ~3.5 s, any label).
+            while b + 1 < n_sec and any(x == "sargam" for x in raw_lbl[b + 1 : b + 5]):
+                b += 1
+            if words[max(0, a - 2) : min(n_sec, b + 3)].any():
+                for u in range(a, b + 1):
+                    raw_lbl[u] = classify(u, False)
+            t = b + 1
 
     # Convert to runs, bridge brief <= 2s gaps of the same label, drop short flickers
     LABEL_TEXT = {
@@ -665,6 +690,22 @@ def detect_phases(
     return cleaned
 
 
+def sahitya_ranges(d: Path) -> list[tuple[float, float]]:
+    """Where words are sung: spotted bandish lines and tarana sections (bandish.json),
+    plus listener-marked ranges (corrections.json "sahitya")."""
+    out: list[tuple[float, float]] = []
+    bp = d / "bandish.json"
+    if bp.exists():
+        for sec in json.loads(bp.read_text()).get("sections", []):
+            if sec.get("kind") == "tarana":
+                out.append((float(sec["start"]), float(sec["end"])))
+            out.extend((float(o["start"]), float(o["end"])) for o in sec.get("occurrences", []))
+    cp = d / "corrections.json"
+    if cp.exists():
+        out.extend((float(c["start"]), float(c["end"])) for c in json.loads(cp.read_text()).get("sahitya", []))
+    return out
+
+
 def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
     d = DATA / slug
     p_path = d / "performance.json"
@@ -695,7 +736,7 @@ def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
         aligner_bundle=aligner_bundle,
         cache_path=d / "work" / "phonetic_grid.npz",
     )
-    phases = detect_phases(perf, sams, taal_sections, phonetic, duration)
+    phases = detect_phases(perf, sams, taal_sections, phonetic, duration, sahitya=sahitya_ranges(d))
     meends = detect_meends(contour)
     andolans = detect_andolans(contour, notes, perf)
     gamaks = detect_gamaks(contour, env_arr, env_step)

@@ -118,6 +118,8 @@ def align_bandish(slug: str) -> dict:
     bundle, device, model, tokenizer, aligner = _load_aligner()
 
     for sec in bandish.get("sections", []):
+        if sec.get("kind") == "tarana":  # syllables, not a fixed line to spot
+            continue
         s_start = float(sec.get("start", 0.0))
         s_end = float(sec.get("end", info.duration))
         spot_text = sec.get("spot_bol") or sec.get("mukhda") or ""

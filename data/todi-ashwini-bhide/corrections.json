@@ -1,5 +1,5 @@
 {
-  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range. sahitya: words are sung here (bandish text, not sargam); no Sargam phase is formed there.",
   "no_voice": [
     {
       "start": 0.89,
@@ -35,6 +35,23 @@
         "G"
       ],
       "feedback": "this G* something G* towards the end are not sung notes, may be bg instruments"
+    }
+  ],
+  "sahitya": [
+    {
+      "start": 1311.11,
+      "end": 1313.08,
+      "feedback": "there is no sargam sung by singer here"
+    },
+    {
+      "start": 1469.83,
+      "end": 1475.77,
+      "feedback": "there is no sargam sung by singer in this stretch / no sargam sung here by singer"
+    },
+    {
+      "start": 1708.87,
+      "end": 1712.27,
+      "feedback": "it is 'begun gun ga' sahitya sung by singer till here this point"
     }
   ]
 }

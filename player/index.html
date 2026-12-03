@@ -2115,16 +2115,20 @@ function renderSahitya(sec, activePart){
       }
       return box;
     };
-    const sthayiLines = (sec.sthayi && sec.sthayi.length)
-      ? sec.sthayi
-      : [{text: sec.mukhda || '', dev: sec.devanagari || ''}];
-    cols.appendChild(mkPart('sthayi', 'Sthayi', sthayiLines));
-    cols.appendChild(mkPart(
-      'antara',
-      'Antara',
-      sec.antara || [],
-      'Live rendition centers on the Sthayi refrain or varies the Antara.'
-    ));
+    if(sec.kind === 'tarana'){
+      cols.appendChild(mkPart('sthayi', 'Tarana', [], 'Sung to syllables, not words.'));
+    } else {
+      const sthayiLines = (sec.sthayi && sec.sthayi.length)
+        ? sec.sthayi
+        : [{text: sec.mukhda || '', dev: sec.devanagari || ''}];
+      cols.appendChild(mkPart('sthayi', 'Sthayi', sthayiLines));
+      cols.appendChild(mkPart(
+        'antara',
+        'Antara',
+        sec.antara || [],
+        'Live rendition centers on the Sthayi refrain or varies the Antara.'
+      ));
+    }
     panel.appendChild(cols);
     if(sec.meaning){
       const mn = document.createElement('div');

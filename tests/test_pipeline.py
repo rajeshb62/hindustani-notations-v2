@@ -957,6 +957,19 @@ class DynamicsAndGlide(unittest.TestCase):
         types = {p["type"] for p in phases}
         self.assertTrue({"alap", "sargam", "taar", "taan"}.issubset(types), phases)
 
+        # Sung words ("mere man", "begun gun") start with sargam consonants: a listener-marked
+        # sahitya range just after the run removes the whole Sargam run, not only its overlap.
+        phases_w = detect_phases(
+            {**perf, "notes": p_notes},
+            sams=[10.0, 20.0, 30.0],
+            taal_sections=[{"start": 10.0, "end": 42.0}],
+            phonetic=ph,
+            duration=42.0,
+            sahitya=[(18.2, 19.0)],  # 1.2 s after the Sargam run (14-17 s)
+        )
+        self.assertFalse(any(p["type"] == "sargam" for p in phases_w), phases_w)
+        self.assertTrue({"alap", "taar", "taan"}.issubset({p["type"] for p in phases_w}), phases_w)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,8 @@ feedback.json (only entries that clearly say what is there):
 - drop_notes: specific notes the listener heard as not the singer's (e.g. a
   Sa' between Pa's that coincides with a tabla stroke). Removed after
   transcription and audited in removed_notes with reason "listener".
+- sahitya: ranges where the listener hears words (bandish text), not sargam.
+  Used by analyze_performance so no Sargam phase is formed there.
 """
 
 from __future__ import annotations
