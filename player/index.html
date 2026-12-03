@@ -327,8 +327,8 @@ body.menu-open #menu-sheet{display:block}
       <div class="help-row"><span class="kbd">L</span><span class="help-desc">Loop → Loop A/B → Off</span></div>
       <div class="help-row"><span class="kbd">[</span> / <span class="kbd">]</span><span class="help-desc">Set loop start / end</span></div>
       <div class="help-row"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
-      <div class="help-row"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
-      <div class="help-row"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
+      <div class="help-row admin-only"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
+      <div class="help-row admin-only"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
       <div class="help-row"><span class="kbd">P</span><span class="help-desc">Show / hide pitch roll</span></div>
       <div class="help-row"><span class="kbd">A</span><span class="help-desc">Toggle Aaroh / Avaroh</span></div>
       <div class="help-row"><span class="kbd">B</span><span class="help-desc">Toggle full Sahitya (Sthayi / Antara)</span></div>
@@ -2602,6 +2602,7 @@ async function init(){
   try{ const r = await fetch('./config.json'); if(r.ok) READONLY = !!(await r.json()).readonly; }catch(e){}
   if(READONLY){
     ['fb', 'fb-marks', 'fb-list', 'fb-panel'].forEach(id => $(id).style.display = 'none');
+    document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
   }
   let catalog=[];
   try{ catalog = await (await fetch('./catalog.json')).json(); }catch(e){}
