@@ -407,6 +407,17 @@
   "created": "2026-10-05T17:21:34.944Z"
  },
  {
+  "id": "mxc8jexd-fnw2",
+  "start": 1638.2,
+  "end": 1640.05,
+  "text": "this stretch has no singing at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:29:24.049Z",
+  "applied_at": "2026-12-06T19:35:05.000Z",
+  "resolution": "Confirmed vocals.wav drops 4-23 dB below accompaniment across [1638.2, 1640.05] (harmonium bleed) between vocal exit at 1638.12s and return at 1640.11s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 16 stray notes."
+ },
+ {
   "start": 1726.41,
   "end": 1733.47,
   "text": "for this period the notes of singer and that of the note player sound like each other, the note player plays notes fairly close to the the note transitions of the voice",
@@ -421,6 +432,17 @@
   "created": "2026-10-10T08:29:08.366Z"
  },
  {
+  "id": "mxc8cgks-ko8x",
+  "start": 1887.75,
+  "end": 1889.08,
+  "text": "there is no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:23:59.596Z",
+  "applied_at": "2026-12-06T19:33:21.166Z",
+  "resolution": "Confirmed vocals.wav sits 13-157 dB below accompaniment through 1888.98s before vocal entry at 1889.00s, added [1887.75, 1888.99] to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 3 stray notes (P', S', S)."
+ },
+ {
   "id": "mx82d3fy-exwi",
   "start": 1896.55,
   "end": 1903.97,
@@ -430,6 +452,39 @@
   "created": "2026-12-03T21:25:26.830Z",
   "applied_at": "2026-12-03T21:28:44.000Z",
   "resolution": "Checked against the notes shown: all 41 sung swaras appear in order, 40 named right (the \"pa\" near 31:42.05 shows as komal Ni), plus 43 short slide flickers between them. Listener accepts the extra flickers; no change made."
+ },
+ {
+  "id": "mxc8esoq-n5dd",
+  "start": 1921.58,
+  "end": 1922.71,
+  "text": "there is no singing in this stretch only bg instruments (harmonium?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:25:48.602Z",
+  "applied_at": "2026-12-06T19:33:21.166Z",
+  "resolution": "Confirmed steady harmonium n (255.6 Hz) bleed across [1921.58, 1922.71] after the vocal N ends at 1921.48s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 5 stray notes."
+ },
+ {
+  "id": "mxc8f9ib-9n3v",
+  "start": 1924.97,
+  "end": 1926.62,
+  "text": "there is no singing in this stretch only bg instruments (harmonium?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:26:10.403Z",
+  "applied_at": "2026-12-06T19:33:21.166Z",
+  "resolution": "Confirmed vocals.wav stays 4-157 dB below accompaniment across [1924.97, 1926.63] (harmonium N bleed at 271 Hz) before vocal entry at 1926.67s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove both stray N notes."
+ },
+ {
+  "id": "mxc8gp8f-or7x",
+  "start": 1935.3,
+  "end": 1937.35,
+  "text": "there is no singing at all in this stretch only bg instruments (harmonium?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:27:17.439Z",
+  "applied_at": "2026-12-06T19:33:21.166Z",
+  "resolution": "Confirmed vocals.wav drops 8-161 dB below accompaniment across [1935.3, 1937.35] (harmonium bleed) before vocal return at 1937.60s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 9 stray notes."
  },
  {
   "start": 2021.91,

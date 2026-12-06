@@ -92,6 +92,31 @@
       "feedback": "no singing, only bg instruments / harmonium clearly heard"
     },
     {
+      "start": 1638.2,
+      "end": 1640.05,
+      "feedback": "no singing in this stretch, only bg instruments / harmonium bleed"
+    },
+    {
+      "start": 1887.75,
+      "end": 1888.99,
+      "feedback": "no singing in this stretch, only bg instruments (trimmed before 1889.00s vocal entry)"
+    },
+    {
+      "start": 1921.58,
+      "end": 1922.71,
+      "feedback": "no singing in this stretch, only bg instruments / harmonium bleed"
+    },
+    {
+      "start": 1924.97,
+      "end": 1926.63,
+      "feedback": "no singing in this stretch, only bg instruments / harmonium bleed"
+    },
+    {
+      "start": 1935.3,
+      "end": 1937.35,
+      "feedback": "no singing in this stretch, only bg instruments / harmonium bleed"
+    },
+    {
       "start": 2021.91,
       "end": 2024.77,
       "why": "listener: just background instruments, no voice"

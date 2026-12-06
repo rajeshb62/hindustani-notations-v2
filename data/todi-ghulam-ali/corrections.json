@@ -2,6 +2,16 @@
  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
  "no_voice": [
   {
+   "start": 537.05,
+   "end": 539.14,
+   "feedback": "there is no voice here only bg instruments- likely sarangi"
+  },
+  {
+   "start": 542.16,
+   "end": 543.75,
+   "feedback": "no singing here only bg instruments"
+  },
+  {
    "start": 1100.53,
    "end": 1116.8,
    "feedback": "only background instrument no voice (except last about a second)"
@@ -10,6 +20,21 @@
    "start": 1168.23,
    "end": 1179.49,
    "feedback": "all music here no singing, bg instrument- sarangi?"
+  },
+  {
+   "start": 1180.03,
+   "end": 1181.79,
+   "feedback": "there is no singing in this stretch"
+  },
+  {
+   "start": 1245.57,
+   "end": 1247.49,
+   "feedback": "there is no singing in this stretch at all only bg instruments (sarangi?)"
+  },
+  {
+   "start": 1713.07,
+   "end": 1714.43,
+   "feedback": "there is no singing in this stretch at all"
   }
  ],
  "drop_notes": [

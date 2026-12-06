@@ -4,69 +4,69 @@
     "title": "Abhogi \u2014 Ajoy Chakraborty",
     "path": "./data/abhogi-ajoy-chakraborty/performance.json",
     "sa_hz": 138.38541564880296,
-    "notes": 12150
+    "notes": 11712
   },
   {
     "id": "desh-kalyan-chattopadhyay",
     "title": "Desh \u2014 Kalyan Chattopadhyay",
     "path": "./data/desh-kalyan-chattopadhyay/performance.json",
-    "sa_hz": 142.6232192153064,
-    "notes": 16715
+    "sa_hz": 142.61786445970685,
+    "notes": 13506
   },
   {
     "id": "iccr-1854-side-b",
     "title": "Shyam Kalyan & Chhayanat \u2014 Raja Kale",
     "path": "./data/iccr-1854-side-b/performance.json",
     "sa_hz": 171.74788325056238,
-    "notes": 14419
+    "notes": 11690
   },
   {
     "id": "marwa-maya-motagaonkar",
     "title": "Marwa \u2014 Dr. Maya Motagaonkar",
     "path": "./data/marwa-maya-motagaonkar/performance.json",
     "sa_hz": 217.4943559947309,
-    "notes": 11674
+    "notes": 11641
   },
   {
     "id": "pt-jasraj-side-a",
     "title": "Abiri Todi & Ramdasi Malhar \u2014 Pt. Jasraj (Side A)",
     "path": "./data/pt-jasraj-side-a/performance.json",
     "sa_hz": 136.3342621857284,
-    "notes": 29941
+    "notes": 21420
   },
   {
     "id": "pt-jasraj-side-b",
     "title": "Gujari Todi & Abiri Todi \u2014 Pt. Jasraj (Side B)",
     "path": "./data/pt-jasraj-side-b/performance.json",
     "sa_hz": 137.4342644748071,
-    "notes": 24734
+    "notes": 19083
   },
   {
     "id": "todi-ashwini-bhide",
     "title": "Todi \u2014 Ashwini Bhide",
     "path": "./data/todi-ashwini-bhide/performance.json",
     "sa_hz": 235.10592053587985,
-    "notes": 8412
+    "notes": 8414
   },
   {
     "id": "todi-ghulam-ali",
     "title": "Todi \u2014 Ghulam Ali",
     "path": "./data/todi-ghulam-ali/performance.json",
     "sa_hz": 133.98884089536404,
-    "notes": 17784
+    "notes": 12399
   },
   {
     "id": "todi-paluskar-side-a",
     "title": "Todi \u2014 Paluskar side A",
     "path": "./data/todi-paluskar-side-a/performance.json",
     "sa_hz": 161.0068782382109,
-    "notes": 12075
+    "notes": 9886
   },
   {
     "id": "yaman-madhav-umdekar",
     "title": "Yaman \u2014 Madhav Umdekar",
     "path": "./data/yaman-madhav-umdekar/performance.json",
     "sa_hz": 134.26311674675372,
-    "notes": 8566
+    "notes": 8493
   }
 ]

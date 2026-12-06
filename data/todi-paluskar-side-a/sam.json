@@ -4,7 +4,7 @@
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
  "anchors": [
-  99.334,
+  99.346,
   129.645,
   185.917,
   213.235,
@@ -66,15 +66,18 @@
  ],
  "sams": [
   {
-   "t": 99.334,
-   "cycle_s": 30.31,
+   "t": 99.346,
+   "cycle_s": 30.3,
    "corr": 1.0,
    "taal": "ektaal",
-   "source": "tap"
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 99.37,
+   "t_tracked": 99.334
   },
   {
    "t": 129.645,
-   "cycle_s": 27.54,
+   "cycle_s": 30.3,
    "corr": 1.0,
    "taal": "ektaal",
    "source": "tap"

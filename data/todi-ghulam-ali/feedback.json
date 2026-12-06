@@ -57,6 +57,17 @@
   "resolution": "Re-transcribed todi-ghulam-ali on TorchFCPE (work/f0_fcpe.csv + vad_filter + retranscribe), fixing CREPE 2x octave doubling on held Taar Sa (S' ~268 Hz -> S'' ~536 Hz) that had range-dropped 448.3-452.4s and restoring 100% of pitched frames (95.7% stretch coverage, 0 removed notes)."
  },
  {
+  "id": "mxc76exg-4fod",
+  "start": 537.12,
+  "end": 539,
+  "text": "there is no voice here only bg instruments- likely sarangi",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T18:51:17.908Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Added [537.05, 539.14] to corrections.json no_voice and rebuilt performance.json and performance.phase.json, removing all 21 sarangi-bleed notes in this stretch."
+ },
+ {
   "id": "mx64p3io-awev",
   "start": 539.59,
   "end": 565.48,
@@ -66,6 +77,28 @@
   "created": "2026-12-02T12:55:13.680Z",
   "applied_at": "2026-12-02T13:01:16.582Z",
   "resolution": "Verified TorchFCPE transcription captures 93% of pitched frames across [539.59, 565.48] (339 notes, 88.8% total time, only a 0.6s silent breath pause at 546.45-547.05s) including the authentic Taar komal Ga (~320 Hz) phrase at 542.16-543.75s, so no corrections.json change was needed."
+ },
+ {
+  "id": "mxc76rbx-rq9c",
+  "start": 542.24,
+  "end": 543.69,
+  "text": "no singing here only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T18:51:33.981Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Added [542.16, 543.75] to corrections.json no_voice and rebuilt performance.json and performance.phase.json, removing all 12 sarangi-bleed notes in this stretch."
+ },
+ {
+  "id": "mxc78ntk-wbj7",
+  "start": 546.68,
+  "end": 565.68,
+  "text": "all of this stretch the singer is singing swars (sargam?) except last half second or so when the singer starts to sing 'allah jaane..'- the mukda in the lead up to the sam",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-06T18:53:02.744Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Confirmed sargam/sargam-taan across [546.68, 565.68] (257 notes in performance.json, 89.1% coverage, ~1.3 swara pulses/s, labelled Sargam/Taan/Sargam in expression.json) transitioning into the mukhda 'Allah jaane Maula jaane' at 565.18s toward the Sam at 567.338s; no file change needed."
  },
  {
   "id": "mx64qd2f-24mp",
@@ -109,6 +142,28 @@
   "text": "the note playing in this section sounds somewhat like the singing sargam at this section in recording. but i cant rule out some small deviations from it from bg instruments- the sarangi is trailing the singer's notes and playing loudly in the recording.. atleast one note i found that was from sarangi the M after the d before the first pause (if i remember correctly?)",
   "mode": "audio",
   "created": "2026-10-10T09:04:01.992Z"
+ },
+ {
+  "id": "mxc7h481-u75z",
+  "start": 807.79,
+  "end": 808.79,
+  "text": "the singer sings continuously here, no pauses at all, at near the middle of this period, it hits the higest note perhaps",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T18:59:37.249Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Rebuilt performance.json and performance.phase.json so flag_range rescues the melodically connected Taar Dha apex (443 Hz at 808.16-808.25s), merging cleanly into a continuous d' (808.14-808.27s) with no pause."
+ },
+ {
+  "id": "mxc7i11a-hfib",
+  "start": 836.92,
+  "end": 838.76,
+  "text": "there is no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:00:19.774Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Fixed pipeline/phase_notes.py _taan() so short fragments never merge across silent gaps (>= 50 ms) and rebuilt performance.phase.json, removing the false 2.43 s S note that had bridged the 836.75-838.95 s silence."
  },
  {
   "id": "mx655hct-mwht",
@@ -168,6 +223,17 @@
   "created": "2026-10-05T17:18:34.924Z"
  },
  {
+  "id": "mxc7qt5g-nop0",
+  "start": 1180.03,
+  "end": 1181.79,
+  "text": "there is no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:07:09.460Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Added [1180.03, 1181.79] to corrections.json no_voice and rebuilt performance.json and performance.phase.json, removing the 5 background-bleed notes at 1180.67-1180.94s."
+ },
+ {
   "id": "mx658bf4-n6gx",
   "start": 1181.76,
   "end": 1194.91,
@@ -188,6 +254,28 @@
   "created": "2026-12-02T13:12:22.589Z",
   "applied_at": "2026-12-02T15:38:58.117Z",
   "resolution": "Verified sargam across [1223.67, 1241.02] is cleanly tracked in performance.json (204 notes, 1394/1394 voiced FCPE frames kept, 71.9% coverage), so no file change was needed."
+ },
+ {
+  "id": "mxc7s5zn-kt9n",
+  "start": 1228.22,
+  "end": 1229.3,
+  "text": "there is no singing in this stretch at all, only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:08:12.755Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Fixed pipeline/phase_notes.py _taan() so short fragments never merge across silent gaps (>= 50 ms) and rebuilt performance.phase.json, removing the false 1.78 s d note that had bridged the 1228.09-1229.45 s silence."
+ },
+ {
+  "id": "mxc7tdvr-dyqg",
+  "start": 1245.57,
+  "end": 1247.34,
+  "text": "there is no singing in this stretch at all only bg instruments (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:09:09.639Z",
+  "applied_at": "2026-12-06T19:19:00.370Z",
+  "resolution": "Added [1245.57, 1247.49] to corrections.json no_voice and rebuilt performance.json and performance.phase.json, removing the sarangi-bleed d note (1246.73-1247.48s) before the singer enters at 1247.50s."
  },
  {
   "start": 1246.69,
@@ -297,6 +385,17 @@
   "created": "2026-12-02T13:22:06.885Z",
   "applied_at": "2026-12-02T15:38:58.117Z",
   "resolution": "Confirmed Drut Teentaal Sam at 1704.686s (cycle 4.11s, corr 0.712) and surrounding cycles match listener verification; no change needed."
+ },
+ {
+  "id": "mxc85p19-yq4z",
+  "start": 1713.07,
+  "end": 1714.43,
+  "text": "there is no singing in this stretch at all",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T19:18:43.965Z",
+  "applied_at": "2026-12-06T19:19:52.145Z",
+  "resolution": "Added [1713.07, 1714.43] to corrections.json no_voice and rebuilt performance.json and performance.phase.json, removing the faint background-bleed M+' note at 1713.78-1713.90s."
  },
  {
   "id": "mx65q08k-p9m7",
