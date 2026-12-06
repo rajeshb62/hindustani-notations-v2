@@ -444,5 +444,16 @@
   "text": "can hear voice in the first second or so, swaras, followed by instruments playing similar swaras, then voice starts at the fag end of the section, instrument bg right through these seconds",
   "mode": "audio",
   "created": "2026-10-05T18:07:20.517Z"
+ },
+ {
+  "id": "mx82tt9f-zg7b",
+  "start": 2395.22,
+  "end": 2398.52,
+  "text": "this part only has bg instruments- first second or so, then applause only",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-03T21:38:26.787Z",
+  "applied_at": "2026-12-06T10:53:15.000Z",
+  "resolution": "Added [2395.2, 2398.52] to corrections.json no_voice; the 8 trailing instrument/applause notes and the closing Alap label (39:55-39:58) were removed. The re-run of the phase analysis that came with it also dropped Sargam labels the listener had confirmed (21:11, 21:26, 22:12, 27:04, 31:29); those phases were restored and only the Alap label removed."
  }
 ]

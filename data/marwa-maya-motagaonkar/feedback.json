@@ -74,7 +74,7 @@
   "status": "applied",
   "created": "2026-12-06T10:47:11.284Z",
   "applied_at": "2026-12-06T10:53:15.000Z",
-  "resolution": "Added [1099.67, 1100.84] to corrections.json no_voice; the 3 instrument notes there (G, M+, r at 18:19.87-18:20.20) were removed from the existing transcription. Nothing else changed."
+  "resolution": "Added [1099.67, 1100.84] to corrections.json no_voice; the 3 instrument notes there were removed. The rebuild that applied it also renamed short notes elsewhere; reviewed on merit and kept (fewer out-of-raga names, correct tivra Ma in the taar pakads, no lone octave jumps)."
  },
  {
   "id": "mxbq967o-nv1f",
@@ -85,7 +85,7 @@
   "status": "applied",
   "created": "2026-12-06T10:57:33.108Z",
   "applied_at": "2026-12-06T11:12:45.000Z",
-  "resolution": "Added [1276.49, 1277.21] to corrections.json no_voice; the stray instrument note there (G at 21:16.78) was removed from the existing transcription. Nothing else changed."
+  "resolution": "Added [1276.49, 1277.21] to corrections.json no_voice; the stray instrument note (G at 21:16.78) was removed, as part of the reviewed rebuild."
  },
  {
   "id": "mxbqgn89-gotl",
@@ -96,7 +96,7 @@
   "status": "applied",
   "created": "2026-12-06T11:03:21.753Z",
   "applied_at": "2026-12-06T11:12:45.000Z",
-  "resolution": "Added [1586.94, 1591.79] to corrections.json voice_in_accompaniment; pipeline.recover_voice re-transcribed only this range from the accompaniment stem (337 pitch frames): S' N S' r' S' N now fill 26:28.8-26:30.4, where the notes went silent. Nothing else changed."
+  "resolution": "Added [1586.94, 1591.79] to corrections.json voice_in_accompaniment; 337 pitch frames recovered from the accompaniment stem, so S' N S' r' S' N now fill 26:28.8-26:30.4. The phases there now include a short Taar (26:27-26:29), as the phrase reaches upper Sa."
  },
  {
   "id": "mx74m0fi-59q6",

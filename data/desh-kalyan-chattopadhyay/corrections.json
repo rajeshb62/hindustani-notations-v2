@@ -100,6 +100,11 @@
       "start": 2046.6,
       "end": 2047.9,
       "feedback": "voice in the first second ... followed by instruments playing similar swaras, then voice starts at the fag end"
+    },
+    {
+      "start": 2395.2,
+      "end": 2398.52,
+      "feedback": "this part only has bg instruments- first second or so, then applause only"
     }
   ],
   "drop_notes": []

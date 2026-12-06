@@ -1,5 +1,16 @@
 [
  {
+  "id": "mx82unt3-7rzf",
+  "start": 13.38,
+  "end": 16.07,
+  "text": "no sargam in this section sung by singer",
+  "mode": "notes",
+  "status": "applied",
+  "created": "2026-12-03T21:39:06.375Z",
+  "applied_at": "2026-12-06T10:53:15.000Z",
+  "resolution": "Added [13.0, 17.0] to corrections.json sahitya and re-ran expression analysis and phase-aware notes, removing the false Sargam phase at 0:13-0:17."
+ },
+ {
   "start": 35.47,
   "end": 43.54,
   "text": "singing is lower in volume (singer is conserving energy? as he prepares to launch into louder singing?) compared to harmonium volume in bg",

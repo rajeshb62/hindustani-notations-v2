@@ -2392,5 +2392,8 @@
    "taal": "ektaal",
    "source": "seeded"
   }
+ ],
+ "rejected_taps": [
+  16.069
  ]
 }
