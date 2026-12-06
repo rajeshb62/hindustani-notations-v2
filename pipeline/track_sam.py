@@ -668,12 +668,6 @@ def _merge_anchors(old_anchors: list[float], new_taps: list[float], tol_s: float
     return sorted(merged)
 
 
-def prune_covered_taps(taps: list[float], sams: list[dict], tol_s: float = 2.0) -> list[float]:
-    """Remove manual taps that are within `tol_s` of a regenerated Sam."""
-    sam_ts = [float(s["t"]) for s in sams]
-    return [t for t in taps if not any(abs(t - st) <= tol_s for st in sam_ts)]
-
-
 def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol: float = 2.0) -> dict:
     d = DATA / slug
     wav = d / "work" / "no_vocals.wav"

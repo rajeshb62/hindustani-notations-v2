@@ -32,7 +32,8 @@ class VoiceGate(unittest.TestCase):
                 for k in range(300):
                     w.writerow([f"{k * 0.01:.2f}", "220.0", "0.9"])
             meta = filter_f0(d / "f0.csv", d / "vocals.wav", d / "out.csv")
-            kept = [float(r["time"]) for r in csv.DictReader((d / "out.csv").open())]
+            with (d / "out.csv").open() as f:
+                kept = [float(r["time"]) for r in csv.DictReader(f)]
         self.assertTrue(all(0.85 <= k <= 2.15 for k in kept), (min(kept), max(kept)))
         self.assertGreater(meta["kept"], 95)
 
@@ -755,14 +756,30 @@ class DynamicsAndGlide(unittest.TestCase):
         late, _ = apply_taps_to(out, [(200.1, 200.0)], open_end)
         self.assertEqual(late[-1]["taal"], "teentaal")
 
-    def test_sam_anchor_merge_and_prune_covered_taps(self):
-        from pipeline.track_sam import _merge_anchors, prune_covered_taps
+    def test_sam_anchor_merge(self):
+        from pipeline.track_sam import _merge_anchors
         # New tap at 383.3 overrides old anchor at 383.95 (within 2s); distant anchor kept.
         merged = _merge_anchors([100.0, 383.95], [383.31, 804.0], tol_s=2.0)
         self.assertEqual(merged, [100.0, 383.31, 804.0])
-        # Manual taps within 2s of a regenerated Sam are pruned; uncovered tap stays.
-        rem = prune_covered_taps([383.95, 804.02, 1250.0], [{"t": 383.31}, {"t": 803.7}], tol_s=2.0)
-        self.assertEqual(rem, [1250.0])
+
+    def test_tap_the_listener_rejected_is_never_applied(self):
+        import json, tempfile
+        from pathlib import Path
+        from unittest import mock
+        import pipeline.refine_sam as rs
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "x"
+            d.mkdir()
+            sams = [{"t": float(t), "cycle_s": 4.0, "corr": 0.5, "taal": "teentaal", "source": "seeded"} for t in (10, 14, 18)]
+            # 14.3 was a stray key press the listener rejected; 17.8 is a real tap.
+            (d / "sam.json").write_text(json.dumps({"sams": sams, "rejected_taps": [14.3]}))
+            (d / "sam_taps.json").write_text(json.dumps([14.3, 17.8]))
+            with mock.patch.object(rs, "DATA", Path(tmp)), mock.patch.object(rs, "_Tabla"), \
+                 mock.patch.object(rs, "place_tap", lambda tabla, t: t):
+                got = rs.apply_taps("x")
+            out = json.loads((d / "sam.json").read_text())
+        self.assertEqual([s["t"] for s in out["sams"]], [10.0, 14.0, 17.8])
+        self.assertEqual(got["replaced"], {18.0: 17.8})
 
     def test_sam_outlier_filter_drops_off_phase_taps(self):
         import numpy as np
@@ -1066,10 +1083,6 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertTrue({"alap", "taar", "taan"}.issubset({p["type"] for p in phases_w}), phases_w)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PhaseNotes(unittest.TestCase):
     def test_taan_notes_named_from_raga_and_fragments_merged(self):
         from pipeline.phase_notes import _taan
@@ -1082,6 +1095,19 @@ class PhaseNotes(unittest.TestCase):
         self.assertTrue(all(x["raga_only"] for x in out))
         self.assertAlmostEqual(out[1]["t"], 0.12)
         self.assertAlmostEqual(out[1]["dur"], 0.23)
+
+    def test_taan_does_not_merge_short_fragment_across_silence(self):
+        from pipeline.phase_notes import _taan
+        sa = 200.0
+        hz = lambda c: sa * 2 ** (c / 1200)
+        n = lambda t, d, c: {"t": t, "dur": d, "hz": hz(c), "conf": 0.9, "swara": "?", "label": "?"}
+        # 2.0 s silent gap between 0.17 and 2.17; the 0.02 s S after the pause must merge right, never bridge the pause
+        notes = [n(0.00, 0.17, 0), n(2.17, 0.02, 0), n(2.19, 0.12, 300)]
+        out = _taan(notes, sa, ["S", "g"], {})
+        self.assertEqual([x["label"] for x in out], ["S", "g"])
+        self.assertAlmostEqual(out[0]["dur"], 0.17)
+        self.assertAlmostEqual(out[1]["t"], 2.17)
+        self.assertAlmostEqual(out[1]["dur"], 0.14)
 
     def test_each_raga_section_names_its_own_taans(self):
         import json, tempfile
@@ -1108,3 +1134,43 @@ class PhaseNotes(unittest.TestCase):
         self.assertEqual(labels[:2], ["d", "P"])      # 760 cents: komal Dha in raga one, Pa in raga two
         self.assertEqual(labels[2:], ["S", "S"])      # outside taans nothing merges
         self.assertEqual([s["swaras"] for s in new["phase_notes"]["swaras_at"]], [["S", "d"], ["S", "P"]])
+
+    def test_sargam_cleanup_adds_to_an_earlier_taan_cleanup(self):
+        import json, tempfile
+        from pathlib import Path
+        from unittest import mock
+        import pipeline.phase_notes as pn
+        sa = 200.0
+        hz = lambda c: sa * 2 ** (c / 1200)
+        note = lambda t, d, c, sw: {"t": t, "dur": d, "hz": hz(c), "conf": 0.9, "swara": sw, "label": sw, "cents_off": 0.0}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "player").mkdir()
+            (root / "player" / "ragas.json").write_text(json.dumps({"r": {"swaras": ["S", "R", "P"]}}))
+            d = root / "data" / "x"
+            d.mkdir(parents=True)
+            notes = [note(1.0, 0.12, 0, "S"), note(1.12, 0.03, 300, "g"), note(1.15, 0.12, 200, "R"),   # taan
+                     note(5.0, 0.04, 700, "P"),                                                        # vistar
+                     note(9.0, 0.12, 0, "S"), note(9.12, 0.03, 300, "g"), note(9.15, 0.12, 700, "P")]  # sargam
+            (d / "performance.json").write_text(json.dumps({"sa_hz": sa, "raga": "r", "stats": {}, "title": "x", "notes": notes}))
+            (d / "expression.json").write_text(json.dumps({"phases": [{"type": "taan", "start": 0, "end": 2},
+                                                                     {"type": "sargam", "start": 8, "end": 10}]}))
+            with mock.patch.object(pn, "DATA", root / "data"):
+                first, _ = pn.phase_notes("x")                       # taans only, as approved earlier
+                (d / "performance.json").write_text(json.dumps(first))
+                second, st = pn.phase_notes("x", ("taan", "sargam"))  # adds the sargam passages
+                self.assertEqual(first["notes"][:3], second["notes"][:3])  # earlier cleanup untouched
+                with self.assertRaises(SystemExit):
+                    (d / "performance.json").write_text(json.dumps(second))
+                    pn.phase_notes("x", ("taan", "sargam"))
+        self.assertEqual([n["label"] for n in first["notes"]], ["S", "R", "P", "S", "g", "P"])
+        self.assertTrue(first["notes"][2].get("orn"))                 # vistar flicker marked once
+        # Sargam: the 0.03 s fragment merges into the swara nearer in pitch, as in taans.
+        self.assertEqual([n["label"] for n in second["notes"]], ["S", "R", "P", "S", "P"])
+        self.assertEqual(second["phase_notes"]["types"], ["sargam", "taan"])
+        self.assertEqual(st["sargam_notes"], [3, 2])
+        self.assertTrue(all(n.get("raga_only") and "orn" not in n for n in second["notes"][3:]))
+
+
+if __name__ == "__main__":
+    unittest.main()

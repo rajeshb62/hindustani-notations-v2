@@ -76,7 +76,15 @@ def retranscribe(
         raga=raga,
         raga_sections=raga_sections,
     )
-    return {"slug": slug, "sa_hz": round(sa_hz, 3), "before": perf["stats"]["note_count"], "after": len(notes)}
+    after = len(notes)
+    # A rebuild starts from raw notes; redo the phase-aware cleanup the listener approved.
+    if perf.get("phase_notes"):
+        from . import phase_notes
+        types = tuple(perf["phase_notes"].get("types", ["taan"]))
+        cleaned, _ = phase_notes.phase_notes(slug, types)
+        (dest / "performance.json").write_text(json.dumps(cleaned, separators=(",", ":")))
+        after = len(cleaned["notes"])
+    return {"slug": slug, "sa_hz": round(sa_hz, 3), "before": perf["stats"]["note_count"], "after": after}
 
 
 def main() -> int:
