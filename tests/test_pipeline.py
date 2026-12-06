@@ -731,6 +731,25 @@ class DynamicsAndGlide(unittest.TestCase):
         moved, rep3 = apply_taps_to(out, [(116.6, 116.4)], secs)
         self.assertEqual(rep3, {116.0: 116.4})
         self.assertEqual([s["t"] for s in moved], [0.0, 50.0, 99.0, 110.0, 116.4, 122.0, 128.1])
+        # A tap a third of a cycle from a Sam moves it (two Sams are never that close).
+        third, rep4 = apply_taps_to(moved, [(120.1, 120.0)], secs)
+        self.assertEqual(rep4, {122.0: 120.0})
+        self.assertEqual([s["t"] for s in third], [0.0, 50.0, 99.0, 110.0, 116.4, 120.0, 128.1])
+        # At a boundary (slow section ends 100, fast starts here at 101) a tap can replace the
+        # fast section's first Sam; the slow section's last Sam stays.
+        edge = [secs[0], {**secs[1], "start": 101}]
+        base = [{"t": 50.0, "corr": 0.5, "taal": "ektaal", "source": "seeded"},
+                {"t": 99.0, "corr": 0.5, "taal": "ektaal", "source": "seeded"},
+                {"t": 102.4, "corr": 0.5, "taal": "teentaal", "source": "seeded"},
+                {"t": 108.4, "corr": 0.5, "taal": "teentaal", "source": "seeded"}]
+        fixed, rep5 = apply_taps_to(base, [(101.6, 101.5)], edge)
+        self.assertEqual([s["t"] for s in fixed], [50.0, 99.0, 101.5, 108.4])
+        self.assertEqual(rep5, {102.4: 101.5})
+        # Inside a section (6 s cycles) a tap also drops a computer Sam it crowds (< 3 s away).
+        mid = [{"t": t, "corr": 0.5, "taal": "teentaal", "source": "seeded"} for t in (109.0, 112.0, 113.5, 119.5)]
+        crowd, rep6 = apply_taps_to(mid, [(112.9, 112.8)], secs)
+        self.assertEqual([s["t"] for s in crowd], [109.0, 112.8, 119.5])
+        self.assertEqual(rep6, {113.5: 112.8, 112.0: 112.8})
         # A last section with no end (runs to the end of the recording).
         open_end = [secs[0], {**secs[1], "end": None}]
         late, _ = apply_taps_to(out, [(200.1, 200.0)], open_end)
@@ -1063,3 +1082,29 @@ class PhaseNotes(unittest.TestCase):
         self.assertTrue(all(x["raga_only"] for x in out))
         self.assertAlmostEqual(out[1]["t"], 0.12)
         self.assertAlmostEqual(out[1]["dur"], 0.23)
+
+    def test_each_raga_section_names_its_own_taans(self):
+        import json, tempfile
+        from pathlib import Path
+        from unittest import mock
+        import pipeline.phase_notes as pn
+        sa = 200.0
+        hz = lambda c: sa * 2 ** (c / 1200)
+        note = lambda t, c, sw: {"t": t, "dur": 0.15, "hz": hz(c), "conf": 0.9, "swara": sw, "label": sw, "cents_off": 0.0}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "player").mkdir()
+            (root / "player" / "ragas.json").write_text(json.dumps({"one": {"swaras": ["S", "d"]}, "two": {"swaras": ["S", "P"]}}))
+            d = root / "data" / "x"
+            d.mkdir(parents=True)
+            perf = {"sa_hz": sa, "raga": "one", "stats": {}, "title": "x",
+                    "ragas": [{"start": 0, "end": 10, "raga": "one"}, {"start": 10, "end": 20, "raga": "two"}],
+                    "notes": [note(1.0, 760, "d"), note(11.0, 760, "d"), note(15.0, 0, "S"), note(15.2, 0, "S")]}
+            (d / "performance.json").write_text(json.dumps(perf))
+            (d / "expression.json").write_text(json.dumps({"phases": [{"type": "taan", "start": 0, "end": 12}]}))
+            with mock.patch.object(pn, "DATA", root / "data"):
+                new, _ = pn.phase_notes("x")
+        labels = [n["label"] for n in new["notes"]]
+        self.assertEqual(labels[:2], ["d", "P"])      # 760 cents: komal Dha in raga one, Pa in raga two
+        self.assertEqual(labels[2:], ["S", "S"])      # outside taans nothing merges
+        self.assertEqual([s["swaras"] for s in new["phase_notes"]["swaras_at"]], [["S", "d"], ["S", "P"]])

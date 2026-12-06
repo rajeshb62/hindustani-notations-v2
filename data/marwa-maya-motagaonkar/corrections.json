@@ -1,5 +1,33 @@
 {
+ "no_voice": [
+  {
+   "start": 1099.67,
+   "end": 1100.84,
+   "feedback": "there is no singing in this stretch only bg instruments"
+  },
+  {
+   "start": 1276.49,
+   "end": 1277.21,
+   "feedback": "no singing in this stretch only bg instruments"
+  },
+  {
+   "start": 2704.78,
+   "end": 2705.34,
+   "feedback": "there is only bg instruments in this stretch no singing"
+  }
+ ],
  "sahitya": [
-  {"start": 2790.0, "end": 2796.0, "feedback": "46:31-46:35 chhota khayal: no sargam here, bandish words (listener, 2026-12-03)"}
+  {
+   "start": 2790.0,
+   "end": 2796.0,
+   "feedback": "46:31-46:35 chhota khayal: no sargam here, bandish words (listener, 2026-12-03)"
+  }
+ ],
+ "voice_in_accompaniment": [
+  {
+   "start": 1586.94,
+   "end": 1591.79,
+   "feedback": "there is full singing in this stretch- no pauses. the singer sings continoulsly through this entire period no gaps."
+  }
  ]
 }

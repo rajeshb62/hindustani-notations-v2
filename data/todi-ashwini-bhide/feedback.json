@@ -105,6 +105,17 @@
   "created": "2026-10-04T04:45:42.595Z"
  },
  {
+  "id": "mx7yx3xd-nk5u",
+  "start": 1254.07,
+  "end": 1255.44,
+  "text": "no singing in this period at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-03T19:49:02.113Z",
+  "applied_at": "2026-12-03T21:36:02.000Z",
+  "resolution": "Marked no_voice in corrections.json; the notes shown in this range (instrument, not the singer) were removed."
+ },
+ {
   "start": 1254.23,
   "end": 1255.48,
   "text": "no vocal singing in this stretch",
@@ -126,6 +137,28 @@
   "text": "there is no voice in this short section, only background instrument/s",
   "mode": "audio",
   "created": "2026-11-25T12:36:32.052Z"
+ },
+ {
+  "id": "mxbrdcjo-sriw",
+  "start": 1444.87,
+  "end": 1447.21,
+  "text": "there is no singing in this stretch at all",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T11:28:47.556Z",
+  "applied_at": "2026-12-06T11:39:24.000Z",
+  "resolution": "Same stretch as the earlier note (24:04.99-24:07.29); its no_voice range now starts at 24:04.87. No notes were left there."
+ },
+ {
+  "id": "mx7z30r3-p8wi",
+  "start": 1444.99,
+  "end": 1447.29,
+  "text": "no singing in this stretch at all",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-03T19:53:37.935Z",
+  "applied_at": "2026-12-03T21:36:02.000Z",
+  "resolution": "Marked no_voice in corrections.json; the notes shown in this range (instrument, not the singer) were removed."
  },
  {
   "id": "mx6ehx5f-ewo2",

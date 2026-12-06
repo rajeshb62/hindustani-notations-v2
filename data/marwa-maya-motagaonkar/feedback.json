@@ -66,6 +66,39 @@
   "resolution": "Verified exact tabla Dha peak at 18:11.65 (1091.65s, 100x bayan+dayan spike) followed by 2.4s open space and held Dha mukhda; current Sam at 18:11.62 is exact within 30ms."
  },
  {
+  "id": "mxbpvuer-9ces",
+  "start": 1099.67,
+  "end": 1100.84,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T10:47:11.284Z",
+  "applied_at": "2026-12-06T10:53:15.000Z",
+  "resolution": "Added [1099.67, 1100.84] to corrections.json no_voice; the 3 instrument notes there (G, M+, r at 18:19.87-18:20.20) were removed from the existing transcription. Nothing else changed."
+ },
+ {
+  "id": "mxbq967o-nv1f",
+  "start": 1276.49,
+  "end": 1277.21,
+  "text": "no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T10:57:33.108Z",
+  "applied_at": "2026-12-06T11:12:45.000Z",
+  "resolution": "Added [1276.49, 1277.21] to corrections.json no_voice; the stray instrument note there (G at 21:16.78) was removed from the existing transcription. Nothing else changed."
+ },
+ {
+  "id": "mxbqgn89-gotl",
+  "start": 1586.94,
+  "end": 1591.79,
+  "text": "there is full singing in this stretch- no pauses. the singer sings continoulsly through this entire period no gaps.",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T11:03:21.753Z",
+  "applied_at": "2026-12-06T11:12:45.000Z",
+  "resolution": "Added [1586.94, 1591.79] to corrections.json voice_in_accompaniment; pipeline.recover_voice re-transcribed only this range from the accompaniment stem (337 pitch frames): S' N S' r' S' N now fill 26:28.8-26:30.4, where the notes went silent. Nothing else changed."
+ },
+ {
   "id": "mx74m0fi-59q6",
   "start": 1941.33,
   "end": 1952.32,
@@ -97,6 +130,17 @@
   "created": "2026-12-01T21:07:45.005Z",
   "applied_at": "2026-12-01T21:17:15Z",
   "resolution": "Promoted confirmed Sam at 44:00.88 (2640.878s, booming Dha + vocal D. arrival) to a locked anchor in sam.json and locked adjacent 43:05.30 (2585.304s) and 45:48.63 (2748.633s) onto their exact Sam Dha strokes."
+ },
+ {
+  "id": "mxbr6bq7-pdg1",
+  "start": 2704.78,
+  "end": 2705.34,
+  "text": "there is only bg instruments in this stretch no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-06T11:23:19.903Z",
+  "applied_at": "2026-12-06T11:40:17.000Z",
+  "resolution": "Marked no_voice in corrections.json; the 3 instrument notes shown here were removed (before the phase-aware rebuild, so no taan note is merged across it)."
  },
  {
   "id": "mx7ukgpk-smm5",

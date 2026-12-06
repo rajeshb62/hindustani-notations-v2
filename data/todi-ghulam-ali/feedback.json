@@ -226,11 +226,66 @@
   "created": "2026-10-05T18:01:54.270Z"
  },
  {
+  "id": "mx80cb88-qzen",
+  "start": 1542.29,
+  "end": 1553.53,
+  "text": "all sung portions are swars sung by singer, are they sargam/ swar taans?",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T20:28:51.032Z",
+  "applied_at": "2026-12-03T21:39:05.000Z",
+  "resolution": "Answered: yes, a sargam taan (swara names sung at taan speed). The voice moves at ~22 pitch changes/s like other taans; the syllable detector heard nothing at this speed, the listener hears swaras. Labelled Taan."
+ },
+ {
+  "id": "mx80dqn8-0tuu",
+  "start": 1555.28,
+  "end": 1579.78,
+  "text": "almost all of the sung portions are swars sung here (sargam taan?) only towards the end, the singer starts to sing 'allah jaane..' the mukda leading up to the sam",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T20:29:57.668Z",
+  "applied_at": "2026-12-03T21:39:05.000Z",
+  "resolution": "Answered: sargam taan, ending in the mukhda 'allah jaane' to the Sam. Swara names detected through it (~0.8/s, rest too fast to separate). Labelled Taan / Sargam / Taan."
+ },
+ {
+  "id": "mx80fd6p-twdr",
+  "start": 1581.85,
+  "end": 1594.41,
+  "text": "all the sung portions singer is singing swars. so is this called sargam taan?",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T20:31:13.537Z",
+  "applied_at": "2026-12-03T21:39:05.000Z",
+  "resolution": "Answered: yes, a sargam taan: swara names at 2.2/s detected, voice at taan speed (~21 pitch changes/s). Labelled Taan then Sargam."
+ },
+ {
+  "id": "mx80hduu-5dwf",
+  "start": 1595,
+  "end": 1599.7,
+  "text": "singer is singing 'maula jaane.. maula jaane.. maula jaa'|sam| is this the macro phase called tihai?",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T20:32:47.718Z",
+  "applied_at": "2026-12-03T21:39:05.000Z",
+  "resolution": "Answered: yes, a tihai: the phrase 'maula jaane' sung three times, the third landing on the Sam at 26:39.29. A tihai is a cadence that closes a passage, not a phase of its own."
+ },
+ {
   "start": 1613.34,
   "end": 1621.56,
   "text": "singer volume low, sarangi? bg instrument volume is loud",
   "mode": "audio",
   "created": "2026-10-05T18:02:42.703Z"
+ },
+ {
+  "id": "mx80ld61-jj21",
+  "start": 1696.55,
+  "end": 1702.93,
+  "text": "all sung portions here are swars sang so sargam(?) taan? right after this singer gets back to 'alla jaane maula ja' and sam",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T20:35:53.449Z",
+  "applied_at": "2026-12-03T21:39:05.000Z",
+  "resolution": "Answered: yes, a sargam taan (3.1 swara syllables/s detected, taan speed), then the mukhda back to the Sam. Labelled Sargam."
  },
  {
   "id": "mx65no9x-cu5n",
@@ -271,6 +326,17 @@
   "created": "2026-12-02T13:24:50.393Z",
   "applied_at": "2026-12-02T15:38:58.117Z",
   "resolution": "Verified sargam across [1740.79, 1753.01] is cleanly tracked in performance.json (142 notes, 1054/1054 voiced FCPE frames kept, 79.0% coverage), so no file change was needed."
+ },
+ {
+  "id": "mx80ntc7-zv78",
+  "start": 1740.95,
+  "end": 1751.32,
+  "text": "is this portion sargam/ swar(?) taan? there are swars sung by singer but also fast movement like taan",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-03T20:37:47.719Z",
+  "applied_at": "2026-12-03T21:39:05.000Z",
+  "resolution": "Answered: yes, a sargam taan: each swara named but at taan speed (2.5 swara syllables/s, ~17 pitch changes/s). Labelled Sargam."
  },
  {
   "id": "mx65sx9w-nrb5",

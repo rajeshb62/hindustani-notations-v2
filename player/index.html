@@ -403,8 +403,11 @@ function mapHz(hz, t, only){
 
 function remap(){
   if(!perf) return;
-  const only = perf.phase_notes?.swaras || null;
-  allNotes = perf.notes.map(n => ({...n, ...mapHz(n.hz, n.t + n.dur * 0.5, n.raga_only ? only : null)}));
+  // Taan notes are named from the raga playing at that moment (phase_notes.swaras_at; older files: one list)
+  const pn = perf.phase_notes || {};
+  const only = t => { for(const s of pn.swaras_at || []) if(t >= s.start && (s.end == null || t < s.end)) return s.swaras;
+                      return pn.swaras || (pn.swaras_at && pn.swaras_at.length ? pn.swaras_at[pn.swaras_at.length - 1].swaras : null); };
+  allNotes = perf.notes.map(n => ({...n, ...mapHz(n.hz, n.t + n.dur * 0.5, n.raga_only ? only(n.t) : null)}));
   applyView();
 }
 
@@ -2733,6 +2736,9 @@ async function init(){
       else if(loopMode !== 'off'){ clearLoop(); }
       return;
     }
+    // While the feedback box is open, keys are typing, never shortcuts: a stray "s" in
+    // "there is…" once tapped a Sam and the space started playback. Send them to the box.
+    if($('fb-dialog').classList.contains('on')){ $('fb-text').focus(); return; }
     if(e.key==='?'){ e.preventDefault(); $('help-dialog').classList.toggle('on'); return; }
     if(e.code==='Space'){ e.preventDefault(); toggle(); }
     if(e.key==='n'||e.key==='N') setMode(nextMode());

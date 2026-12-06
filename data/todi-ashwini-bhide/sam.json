@@ -1,6 +1,6 @@
 {
  "slug": "todi-ashwini-bhide",
- "taps_used": 29,
+ "taps_used": 30,
  "pruned_manual_taps": 3,
  "rejected_anchors": [
   1757.007
@@ -26,6 +26,7 @@
   1197.44,
   1280.777,
   1355.748,
+  1433.79,
   1472.384,
   1491.649,
   1628.885,
@@ -372,17 +373,17 @@
    "refine": "onset"
   },
   {
-   "t": 1433.791,
-   "cycle_s": 38.25,
-   "corr": 0.314,
+   "t": 1433.79,
+   "corr": 1.0,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1433.482,
-   "refine": "stroke"
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1433.707,
+   "cycle_s": 38.58
   },
   {
    "t": 1472.384,
-   "cycle_s": 38.03,
+   "cycle_s": 38.59,
    "corr": 1.0,
    "taal": "teentaal",
    "source": "tap",
@@ -1117,5 +1118,8 @@
    "refine": "onset"
   }
  ],
- "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
+ "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)",
+ "rejected_taps": [
+  1447.424
+ ]
 }

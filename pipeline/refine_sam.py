@@ -260,7 +260,9 @@ def place_tap(tabla: _Tabla, tap: float) -> float:
 
 TAP_DUP_S = 1.0  # taps closer than this are one Sam tapped twice; the later tap wins
 TAP_SEEN_S = 0.02  # a tap this close to an applied tap (t_tapped) was already used
-TAP_REPLACE_FRAC = 0.25  # a tap replaces a Sam only within this fraction of a cycle of it
+TAP_REPLACE_FRAC = 0.5  # a tap replaces a Sam within half a cycle of it: two Sams are never closer
+# than that, and a tap for a missing Sam lands about a cycle from its neighbours. (A quarter
+# cycle left Ghulam Ali taps 2.0 s from an 8 s-cycle Sam as a second Sam beside the old one.)
 
 
 def _section_of(t: float, taal_secs: list[dict]) -> int | None:
@@ -278,10 +280,14 @@ def apply_taps_to(sams: list[dict], placed: list[tuple[float, float]],
 
     Each tap is judged against the Sams as they were before any of these taps, never
     against another tap, so taps cannot replace one another in a chain. A tap replaces
-    an existing Sam only when that Sam is in the same taal section and within a quarter
+    an existing Sam only when that Sam is in the same taal section and within half
     of its cycle; otherwise it adds a new Sam. Taps within a second of each other are one
     Sam tapped twice (the later tap wins). A tap that was already applied (it matches a
     Sam's `t_tapped`) is skipped, so the player re-sending its whole tap list is harmless.
+    Near a section boundary a tap can replace a Sam on either side of it. Inside a section,
+    a computer-placed Sam left within half the section's cycle of a new tap is dropped too:
+    it cannot also be a Sam. (At a boundary the last slow and first fast Sams can both be
+    real a few seconds apart, so nothing extra is dropped there.)
     Returns the new list and {old Sam time: new}."""
     taal_secs = taal_secs or []
     orig = sorted((dict(s) for s in sams), key=lambda s: s["t"])
@@ -293,6 +299,18 @@ def apply_taps_to(sams: list[dict], placed: list[tuple[float, float]],
 
     def sec_key(t: float):
         return _section_of(t, taal_secs) if taal_secs else 0
+
+    def secs_at(t: float) -> set:
+        """Every section a tap at t may belong to (sections overlap by 2 s at boundaries)."""
+        if not taal_secs:
+            return {0}
+        out = set()
+        for k, sec in enumerate(taal_secs):
+            lo = float(sec.get("start") or 0)
+            hi = math.inf if sec.get("end") is None else float(sec["end"])
+            if lo - 2.0 <= t <= hi + 2.0:
+                out.add(k)
+        return out or {None}
 
     def local_cycle(i: int) -> float:
         k = sec_key(orig[i]["t"])
@@ -310,8 +328,8 @@ def apply_taps_to(sams: list[dict], placed: list[tuple[float, float]],
     claims: dict[int, tuple[float, float, float]] = {}
     adds: list[tuple[float, float]] = []
     for tap, t in todo:
-        k = sec_key(t)
-        cand = [i for i, s in enumerate(orig) if sec_key(s["t"]) == k]
+        ks = secs_at(t)
+        cand = [i for i, s in enumerate(orig) if sec_key(s["t"]) in ks]
         i = min(cand, key=lambda i: abs(orig[i]["t"] - t)) if cand else None
         if i is not None and abs(orig[i]["t"] - t) < TAP_REPLACE_FRAC * local_cycle(i):
             prev = claims.get(i)
@@ -339,6 +357,22 @@ def apply_taps_to(sams: list[dict], placed: list[tuple[float, float]],
     out += [entry(tap, t, None) for tap, t in adds]
     out.sort(key=lambda s: s["t"])
 
+    # A computer-placed Sam within half its own cycle of a new tap cannot also be a Sam.
+    new_taps = [t for _, (_, _, t) in claims.items()] + [t for _, t in adds]
+    claimed = set(claims)
+    drop = set()
+    for i, s in enumerate(orig):
+        if i in claimed or s.get("refine") == "listener":
+            continue
+        k = sec_key(s["t"])
+        approx = taal_secs[k].get("cycle_s_approx") if (taal_secs and k is not None) else None
+        cyc = float(sum(approx) / len(approx)) if approx else local_cycle(i)
+        near = [t for t in new_taps if secs_at(t) == {k} and abs(s["t"] - t) < TAP_REPLACE_FRAC * cyc]
+        if near:
+            drop.add(round(float(s["t"]), 3))
+            replaced[round(float(s["t"]), 3)] = min(near, key=lambda t: abs(s["t"] - t))
+    out = [s for s in out if not (round(float(s["t"]), 3) in drop and s.get("refine") != "listener")]
+
     # Cycle lengths of the tapped Sams and the Sams after them (within one taal section).
     tapped = {t for _, (_, _, t) in claims.items()} | {t for _, t in adds}
     for i, s in enumerate(out):
@@ -364,6 +398,9 @@ def apply_taps(slug: str) -> dict:
     taal_path = d / "taal.json"
     taal_secs = json.loads(taal_path.read_text()).get("sections", []) if taal_path.exists() else []
     tabla = _Tabla(d / "work" / "no_vocals.wav")
+    # Taps the listener said were mistakes (e.g. S pressed for F) are never applied again.
+    rejected = [float(x) for x in data.get("rejected_taps", [])]
+    taps = [t for t in taps if all(abs(float(t) - r) > TAP_SEEN_S for r in rejected)]
     placed = [(float(t), place_tap(tabla, float(t))) for t in sorted(taps)]
     before = {s["t"] for s in data["sams"]}
     data["sams"], replaced = apply_taps_to(data["sams"], placed, taal_secs)

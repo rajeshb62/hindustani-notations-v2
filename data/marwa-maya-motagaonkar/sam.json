@@ -519,5 +519,8 @@
    "basis": "tabla pattern + vocal landing (Ni Sa Re Ga Ma Dha)"
   }
  ],
- "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
+ "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)",
+ "rejected_taps": [
+  2705.34
+ ]
 }

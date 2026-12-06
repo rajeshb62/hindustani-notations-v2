@@ -100,9 +100,22 @@ def phase_notes(slug: str) -> tuple[dict, dict]:
         raise SystemExit(f"{slug}: performance.json is already phase-aware")
     expr = json.loads((d / "expression.json").read_text())
     ragas = json.loads((DATA.parent / "player" / "ragas.json").read_text())
-    allowed = (ragas.get(perf.get("raga") or "") or {}).get("swaras") or (perf.get("raga_check") or {}).get("swaras")
-    if not allowed:
-        raise SystemExit(f"{slug}: no raga swaras known")
+    # Swaras per raga section (Jasraj's sides and Raja Kale's hold two ragas each).
+    secs = perf.get("ragas") or [{"start": 0.0, "end": None, "raga": perf.get("raga")}]
+    swaras_at = []
+    for sec in secs:
+        sw = (ragas.get(sec.get("raga") or "") or {}).get("swaras") or (perf.get("raga_check") or {}).get("swaras")
+        if not sw:
+            raise SystemExit(f"{slug}: no swaras known for raga {sec.get('raga')!r}")
+        swaras_at.append({"start": float(sec.get("start") or 0.0),
+                          "end": None if sec.get("end") is None else float(sec["end"]), "swaras": sw})
+
+    def swaras(t: float) -> list[str]:
+        for sec in swaras_at:
+            if sec["start"] <= t and (sec["end"] is None or t < sec["end"]):
+                return sec["swaras"]
+        return swaras_at[0]["swaras"] if t < swaras_at[0]["start"] else swaras_at[-1]["swaras"]
+
     sa, pos = float(perf["sa_hz"]), perf.get("swara_positions") or {}
     taans = [(float(p["start"]), float(p["end"])) for p in expr.get("phases", []) if p.get("type") == "taan"]
     in_taan = lambda t: any(a <= t < b for a, b in taans)
@@ -111,8 +124,9 @@ def phase_notes(slug: str) -> tuple[dict, dict]:
     i = 0
     while i < len(notes):
         if in_taan(notes[i]["t"]):
+            allowed = swaras(notes[i]["t"])
             j = i
-            while j < len(notes) and in_taan(notes[j]["t"]):
+            while j < len(notes) and in_taan(notes[j]["t"]) and swaras(notes[j]["t"]) is allowed:
                 j += 1
             run = notes[i:j]
             before["taan"] += len(run)
@@ -136,7 +150,7 @@ def phase_notes(slug: str) -> tuple[dict, dict]:
         "ornaments": sum(1 for n in out if n.get("orn")),
         "notes": [len(notes), len(out)],
     }
-    new = {**perf, "notes": out, "phase_notes": {"swaras": allowed, "taan_min_s": TAAN_MIN_S,
+    new = {**perf, "notes": out, "phase_notes": {"swaras_at": swaras_at, "taan_min_s": TAAN_MIN_S,
                                                    "orn_max_s": ORN_MAX_S, **stats}}
     new["stats"] = {**perf["stats"], "note_count": len(out),
                     "mean_abs_cents": round(statistics.mean(abs(n["cents_off"]) for n in out), 2)}
