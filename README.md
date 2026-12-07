@@ -66,7 +66,7 @@ At a concert a listener lifts an open palm and says *Wah!* when the singer does 
 
 Press **W** or the **Wah!** button while the track plays (it is greyed out when stopped): the moment is stamped at the playhead and a hand rises over the stage, opening from fanned fingers into a flat palm. From then on, whenever anyone plays the recording, the hand rises again as playback reaches that moment; several Wah!s within 1.5 s rise as one, "Wah! ×3". (Not after a seek: only when playback runs through it.) Gold dots above the scrub bar mark each Wah!; hover one to see which phase it fell in (Taan, Sargam…), click it to hear the 3 s leading up to it. A mis-tap can be undone from the note that appears for 4 s, and **⇧W** removes the nearest Wah! (within 5 s).
 
-The recording's Wah!s are `data/<slug>/wah.json` (`t`, what was being heard, when). The local app saves them through `serve.py`, and `pipeline.publish` publishes them with the recording, so public listeners see and replay them. On the public site a listener's own new Wah!s are kept in their browser only, on top of the published ones, until there is a shared store.
+The local app saves its Wah!s through `serve.py` to `data/<slug>/wah.json` (`t`, what was being heard, when). They are never published, and they are low stakes: fine to reset or lose. The public site's Wah!s are its own listeners'; until there is a shared store, each listener's are kept in their own browser.
 
 ## Basics (taals, phases, ornaments)
 

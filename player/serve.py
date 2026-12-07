@@ -14,10 +14,10 @@ Also handles live feedback & Sam loop:
   --apply-taps, so hand-corrected Sams are never re-tracked); without one,
   pipeline.track_sam tracks the recording. Fires the webhook if taal.json
   does not exist yet.
-- POST /api/wah/<slug> writes data/<slug>/wah.json: listeners' Wah!s
+- POST /api/wah/<slug> writes data/<slug>/wah.json: the local app's Wah!s
   ({t, mode, created}), each an appreciation of what the singer is doing at t,
-  shown to everyone who plays the recording (pipeline.publish publishes it).
-  Not feedback: nothing is triggered.
+  replayed whenever the recording plays here. Not feedback: nothing is
+  triggered. Never published, and low stakes: fine to reset or lose.
 - GET /api/status/<slug> reports file mtimes so the open browser tab silently
   hot-reloads updated sam.json, feedback.json, and performance.json in place.
 """

@@ -45,8 +45,8 @@ class Publish(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in (out / "data").iterdir()),
                              ["marwa-maya-motagaonkar", "todi-ashwini-bhide"])
             todi = out / "data" / "todi-ashwini-bhide"
-            # Wah!s are shared with every listener; feedback stays private
-            self.assertEqual(sorted(p.name for p in todi.iterdir()), ["performance.json", "sam.json", "wah.json"])
+            # the local app's feedback and Wah!s stay local
+            self.assertEqual(sorted(p.name for p in todi.iterdir()), ["performance.json", "sam.json"])
             self.assertEqual(json.loads((todi / "performance.json").read_text())["audio"],
                              "https://archive.org/download/dni.ncaa.SKSS-T208-AC/SKSS-T208-AC_SIDE_A.mp3")
             self.assertTrue((out / "thekas" / "teentaal.flac").is_file())

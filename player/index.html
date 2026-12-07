@@ -1963,9 +1963,9 @@ function closeDialog(){ $('fb-dialog').classList.remove('on'); renderFeedback();
 // A listener's appreciation for whatever the singer is doing at that moment (the raised-palm
 // gesture at a concert), shared with everyone who plays the recording: each time playback
 // reaches a Wah!, the hand rises again (wahReplay). Not feedback for the pipeline, and not a
-// playback control. data/<slug>/wah.json holds the recording's Wah!s and is published with it.
-// Local app: serve.py saves to wah.json. Public site (no server yet): a listener's own Wah!s are
-// kept in their browser (`mine`) on top of the published ones.
+// playback control. Local app: serve.py saves to data/<slug>/wah.json, never published (low
+// stakes: fine to reset). Public site: its listeners' own Wah!s; until there is a shared store,
+// each listener's are kept in their browser (`mine`).
 let wahs = [];
 let wahGroups = [];      // Wah!s within WAH_GROUP_S of each other replay as one hand, "Wah! ×n"
 let wahLastT = null;     // playhead at the last replay check
@@ -1974,7 +1974,7 @@ const WAH_GROUP_S = 1.5;
 function wahStoreKey(){ return 'hn.wah.' + slug; }
 async function loadWahs(){
   let shared = [], mine = [];
-  try{ const r = await fetch(`./data/${slug}/wah.json`); if(r.ok) shared = await r.json(); }catch(e){}
+  if(!READONLY){ try{ const r = await fetch(`./data/${slug}/wah.json`); if(r.ok) shared = await r.json(); }catch(e){} }
   if(READONLY){
     try{ mine = JSON.parse(localStorage.getItem(wahStoreKey()) || '[]'); }catch(e){}
     if(!Array.isArray(mine)) mine = [];
@@ -2022,10 +2022,22 @@ function renderWahs(){
   });
   $('wah').title = `W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest` + (wahs.length ? ` · ${wahs.length} on this recording` : '');
 }
+let wahLastPop = null;   // the hand most recently sent up: {el, at, n}
+const WAH_JOIN_MS = 1400;
 function wahBurst(own = true, n = 1){
   if(own){
     const btn = $('wah'); btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
     try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+    // A Wah! at a moment whose hand is still rising (someone's earlier Wah! replaying, or your own
+    // a moment ago) joins it as "Wah! ×n" rather than sending up a second hand beside it.
+    const last = wahLastPop;
+    if(last && last.el.isConnected && performance.now() - last.at < WAH_JOIN_MS){
+      last.n += 1;
+      const word = last.el.querySelector('span');
+      word.textContent = `Wah! ×${last.n}`;
+      if(word.animate) word.animate([{scale: 1}, {scale: 1.18}, {scale: 1}], {duration: 320, easing: 'ease-out'});
+      return;
+    }
   }
   const layer = $('wah-layer');
   const pop = document.createElement('div'); pop.className = 'wah-pop';
@@ -2035,6 +2047,7 @@ function wahBurst(own = true, n = 1){
   pop.addEventListener('animationend', e => { if(e.target === pop) pop.remove(); });
   layer.appendChild(pop);
   while(layer.children.length > 6) layer.firstElementChild.remove();
+  wahLastPop = {el: pop, at: performance.now(), n};
   wahMorph(pop.querySelector('path'));
 }
 // Three traced poses of the gesture (fanned, turning, open palm), matched point for point:
@@ -2078,6 +2091,10 @@ function wahMorph(path){
 }
 function wahReplay(t){
   const prev = wahLastT;
+  // The playback clock can repeat or dip a few ms between frames. Dropping the mark back then let
+  // the next frame "reach" a Wah! just tapped (stamped a hair ahead by rounding) and replay it:
+  // two hands side by side. Only a real rewind (more than 0.3 s back) moves the mark back.
+  if(prev !== null && t < prev && prev - t <= 0.3) return;
   wahLastT = t;
   if(!playing || prev === null || t < prev || t - prev > 0.6) return;
   for(const g of wahGroups){
