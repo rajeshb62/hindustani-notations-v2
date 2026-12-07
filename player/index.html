@@ -124,7 +124,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #wah:hover{background:rgba(255,210,122,.16)}
 /* A Wah! is for something heard: only while the track plays */
 #wah:disabled{opacity:.32;cursor:default;background:rgba(17,15,27,.6)}
-#wah svg{width:20px;height:20px;transform-origin:49% 100%}
+#wah svg{width:20px;height:20px;transform-origin:18% 92%}
 #bandish-line{max-width:min(86vw,calc(100% - 240px))}
 #wah.hit svg{animation:wahFlick .5s ease}
 @keyframes wahFlick{0%{transform:rotate(0)}35%{transform:translateY(-2px) rotate(-16deg)}70%{transform:rotate(10deg)}100%{transform:rotate(0)}}
@@ -133,25 +133,25 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wahm:hover{opacity:1;transform:scale(1.5)}
 #wah-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 .wah-pop{position:absolute;bottom:16%;width:120px;margin-left:-60px;display:flex;flex-direction:column;align-items:center;color:var(--amber);animation:wahRise 1.9s linear forwards}
-/* The gesture: the hand comes up turned with fingers fanned and opens into a flat palm facing the
-   singer. The outline morphs through three traced poses (wahMorph, JS) while the hand turns
-   at the wrist (wahTurn); the palm lines and "Wah!" arrive with the open palm. Once open, the
-   palm does not wave: it settles and eases a little toward the singer. The open palm is the
-   end of the movement: it lands at 1.4 s of 1.9 s, is held a moment and fades quickly. The
-   whole hand rises steadily from the first frame to the last (wahRise, linear: one unbroken
-   lift, a touch faster at the start), so the opening happens on the way up.
-   (A version following the listener's video of a Wah! - bud to palm in 0.8 s, then a hold - was
-   tried; the listener found this one captured the emotion better.) */
-.wah-pop .hand{width:76px;height:76px;overflow:hidden;filter:drop-shadow(0 0 18px rgba(255,210,122,.45));transform-origin:49% 100%;animation:wahTurn 1.9s ease-out forwards}
-.wah-pop .lines{opacity:0;animation:wahLines 1.9s ease forwards}
+/* The gesture, from the listener's video of a Wah!: the hand comes up as a bud (wrist bent,
+   fingers pinched together and leaning toward the singer, the thumb a bump on the left) and,
+   on the way up, opens as the video shows: the little and ring fingers splay out, the thumb
+   comes in front of the palm, and the hand lands in the pose of the listener's photo, which the
+   button shows (wrist tilted back, fingers fanned toward the singer, thumb tucked). The hand
+   passes through keyframes traced from the video at the video's own times (wahMorph, JS), while
+   the whole hand turns a little (wahTurn); the crease between thumb and forefinger shows
+   throughout. "Wah!" arrives as the hand lands, at 1.2 s of 1.9 s; it is held a moment and
+   fades. The hand rises steadily from the first frame to the last (wahRise, linear), so the
+   movement happens on the way up.
+   (Earlier: a fanned side-on hand opening into a flat palm; an open palm tilting into this
+   pose; two-pose morphs from a bud; a version following an earlier video, bud to flat palm.) */
+.wah-pop .hand{width:90px;height:76px;overflow:hidden;filter:drop-shadow(0 0 18px rgba(255,210,122,.45));transform-origin:33% 100%;animation:wahTurn 1.9s ease-out forwards}
 .wah-pop span{animation:wahWord 1.9s ease-out forwards;margin-top:2px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
 @keyframes wahRise{0%{opacity:0;transform:translateY(20px) scale(.92)}6%{opacity:1;transform:translateY(15px) scale(.96)}74%{transform:translateY(-22px) scale(1)}82%{opacity:1;transform:translateY(-28px) scale(1.01)}100%{opacity:0;transform:translateY(-38px) scale(1.02)}}
 @keyframes wahTurn{0%{transform:translateY(8px) rotate(-12deg) scale(.96)}38%{transform:translateY(0) rotate(-6deg) scale(.98)}74%{transform:rotate(1deg) scale(1)}81%{transform:rotate(0) scale(1)}100%{transform:rotate(0) scale(1.02)}}
-@keyframes wahLines{0%,68%{opacity:0}80%,100%{opacity:1}}
-@keyframes wahWord{0%,62%{opacity:0;transform:scale(.8)}74%{opacity:1;transform:scale(1.08)}84%,100%{opacity:1;transform:scale(1)}}
+@keyframes wahWord{0%,56%{opacity:0;transform:scale(.8)}68%{opacity:1;transform:scale(1.08)}78%,100%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){
-  .wah-pop,.wah-pop span,.wah-pop .hand,.wah-pop .lines,#wah.hit svg{animation:none}
-  .wah-pop .lines{opacity:1}
+  .wah-pop,.wah-pop span,.wah-pop .hand,#wah.hit svg{animation:none}
   .wah-pop{animation:wahFade 1.4s ease forwards}
   @keyframes wahFade{0%,60%{opacity:1}100%{opacity:0}}
 }
@@ -274,14 +274,17 @@ body.menu-open #menu-sheet{display:block}
 </head>
 <body>
 <canvas id="ambient-bg" aria-hidden="true"></canvas>
-<!-- Wah! hand, traced from the listener's front-on photo of the gesture: open palm facing the
-     singer, fingers a little apart, thumb out to the side. (A side-on photo traced with the
-     fingers fanned wide read as a shrub or fountain.)
-     i-wah is the silhouette; i-wah-lines adds palm creases for the large rising hand.
-     The rising hand morphs into i-wah from two earlier poses of the gesture (WAH_POSES). -->
+<!-- Wah! hands, traced by hand from the listener's photos of the gesture.
+     i-wah (the button): the hand raised toward the singer, wrist tilted back, fingers fanned,
+     thumb tucked across the palm (the dark line: its top edge). Drawn a little bolder than the photo so it
+     reads at 20 px without its "Wah!" label.
+     The hand rising over the stage ends in the same pose. It passes through keyframes traced
+     from the listener's video (WAH_KEYS, wahMorph): the bud (fingers pinched, thumb the bump on
+     the left), the fingers splaying out with the thumb in front of the palm, then this pose;
+     the crease between thumb and forefinger shows in the bud and as the hand lands.
+     (A side-on trace with the fingers fanned wide read as a shrub or fountain.) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-wah" viewBox="0 0 64 64"><path fill="currentColor" d="M21.5 67.9C18.3 66.6 21.3 61.9 21.0 59.9C20.6 57.9 20.0 57.2 19.4 55.9C18.8 54.6 18.0 53.4 17.4 51.9C16.8 50.4 16.1 48.8 15.8 47.1C15.4 45.3 15.3 43.3 15.1 41.5C15.0 39.6 15.0 37.6 14.8 35.8C14.6 34.1 14.4 32.4 14.2 31.0C13.9 29.7 13.7 29.0 13.4 27.8C13.0 26.6 12.6 25.3 12.2 23.8C11.7 22.4 11.0 20.5 10.6 19.0C10.2 17.5 9.8 15.8 9.8 14.8C9.7 13.9 10.0 13.6 10.3 13.2C10.6 12.9 11.4 12.8 11.8 12.9C12.2 13.1 12.4 13.3 12.7 14.2C13.1 15.1 13.3 16.7 13.8 18.2C14.4 19.7 15.1 21.7 15.8 23.0C16.5 24.4 17.5 25.5 18.0 26.2C18.6 27.0 19.0 27.6 19.1 27.5C19.3 27.4 19.0 26.8 18.8 25.4C18.7 24.0 18.4 21.2 18.2 19.0C17.9 16.9 17.6 14.5 17.4 12.6C17.1 10.7 16.7 8.9 16.7 7.8C16.7 6.7 17.1 6.5 17.4 6.2C17.7 5.8 18.2 5.6 18.6 5.6C19.0 5.6 19.5 5.8 19.8 6.2C20.1 6.5 20.1 6.6 20.4 7.8C20.8 9.0 21.3 11.5 21.8 13.4C22.3 15.3 22.9 17.1 23.4 19.0C23.9 20.9 24.6 23.5 24.9 24.6C25.2 25.7 25.4 26.3 25.4 25.7C25.4 25.2 25.1 23.1 25.0 21.4C24.9 19.8 24.8 17.8 24.7 15.8C24.7 13.8 24.6 11.3 24.6 9.4C24.6 7.5 24.6 5.7 24.7 4.6C24.9 3.5 25.2 3.3 25.5 3.0C25.9 2.6 26.2 2.5 26.6 2.5C27.0 2.5 27.5 2.5 27.8 2.8C28.1 3.1 28.3 2.8 28.6 4.2C28.9 5.5 29.5 8.8 29.8 11.0C30.1 13.2 30.3 15.4 30.6 17.4C30.9 19.4 31.3 21.8 31.6 22.9C31.9 23.9 32.1 24.6 32.4 23.8C32.7 23.0 33.1 20.2 33.4 18.2C33.7 16.2 34.1 13.9 34.4 11.8C34.7 9.7 34.9 6.7 35.2 5.4C35.5 4.1 35.8 4.5 36.2 4.2C36.6 3.9 37.3 3.6 37.8 3.6C38.3 3.6 38.8 3.7 39.2 4.0C39.5 4.3 39.7 4.0 39.8 5.4C39.9 6.8 39.8 10.3 39.7 12.6C39.5 14.9 39.1 17.0 39.0 19.0C38.9 21.0 38.8 22.6 38.9 24.6C38.9 26.6 39.0 29.0 39.2 31.0C39.3 33.0 39.5 36.4 39.8 36.6C40.1 36.9 40.5 34.1 40.9 32.6C41.4 31.2 41.9 29.4 42.6 28.0C43.3 26.6 44.0 25.3 45.0 24.5C46.0 23.6 47.4 23.2 48.6 22.8C49.9 22.4 51.7 22.2 52.6 22.2C53.5 22.2 53.7 22.4 54.0 22.6C54.3 22.9 54.4 23.4 54.2 23.7C54.1 24.0 53.7 24.1 53.0 24.5C52.4 24.8 51.0 25.1 50.2 25.6C49.5 26.1 48.9 26.8 48.6 27.7C48.4 28.6 48.7 29.7 48.6 31.0C48.6 32.4 48.7 34.0 48.5 35.8C48.3 37.7 47.9 40.4 47.4 42.3C46.9 44.1 46.2 45.5 45.4 47.1C44.7 48.7 43.7 50.1 43.0 51.9C42.4 53.6 41.8 55.5 41.4 57.5C41.0 59.5 40.8 62.2 40.6 63.9C40.5 65.6 43.8 67.2 40.6 67.9C37.4 68.6 24.8 69.2 21.5 67.9Z"/></symbol>
-<symbol id="i-wah-lines" viewBox="0 0 64 64"><g fill="none" stroke="rgba(8,7,15,.26)" stroke-width=".8" stroke-linecap="round"><path d="M14.8 35.0 Q23.8 29.4 31.8 28.6"/><path d="M15.1 38.7 Q25.4 34.2 36.2 35.0"/><path d="M37.0 35.4 Q29.4 43.9 31.2 58.3"/></g></symbol>
+<symbol id="i-wah" viewBox="0 0 64 64"><path fill="currentColor" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" d="M3.9 58.1C3.4 57.6 4.0 57.3 4.2 55.5C4.4 53.8 4.7 49.6 5.0 47.4C5.4 45.2 5.7 43.8 6.2 42.3C6.8 40.9 7.7 39.5 8.6 38.5C9.5 37.5 10.4 37.1 11.6 36.3C12.9 35.5 14.8 34.7 16.2 33.7C17.5 32.8 19.5 32.2 19.7 30.7C20.0 29.2 18.5 26.5 17.7 24.6C16.9 22.7 15.9 20.7 15.2 19.0C14.4 17.4 13.5 15.7 13.3 14.8C13.2 13.8 13.8 13.4 14.2 13.2C14.5 13.1 15.0 13.0 15.7 13.7C16.4 14.5 17.3 16.5 18.2 18.0C19.1 19.6 20.2 21.5 21.3 23.1C22.4 24.6 24.0 27.4 24.8 27.4C25.6 27.4 25.7 24.8 25.8 23.1C25.9 21.3 25.4 19.0 25.3 17.0C25.2 15.0 25.2 12.6 25.3 10.9C25.4 9.2 25.5 7.7 25.8 6.9C26.1 6.0 26.7 5.9 27.1 5.8C27.6 5.8 28.2 5.6 28.6 6.7C28.9 7.7 29.1 10.0 29.4 11.9C29.7 13.8 30.0 16.1 30.4 18.0C30.7 19.9 31.1 21.6 31.4 23.1C31.7 24.6 31.9 27.0 32.4 26.9C32.9 26.8 33.6 24.1 34.4 22.6C35.3 21.1 36.5 19.4 37.5 18.0C38.4 16.6 39.2 15.3 40.0 14.0C40.8 12.6 41.4 10.9 42.0 9.9C42.7 8.9 43.2 8.2 43.8 8.1C44.3 7.9 45.2 8.2 45.4 8.9C45.5 9.6 45.0 11.1 44.6 12.4C44.1 13.8 43.2 15.5 42.5 17.0C41.9 18.5 41.0 19.8 40.5 21.6C40.0 23.3 38.8 26.5 39.5 27.3C40.2 28.1 43.1 26.9 44.6 26.4C46.1 25.9 47.3 25.2 48.6 24.5C50.0 23.8 51.3 23.1 52.7 22.5C54.0 21.8 55.6 20.9 56.7 20.4C57.9 20.0 58.9 19.5 59.6 19.6C60.2 19.7 60.7 20.5 60.7 21.0C60.6 21.6 59.9 22.1 59.3 22.7C58.6 23.2 57.8 23.7 56.7 24.5C55.6 25.3 54.0 26.6 52.7 27.5C51.3 28.5 49.8 29.2 48.6 30.0C47.4 30.7 46.6 31.3 45.6 32.0C44.6 32.7 43.7 33.5 42.5 34.2C41.4 35.0 39.8 35.8 38.5 36.7C37.1 37.5 35.8 38.2 34.4 39.2C33.1 40.2 31.7 41.6 30.4 42.8C29.0 44.0 27.7 45.2 26.3 46.4C25.0 47.6 23.4 48.9 22.3 49.9C21.1 51.0 20.2 51.6 19.5 52.5C18.9 53.4 18.5 54.6 18.2 55.5C17.9 56.5 18.5 57.6 17.9 58.1C17.3 58.5 15.6 58.2 14.5 58.3C13.3 58.3 12.1 58.4 10.9 58.4C9.7 58.4 8.5 58.3 7.4 58.3C6.2 58.2 4.4 58.5 3.9 58.1Z"/><path fill="none" stroke="rgba(8,7,15,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M23.1 34.1C23.4 33.8 24.5 32.8 25.3 32.2C26.1 31.6 26.8 31.2 27.6 30.7C28.5 30.2 29.2 29.5 30.4 29.1C31.5 28.6 33.1 28.2 34.4 27.8C35.7 27.5 37.2 27.2 38.2 27.1C39.2 27.1 40.0 27.5 40.3 27.5"/></symbol>
 </svg>
 <div id="app">
   <div id="hdr">
@@ -2080,18 +2083,38 @@ function wahBurst(own = true, n = 1){
   const layer = $('wah-layer');
   const pop = document.createElement('div'); pop.className = 'wah-pop';
   pop.style.left = (50 + (Math.random() - 0.5) * 34) + '%';
-  pop.innerHTML = '<svg class="hand" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor"/>'
-    + '<use class="lines" href="#i-wah-lines"/></svg><span>' + (n > 1 ? `Wah! ×${n}` : 'Wah!') + '</span>';
+  pop.innerHTML = '<svg class="hand" viewBox="0 0 76 64" aria-hidden="true">'
+    // outlines thickened only a little (the 20 px button uses 3.2): the gaps between fingers stay open
+    + '<path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path class="thumb" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path class="lines" fill="none" stroke="rgba(8,7,15,.55)" stroke-width="2" stroke-linecap="round"/></svg><span>' + (n > 1 ? `Wah! ×${n}` : 'Wah!') + '</span>';
   pop.addEventListener('animationend', e => { if(e.target === pop) pop.remove(); });
   layer.appendChild(pop);
   while(layer.children.length > 6) layer.firstElementChild.remove();
   wahLastPop = {el: pop, at: performance.now(), n};
-  wahMorph(pop.querySelector('path'));
+  wahMorph(pop.querySelector('path'), pop.querySelector('.thumb'), pop.querySelector('.lines'));
 }
-// Three traced poses of the gesture (fanned, turning, open palm), matched point for point:
-// fingertips, the dips between fingers and the thumb tip line up, so the outline can bend
-// from one into the next. Icon units (64x64), x,y pairs; the last pose is i-wah.
-const WAH_POSES = {"fan":[21.7,69.6,21.6,65.0,21.5,60.3,21.4,55.7,21.6,51.0,22.0,46.4,23.1,41.9,24.3,37.3,25.8,32.9,24.5,28.5,22.1,24.6,19.0,21.1,16.1,17.6,18.6,17.7,21.1,18.9,23.3,20.5,25.5,22.2,27.4,24.1,29.0,26.4,30.2,28.8,30.1,25.5,30.0,22.2,29.7,18.8,29.5,15.5,29.3,12.2,29.2,8.9,30.6,6.1,32.5,8.0,32.9,11.1,33.3,14.1,33.8,17.2,34.7,20.2,35.7,23.1,37.9,25.2,39.2,22.4,40.3,19.4,41.3,16.5,42.3,13.5,43.2,10.5,44.0,7.5,46.1,5.2,47.5,7.0,47.3,9.5,47.0,11.9,46.5,14.2,45.9,16.6,45.4,19.0,44.9,21.3,46.6,18.9,48.1,16.4,49.6,13.8,51.0,11.3,52.5,8.7,54.4,6.4,56.8,5.0,57.9,7.2,56.9,9.8,55.6,12.3,54.3,14.9,53.1,17.4,51.8,20.0,50.4,22.4,49.0,24.9,50.7,24.6,52.4,24.3,54.1,24.1,55.8,23.9,57.5,23.8,59.1,24.2,60.4,25.3,57.5,27.3,54.0,28.8,50.7,30.7,47.9,33.2,45.7,36.3,44.0,39.7,42.5,43.2,41.6,46.9,41.1,50.7,40.9,54.5,40.9,58.3,41.2,62.1,41.6,65.8,42.0,69.6],"mid":[22.1,67.1,21.5,62.4,20.4,57.8,18.9,53.3,17.7,48.7,17.2,44.0,17.2,39.3,17.6,34.6,18.5,30.0,16.7,25.6,15.3,21.1,14.0,16.5,14.5,12.0,16.4,12.8,17.2,15.1,17.9,17.5,18.8,19.8,19.8,22.1,21.1,24.2,22.5,26.2,22.2,23.3,22.0,20.4,21.8,17.4,21.6,14.5,21.4,11.6,21.5,8.7,22.7,6.3,24.4,8.1,25.0,10.8,25.7,13.5,26.4,16.2,27.1,18.9,28.0,21.5,29.0,24.1,29.6,21.4,30.0,18.6,30.3,15.8,30.7,13.0,31.1,10.2,31.8,7.5,33.5,5.5,35.1,6.9,35.4,9.2,35.4,11.6,35.4,13.9,35.3,16.2,35.5,18.5,36.2,20.7,36.6,18.1,37.1,15.6,37.6,13.0,38.2,10.5,38.6,7.9,39.3,5.4,41.3,4.0,42.9,5.3,43.4,7.5,43.3,9.7,43.3,11.9,43.0,14.1,42.7,16.4,42.3,18.5,41.7,20.7,43.3,19.7,45.0,18.9,46.8,18.3,48.5,17.7,50.3,17.2,52.2,17.0,53.4,18.1,50.7,20.4,47.8,22.8,47.2,26.4,46.6,30.1,46.1,33.8,45.4,37.5,44.4,41.1,43.5,44.8,42.8,48.5,42.2,52.2,41.6,55.9,41.1,59.6,41.3,63.3,41.5,67.1],"palm":[21.5,67.9,21.2,63.2,20.5,58.6,18.6,54.3,16.7,50.0,15.6,45.5,15.1,40.8,14.8,36.1,14.2,31.4,13.0,26.8,11.6,22.3,10.3,17.8,10.3,13.2,12.4,13.8,13.3,16.2,14.0,18.7,15.0,21.1,16.0,23.4,17.5,25.5,19.1,27.5,18.7,24.3,18.4,21.0,18.0,17.8,17.6,14.5,17.2,11.3,16.8,8.0,18.6,5.6,20.4,7.8,21.2,10.9,21.9,13.9,22.8,16.8,23.6,19.8,24.4,22.8,25.4,25.8,25.1,22.3,24.9,18.9,24.7,15.4,24.6,12.0,24.6,8.5,24.7,5.1,26.6,2.5,28.7,4.6,29.2,7.9,29.8,11.1,30.2,14.4,30.6,17.6,31.2,20.8,32.4,23.8,32.9,20.7,33.5,17.7,34.0,14.6,34.4,11.5,34.8,8.3,35.3,5.3,37.8,3.6,39.8,6.7,39.7,11.0,39.4,15.3,39.0,19.6,38.9,23.9,39.0,28.1,39.3,32.4,39.8,36.7,40.7,33.5,41.7,30.4,43.0,27.4,44.8,24.8,47.7,23.2,50.8,22.5,54.0,22.6,52.1,24.9,49.3,26.8,48.6,30.2,48.6,33.7,48.3,37.3,47.7,40.8,46.7,44.2,45.3,47.4,43.7,50.6,42.5,53.9,41.5,57.3,41.0,60.9,40.6,64.4,40.6,67.9]};
+// Keyframes of the gesture traced from the listener's video (frames 3, 12, 17, 21 and 26, at their own
+// times) and, last, the pose from their photo that the button shows. In each, the hand (palm and
+// four fingers: wrist, little, ring, middle, index, wrist) and the thumb are separate outlines,
+// each matched point for point across keyframes (fingertips and the dips between them line up),
+// so the animation passes through what the video shows:
+//   0.2 s  the bud: forearm up, wrist bent, fingers pinched and leaning toward the singer; the
+//          thumb is the bump on the left
+//   0.4 s  the thumb, wide, comes up in front on the left, index up and right (motion-blurred
+//          frame: approximate)
+//   0.57 s little and ring fingers splay out to the left, index up, thumb in front of the palm
+//   0.7 s  the same, opening further
+//   0.87 s further still, the thumb between the middle and index fingers
+//          (while the thumb is in front of the palm the crease is hidden; it shows in the bud
+//          and again as the hand lands)
+//   1.2 s  the Wah! pose: wrist tilted back, fingers fanned toward the singer, thumb tucked
+// The crease between thumb and forefinger (and the thumb) are kept relative to the hand - the dip
+// between middle and index finger (outline point WAH_CD) and the wrist's centre, in that frame's
+// axes - so they travel and turn with the palm. Units of the pop's 76x64 frame.
+const WAH_KEYS = [{"t":0.2,"hand":[16.5,68.0,16.3,65.3,16.1,62.6,15.8,59.9,15.6,57.1,15.4,54.4,15.2,51.7,15.0,49.0,14.9,46.3,14.9,43.5,14.9,40.8,14.9,38.1,15.8,35.8,17.9,34.1,20.0,32.4,22.1,30.6,24.1,28.8,26.1,26.9,28.2,25.2,30.4,23.5,32.5,21.8,34.5,20.0,36.2,17.9,38.0,15.8,39.9,13.9,40.2,13.7,40.4,13.6,40.6,13.5,40.9,13.3,41.1,13.2,41.3,13.0,41.6,12.9,41.8,12.8,42.0,12.8,42.3,12.8,42.5,12.7,42.7,12.7,43.0,12.6,43.2,12.6,43.3,12.8,43.3,13.0,43.4,13.2,43.5,13.4,43.6,13.6,43.6,13.8,43.7,14.0,43.6,14.3,43.6,14.6,43.6,14.9,43.5,15.2,43.5,15.4,43.4,15.7,43.4,16.0,43.3,16.3,43.1,16.6,43.0,16.9,42.9,17.1,42.8,17.4,42.7,17.7,42.5,18.0,42.6,18.3,42.6,18.7,42.6,19.1,42.6,19.5,42.7,19.8,42.7,20.2,42.7,20.6,42.7,20.9,42.7,23.6,42.0,26.3,41.0,28.8,39.6,31.1,38.9,33.6,38.6,36.3,38.4,39.0,38.1,41.7,37.4,44.4,36.5,46.9,35.2,49.3,34.3,51.8,33.7,54.5,33.4,57.2,33.4,59.9,33.4,62.6,33.5,65.3,33.5,68.0],"thumb":[0.499,0.376,0.458,0.396,0.413,0.403,0.369,0.395,0.324,0.384,0.279,0.374,0.234,0.368,0.188,0.364,0.151,0.337,0.166,0.306,0.195,0.291,0.229,0.281,0.262,0.273,0.297,0.273,0.332,0.274,0.376,0.295,0.419,0.32,0.461,0.345],"crease":[0.349,0.284,0.382,0.312,0.425,0.323,0.463,0.31,0.495,0.289,0.529,0.264,0.563,0.242]},{"t":0.4,"hand":[18.1,68.0,18.2,66.3,18.2,64.6,18.3,62.9,18.4,61.2,18.5,59.5,18.6,57.8,18.7,56.1,18.8,54.4,18.9,52.7,18.6,51.1,18.3,49.4,17.9,47.7,17.5,46.1,17.2,44.4,16.9,42.7,16.6,41.1,16.5,39.4,16.6,37.7,16.7,36.0,17.1,34.3,17.6,32.7,18.1,31.1,16.8,30.0,16.0,28.6,16.5,27.9,17.2,27.5,18.1,27.4,19.0,27.5,19.8,27.7,20.6,27.5,21.4,27.0,22.0,25.8,22.7,24.5,23.2,23.2,23.6,21.9,24.1,20.6,24.5,19.3,25.0,18.0,25.9,18.7,26.9,19.4,27.6,20.3,28.3,21.3,28.8,22.3,29.2,23.4,29.6,24.5,30.4,22.9,31.2,21.3,32.0,19.8,32.8,18.2,33.6,16.6,34.7,15.2,36.2,14.2,37.2,15.2,37.6,16.6,37.7,18.0,37.7,19.4,37.6,20.9,37.4,22.3,37.1,23.7,38.4,22.3,39.4,20.6,40.2,18.8,41.1,17.1,42.0,15.4,42.8,13.6,43.8,12.0,45.2,10.6,45.8,13.7,45.1,16.9,44.3,20.1,43.4,23.3,42.8,26.6,41.8,29.8,40.9,32.9,40.0,36.1,38.9,39.2,38.0,42.4,37.0,45.6,35.6,48.6,34.4,51.6,33.7,54.9,33.1,58.1,32.7,61.4,32.4,64.7,32.1,68.0],"thumb":[0.237,0.328,0.186,0.322,0.135,0.319,0.083,0.319,0.031,0.322,-0.02,0.327,-0.072,0.331,-0.12,0.314,-0.157,0.28,-0.145,0.224,-0.1,0.187,-0.046,0.163,0.01,0.148,0.069,0.145,0.128,0.143,0.177,0.175,0.215,0.217,0.236,0.27],"crease":[-0.134,0.214,-0.096,0.193,-0.053,0.174,-0.009,0.158,0.038,0.153,0.081,0.148,0.122,0.148]},{"t":0.57,"hand":[16.8,68.0,17.1,65.9,17.4,63.7,17.7,61.6,18.0,59.5,18.2,57.3,18.4,55.2,18.3,53.0,18.2,50.9,18.1,48.7,18.2,46.6,18.3,44.4,18.5,42.3,18.7,40.1,18.9,38.0,19.4,35.9,20.0,33.8,20.9,31.9,21.5,30.0,19.9,28.5,18.3,27.2,16.5,26.0,14.6,24.9,12.8,23.8,11.6,22.1,13.1,21.0,15.1,21.3,17.0,22.0,18.9,22.8,20.7,23.7,22.5,24.7,24.2,25.9,23.5,24.1,22.8,22.4,22.0,20.7,21.3,19.0,20.4,17.4,19.5,15.7,19.3,13.9,20.6,13.5,21.7,14.0,22.9,14.7,23.9,15.6,24.9,16.6,25.9,17.4,27.0,18.3,27.0,16.7,27.1,15.1,27.4,13.5,27.7,11.9,28.4,10.4,29.2,9.1,30.7,8.5,32.5,10.1,33.4,12.4,33.9,14.8,34.2,17.2,34.5,19.7,34.8,22.1,35.2,24.5,35.9,22.2,36.6,19.9,37.3,17.5,38.0,15.1,38.6,12.7,39.1,10.3,40.0,8.0,41.7,6.5,43.7,9.4,44.2,12.9,44.2,16.4,43.7,19.9,42.8,23.4,41.5,26.7,40.1,30.0,38.6,33.2,37.2,36.5,36.3,39.9,35.4,43.3,34.3,46.7,33.7,50.2,33.3,53.8,33.2,57.3,33.2,60.9,33.2,64.4,33.2,68.0],"thumb":[0.303,0.069,0.237,0.098,0.169,0.119,0.099,0.135,0.027,0.144,-0.044,0.152,-0.116,0.159,-0.187,0.164,-0.258,0.155,-0.224,0.115,-0.184,0.083,-0.137,0.06,-0.09,0.038,-0.041,0.018,0.007,-0.002,0.084,0.004,0.161,0.012,0.236,0.031],"crease":[-0.267,0.115,-0.226,0.098,-0.184,0.085,-0.142,0.071,-0.101,0.054,-0.059,0.037,-0.012,0.014]},{"t":0.7,"hand":[16.1,68.0,16.5,65.9,16.8,63.8,17.2,61.7,17.5,59.6,17.8,57.5,18.0,55.4,18.3,53.2,18.7,51.2,19.2,49.1,19.7,47.0,20.1,44.9,20.5,42.8,20.8,40.7,21.0,38.6,21.4,36.5,21.7,34.4,21.2,32.5,20.0,30.7,18.4,29.3,16.8,27.9,15.1,26.6,13.4,25.3,12.0,23.7,11.2,21.8,13.0,21.1,14.9,22.0,16.7,23.0,18.5,24.0,20.3,25.1,21.9,26.4,23.7,27.5,22.9,25.6,21.9,23.8,20.9,22.1,19.8,20.3,18.8,18.6,18.1,16.6,17.5,14.7,19.0,13.9,20.5,14.8,21.9,15.9,23.2,17.1,24.4,18.4,25.5,19.8,26.5,21.3,26.3,19.4,26.0,17.6,25.9,15.7,25.7,13.9,25.7,12.0,25.7,10.2,26.8,8.6,28.7,11.4,30.1,12.6,32.4,10.2,34.8,12.0,35.8,15.3,36.3,18.7,37.1,22.1,37.3,20.1,37.5,18.1,37.6,16.2,37.6,14.2,37.6,12.2,37.9,10.3,38.4,8.3,39.1,6.5,41.6,8.9,43.0,12.2,43.4,15.7,43.6,19.3,43.0,22.8,42.4,26.3,41.6,29.8,40.8,33.3,39.8,36.7,38.7,40.1,37.4,43.5,36.1,46.8,35.3,50.2,34.6,53.7,34.4,57.3,34.1,60.9,34.0,64.4,33.9,68.0],"thumb":[0.303,0.106,0.242,0.134,0.177,0.149,0.11,0.159,0.043,0.164,-0.024,0.168,-0.091,0.172,-0.159,0.171,-0.222,0.148,-0.201,0.105,-0.165,0.077,-0.124,0.054,-0.081,0.034,-0.037,0.016,0.007,-0.002,0.09,0.001,0.171,0.016,0.247,0.047],"crease":[-0.274,0.072,-0.242,0.057,-0.203,0.043,-0.156,0.031,-0.109,0.022,-0.061,0.013,-0.013,0.004]},{"t":0.87,"hand":[16.3,68.0,16.6,65.4,16.8,62.8,17.1,60.2,17.3,57.7,17.6,55.1,17.9,52.5,18.3,49.9,18.8,47.4,20.1,45.1,21.4,42.9,22.5,40.5,23.6,38.1,24.6,35.8,25.8,33.4,27.0,31.1,28.6,29.1,27.6,27.1,25.9,25.2,24.0,23.4,22.0,21.7,20.0,20.0,18.3,18.1,16.6,16.1,16.3,13.9,18.9,14.0,21.2,15.7,23.3,17.7,25.3,19.8,27.2,21.9,28.9,24.2,30.6,26.5,29.4,23.7,28.3,20.8,27.1,18.0,26.0,15.2,24.9,12.3,23.6,9.5,24.5,6.8,26.5,7.4,27.5,9.3,28.6,11.0,29.8,12.8,31.2,14.4,32.7,15.9,34.3,17.2,34.3,15.2,34.1,13.3,33.8,11.3,33.5,9.4,33.2,7.5,33.1,5.6,34.3,4.0,37.7,7.7,39.3,12.9,41.7,14.9,44.0,10.2,45.6,14.1,44.7,19.5,43.5,24.9,44.9,22.8,46.4,20.8,47.2,18.4,47.9,16.0,48.5,13.6,48.9,11.1,49.6,8.7,50.7,6.5,53.0,9.0,53.2,12.7,52.6,16.3,51.3,19.8,50.3,23.3,48.8,26.7,47.2,30.0,45.5,33.3,43.9,36.6,42.2,40.0,40.6,43.3,38.9,46.6,37.4,49.9,36.1,53.4,35.5,57.0,34.9,60.7,34.4,64.3,33.9,68.0],"thumb":[0.123,0.039,0.069,0.048,0.015,0.058,-0.038,0.072,-0.091,0.085,-0.144,0.098,-0.197,0.111,-0.251,0.118,-0.304,0.107,-0.272,0.064,-0.219,0.047,-0.165,0.034,-0.11,0.022,-0.056,0.009,-0.001,-0.003,0.033,0.001,0.067,0.005,0.1,0.014],"crease":[-0.282,0.087,-0.244,0.07,-0.201,0.055,-0.156,0.044,-0.112,0.033,-0.067,0.021,-0.018,0.011]},{"t":1.2,"hand":[17.8,68.0,18.0,65.5,18.3,63.0,18.5,60.6,18.8,58.1,19.0,55.6,19.3,53.1,19.5,50.6,20.0,48.2,20.6,45.8,21.7,43.6,23.0,41.4,24.9,39.9,27.0,38.5,29.1,37.3,31.2,36.0,33.1,34.3,33.7,32.4,32.9,30.0,32.1,27.6,31.1,25.4,30.1,23.1,29.1,20.8,28.1,18.5,28.6,16.3,30.6,17.6,31.9,19.8,33.2,22.0,34.5,24.2,35.9,26.3,37.5,28.3,39.1,30.3,39.8,27.2,39.9,24.1,39.7,21.0,39.6,17.8,39.6,14.6,39.9,11.5,41.4,9.0,43.0,11.3,43.5,14.4,44.0,17.5,44.5,20.6,45.1,23.7,45.8,26.8,46.6,29.8,47.9,27.0,49.4,24.3,51.2,21.7,52.8,19.0,54.4,16.4,55.8,13.6,57.8,11.2,59.1,13.2,58.3,16.1,57.1,18.8,55.9,21.6,54.7,24.3,54.1,27.2,53.6,30.2,56.4,29.7,59.2,29.0,61.9,27.8,64.4,26.5,67.0,25.2,69.6,23.9,72.3,22.9,74.5,24.0,71.9,26.5,69.0,28.6,66.1,30.7,63.1,32.5,60.1,34.5,57.1,36.6,54.1,38.5,51.1,40.4,48.1,42.4,45.4,44.8,42.7,47.1,40.0,49.5,37.3,51.9,34.7,54.3,32.9,57.3,32.5,60.8,32.3,64.4,32.2,68.0],"thumb":[0.354,0.142,0.311,0.115,0.268,0.088,0.225,0.062,0.184,0.032,0.144,0.001,0.104,-0.03,0.061,-0.057,0.011,-0.056,0.007,0.011,0.057,0.064,0.115,0.109,0.179,0.144,0.247,0.17,0.319,0.187,0.328,0.176,0.337,0.166,0.346,0.154],"crease":[-0.007,-0.016,0.013,0.024,0.072,0.078,0.143,0.13,0.204,0.155,0.259,0.174,0.319,0.187]}];
+const WAH_CD = 59;
+const WAH_PIVOT = [25.0, 83.0];
 function wahPath(pts){
   const n = pts.length / 2, P = k => { k = (k + n) % n; return [pts[2*k], pts[2*k+1]]; };
   let d = 'M' + pts[0].toFixed(1) + ' ' + pts[1].toFixed(1);
@@ -2103,28 +2126,63 @@ function wahPath(pts){
   }
   return d + 'Z';
 }
-function wahMorph(path){
-  const {fan, mid, palm} = WAH_POSES;
-  const mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
-  const ease = u => u * u * (3 - 2 * u);
-  // seconds: the hand bends from fanned, through the turning pose, into the open palm as one
-  // movement (one ease over the whole bend, no stop at the turning pose). The open palm is
-  // the end of the gesture: it lands at 1.4 s of 1.9 s, is held briefly and fades.
-  const START = 0.12, END = 1.4;
-  const at = t => {
-    if(t <= START) return fan;
-    if(t >= END) return palm;
-    const u = ease((t - START) / (END - START));
-    return u < 0.5 ? mix(fan, mid, u * 2) : mix(mid, palm, u * 2 - 1);
+function wahLine(pts){   // open Catmull-Rom through the points
+  const n = pts.length / 2, P = k => { k = Math.max(0, Math.min(n - 1, k)); return [pts[2*k], pts[2*k+1]]; };
+  let d = 'M' + pts[0].toFixed(1) + ' ' + pts[1].toFixed(1);
+  for(let j = 0; j < n - 1; j++){
+    const p0 = P(j-1), p1 = P(j), p2 = P(j+1), p3 = P(j+2);
+    d += 'C' + (p1[0] + (p2[0]-p0[0])/6).toFixed(1) + ' ' + (p1[1] + (p2[1]-p0[1])/6).toFixed(1)
+       + ' ' + (p2[0] - (p3[0]-p1[0])/6).toFixed(1) + ' ' + (p2[1] - (p3[1]-p1[1])/6).toFixed(1)
+       + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d;
+}
+function wahWorld(loc, P){   // points kept relative to the hand -> points on outline P
+  const n = P.length / 2, wx = P[2 * WAH_CD], wy = P[2 * WAH_CD + 1];
+  let ax = (P[0] + P[2 * n - 2]) / 2 - wx, ay = (P[1] + P[2 * n - 1]) / 2 - wy;   // toward the wrist
+  const L = Math.hypot(ax, ay); ax /= L; ay /= L;
+  const out = [];
+  for(let k = 0; k < loc.length; k += 2) out.push(wx + L * (loc[k] * ax - loc[k+1] * ay), wy + L * (loc[k] * ay + loc[k+1] * ax));
+  return out;
+}
+function wahMorph(path, thumbPath, crease){
+  const [px, py] = WAH_PIVOT;   // below the wrist: the hand's points swing round it, as the hand does
+  const swing = (A, B, u) => {
+    const out = [];
+    for(let i = 0; i < A.length; i += 2){
+      const ra = Math.hypot(A[i] - px, A[i+1] - py), ta = Math.atan2(A[i+1] - py, A[i] - px);
+      const rb = Math.hypot(B[i] - px, B[i+1] - py), tb = Math.atan2(B[i+1] - py, B[i] - px);
+      const dt = ((tb - ta + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+      const r = ra + (rb - ra) * u, t = ta + dt * u;
+      out.push(px + r * Math.cos(t), py + r * Math.sin(t));
+    }
+    return out;
   };
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ path.setAttribute('d', wahPath(palm)); return; }
+  const mix = (A, B, u) => A.map((v, i) => v + (B[i] - v) * u);
+  const K = WAH_KEYS, last = K[K.length - 1];
+  // seconds, the video's own pace: the bud holds a moment as it rises, the fingers splay out
+  // (0.57 s, 0.7 s), and the hand lands in the Wah! pose at 1.2 s of 1.9 s; held, then it fades.
+  const draw = t => {
+    let a = K[0], b = K[0], u = 0;
+    if(t >= last.t){ a = b = last; }
+    else if(t > K[0].t){ for(let i = 0; i + 1 < K.length; i++) if(t <= K[i+1].t){ a = K[i]; b = K[i+1]; u = (t - a.t) / (b.t - a.t); break; } }
+    const H = a === b ? a.hand : swing(a.hand, b.hand, u);   // the traced keyframes exactly at either end
+    path.setAttribute('d', wahPath(H));
+    thumbPath.setAttribute('d', wahPath(wahWorld(mix(a.thumb, b.thumb, u), H)));
+    crease.setAttribute('d', wahLine(wahWorld(mix(a.crease, b.crease, u), H)));
+    // the crease shows in the bud and as the hand lands, not while the thumb is in front of the
+    // palm (0.34-0.88 s): there a line along one side of the thumb read as a split finger
+    const op = t < 0.22 ? 1 : t < 0.34 ? (0.34 - t) / 0.12 : t < 0.88 ? 0 : t < 0.98 ? (t - 0.88) / 0.1 : 1;
+    crease.setAttribute('stroke-opacity', op.toFixed(2));
+  };
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ draw(last.t); return; }
   const t0 = performance.now();
   const step = now => {
     const t = (now - t0) / 1000;
-    path.setAttribute('d', wahPath(at(t)));
-    if(t < END + 0.05 && path.isConnected) requestAnimationFrame(step);
+    draw(t);
+    if(t < last.t + 0.05 && path.isConnected) requestAnimationFrame(step);
   };
-  path.setAttribute('d', wahPath(fan));
+  draw(0);
   requestAnimationFrame(step);
 }
 function wahReplay(t){
