@@ -11,6 +11,10 @@ deploy/published.json, and streams their audio from the Internet Archive.
 
 The deploy folder (default ~/hn_deploy/yaman) is the one linked to the Vercel
 project; everything in it except .vercel/ is rebuilt on each publish.
+
+The one server part is deploy/api/: the Wah! endpoint (/api/wah/<slug>), which keeps the
+public site's listeners' Wah!s in the project's Upstash Redis store. It accepts only the
+published recordings, listed for it in api/_tracks.json.
 """
 
 from __future__ import annotations
@@ -71,6 +75,9 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     shutil.copytree(player / "thekas", dest / "thekas",
                     ignore=shutil.ignore_patterns(".*"))
     shutil.copy2(root / "deploy" / "vercel.json", dest / "vercel.json")
+    shutil.copytree(root / "deploy" / "api", dest / "api",
+                    ignore=shutil.ignore_patterns(".*", "_tracks.json"))
+    (dest / "api" / "_tracks.json").write_text(json.dumps(slugs) + "\n")
     (dest / "config.json").write_text(json.dumps({"readonly": True}))
     (dest / ".gitignore").write_text(".vercel\n")
     (dest / "catalog.json").write_text(
@@ -127,8 +134,16 @@ def sync(built: Path, out: Path) -> None:
 
 
 def verify_live(built: Path) -> list[str]:
-    """Fetch a few published files back from the site and compare them."""
+    """Fetch a few published files back from the site and compare them, and ask the Wah!
+    endpoint for the first recording's Wah!s."""
     bad = []
+    slug = json.loads((built / "api" / "_tracks.json").read_text())[0]
+    try:
+        with urllib.request.urlopen(f"{SITE}/api/wah/{slug}", timeout=30) as r:
+            if not isinstance(json.loads(r.read()).get("wahs"), list):
+                bad.append("api/wah: unexpected reply")
+    except (OSError, ValueError) as exc:
+        bad.append(f"api/wah/{slug}: {exc}")
     for rel in ["catalog.json", "config.json", "basics.html", "index.html", "thekas/thekas.json"]:
         url = f"{SITE}/{rel}"
         try:

@@ -21,6 +21,8 @@ def make_repo(root: Path) -> None:
     ]))
     (root / "deploy").mkdir()
     (root / "deploy" / "vercel.json").write_text("{}")
+    (root / "deploy" / "api" / "wah").mkdir(parents=True)
+    (root / "deploy" / "api" / "wah" / "[slug].js").write_text("module.exports = () => {};")
     for slug in ("todi-ashwini-bhide", "marwa-maya-motagaonkar", "desh-kalyan-chattopadhyay"):
         d = root / "data" / slug
         d.mkdir(parents=True)
@@ -51,6 +53,10 @@ class Publish(unittest.TestCase):
                              "https://archive.org/download/dni.ncaa.SKSS-T208-AC/SKSS-T208-AC_SIDE_A.mp3")
             self.assertTrue((out / "thekas" / "teentaal.flac").is_file())
             self.assertFalse((out / "serve.py").exists())
+            # the Wah! endpoint, told which recordings it may accept
+            self.assertTrue((out / "api" / "wah" / "[slug].js").is_file())
+            self.assertEqual(json.loads((out / "api" / "_tracks.json").read_text()),
+                             ["marwa-maya-motagaonkar", "todi-ashwini-bhide"])
 
     def test_unknown_recording_stops_the_publish(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:

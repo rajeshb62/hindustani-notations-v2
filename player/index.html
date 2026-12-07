@@ -1964,34 +1964,72 @@ function closeDialog(){ $('fb-dialog').classList.remove('on'); renderFeedback();
 // gesture at a concert), shared with everyone who plays the recording: each time playback
 // reaches a Wah!, the hand rises again (wahReplay). Not feedback for the pipeline, and not a
 // playback control. Local app: serve.py saves to data/<slug>/wah.json, never published (low
-// stakes: fine to reset). Public site: its listeners' own Wah!s; until there is a shared store,
-// each listener's are kept in their browser (`mine`).
+// stakes: fine to reset). Public site: its listeners' Wah!s, shared through /api/wah/<slug>
+// (deploy/api/wah/[slug].js, an Upstash Redis store). Each Wah! posted there returns a private
+// token; the browser keeps its listener's own Wah!s with their tokens (`mine`), so only they
+// can remove them, and so they show at once even before the shared list catches up.
 let wahs = [];
 let wahGroups = [];      // Wah!s within WAH_GROUP_S of each other replay as one hand, "Wah! ×n"
 let wahLastT = null;     // playhead at the last replay check
 let wahToastTimer = 0;
 const WAH_GROUP_S = 1.5;
-function wahStoreKey(){ return 'hn.wah.' + slug; }
+const WAH_API = s => `/api/wah/${s}`;
+const WAH_JSON = {'Content-Type': 'application/json'};
+function wahMine(s){
+  try{
+    const a = JSON.parse(localStorage.getItem('hn.wahs.' + s) || '[]');
+    return Array.isArray(a) ? a.filter(w => w && w.id && w.token && isFinite(w.t)) : [];
+  }catch(e){ return []; }
+}
+function setWahMine(s, list){ try{ localStorage.setItem('hn.wahs.' + s, JSON.stringify(list)); }catch(e){} }
 async function loadWahs(){
+  const s = slug;
   let shared = [], mine = [];
-  if(!READONLY){ try{ const r = await fetch(`./data/${slug}/wah.json`); if(r.ok) shared = await r.json(); }catch(e){} }
-  if(READONLY){
-    try{ mine = JSON.parse(localStorage.getItem(wahStoreKey()) || '[]'); }catch(e){}
-    if(!Array.isArray(mine)) mine = [];
-    mine = mine.map(w => ({...w, mine: true}));
+  if(!READONLY){ try{ const r = await fetch(`./data/${s}/wah.json`); if(r.ok) shared = await r.json(); }catch(e){} }
+  else {
+    try{ localStorage.removeItem('hn.wah.' + s); }catch(e){}   // browser-only Wah!s from before the shared store
+    mine = wahMine(s).map(w => ({...w, mine: true}));
+    try{ const r = await fetch(WAH_API(s)); if(r.ok) shared = (await r.json()).wahs; }catch(e){}
+    if(!Array.isArray(shared)) shared = [];
+    const ids = new Set(mine.map(w => w.id));
+    shared = shared.filter(w => w && !ids.has(w.id));
   }
+  if(s !== slug) return;   // another recording was chosen meanwhile
   if(!Array.isArray(shared)) shared = [];
   wahs = [...shared, ...mine].filter(w => w && isFinite(w.t)).sort((a, b) => a.t - b.t);
   wahLastT = null;
   $('wah-toast').classList.remove('on');
   renderWahs();
 }
-async function saveWahs(){
-  if(READONLY){
-    const mine = wahs.filter(w => w.mine).map(({mine, ...w}) => w);
-    try{ localStorage.setItem(wahStoreKey(), JSON.stringify(mine)); }catch(e){}
-    return;
+// Public site: share one new Wah!, or take back one of your own.
+async function shareWah(w){
+  const s = slug;
+  try{
+    const r = await fetch(WAH_API(s), {method: 'POST', headers: WAH_JSON, body: JSON.stringify({t: w.t})});
+    if(!r.ok){
+      showWahToast(r.status === 429 ? 'So many Wah!s! This one stays with you; try again in a minute' : `Wah! not shared (${r.status})`);
+      return;
+    }
+    const j = await r.json();
+    w.id = j.id; w.token = j.token;
+    if(w.gone){ unshareWah(w, s); return; }   // undone before the store answered
+    setWahMine(s, [...wahMine(s), {id: w.id, t: w.t, token: w.token}]);
+  }catch(e){
+    showWahToast('Wah! not shared: no connection');
   }
+}
+function unshareWah(w, s = slug){
+  w.gone = true;
+  if(!w.token) return;   // not shared yet: shareWah takes it back when the store answers
+  setWahMine(s, wahMine(s).filter(m => m.id !== w.id));
+  fetch(WAH_API(s), {method: 'DELETE', headers: WAH_JSON, body: JSON.stringify({token: w.token})}).catch(() => {});
+}
+function storeWah(added, removed){
+  if(!READONLY) return saveWahs();
+  if(added) shareWah(added);
+  if(removed) unshareWah(removed);
+}
+async function saveWahs(){
   // No alert: a modal would stop the music the listener is enjoying.
   try{
     const r = await fetch(`/api/wah/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(wahs)});
@@ -2123,7 +2161,7 @@ function wahKey(remove){
     });
     if(k < 0 || Math.abs(wahs[k].t - t) > 5) return;
     const [gone] = wahs.splice(k, 1);
-    renderWahs(); saveWahs();
+    renderWahs(); storeWah(null, gone);
     showWahToast(`Removed Wah! at ${fmtPrecise(gone.t)}`);
     return;
   }
@@ -2131,12 +2169,12 @@ function wahKey(remove){
   const w = {t: +t.toFixed(2), mode, created: new Date().toISOString()};
   if(READONLY) w.mine = true;
   wahs.push(w); wahs.sort((a, b) => a.t - b.t);
-  renderWahs(); saveWahs();
+  renderWahs(); storeWah(w, null);
   wahLastT = Math.max(wahLastT ?? t, w.t);   // your own Wah! is not replayed straight back at you
   wahBurst();
   showWahToast(wahLabel(w.t), () => {
     const i = wahs.indexOf(w);
-    if(i >= 0){ wahs.splice(i, 1); renderWahs(); saveWahs(); }
+    if(i >= 0){ wahs.splice(i, 1); renderWahs(); storeWah(null, w); }
   });
 }
 
