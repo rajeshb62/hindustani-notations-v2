@@ -60,6 +60,14 @@ While listening, press **F** to mark the start of a stretch and **F** again to m
 
 To check a stretch: select a feedback (or nothing, for ±4 s around the playhead) and press **L** — once to loop it, again to loop **A/B** (recording and notes alternate each pass), again to stop. The **1×** button slows playback to 0.75× / 0.5× with pitch preserved; notes stay in sync.
 
+## Wah!
+
+At a concert a listener lifts an open palm and says *Wah!* when the singer does something fine. **Wah!** in the player is that: a listener's appreciation of what the singer is doing at that moment, shared with everyone who plays the recording. It is not feedback (nothing is sent to be fixed) and not a playback control (it changes nothing about what is heard), so its button sits on the stage, at the lower right, not in the transport bar.
+
+Press **W** or the **Wah!** button while the track plays (it is greyed out when stopped): the moment is stamped at the playhead and a hand rises over the stage, opening from fanned fingers into a flat palm. From then on, whenever anyone plays the recording, the hand rises again as playback reaches that moment; several Wah!s within 1.5 s rise as one, "Wah! ×3". (Not after a seek: only when playback runs through it.) Gold dots above the scrub bar mark each Wah!; hover one to see which phase it fell in (Taan, Sargam…), click it to hear the 3 s leading up to it. A mis-tap can be undone from the note that appears for 4 s, and **⇧W** removes the nearest Wah! (within 5 s).
+
+The recording's Wah!s are `data/<slug>/wah.json` (`t`, what was being heard, when). The local app saves them through `serve.py`, and `pipeline.publish` publishes them with the recording, so public listeners see and replay them. On the public site a listener's own new Wah!s are kept in their browser only, on top of the published ones, until there is a shared store.
+
 ## Basics (taals, phases, ornaments)
 
 http://127.0.0.1:8765/basics — **Hear Theka** plays real tabla loops from `player/thekas/`. Teentaal, Ektaal and Jhaptaal are two avartans cut Sam-to-Sam from our own recordings (Demucs pulls the tabla forward); Dadra, Rupak and Keherwa are Vijay Khare / TablaRadio.com loops from the Internet Archive. Chautaal is assembled from those recorded tabla strokes (no clean pakhawaj theka found yet). Clips are matched on perceived loudness (LUFS). Rebuild with `python -m pipeline.build_thekas` (needs the `no_vocals.wav` stems).

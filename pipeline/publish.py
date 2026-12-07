@@ -35,10 +35,11 @@ SITE = "https://hindustani-notations.vercel.app"
 
 # Files the player and /basics load, copied from player/.
 PLAYER_FILES = ["index.html", "basics.html", "ragas.json"]
-# Per-recording files the player loads. feedback.json (private listening
+# Per-recording files the player loads. wah.json (listeners' appreciation, shown to
+# everyone who plays the recording) is published; feedback.json (private listening
 # notes) and everything pipeline-internal stay local.
 TRACK_FILES = ["performance.json", "bandish.json", "expression.json",
-               "sam.json", "sam_taps.json", "taal.json"]
+               "sam.json", "sam_taps.json", "taal.json", "wah.json"]
 REQUIRED_TRACK_FILES = {"performance.json"}
 KEEP = {".vercel"}
 

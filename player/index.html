@@ -115,6 +115,49 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .fbm{position:absolute;top:0;height:5px;min-width:3px;border-radius:2px;background:rgba(244,132,95,.75);cursor:pointer}
 .fbm.sel{background:var(--amber);box-shadow:0 0 0 1px var(--amber)}
 .fbm.live{background:rgba(255,210,122,.45)}
+
+/* ---- Wah! (listener appreciation, W): raised open palm, as a listener lifts a hand at a fine phrase ---- */
+/* Wah! is not a playback control (it changes nothing about what is heard) and not feedback to the
+   pipeline: it is a listener's appreciation, kept with the recording and shown to everyone who
+   plays it. So it sits on the stage, with the music, not in the transport bar. */
+#wah{position:absolute;right:18px;bottom:14px;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 12px;border-color:rgba(255,210,122,.45);background:rgba(17,15,27,.6);color:var(--amber);text-transform:none;letter-spacing:.04em;font-size:.82rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#wah:hover{background:rgba(255,210,122,.16)}
+/* A Wah! is for something heard: only while the track plays */
+#wah:disabled{opacity:.32;cursor:default;background:rgba(17,15,27,.6)}
+#wah svg{width:20px;height:20px;transform-origin:49% 100%}
+#bandish-line{max-width:min(86vw,calc(100% - 240px))}
+#wah.hit svg{animation:wahFlick .5s ease}
+@keyframes wahFlick{0%{transform:rotate(0)}35%{transform:translateY(-2px) rotate(-16deg)}70%{transform:rotate(10deg)}100%{transform:rotate(0)}}
+#wah-marks{position:absolute;left:0;right:0;top:-12px;height:6px;z-index:2;pointer-events:none}
+.wahm{position:absolute;top:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px rgba(255,210,122,.7);opacity:.8;cursor:pointer;pointer-events:auto;transition:transform .12s,opacity .12s}
+.wahm:hover{opacity:1;transform:scale(1.5)}
+#wah-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.wah-pop{position:absolute;bottom:16%;width:120px;margin-left:-60px;display:flex;flex-direction:column;align-items:center;color:var(--amber);animation:wahRise 1.9s linear forwards}
+/* The gesture: the hand comes up turned with fingers fanned and opens into a flat palm facing the
+   singer. The outline morphs through three traced poses (wahMorph, JS) while the hand turns
+   at the wrist (wahTurn); the palm lines and "Wah!" arrive with the open palm. Once open, the
+   palm does not wave: it settles and eases a little toward the singer. The open palm is the
+   end of the movement: it lands at 1.4 s of 1.9 s, is held a moment and fades quickly. The
+   whole hand rises steadily from the first frame to the last (wahRise, linear: one unbroken
+   lift, a touch faster at the start), so the opening happens on the way up.
+   (A version following the listener's video of a Wah! - bud to palm in 0.8 s, then a hold - was
+   tried; the listener found this one captured the emotion better.) */
+.wah-pop .hand{width:76px;height:76px;overflow:hidden;filter:drop-shadow(0 0 18px rgba(255,210,122,.45));transform-origin:49% 100%;animation:wahTurn 1.9s ease-out forwards}
+.wah-pop .lines{opacity:0;animation:wahLines 1.9s ease forwards}
+.wah-pop span{animation:wahWord 1.9s ease-out forwards;margin-top:2px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
+@keyframes wahRise{0%{opacity:0;transform:translateY(20px) scale(.92)}6%{opacity:1;transform:translateY(15px) scale(.96)}74%{transform:translateY(-22px) scale(1)}82%{opacity:1;transform:translateY(-28px) scale(1.01)}100%{opacity:0;transform:translateY(-38px) scale(1.02)}}
+@keyframes wahTurn{0%{transform:translateY(8px) rotate(-12deg) scale(.96)}38%{transform:translateY(0) rotate(-6deg) scale(.98)}74%{transform:rotate(1deg) scale(1)}81%{transform:rotate(0) scale(1)}100%{transform:rotate(0) scale(1.02)}}
+@keyframes wahLines{0%,68%{opacity:0}80%,100%{opacity:1}}
+@keyframes wahWord{0%,62%{opacity:0;transform:scale(.8)}74%{opacity:1;transform:scale(1.08)}84%,100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .wah-pop,.wah-pop span,.wah-pop .hand,.wah-pop .lines,#wah.hit svg{animation:none}
+  .wah-pop .lines{opacity:1}
+  .wah-pop{animation:wahFade 1.4s ease forwards}
+  @keyframes wahFade{0%,60%{opacity:1}100%{opacity:0}}
+}
+#wah-toast{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-radius:999px;border:1px solid rgba(255,210,122,.35);background:rgba(17,15,27,.94);color:var(--text);font-size:.76rem;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#wah-toast.on{display:flex}
+#wah-toast button{border:none;background:none;color:var(--amber);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px}
 #time-row{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-size:.68rem;color:var(--dim);letter-spacing:.03em}
 #loop-span{color:var(--amber);display:none;align-items:center;gap:4px}
 #loop-span.on{display:inline-flex}
@@ -223,11 +266,23 @@ body.menu-open #menu-sheet{display:block}
   #speed{flex:0 0 66px;min-width:0;padding:10px 0;text-align:center;font-size:.72rem}
   body.local #mode{flex-basis:calc(100% - 172px)}
   body.local #loop{flex:0 0 86px;min-width:0;padding:10px 0;text-align:center;font-size:.72rem}
+  /* Wah! at the stage's lower right, in thumb reach; the bandish line keeps clear of it */
+  #wah{right:12px;bottom:12px;padding:10px 14px 10px 11px}
+  #bandish-line{max-width:none;padding-right:96px}
 }
 </style>
 </head>
 <body>
 <canvas id="ambient-bg" aria-hidden="true"></canvas>
+<!-- Wah! hand, traced from the listener's front-on photo of the gesture: open palm facing the
+     singer, fingers a little apart, thumb out to the side. (A side-on photo traced with the
+     fingers fanned wide read as a shrub or fountain.)
+     i-wah is the silhouette; i-wah-lines adds palm creases for the large rising hand.
+     The rising hand morphs into i-wah from two earlier poses of the gesture (WAH_POSES). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-wah" viewBox="0 0 64 64"><path fill="currentColor" d="M21.5 67.9C18.3 66.6 21.3 61.9 21.0 59.9C20.6 57.9 20.0 57.2 19.4 55.9C18.8 54.6 18.0 53.4 17.4 51.9C16.8 50.4 16.1 48.8 15.8 47.1C15.4 45.3 15.3 43.3 15.1 41.5C15.0 39.6 15.0 37.6 14.8 35.8C14.6 34.1 14.4 32.4 14.2 31.0C13.9 29.7 13.7 29.0 13.4 27.8C13.0 26.6 12.6 25.3 12.2 23.8C11.7 22.4 11.0 20.5 10.6 19.0C10.2 17.5 9.8 15.8 9.8 14.8C9.7 13.9 10.0 13.6 10.3 13.2C10.6 12.9 11.4 12.8 11.8 12.9C12.2 13.1 12.4 13.3 12.7 14.2C13.1 15.1 13.3 16.7 13.8 18.2C14.4 19.7 15.1 21.7 15.8 23.0C16.5 24.4 17.5 25.5 18.0 26.2C18.6 27.0 19.0 27.6 19.1 27.5C19.3 27.4 19.0 26.8 18.8 25.4C18.7 24.0 18.4 21.2 18.2 19.0C17.9 16.9 17.6 14.5 17.4 12.6C17.1 10.7 16.7 8.9 16.7 7.8C16.7 6.7 17.1 6.5 17.4 6.2C17.7 5.8 18.2 5.6 18.6 5.6C19.0 5.6 19.5 5.8 19.8 6.2C20.1 6.5 20.1 6.6 20.4 7.8C20.8 9.0 21.3 11.5 21.8 13.4C22.3 15.3 22.9 17.1 23.4 19.0C23.9 20.9 24.6 23.5 24.9 24.6C25.2 25.7 25.4 26.3 25.4 25.7C25.4 25.2 25.1 23.1 25.0 21.4C24.9 19.8 24.8 17.8 24.7 15.8C24.7 13.8 24.6 11.3 24.6 9.4C24.6 7.5 24.6 5.7 24.7 4.6C24.9 3.5 25.2 3.3 25.5 3.0C25.9 2.6 26.2 2.5 26.6 2.5C27.0 2.5 27.5 2.5 27.8 2.8C28.1 3.1 28.3 2.8 28.6 4.2C28.9 5.5 29.5 8.8 29.8 11.0C30.1 13.2 30.3 15.4 30.6 17.4C30.9 19.4 31.3 21.8 31.6 22.9C31.9 23.9 32.1 24.6 32.4 23.8C32.7 23.0 33.1 20.2 33.4 18.2C33.7 16.2 34.1 13.9 34.4 11.8C34.7 9.7 34.9 6.7 35.2 5.4C35.5 4.1 35.8 4.5 36.2 4.2C36.6 3.9 37.3 3.6 37.8 3.6C38.3 3.6 38.8 3.7 39.2 4.0C39.5 4.3 39.7 4.0 39.8 5.4C39.9 6.8 39.8 10.3 39.7 12.6C39.5 14.9 39.1 17.0 39.0 19.0C38.9 21.0 38.8 22.6 38.9 24.6C38.9 26.6 39.0 29.0 39.2 31.0C39.3 33.0 39.5 36.4 39.8 36.6C40.1 36.9 40.5 34.1 40.9 32.6C41.4 31.2 41.9 29.4 42.6 28.0C43.3 26.6 44.0 25.3 45.0 24.5C46.0 23.6 47.4 23.2 48.6 22.8C49.9 22.4 51.7 22.2 52.6 22.2C53.5 22.2 53.7 22.4 54.0 22.6C54.3 22.9 54.4 23.4 54.2 23.7C54.1 24.0 53.7 24.1 53.0 24.5C52.4 24.8 51.0 25.1 50.2 25.6C49.5 26.1 48.9 26.8 48.6 27.7C48.4 28.6 48.7 29.7 48.6 31.0C48.6 32.4 48.7 34.0 48.5 35.8C48.3 37.7 47.9 40.4 47.4 42.3C46.9 44.1 46.2 45.5 45.4 47.1C44.7 48.7 43.7 50.1 43.0 51.9C42.4 53.6 41.8 55.5 41.4 57.5C41.0 59.5 40.8 62.2 40.6 63.9C40.5 65.6 43.8 67.2 40.6 67.9C37.4 68.6 24.8 69.2 21.5 67.9Z"/></symbol>
+<symbol id="i-wah-lines" viewBox="0 0 64 64"><g fill="none" stroke="rgba(8,7,15,.26)" stroke-width=".8" stroke-linecap="round"><path d="M14.8 35.0 Q23.8 29.4 31.8 28.6"/><path d="M15.1 38.7 Q25.4 34.2 36.2 35.0"/><path d="M37.0 35.4 Q29.4 43.9 31.2 58.3"/></g></symbol>
+</svg>
 <div id="app">
   <div id="hdr">
     <select id="catalog" title="Select performance"></select>
@@ -263,6 +318,8 @@ body.menu-open #menu-sheet{display:block}
       </div>
     </div>
     <div id="bandish-line" aria-live="off" title="Click for full Sthayi &amp; Antara (B)"></div>
+    <div id="wah-layer" aria-hidden="true"></div>
+    <button class="pill" id="wah" disabled title="W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest" aria-label="Wah!"><svg aria-hidden="true"><use href="#i-wah"/></svg><span class="lbl">Wah!</span></button>
   </div>
 
   <div id="roll-wrap">
@@ -288,6 +345,7 @@ body.menu-open #menu-sheet{display:block}
         <div id="loop-bar"></div>
         <input id="scrub" type="range" min="0" max="100" step="0.01" value="0"/>
       </div>
+      <div id="wah-marks"></div>
       <div id="fb-marks"></div>
       <div id="time-row">
         <span id="time">0:00 / 0:00</span>
@@ -336,6 +394,7 @@ body.menu-open #menu-sheet{display:block}
       <div class="help-row"><span class="kbd">L</span><span class="help-desc">Loop → Loop A/B → Off</span></div>
       <div class="help-row"><span class="kbd">[</span> / <span class="kbd">]</span><span class="help-desc">Set loop start / end</span></div>
       <div class="help-row"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
+      <div class="help-row"><span class="kbd">W</span> / <span class="kbd">⇧W</span><span class="help-desc">Wah! / remove the nearest Wah!</span></div>
       <div class="help-row admin-only"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
       <div class="help-row admin-only"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
       <div class="help-row"><span class="kbd">P</span><span class="help-desc">Show / hide pitch roll</span></div>
@@ -345,6 +404,7 @@ body.menu-open #menu-sheet{display:block}
     </div>
   </div></div>
 </div>
+<div id="wah-toast" role="status"><span class="t"></span><button type="button">Undo</button></div>
 <audio id="audio" preload="auto"></audio>
 <script>
 const JUST = {S:1,r:256/243,R:9/8,g:32/27,G:5/4,M:4/3,'M+':45/32,P:3/2,d:128/81,D:5/3,n:16/9,N:15/8};
@@ -1737,6 +1797,11 @@ function tick(){
   drawAvartan(t);
   drawBandish(t);
   drawExpressionPhase(t);
+  wahReplay(t);
+  if($('wah').disabled === playing){
+    $('wah').disabled = !playing;
+    $('wah').setAttribute('aria-label', playing ? 'Wah!' : 'Wah! (while the track plays)');
+  }
   renderRaga(t, false);
   $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
   $('time').textContent = `${fmt(t)} / ${fmt(audio.duration||0)}`;
@@ -1893,6 +1958,170 @@ function feedbackKey(){
   };
 }
 function closeDialog(){ $('fb-dialog').classList.remove('on'); renderFeedback(); }
+
+// ---- Wah! ----
+// A listener's appreciation for whatever the singer is doing at that moment (the raised-palm
+// gesture at a concert), shared with everyone who plays the recording: each time playback
+// reaches a Wah!, the hand rises again (wahReplay). Not feedback for the pipeline, and not a
+// playback control. data/<slug>/wah.json holds the recording's Wah!s and is published with it.
+// Local app: serve.py saves to wah.json. Public site (no server yet): a listener's own Wah!s are
+// kept in their browser (`mine`) on top of the published ones.
+let wahs = [];
+let wahGroups = [];      // Wah!s within WAH_GROUP_S of each other replay as one hand, "Wah! ×n"
+let wahLastT = null;     // playhead at the last replay check
+let wahToastTimer = 0;
+const WAH_GROUP_S = 1.5;
+function wahStoreKey(){ return 'hn.wah.' + slug; }
+async function loadWahs(){
+  let shared = [], mine = [];
+  try{ const r = await fetch(`./data/${slug}/wah.json`); if(r.ok) shared = await r.json(); }catch(e){}
+  if(READONLY){
+    try{ mine = JSON.parse(localStorage.getItem(wahStoreKey()) || '[]'); }catch(e){}
+    if(!Array.isArray(mine)) mine = [];
+    mine = mine.map(w => ({...w, mine: true}));
+  }
+  if(!Array.isArray(shared)) shared = [];
+  wahs = [...shared, ...mine].filter(w => w && isFinite(w.t)).sort((a, b) => a.t - b.t);
+  wahLastT = null;
+  $('wah-toast').classList.remove('on');
+  renderWahs();
+}
+async function saveWahs(){
+  if(READONLY){
+    const mine = wahs.filter(w => w.mine).map(({mine, ...w}) => w);
+    try{ localStorage.setItem(wahStoreKey(), JSON.stringify(mine)); }catch(e){}
+    return;
+  }
+  // No alert: a modal would stop the music the listener is enjoying.
+  try{
+    const r = await fetch(`/api/wah/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(wahs)});
+    if(!r.ok) showWahToast('Wah! not saved (' + r.status + ')');
+  }catch(e){
+    showWahToast('Wah! not saved: is serve.py running?');
+  }
+}
+function wahLabel(t){
+  const p = (exprData && Array.isArray(exprData.phases)) ? findActiveInterval(exprData.phases, t) : null;
+  return `Wah! at ${fmtPrecise(t)}` + (p && p.label ? ` · ${p.label}` : '');
+}
+function renderWahs(){
+  const dur = audio.duration || perf?.notes?.at(-1)?.t || 1;
+  const box = $('wah-marks'); box.innerHTML = '';
+  wahs.forEach(w => {
+    const d = document.createElement('div'); d.className = 'wahm';
+    d.style.left = (100 * w.t / dur) + '%';
+    d.title = wahLabel(w.t) + '  (click to hear the lead-up)';
+    d.onclick = e => { e.stopPropagation(); seek(Math.max(0, w.t - 3)); };
+    box.appendChild(d);
+  });
+  wahGroups = [];
+  wahs.forEach(w => {
+    const g = wahGroups.at(-1);
+    if(g && w.t - g.last <= WAH_GROUP_S){ g.n++; g.last = w.t; }
+    else wahGroups.push({t: w.t, last: w.t, n: 1});
+  });
+  $('wah').title = `W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest` + (wahs.length ? ` · ${wahs.length} on this recording` : '');
+}
+function wahBurst(own = true, n = 1){
+  if(own){
+    const btn = $('wah'); btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
+    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  }
+  const layer = $('wah-layer');
+  const pop = document.createElement('div'); pop.className = 'wah-pop';
+  pop.style.left = (50 + (Math.random() - 0.5) * 34) + '%';
+  pop.innerHTML = '<svg class="hand" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor"/>'
+    + '<use class="lines" href="#i-wah-lines"/></svg><span>' + (n > 1 ? `Wah! ×${n}` : 'Wah!') + '</span>';
+  pop.addEventListener('animationend', e => { if(e.target === pop) pop.remove(); });
+  layer.appendChild(pop);
+  while(layer.children.length > 6) layer.firstElementChild.remove();
+  wahMorph(pop.querySelector('path'));
+}
+// Three traced poses of the gesture (fanned, turning, open palm), matched point for point:
+// fingertips, the dips between fingers and the thumb tip line up, so the outline can bend
+// from one into the next. Icon units (64x64), x,y pairs; the last pose is i-wah.
+const WAH_POSES = {"fan":[21.7,69.6,21.6,65.0,21.5,60.3,21.4,55.7,21.6,51.0,22.0,46.4,23.1,41.9,24.3,37.3,25.8,32.9,24.5,28.5,22.1,24.6,19.0,21.1,16.1,17.6,18.6,17.7,21.1,18.9,23.3,20.5,25.5,22.2,27.4,24.1,29.0,26.4,30.2,28.8,30.1,25.5,30.0,22.2,29.7,18.8,29.5,15.5,29.3,12.2,29.2,8.9,30.6,6.1,32.5,8.0,32.9,11.1,33.3,14.1,33.8,17.2,34.7,20.2,35.7,23.1,37.9,25.2,39.2,22.4,40.3,19.4,41.3,16.5,42.3,13.5,43.2,10.5,44.0,7.5,46.1,5.2,47.5,7.0,47.3,9.5,47.0,11.9,46.5,14.2,45.9,16.6,45.4,19.0,44.9,21.3,46.6,18.9,48.1,16.4,49.6,13.8,51.0,11.3,52.5,8.7,54.4,6.4,56.8,5.0,57.9,7.2,56.9,9.8,55.6,12.3,54.3,14.9,53.1,17.4,51.8,20.0,50.4,22.4,49.0,24.9,50.7,24.6,52.4,24.3,54.1,24.1,55.8,23.9,57.5,23.8,59.1,24.2,60.4,25.3,57.5,27.3,54.0,28.8,50.7,30.7,47.9,33.2,45.7,36.3,44.0,39.7,42.5,43.2,41.6,46.9,41.1,50.7,40.9,54.5,40.9,58.3,41.2,62.1,41.6,65.8,42.0,69.6],"mid":[22.1,67.1,21.5,62.4,20.4,57.8,18.9,53.3,17.7,48.7,17.2,44.0,17.2,39.3,17.6,34.6,18.5,30.0,16.7,25.6,15.3,21.1,14.0,16.5,14.5,12.0,16.4,12.8,17.2,15.1,17.9,17.5,18.8,19.8,19.8,22.1,21.1,24.2,22.5,26.2,22.2,23.3,22.0,20.4,21.8,17.4,21.6,14.5,21.4,11.6,21.5,8.7,22.7,6.3,24.4,8.1,25.0,10.8,25.7,13.5,26.4,16.2,27.1,18.9,28.0,21.5,29.0,24.1,29.6,21.4,30.0,18.6,30.3,15.8,30.7,13.0,31.1,10.2,31.8,7.5,33.5,5.5,35.1,6.9,35.4,9.2,35.4,11.6,35.4,13.9,35.3,16.2,35.5,18.5,36.2,20.7,36.6,18.1,37.1,15.6,37.6,13.0,38.2,10.5,38.6,7.9,39.3,5.4,41.3,4.0,42.9,5.3,43.4,7.5,43.3,9.7,43.3,11.9,43.0,14.1,42.7,16.4,42.3,18.5,41.7,20.7,43.3,19.7,45.0,18.9,46.8,18.3,48.5,17.7,50.3,17.2,52.2,17.0,53.4,18.1,50.7,20.4,47.8,22.8,47.2,26.4,46.6,30.1,46.1,33.8,45.4,37.5,44.4,41.1,43.5,44.8,42.8,48.5,42.2,52.2,41.6,55.9,41.1,59.6,41.3,63.3,41.5,67.1],"palm":[21.5,67.9,21.2,63.2,20.5,58.6,18.6,54.3,16.7,50.0,15.6,45.5,15.1,40.8,14.8,36.1,14.2,31.4,13.0,26.8,11.6,22.3,10.3,17.8,10.3,13.2,12.4,13.8,13.3,16.2,14.0,18.7,15.0,21.1,16.0,23.4,17.5,25.5,19.1,27.5,18.7,24.3,18.4,21.0,18.0,17.8,17.6,14.5,17.2,11.3,16.8,8.0,18.6,5.6,20.4,7.8,21.2,10.9,21.9,13.9,22.8,16.8,23.6,19.8,24.4,22.8,25.4,25.8,25.1,22.3,24.9,18.9,24.7,15.4,24.6,12.0,24.6,8.5,24.7,5.1,26.6,2.5,28.7,4.6,29.2,7.9,29.8,11.1,30.2,14.4,30.6,17.6,31.2,20.8,32.4,23.8,32.9,20.7,33.5,17.7,34.0,14.6,34.4,11.5,34.8,8.3,35.3,5.3,37.8,3.6,39.8,6.7,39.7,11.0,39.4,15.3,39.0,19.6,38.9,23.9,39.0,28.1,39.3,32.4,39.8,36.7,40.7,33.5,41.7,30.4,43.0,27.4,44.8,24.8,47.7,23.2,50.8,22.5,54.0,22.6,52.1,24.9,49.3,26.8,48.6,30.2,48.6,33.7,48.3,37.3,47.7,40.8,46.7,44.2,45.3,47.4,43.7,50.6,42.5,53.9,41.5,57.3,41.0,60.9,40.6,64.4,40.6,67.9]};
+function wahPath(pts){
+  const n = pts.length / 2, P = k => { k = (k + n) % n; return [pts[2*k], pts[2*k+1]]; };
+  let d = 'M' + pts[0].toFixed(1) + ' ' + pts[1].toFixed(1);
+  for(let j = 0; j < n; j++){  // closed Catmull-Rom through the points
+    const p0 = P(j-1), p1 = P(j), p2 = P(j+1), p3 = P(j+2);
+    d += 'C' + (p1[0] + (p2[0]-p0[0])/6).toFixed(1) + ' ' + (p1[1] + (p2[1]-p0[1])/6).toFixed(1)
+       + ' ' + (p2[0] - (p3[0]-p1[0])/6).toFixed(1) + ' ' + (p2[1] - (p3[1]-p1[1])/6).toFixed(1)
+       + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d + 'Z';
+}
+function wahMorph(path){
+  const {fan, mid, palm} = WAH_POSES;
+  const mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+  const ease = u => u * u * (3 - 2 * u);
+  // seconds: the hand bends from fanned, through the turning pose, into the open palm as one
+  // movement (one ease over the whole bend, no stop at the turning pose). The open palm is
+  // the end of the gesture: it lands at 1.4 s of 1.9 s, is held briefly and fades.
+  const START = 0.12, END = 1.4;
+  const at = t => {
+    if(t <= START) return fan;
+    if(t >= END) return palm;
+    const u = ease((t - START) / (END - START));
+    return u < 0.5 ? mix(fan, mid, u * 2) : mix(mid, palm, u * 2 - 1);
+  };
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ path.setAttribute('d', wahPath(palm)); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const t = (now - t0) / 1000;
+    path.setAttribute('d', wahPath(at(t)));
+    if(t < END + 0.05 && path.isConnected) requestAnimationFrame(step);
+  };
+  path.setAttribute('d', wahPath(fan));
+  requestAnimationFrame(step);
+}
+function wahReplay(t){
+  const prev = wahLastT;
+  wahLastT = t;
+  if(!playing || prev === null || t < prev || t - prev > 0.6) return;
+  for(const g of wahGroups){
+    if(g.t > t) break;
+    if(g.t > prev) wahBurst(false, g.n);
+  }
+}
+function showWahToast(text, undo){
+  const el = $('wah-toast');
+  el.querySelector('.t').textContent = text;
+  const b = el.querySelector('button');
+  b.style.display = undo ? '' : 'none';
+  b.onclick = () => { el.classList.remove('on'); if(undo) undo(); };
+  el.classList.add('on');
+  clearTimeout(wahToastTimer);
+  wahToastTimer = setTimeout(() => el.classList.remove('on'), 4000);
+}
+function wahKey(remove){
+  if(!slug || !perf) return;
+  const t = tnow();
+  if(remove){
+    let k = -1;
+    wahs.forEach((w, i) => {
+      if(READONLY && !w.mine) return;  // public site: only your own
+      if(k < 0 || Math.abs(w.t - t) < Math.abs(wahs[k].t - t)) k = i;
+    });
+    if(k < 0 || Math.abs(wahs[k].t - t) > 5) return;
+    const [gone] = wahs.splice(k, 1);
+    renderWahs(); saveWahs();
+    showWahToast(`Removed Wah! at ${fmtPrecise(gone.t)}`);
+    return;
+  }
+  if(!playing) return;   // a Wah! is for something heard: only while the track plays
+  const w = {t: +t.toFixed(2), mode, created: new Date().toISOString()};
+  if(READONLY) w.mine = true;
+  wahs.push(w); wahs.sort((a, b) => a.t - b.t);
+  renderWahs(); saveWahs();
+  wahLastT = Math.max(wahLastT ?? t, w.t);   // your own Wah! is not replayed straight back at you
+  wahBurst();
+  showWahToast(wahLabel(w.t), () => {
+    const i = wahs.indexOf(w);
+    if(i >= 0){ wahs.splice(i, 1); renderWahs(); saveWahs(); }
+  });
+}
 
 // ---- Sam & Avartan circle ----
 const TAAL_RING = {
@@ -2609,6 +2838,7 @@ async function loadPerf(url, fromStart = false){
   audio.playbackRate = rate;
   await loadFeedback();
   await loadSams();
+  await loadWahs();
   if(!RAGAS){ try{ RAGAS = await (await fetch('./ragas.json')).json(); }catch(e){ RAGAS = {}; } }
   stopScale(false);
   const saved = fromStart ? 0 : parseFloat(localStorage.getItem('hn.pos.' + slug) || '0');
@@ -2619,6 +2849,7 @@ async function loadPerf(url, fromStart = false){
     }
     renderFeedback();
     renderSams();
+    renderWahs();
     renderLoopUI();
   }, {once: true});
 }
@@ -2643,7 +2874,8 @@ async function init(){
     o.value=c.path; o.textContent=c.title;
     sel.appendChild(o);
   });
-  sel.onchange=()=>loadPerf(sel.value);
+  // Hand focus back to the page once a recording is picked, so ←/→ seek instead of changing it
+  sel.onchange=()=>{ sel.blur(); loadPerf(sel.value); };
   const lastSlug = (() => { try{ return localStorage.getItem('hn.lastSlug'); }catch(e){ return null; } })();
   const initial = catalog.find(c => c.id === lastSlug) || catalog[0];
   try{
@@ -2671,6 +2903,7 @@ async function init(){
   updateModeLabel();
   $('vol').oninput=()=>applyMix();
   $('fb').onclick=feedbackKey;
+  $('wah').onclick=()=>wahKey(false);
   $('loop').onclick=cycleLoop;
   $('loop-clear').onclick=clearLoop;
   $('roll-loop-x').onclick=clearLoop;
@@ -2727,7 +2960,12 @@ async function init(){
   window.addEventListener('beforeunload', savePos);
 
   document.addEventListener('keydown', e=>{
-    if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
+    // Keys go to the shortcuts unless the listener is typing. A slider that still has focus after a
+    // drag (scrub, volume) is not typing: ← once did nothing after the play cursor was moved, until
+    // the page was clicked. Shortcuts preventDefault, so the slider does not also nudge itself.
+    const tg = e.target;
+    if(tg.tagName === 'TEXTAREA' || tg.isContentEditable) return;
+    if(tg.tagName === 'INPUT' && !['range', 'checkbox', 'radio', 'button'].includes(tg.type)) return;
     if(e.key==='Escape'){
       const modalOpen = $('help-dialog').classList.contains('on') || $('fb-dialog').classList.contains('on');
       if(modalOpen){ $('help-dialog').classList.remove('on'); closeDialog(); }
@@ -2751,6 +2989,7 @@ async function init(){
     if(e.key==='[') setLoopEdge('start');
     if(e.key===']') setLoopEdge('end');
     if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
+    if((e.key==='w'||e.key==='W') && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); wahKey(e.shiftKey); }
     if(e.key==='p'||e.key==='P'){ e.preventDefault(); toggleRoll(); }
     if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');
     if((e.key==='b'||e.key==='B') && $('sahitya').style.display !== 'none') toggleSahitya();

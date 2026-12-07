@@ -27,6 +27,7 @@ def make_repo(root: Path) -> None:
         (d / "performance.json").write_text(json.dumps({"title": slug, "audio": "local.mp3"}))
         (d / "sam.json").write_text("[]")
         (d / "feedback.json").write_text('[{"text": "private"}]')
+        (d / "wah.json").write_text('[{"t": 12.5}]')
         (d / "local.mp3").write_bytes(b"ID3")
 
 
@@ -44,7 +45,8 @@ class Publish(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in (out / "data").iterdir()),
                              ["marwa-maya-motagaonkar", "todi-ashwini-bhide"])
             todi = out / "data" / "todi-ashwini-bhide"
-            self.assertEqual(sorted(p.name for p in todi.iterdir()), ["performance.json", "sam.json"])
+            # Wah!s are shared with every listener; feedback stays private
+            self.assertEqual(sorted(p.name for p in todi.iterdir()), ["performance.json", "sam.json", "wah.json"])
             self.assertEqual(json.loads((todi / "performance.json").read_text())["audio"],
                              "https://archive.org/download/dni.ncaa.SKSS-T208-AC/SKSS-T208-AC_SIDE_A.mp3")
             self.assertTrue((out / "thekas" / "teentaal.flac").is_file())

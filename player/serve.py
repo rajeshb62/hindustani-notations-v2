@@ -14,6 +14,10 @@ Also handles live feedback & Sam loop:
   --apply-taps, so hand-corrected Sams are never re-tracked); without one,
   pipeline.track_sam tracks the recording. Fires the webhook if taal.json
   does not exist yet.
+- POST /api/wah/<slug> writes data/<slug>/wah.json: listeners' Wah!s
+  ({t, mode, created}), each an appreciation of what the singer is doing at t,
+  shown to everyone who plays the recording (pipeline.publish publishes it).
+  Not feedback: nothing is triggered.
 - GET /api/status/<slug> reports file mtimes so the open browser tab silently
   hot-reloads updated sam.json, feedback.json, and performance.json in place.
 """
@@ -22,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import mimetypes
 import os
 import re
@@ -239,7 +244,7 @@ class Handler(SimpleHTTPRequestHandler):
         self._send_file(path)
 
     def do_POST(self) -> None:
-        m = re.fullmatch(r"/api/(feedback|sam_taps)/([a-z0-9-]+)", urlparse(self.path).path)
+        m = re.fullmatch(r"/api/(feedback|sam_taps|wah)/([a-z0-9-]+)", urlparse(self.path).path)
         slug = m.group(2) if m else None
         perf_dir = ROOT / "data" / slug if slug else None
         if not perf_dir or not (perf_dir / "performance.json").is_file():
@@ -257,6 +262,16 @@ class Handler(SimpleHTTPRequestHandler):
                             and float(it["start"]) <= float(it["end"])):
                         raise ValueError("each item needs start <= end and text")
                 items.sort(key=lambda it: float(it["start"]))
+            elif kind == "wah":
+                clean = []
+                for it in items:
+                    if not isinstance(it, dict):
+                        raise ValueError("each Wah! needs t")
+                    t = float(it["t"])
+                    if not (math.isfinite(t) and t >= 0):
+                        raise ValueError("t must be a time >= 0")
+                    clean.append({**it, "t": round(t, 2)})
+                items = sorted(clean, key=lambda it: it["t"])
             else:
                 items = sorted(round(float(t), 3) for t in items)
         except (ValueError, KeyError, TypeError) as exc:
