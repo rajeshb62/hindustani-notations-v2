@@ -15,6 +15,7 @@ from .detect_sa import estimate_sa, write_estimate
 from .raga import RAGAS
 from .extract_f0 import extract_f0
 from .isolate import isolate
+from .suspect_bleed import filter_bleed_frames
 from .transcribe import (
     absorb_passing,
     absorb_wavers,
@@ -134,7 +135,11 @@ def run(
     else:
         vad_meta = filter_f0(primary_f0, vocals, vad_csv, sa_hz=sa_hz)
     corr = corrections.load(dest)
-    frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(load_frames(vad_csv), corr, work / "no_vocals.wav"), sa_hz), corr)
+    raw_frames = load_frames(vad_csv)
+    if not skip_vad and vocals.exists():
+        raw_frames, bleed_meta = filter_bleed_frames(raw_frames, vocals, other if other.exists() else None)
+        vad_meta = {**vad_meta, "bleed_filter": bleed_meta}
+    frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(raw_frames, corr, work / "no_vocals.wav"), sa_hz), corr)
     if calibrate:
         notes, sa_hz, calibration = calibrated_notes(frames, sa_hz)
     else:

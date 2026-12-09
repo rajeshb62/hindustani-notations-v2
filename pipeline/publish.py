@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import filecmp
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,26 @@ import urllib.request
 from pathlib import Path
 
 from pipeline.fetch_audio import SOURCES
+
+LOCAL_PATH_RE = re.compile(r"(^|[\s\"'])(/Users/|/home/|[A-Za-z]:\\)")
+
+
+def sanitize_performance(perf: dict) -> dict:
+    """Return a copy of performance.json safe for public publishing (no local paths or internal plumbing)."""
+    out = {k: v for k, v in perf.items() if k != "pipeline"}
+    if isinstance(out.get("sa_estimate"), dict):
+        out["sa_estimate"] = {k: v for k, v in out["sa_estimate"].items() if k != "audio_used"}
+
+    def _scrub(val):
+        if isinstance(val, dict):
+            return {k: _scrub(v) for k, v in val.items()}
+        if isinstance(val, list):
+            return [_scrub(v) for v in val]
+        if isinstance(val, str) and LOCAL_PATH_RE.search(val):
+            return Path(val).name
+        return val
+
+    return _scrub(out)
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = Path.home() / "hn_deploy" / "yaman"
@@ -91,7 +112,7 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
             if not src.is_file():
                 continue
             if name == "performance.json":
-                perf = json.loads(src.read_text())
+                perf = sanitize_performance(json.loads(src.read_text()))
                 ident, file, _, _ = SOURCES[slug]
                 perf["audio"] = f"https://archive.org/download/{ident}/{file}"
                 (out / name).write_text(

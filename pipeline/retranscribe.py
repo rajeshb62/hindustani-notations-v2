@@ -19,6 +19,7 @@ from .calibrate import calibrated_notes
 from . import corrections
 from .raga import RAGAS
 from .run import DATA, write_catalog
+from .suspect_bleed import filter_bleed_frames
 from .transcribe import (
     absorb_passing,
     absorb_wavers,
@@ -37,7 +38,11 @@ from .transcribe import (
 
 
 def retranscribe(
-    slug: str, sa_pin: float | None = None, calibrate: bool = True, raga: str | None = None
+    slug: str,
+    sa_pin: float | None = None,
+    calibrate: bool = True,
+    raga: str | None = None,
+    bleed_filter: bool = True,
 ) -> dict:
     dest = DATA / slug
     perf = json.loads((dest / "performance.json").read_text())
@@ -46,7 +51,12 @@ def retranscribe(
         sa_meta = {**sa_meta, "sa_hz": float(sa_pin), "sa_source": "user-pin"}
     base_sa = float(sa_meta.get("sa_hz") or perf["sa_hz"])
     corr = corrections.load(dest)
-    frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(load_frames(dest / "work" / "f0.vad.csv"), corr, dest / "work" / "no_vocals.wav"), base_sa), corr)
+    vocals = dest / "work" / "vocals.wav"
+    no_vocals = dest / "work" / "no_vocals.wav"
+    raw_frames = load_frames(dest / "work" / "f0.vad.csv")
+    if bleed_filter and vocals.exists():
+        raw_frames, _ = filter_bleed_frames(raw_frames, vocals, no_vocals if no_vocals.exists() else None)
+    frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(raw_frames, corr, no_vocals), base_sa), corr)
     if calibrate:
         notes, sa_hz, calibration = calibrated_notes(frames, base_sa)
     else:
@@ -59,7 +69,6 @@ def retranscribe(
         raga_sections=raga_sections,
     )
     sa_curve = (calibration or {}).get("sa_curve")
-    vocals = dest / "work" / "vocals.wav"
     if vocals.exists():
         notes = split_on_onsets(notes, detect_syllable_onsets(vocals))
     write_performance(
@@ -77,6 +86,11 @@ def retranscribe(
         raga_sections=raga_sections,
     )
     after = len(notes)
+    # Refresh expression phases on the raw notes (before phase_notes merges fast taan/sargam notes)
+    # whenever the cached phonetic grid is already available.
+    if (dest / "expression.json").exists() and (dest / "work" / "phonetic_grid.npz").exists():
+        from . import analyze_performance
+        analyze_performance.analyze_recording(slug)
     # A rebuild starts from raw notes; redo the phase-aware cleanup the listener approved.
     if perf.get("phase_notes"):
         from . import phase_notes
@@ -95,6 +109,8 @@ def main() -> int:
                    help="Record the performance's raga and report fit (needs one slug)")
     p.add_argument("--no-calibrate", action="store_true",
                    help="Keep the pinned Sa and the just table (no per-performance tuning)")
+    p.add_argument("--no-bleed-filter", action="store_true",
+                   help="Disable automated multi-cue bleed rejection")
     args = p.parse_args()
     slugs = args.slugs or [
         d.name for d in sorted(DATA.iterdir()) if (d / "work" / "f0.vad.csv").exists()
@@ -102,7 +118,7 @@ def main() -> int:
     if (args.sa or args.raga) and len(slugs) != 1:
         p.error("--sa/--raga apply to one performance; name its slug")
     for slug in slugs:
-        print(retranscribe(slug, args.sa, calibrate=not args.no_calibrate, raga=args.raga))
+        print(retranscribe(slug, args.sa, calibrate=not args.no_calibrate, raga=args.raga, bleed_filter=not args.no_bleed_filter))
     write_catalog()
     return 0
 

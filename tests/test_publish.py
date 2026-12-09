@@ -26,7 +26,12 @@ def make_repo(root: Path) -> None:
     for slug in ("todi-ashwini-bhide", "marwa-maya-motagaonkar", "desh-kalyan-chattopadhyay"):
         d = root / "data" / slug
         d.mkdir(parents=True)
-        (d / "performance.json").write_text(json.dumps({"title": slug, "audio": "local.mp3"}))
+        (d / "performance.json").write_text(json.dumps({
+            "title": slug,
+            "audio": "local.mp3",
+            "sa_estimate": {"sa_hz": 200.0, "audio_used": "/Users/dev/secret/work/no_vocals.wav"},
+            "pipeline": {"isolate": {"vocals": "/Users/dev/secret/work/vocals.wav"}},
+        }))
         (d / "sam.json").write_text("[]")
         (d / "feedback.json").write_text('[{"text": "private"}]')
         (d / "wah.json").write_text('[{"t": 12.5}]')
@@ -49,8 +54,13 @@ class Publish(unittest.TestCase):
             todi = out / "data" / "todi-ashwini-bhide"
             # the local app's feedback and Wah!s stay local
             self.assertEqual(sorted(p.name for p in todi.iterdir()), ["performance.json", "sam.json"])
-            self.assertEqual(json.loads((todi / "performance.json").read_text())["audio"],
+            perf_text = (todi / "performance.json").read_text()
+            perf = json.loads(perf_text)
+            self.assertEqual(perf["audio"],
                              "https://archive.org/download/dni.ncaa.SKSS-T208-AC/SKSS-T208-AC_SIDE_A.mp3")
+            self.assertNotIn("pipeline", perf)
+            self.assertNotIn("audio_used", perf["sa_estimate"])
+            self.assertNotIn("/Users/", perf_text)
             self.assertTrue((out / "thekas" / "teentaal.flac").is_file())
             self.assertFalse((out / "serve.py").exists())
             # the Wah! endpoint, told which recordings it may accept

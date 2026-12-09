@@ -941,6 +941,10 @@ class DynamicsAndGlide(unittest.TestCase):
         # 1-tap phase pin at 33.0s should lock all mukhda matches to ms + 3.0s
         _, pinned = snap_mukhda_to_sam(found["matches"], feats, 4.0, T, seed_tap=33.0)
         self.assertTrue(all(any(abs(s - (ms + 3.0)) < 0.2 for ms in m_starts) for s in pinned), pinned)
+        # Distant seed_tap (not overlapping any mukhda match) must NOT produce a giant multi-cycle delta.
+        d_far, far_snapped = snap_mukhda_to_sam(found["matches"], feats, 4.0, T, seed_tap=500.0)
+        self.assertTrue(-1.5 <= d_far <= 5.5, d_far)
+        self.assertTrue(all(any(abs(s - (ms + 3.0)) < 0.2 for ms in m_starts) for s in far_snapped), far_snapped)
 
     def test_multi_raga_absorb_wavers_and_passing(self):
         from pipeline.transcribe import Note, absorb_passing, absorb_wavers
@@ -1082,6 +1086,24 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertFalse(any(p["type"] == "sargam" for p in phases_w), phases_w)
         self.assertTrue({"alap", "taar", "taan"}.issubset({p["type"] for p in phases_w}), phases_w)
 
+        # A long held Taar Sa note spans multiple 1-second bins and must register as Taar Saptak.
+        held_notes = [
+            {"t": 12.0, "dur": 4.7, "swara": "S", "octave": 1},
+            {"t": 17.0, "dur": 1.5, "swara": "S", "octave": 1},
+        ]
+        ph_empty = {k: np.zeros(24, dtype=np.float32) for k in ph}
+        held_phases = detect_phases(
+            {**perf, "notes": held_notes},
+            sams=[10.0],
+            taal_sections=[{"start": 10.0, "end": 24.0}],
+            phonetic=ph_empty,
+            duration=24.0,
+        )
+        self.assertTrue(
+            any(p["type"] == "taar" and p["start"] <= 13.0 and p["end"] >= 16.0 for p in held_phases),
+            held_phases,
+        )
+
 
 class PhaseNotes(unittest.TestCase):
     def test_taan_notes_named_from_raga_and_fragments_merged(self):
@@ -1203,6 +1225,26 @@ class PhaseNotes(unittest.TestCase):
         self.assertFalse(mask[35:60].any())
         self.assertTrue(mask[72:93].all())
         self.assertFalse(mask[100:115].any())
+
+    def test_report_coverage_excludes_no_voice_masks(self):
+        from unittest import mock
+        import numpy as np
+        from pipeline import report
+
+        # 3.0 s of active vocal stem; notes cover 0.0-1.0 s, and 1.0-3.0 s is masked as no_voice.
+        active = np.ones(300, dtype=bool)
+        perf = {"notes": [{"t": 0.0, "dur": 1.0}]}
+        corr = {"no_voice": [{"start": 1.0, "end": 3.0}]}
+        fake_wav = mock.MagicMock()
+        fake_wav.exists.return_value = True
+        with mock.patch("pipeline.vad_filter.voice_activity", return_value=(active, {})):
+            raw = report.coverage(perf, fake_wav)
+            masked = report.coverage(perf, fake_wav, corr)
+        self.assertLess(raw["covered"], 0.4)
+        self.assertGreater(raw["gaps_total_seconds"], 1.5)
+        self.assertEqual(masked["covered"], 1.0)
+        self.assertEqual(masked["gaps_total_seconds"], 0.0)
+        self.assertEqual(masked["longest_gaps"], [])
 
 
 if __name__ == "__main__":

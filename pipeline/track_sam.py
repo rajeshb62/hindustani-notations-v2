@@ -102,13 +102,13 @@ def estimate_period_curve(
     """Estimate smooth cycle period T(t) across [start, end] via windowed autocorrelation.
 
     For madhya/drut taals (matra <= 0.75s), estimates the local matra period in short
-    18s windows and scales by `matras`, which tracks rapid tabla-solo accelerations
-    without global polynomial smearing. Falls back to cycle-lag autocorrelation for
-    vilambit taals or weak matra pulse.
+    18s windows with Viterbi lag tracking, refines to sub-sample / direct cycle-lag
+    precision (eliminating 20 ms * matras quantization bias), and scales by `matras`.
+    Falls back to cycle-lag autocorrelation for vilambit taals or weak matra pulse.
     """
     fps = feats["fps"]
     p_hi, p_lo = max(approx_range), min(approx_range)
-    lag_lo = max(1.0, p_lo * 0.85)
+    lag_lo = max(1.0, p_lo * (0.92 if p_hi >= 20.0 else 0.85))
     lag_hi = p_hi * 1.15
 
     if matras and matras >= 4 and (p_hi / matras) <= 0.75:
@@ -119,7 +119,7 @@ def estimate_period_curve(
         mhi = min(0.90, (p_hi / matras) * 1.18)
         m_win = 18.0
         m_hop = 4.0
-        mts, ac_slices, mconfs = [], [], []
+        mts, ac_slices, ac_fulls, mconfs = [], [], [], []
         i0_lag, i1_lag = int(mlo * fps), int(mhi * fps)
         t = start
         while t < end - 8.0:
@@ -136,6 +136,7 @@ def estimate_period_curve(
             sl = ac[i0_lag:hi_lim].astype(np.float64)
             mts.append(0.5 * (t + min(end, t + m_win)))
             ac_slices.append(sl)
+            ac_fulls.append(ac)
             mconfs.append(float(np.max(sl)))
             t += m_hop
         if len(mts) >= 4 and float(np.median(mconfs)) >= 0.14:
@@ -160,8 +161,32 @@ def estimate_period_curve(
             path[-1] = int(np.argmax(dp[-1]))
             for w in range(n_w - 2, -1, -1):
                 path[w] = back[w + 1, path[w + 1]]
+            # Parabolic sub-sample peak + direct cycle-lag refinement (avoids 20ms * matras step quantization).
+            ps_arr = np.zeros(n_w, dtype=np.float64)
+            for w in range(n_w):
+                ac_f = ac_fulls[w]
+                k_lag = i0_lag + int(path[w])
+                best_p = (k_lag / fps) * matras
+                if 0 < k_lag < len(ac_f) - 1:
+                    y0, y1, y2 = float(ac_f[k_lag - 1]), float(ac_f[k_lag]), float(ac_f[k_lag + 1])
+                    denom = y0 - 2.0 * y1 + y2
+                    if denom < -1e-9:
+                        delta = max(-0.5, min(0.5, 0.5 * (y0 - y2) / denom))
+                        best_p = ((k_lag + delta) / fps) * matras
+                c_est = int(round(best_p * fps))
+                rad = max(2, int(round(0.06 * best_p * fps)))
+                if c_est - rad > 0 and c_est + rad < len(ac_f):
+                    sub = ac_f[c_est - rad : c_est + rad + 1]
+                    ci = int(np.argmax(sub))
+                    if float(sub[ci]) >= 0.12:
+                        kc = c_est - rad + ci
+                        if 0 < kc < len(ac_f) - 1:
+                            y0, y1, y2 = float(ac_f[kc - 1]), float(ac_f[kc]), float(ac_f[kc + 1])
+                            denom = y0 - 2.0 * y1 + y2
+                            delta = max(-0.5, min(0.5, 0.5 * (y0 - y2) / denom)) if denom < -1e-9 else 0.0
+                            best_p = (kc + delta) / fps
+                ps_arr[w] = best_p
             ts_arr = np.array(mts, dtype=np.float64)
-            ps_arr = lags_s[path] * matras
             k = min(5, len(ps_arr) if len(ps_arr) % 2 == 1 else len(ps_arr) - 1)
             med = ndi.median_filter(ps_arr, size=k, mode="nearest") if k >= 3 else ps_arr
             sm = np.convolve(np.pad(med, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
@@ -411,11 +436,109 @@ def filter_outlier_anchors(
     return kept, rejected
 
 
+def _resample_3ch(
+    bf_sm: np.ndarray,
+    df_sm: np.ndarray,
+    bz_sm: np.ndarray,
+    fps: float,
+    t0: float,
+    t1: float,
+    bins: int = 64,
+) -> np.ndarray:
+    """Resample [bayan_f, dayan_f, bayan_z] over [t0, t1] into per-channel unit-norm template."""
+    n_tot = len(bf_sm)
+    i0 = max(0, int(round(t0 * fps)))
+    i1 = min(n_tot, int(round(t1 * fps)))
+    if i1 - i0 < 4:
+        return np.zeros((3, bins), dtype=np.float64)
+    xs = np.linspace(0.0, 1.0, i1 - i0)
+    grid = np.linspace(0.0, 1.0, bins)
+    v = np.vstack([
+        np.interp(grid, xs, bf_sm[i0:i1]),
+        np.interp(grid, xs, df_sm[i0:i1]),
+        np.interp(grid, xs, bz_sm[i0:i1]),
+    ])
+    v -= v.mean(axis=1, keepdims=True)
+    for c in range(3):
+        v[c] /= np.linalg.norm(v[c]) + 1e-9
+    return v
+
+
+def _extract_local_signature(
+    bf_s: np.ndarray,
+    df_s: np.ndarray,
+    bz_s: np.ndarray,
+    fps: float,
+    t_sam: float,
+    n_pre: int,
+    n_post: int,
+) -> np.ndarray:
+    """Extract normalized 3-channel local Sam-neighborhood signature around t_sam."""
+    n_tot = len(bf_s)
+    c = int(round(t_sam * fps))
+    idx = np.clip(np.arange(c - n_pre, c + n_post + 1), 0, n_tot - 1)
+    v = np.vstack([bf_s[idx], df_s[idx], bz_s[idx]])
+    v -= v.mean(axis=1, keepdims=True)
+    for ch in range(3):
+        v[ch] /= np.linalg.norm(v[ch]) + 1e-9
+    return v
+
+
+def _local_signature_corr(
+    bf_s: np.ndarray,
+    df_s: np.ndarray,
+    bz_s: np.ndarray,
+    tmpl: np.ndarray,
+    n_pre: int,
+) -> np.ndarray:
+    """Normalized 3-channel cross-correlation of a Sam-neighborhood template over the full track."""
+    win_l = tmpl.shape[1]
+    n_tot = len(bf_s)
+    k0 = win_l - 1 - n_pre
+    ones = np.ones(win_l, dtype=np.float64)
+    out = np.zeros(n_tot, dtype=np.float64)
+    for ch, (arr, w) in enumerate(((bf_s, 1.0), (df_s, 0.7), (bz_s, 0.8))):
+        t_ch = tmpl[ch]
+        raw = sig.correlate(arr, t_ch, mode="full")[k0 : k0 + n_tot]
+        s1 = sig.correlate(arr, ones, mode="full")[k0 : k0 + n_tot]
+        s2 = sig.correlate(arr * arr, ones, mode="full")[k0 : k0 + n_tot]
+        var = np.maximum(1e-6, s2 - (s1 * s1) / win_l)
+        out += w * (raw / (np.sqrt(var) * (np.linalg.norm(t_ch) + 1e-9)))
+    return out / (1.0 + 0.7 + 0.8)
+
+
+def _trim_trailing_silence(
+    feats: dict, sams: list[float], start: float, end: float, min_keep_t: float
+) -> list[float]:
+    """Drop only trailing post-performance silence/applause cycles (never mid-section quiet pauses)."""
+    perc_e = feats.get("perc_e")
+    if perc_e is None:
+        perc_e = feats.get("comb")
+    if perc_e is None or len(sams) < 2:
+        return sams
+    fps = feats["fps"]
+    s0, s1 = max(0, int(round(start * fps))), min(len(perc_e), int(round(end * fps)))
+    if s1 <= s0:
+        return sams
+    sec_ref = float(np.percentile(perc_e[s0:s1], 75))
+    out = list(sams)
+    while len(out) >= 2 and out[-1] > min_keep_t + 0.5 and sec_ref > 1e-6:
+        a, b = out[-2], out[-1]
+        e0, e1 = max(0, int(round(a * fps))), min(len(perc_e), int(round(b * fps)))
+        if e1 > e0 and float(np.mean(perc_e[e0:e1])) < 0.25 * sec_ref:
+            out.pop()
+        else:
+            break
+    return out
+
+
 def track_section(
     feats: dict,
     section: dict,
     taps: list[float],
     return_anchor_audit: bool = False,
+    perf: dict | None = None,
+    pitch_grid: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> list[dict] | tuple[list[dict], list[float], list[float]]:
     """Track all Sams within one taal section (seeded by taps if present, else zero-tap)."""
     start = float(section.get("start", 0.0))
@@ -430,21 +553,15 @@ def track_section(
     # Scale template bins with cycle length (~4 bins/sec, clamped 64..256) so 55s vilambit cycles stay sharp.
     tmpl_bins = min(256, max(64, int(round(max(approx) * 4.0))))
 
-    # Section mean percussive energy (used to stop propagating into post-performance applause/silence).
     fps = feats["fps"]
-    perc_e = feats.get("perc_e")
-    sec_perc_mean: float | None = None
-    if perc_e is not None:
-        s0 = max(0, int(round(start * fps)))
-        s1 = min(len(perc_e), int(round(end * fps)))
-        if s1 > s0:
-            sec_perc_mean = float(np.mean(perc_e[s0:s1]))
+    n_tot = len(feats["bayan_f"])
+    p_ref = float(np.median(p_vals))
+    is_slow = (p_ref / max(1, matras)) >= 0.78
+    dp_bins = 96 if is_slow else 64
 
-    # Build initial theka template + anchor(s)
+    # Build initial 2-ch theka template (for bridge_anchors) + anchor(s)
     seeded_period: float | None = None
     if len(sec_taps) >= 2:
-        # Build a clean averaged theka template from nearby pairs of anchors (k <= 8 so tempo drift
-        # across 10-minute gaps doesn't blur the template).
         tmpl_vecs = []
         tap_dts = []
         for a, b in zip(sec_taps, sec_taps[1:]):
@@ -476,56 +593,244 @@ def track_section(
         anchors = [t0]
         source = "auto"
 
-    sams: list[dict] = []
+    # Pre-smoothed 3-channel features for fast vectorized Viterbi DP propagation
+    sig_b = min(4.0, max(0.8, (p_ref / dp_bins) * fps * 0.4))
+    bf_sm = ndi.gaussian_filter1d(feats["bayan_f"], sigma=sig_b)
+    df_sm = ndi.gaussian_filter1d(feats["dayan_f"], sigma=sig_b)
+    bz_sm = ndi.gaussian_filter1d(feats["bayan_z"], sigma=min(8.0, sig_b * 2.0))
+    bf_loc = ndi.gaussian_filter1d(feats["bayan_f"], sigma=1.0)
+    df_loc = ndi.gaussian_filter1d(feats["dayan_f"], sigma=1.0)
+    bz_loc = ndi.gaussian_filter1d(feats["bayan_z"], sigma=2.0)
+    dha_arr = feats.get("dha", feats["comb"])
+    dha_max = ndi.maximum_filter1d(dha_arr, size=3)
+    comb_sm = np.tanh(ndi.gaussian_filter1d(feats["comb"], sigma=0.9) / 2.2)
 
-    def propagate(
+    prof = TAAL_BAYAN_PROFILE.get(taal.lower())
+    if prof and len(prof) == matras:
+        kb_vec: np.ndarray | None = np.interp(np.linspace(0, 1, dp_bins), np.linspace(0, 1, len(prof)), prof)
+        kb_vec = kb_vec - kb_vec.mean()
+        kb_vec = kb_vec / (np.linalg.norm(kb_vec) + 1e-9)
+    else:
+        kb_vec = None
+
+    w_pre = min(4.0, 0.35 * p_ref)
+    w_post = min(1.5, 0.15 * p_ref)
+    n_pre = max(2, int(round(w_pre * fps)))
+    n_post = max(2, int(round(w_post * fps)))
+
+    # Initial 3-channel seed templates from adjacent anchors
+    seed_3ch_vecs: list[np.ndarray] = []
+    for a, b in zip(anchors, anchors[1:]):
+        k_ab = max(1, int(round(_cycle_integral(a, b, p_ts, p_vals))))
+        sub_p = (b - a) / k_ab
+        p_exp = _interp_period(0.5 * (a + b), p_ts, p_vals)
+        if k_ab <= 8 and 0.75 * p_exp <= sub_p <= 1.30 * p_exp:
+            for j in range(k_ab):
+                seed_3ch_vecs.append(_resample_3ch(bf_sm, df_sm, bz_sm, fps, a + j * sub_p, a + (j + 1) * sub_p, bins=dp_bins))
+    if not seed_3ch_vecs:
+        p0 = _interp_period(anchors[0], p_ts, p_vals)
+        seed_3ch_vecs.append(_resample_3ch(bf_sm, df_sm, bz_sm, fps, anchors[0], min(end, anchors[0] + p0), bins=dp_bins))
+    t_seed = np.mean(seed_3ch_vecs, axis=0)
+    for ch in range(3):
+        t_seed[ch] /= np.linalg.norm(t_seed[ch]) + 1e-9
+
+    t_loc_seed = np.mean([_extract_local_signature(bf_loc, df_loc, bz_loc, fps, a, n_pre, n_post) for a in anchors], axis=0)
+    for ch in range(3):
+        t_loc_seed[ch] /= np.linalg.norm(t_loc_seed[ch]) + 1e-9
+
+    # Optional vocal mukhda contour + high-precision seed-aligned mukhda anchors (soft Viterbi magnets)
+    cents_v: np.ndarray | None = None
+    voiced_v: np.ndarray | None = None
+    muk_anchors: list[float] = []
+    if pitch_grid is not None:
+        cents_v, voiced_v = pitch_grid
+    elif perf is not None:
+        from . import find_mukhda
+
+        cents_v, voiced_v = find_mukhda.build_pitch_grid(perf, dt=0.1)
+    if cents_v is not None and voiced_v is not None and len(cents_v) >= 20 and sec_taps:
+        from . import find_mukhda
+
+        muk_anchors, _ = find_mukhda.discover_seed_aligned_anchors(
+            cents_v, voiced_v, feats, section, sec_taps, dt=0.1
+        )
+    muk_anc_arr = np.asarray(muk_anchors, dtype=np.float64) if muk_anchors else None
+    muk_anc_sig = min(0.25, max(0.08, 0.015 * p_ref))
+
+    def viterbi_dir(
         t_start: float,
         t_limit: float,
         direction: int,
-        init_tmpl: np.ndarray,
-        init_period: float | None = None,
-    ) -> list[dict]:
-        out: list[dict] = []
-        t_cur = t_start
-        p_cur = init_period if init_period is not None else _interp_period(t_cur, p_ts, p_vals)
-        cur_tmpl = init_tmpl.copy()
-        ac_w = 0.25 if init_period is not None else 0.35
-        step_drift = 0.045 if (len(p_ts) >= 6 and p_cur < 15.0) else 0.055
-        while True:
-            p_ac = _interp_period(t_cur, p_ts, p_vals)
-            p_est = (1.0 - ac_w) * p_cur + ac_w * p_ac
-            # On long sections (>=6 AC windows), prevent period from wandering >10% off the AC curve.
-            if len(p_ts) >= 6:
-                p_est = max(p_ac * 0.90, min(p_ac * 1.10, p_est))
-            t_next, dt, corr = _step_cycle(feats, t_cur, p_est, direction, cur_tmpl, drift_frac=step_drift)
-            if direction > 0 and t_next > t_limit:
-                break
-            if direction < 0 and t_next < t_limit:
-                break
-            if dt < 0.65 * min(approx):
-                break
-            # Stop propagating into post-performance silence/applause when tabla drops out.
-            if perc_e is not None and sec_perc_mean and sec_perc_mean > 1e-6:
-                a_e, b_e = (t_cur, t_next) if direction > 0 else (t_next, t_cur)
-                e0, e1 = max(0, int(round(a_e * fps))), min(len(perc_e), int(round(b_e * fps)))
-                if e1 > e0 and float(np.mean(perc_e[e0:e1])) < 0.35 * sec_perc_mean:
-                    break
-            out.append({
-                "t": round(t_next, 3),
-                "cycle_s": round(dt, 2),
-                "corr": round(corr, 3),
-                "taal": taal,
-                "source": source,
-            })
-            # Slowly adapt theka template when match is strong
-            if corr > 0.25:
-                a, b = (t_cur, t_next) if direction > 0 else (t_next, t_cur)
-                vec = _resample_cycle(feats, a, b, bins=cur_tmpl.shape[1])
-                cur_tmpl = 0.85 * cur_tmpl + 0.15 * vec
-                cur_tmpl /= np.linalg.norm(cur_tmpl) + 1e-9
-            p_cur = 0.35 * p_cur + 0.65 * dt
-            t_cur = t_next
-        return out
+        t_cyc: np.ndarray,
+        t_loc: np.ndarray,
+        init_period: float | None,
+        *,
+        w_cyc: float,
+        w_loc: float,
+        w_dha: float,
+        w_kb: float,
+        w_mg: float,
+        w_muk: float,
+        w_manc: float,
+        lam_ac: float,
+        lam_sm: float,
+        max_drift: float,
+        muk_refs: list[float] | None = None,
+        p_ov: tuple[np.ndarray, np.ndarray] | None = None,
+    ) -> tuple[list[float], dict[float, float]]:
+        """Exact global Viterbi DP propagation with multi-scale 3-ch theka & vocal mukhda scoring."""
+        span = abs(t_limit - t_start)
+        if span < 0.65 * min(approx):
+            return [], {}
+        grid_step = 0.02 if p_ref < 8.0 else (0.04 if p_ref < 18.0 else 0.08)
+        m_pts = int(span / grid_step) + 1
+        if m_pts < 2:
+            return [], {}
+        grid_t = t_start + direction * np.arange(m_pts, dtype=np.float64) * grid_step
+        p0_eff = init_period if init_period is not None else _interp_period(t_start, p_ts, p_vals)
+        if p_ov is not None:
+            p_grid = np.interp(grid_t, p_ov[0], p_ov[1])
+        else:
+            p_grid = np.interp(grid_t, p_ts, p_vals)
+            if abs(p0_eff - p_grid[0]) / max(1e-6, p0_eff) > 0.08:
+                decay = np.exp(-np.abs(grid_t - t_start) / (3.0 * p0_eff))
+                p_grid = decay * p0_eff + (1.0 - decay) * p_grid
+
+        g_idx = np.clip(np.round(grid_t * fps).astype(np.int32), 0, n_tot - 1)
+        dha_n = np.tanh(dha_max[g_idx] / 2.5)
+        offsets = np.linspace(0.0, 1.0, dp_bins)[None, :]
+
+        def _corr_at(p_vec: np.ndarray):
+            t_arr = grid_t[:, None] - p_vec[:, None] * (1.0 - offsets)
+            idx_arr = np.clip(np.round(t_arr * fps).astype(np.int32), 0, n_tot - 1)
+            va = grid_t - p_vec >= 0.0
+            t_dep = grid_t[:, None] + p_vec[:, None] * offsets
+            idx_dep = np.clip(np.round(t_dep * fps).astype(np.int32), 0, n_tot - 1)
+            vd = grid_t + p_vec <= feats["dur"]
+
+            def _one(idx_m: np.ndarray) -> np.ndarray:
+                acc = np.zeros(m_pts, dtype=np.float64)
+                for ch, (arr, w) in enumerate(((bf_sm, 1.0), (df_sm, 0.8), (bz_sm, 0.85))):
+                    mat = arr[idx_m]
+                    mat = mat - mat.mean(axis=1, keepdims=True)
+                    nrm = np.linalg.norm(mat, axis=1) + 1e-9
+                    tc = t_cyc[ch]
+                    acc += w * ((mat @ tc) / (nrm * (np.linalg.norm(tc) + 1e-9)))
+                return acc / (1.0 + 0.8 + 0.85)
+
+            c_val = np.where(
+                va & vd,
+                0.5 * (_one(idx_arr) + _one(idx_dep)),
+                np.where(va, _one(idx_arr), _one(idx_dep)),
+            )
+            return c_val, idx_arr, idx_dep, va, vd
+
+        c0, idx_arr, idx_dep, va, vd = _corr_at(p_grid)
+        c_lo, *_ = _corr_at(p_grid * 0.975)
+        c_hi, *_ = _corr_at(p_grid * 1.025)
+        cyc_n = np.maximum(c0, np.maximum(c_lo, c_hi))
+
+        if kb_vec is not None:
+            def _c_kb(idx_m: np.ndarray) -> np.ndarray:
+                mat = bz_sm[idx_m]
+                mat = mat - mat.mean(axis=1, keepdims=True)
+                return (mat @ kb_vec) / (np.linalg.norm(mat, axis=1) + 1e-9)
+            kb_n = np.where(
+                va & vd,
+                0.5 * (_c_kb(idx_arr) + _c_kb(idx_dep)),
+                np.where(va, _c_kb(idx_arr), _c_kb(idx_dep)),
+            )
+        else:
+            kb_n = np.zeros(m_pts, dtype=np.float64)
+
+        loc_n = _local_signature_corr(bf_loc, df_loc, bz_loc, t_loc, n_pre)[g_idx]
+
+        if not is_slow and (p_ref / max(1, matras)) <= 1.2:
+            m_on = (np.arange(matras) / matras)[None, :]
+            m_off = ((np.arange(matras) + 0.5) / matras)[None, :]
+            io_a = np.clip(np.round((grid_t[:, None] - p_grid[:, None] * (1.0 - m_on)) * fps).astype(np.int32), 0, n_tot - 1)
+            if_a = np.clip(np.round((grid_t[:, None] - p_grid[:, None] * (1.0 - m_off)) * fps).astype(np.int32), 0, n_tot - 1)
+            mg_n = comb_sm[io_a].mean(axis=1) - comb_sm[if_a].mean(axis=1)
+        else:
+            mg_n = np.zeros(m_pts, dtype=np.float64)
+
+        if cents_v is not None and voiced_v is not None and w_muk > 0 and muk_refs:
+            from . import find_mukhda
+
+            muk_n = find_mukhda.build_vocal_mukhda_curve(
+                cents_v, voiced_v, 0.1, grid_t, p_grid, muk_refs, p_ref, is_slow
+            )
+        else:
+            muk_n = np.zeros(m_pts, dtype=np.float64)
+
+        if muk_anc_arr is not None and w_manc > 0:
+            # Soft Gaussian magnet around each high-precision seed-aligned mukhda anchor
+            dists = np.min(np.abs(grid_t[:, None] - muk_anc_arr[None, :]), axis=1)
+            manc_n = np.exp(-0.5 * (dists / muk_anc_sig) ** 2)
+        else:
+            manc_n = np.zeros(m_pts, dtype=np.float64)
+
+        raw = (
+            w_cyc * cyc_n
+            + w_loc * loc_n
+            + w_dha * dha_n
+            + w_kb * kb_n
+            + w_mg * mg_n
+            + w_muk * muk_n
+            + w_manc * manc_n
+        )
+        node = raw - float(np.median(raw))
+
+        dp = np.full(m_pts, -1e12, dtype=np.float64)
+        back = np.full(m_pts, -1, dtype=np.int32)
+        prev_dt = np.zeros(m_pts, dtype=np.float64)
+        dp[0] = 0.0
+        prev_dt[0] = p0_eff
+
+        for k in range(1, m_pts):
+            pk = p_grid[k]
+            d_lo = max(1, int(round(pk * (1.0 - max_drift) / grid_step)))
+            d_hi = max(d_lo + 1, int(round(pk * (1.0 + max_drift) / grid_step)))
+            j0 = max(0, k - d_hi)
+            j1 = k - d_lo
+            if j1 < 0:
+                continue
+            pv = dp[j0 : j1 + 1]
+            if float(np.max(pv)) < -1e11:
+                continue
+            dts = (k - np.arange(j0, j1 + 1, dtype=np.float64)) * grid_step
+            pen_ac = lam_ac * ((dts - pk) / pk) ** 2
+            pen_sm = lam_sm * ((dts - prev_dt[j0 : j1 + 1]) / pk) ** 2
+            w_dt = dts / pk
+            sc = pv + w_dt * node[k] - pen_ac - pen_sm
+            bi = int(np.argmax(sc))
+            best_sc = float(sc[bi])
+            if best_sc > -1e11:
+                bj = j0 + bi
+                dp[k] = best_sc
+                back[k] = bj
+                prev_dt[k] = 0.60 * prev_dt[bj] + 0.40 * float(dts[bi])
+
+        tail_lo = max(1, m_pts - 1 - int(round(1.25 * p_grid[-1] / grid_step)))
+        valid_end = np.where(dp[tail_lo:] > -1e11)[0]
+        if len(valid_end) == 0:
+            reach = np.where(dp > -1e11)[0]
+            if len(reach) <= 1:
+                return [], {}
+            end_k = int(reach[-1])
+        else:
+            end_k = int(tail_lo + valid_end[int(np.argmax(dp[tail_lo + valid_end]))])
+
+        out_ts: list[float] = []
+        score_map: dict[float, float] = {}
+        cur = end_k
+        while cur > 0:
+            t_v = float(grid_t[cur])
+            out_ts.append(t_v)
+            score_map[round(t_v, 3)] = float(cyc_n[cur] + 0.4 * dha_n[cur] + 0.6 * muk_n[cur] + 0.6 * manc_n[cur])
+            cur = int(back[cur])
+        out_ts.reverse()
+        return out_ts, score_map
 
     def bridge_anchors(
         a: float, b: float, init_tmpl: np.ndarray
@@ -543,12 +848,10 @@ def track_section(
             scores: list[float] = []
             for step_idx in range(1, k):
                 rem = k - step_idx + 1
-                # Weight this cycle's duration proportionally to the local tempo curve p_ac(t)
                 rem_avg = (b - t_cur) / rem
                 raw_ps = [_interp_period(t_cur + (r + 0.5) * rem_avg, p_ts, p_vals) for r in range(rem)]
                 p_target = (b - t_cur) * (raw_ps[0] / max(1e-6, sum(raw_ps)))
                 t_next, dt, corr = _step_cycle(feats, t_cur, p_target, +1, cur_tmpl, drift_frac=0.04)
-                # Keep remaining time feasible relative to expected remaining curve duration
                 rem_after = sum(raw_ps[1:]) * ((b - t_cur) / max(1e-6, sum(raw_ps)))
                 min_t = b - rem_after * 1.10
                 max_t = b - rem_after * 0.90
@@ -572,9 +875,6 @@ def track_section(
             scores.append(float(np.sum(vec_last * init_tmpl)))
             return out, (b - t_cur), float(np.mean(scores))
 
-        # On long bridges (k >= 8), a tiny 1-2% bias in p_ac can flip round(k_est) by +/-1 cycle,
-        # causing a half-cycle phase wrap in the middle. Score k0-1, k0, k0+1 against the fixed
-        # theka template and pick the cycle count that stays locked in phase throughout.
         cands = [k0]
         if k0 >= 8:
             dks = (-2, -1, 1, 2) if k0 >= 40 else (-1, 1)
@@ -589,7 +889,7 @@ def track_section(
                 best_out, best_end_p, best_score = o, ep, sc
         return best_out, best_end_p
 
-    # Estimate local cycle period at first and last anchors (not globally from anchors[0..1]!).
+    # Estimate local cycle period at first and last anchors
     first_period: float | None = None
     last_period: float | None = None
     if len(anchors) >= 2:
@@ -600,23 +900,118 @@ def track_section(
     else:
         first_period = last_period = seeded_period
 
-    # Propagate backward from first anchor to section start
-    sams.extend(reversed(propagate(anchors[0], start, -1, tmpl, first_period)))
-
-    # Add anchors and bridge any multi-cycle gaps between consecutive anchors
+    # Collect anchors + bridged interior Sams first
+    interior_sams: list[dict] = []
     for idx, a in enumerate(anchors):
         local_p = first_period if idx == 0 else _interp_period(a, p_ts, p_vals)
-        sams.append({"t": round(a, 3), "cycle_s": round(local_p or _interp_period(a, p_ts, p_vals), 2),
-                     "corr": 1.0, "taal": taal, "source": "tap" if sec_taps else "auto-seed"})
+        interior_sams.append({
+            "t": round(a, 3),
+            "cycle_s": round(local_p or _interp_period(a, p_ts, p_vals), 2),
+            "corr": 1.0,
+            "taal": taal,
+            "source": "tap" if sec_taps else "auto-seed",
+        })
         if idx + 1 < len(anchors):
             b = anchors[idx + 1]
             mid, end_p = bridge_anchors(a, b, tmpl)
-            sams.extend(mid)
+            interior_sams.extend(mid)
             if idx + 1 == len(anchors) - 1:
                 last_period = end_p
+    interior_ts = sorted(float(s["t"]) for s in interior_sams)
 
-    # Propagate forward from last anchor to section end using the local period at anchors[-1]
-    sams.extend(propagate(anchors[-1], end, +1, tmpl, last_period))
+    # Multi-pass EM Viterbi DP propagation backward from anchors[0] and forward from anchors[-1]
+    if is_slow:
+        p1_kw = dict(w_cyc=1.40, w_loc=0.90, w_dha=0.35, w_kb=0.40, w_mg=0.0, w_muk=1.40, w_manc=2.20, lam_ac=8.0, lam_sm=65.0, max_drift=0.105)
+        p2_kw = dict(w_cyc=1.70, w_loc=1.00, w_dha=0.35, w_kb=0.35, w_mg=0.0, w_muk=1.50, w_manc=2.20, lam_ac=8.0, lam_sm=65.0, max_drift=0.105)
+        seed_blend = 0.35
+    else:
+        p1_kw = dict(w_cyc=0.35, w_loc=0.25, w_dha=1.10, w_kb=0.45, w_mg=0.90, w_muk=1.20, w_manc=1.80, lam_ac=10.0, lam_sm=80.0, max_drift=0.095)
+        p2_kw = dict(w_cyc=1.45, w_loc=0.65, w_dha=0.80, w_kb=0.30, w_mg=0.65, w_muk=1.30, w_manc=1.80, lam_ac=10.0, lam_sm=80.0, max_drift=0.095)
+        seed_blend = 0.0
+
+    bwd_ts, bwd_sc = viterbi_dir(anchors[0], start, -1, t_seed, t_loc_seed, first_period, muk_refs=anchors, **p1_kw)
+    fwd_ts, fwd_sc = viterbi_dir(anchors[-1], end, +1, t_seed, t_loc_seed, last_period, muk_refs=anchors, **p1_kw)
+    score_map = {**bwd_sc, **fwd_sc}
+    all_ts = _trim_trailing_silence(feats, sorted(bwd_ts + interior_ts + fwd_ts), start, end, anchors[-1])
+
+    def _build_em(ts_list: list[float], sc_map: dict[float, float], blend: float) -> tuple[np.ndarray, np.ndarray]:
+        pairs = [(sc_map.get(round(b, 3), 0.5), a, b) for a, b in zip(ts_list, ts_list[1:])]
+        if (is_slow and len(pairs) >= 6) or (not is_slow and len(pairs) >= 12):
+            pairs.sort(key=lambda x: x[0], reverse=True)
+            keep_frac = 0.55 if is_slow else 0.65
+            pairs = pairs[: max(5, int(round(keep_frac * len(pairs))))]
+        c_vecs = [_resample_3ch(bf_sm, df_sm, bz_sm, fps, a, b, bins=dp_bins) for _, a, b in pairs]
+        t_st = np.mean(c_vecs, axis=0)
+        for ch in range(3):
+            t_st[ch] /= np.linalg.norm(t_st[ch]) + 1e-9
+        if blend > 0:
+            t_st = blend * t_seed + (1.0 - blend) * t_st
+            for ch in range(3):
+                t_st[ch] /= np.linalg.norm(t_st[ch]) + 1e-9
+        l_sams = [b for _, _, b in pairs] + list(anchors)
+        l_vecs = [_extract_local_signature(bf_loc, df_loc, bz_loc, fps, s, n_pre, n_post) for s in l_sams]
+        tl_st = np.mean(l_vecs, axis=0)
+        for ch in range(3):
+            tl_st[ch] /= np.linalg.norm(tl_st[ch]) + 1e-9
+        if blend > 0:
+            tl_st = blend * t_loc_seed + (1.0 - blend) * tl_st
+            for ch in range(3):
+                tl_st[ch] /= np.linalg.norm(tl_st[ch]) + 1e-9
+        return t_st, tl_st
+
+    if len(all_ts) >= 4:
+        t_end_act = min(end, all_ts[-1] + 1.5 * p_ref)
+        for pass_idx, blend_w in enumerate((seed_blend, seed_blend * 0.5)):
+            t_st, tl_st = _build_em(all_ts, score_map, blend_w)
+            c_mids = 0.5 * (np.array(all_ts[:-1]) + np.array(all_ts[1:]))
+            c_dts = np.diff(all_ts)
+            p_ov = (
+                (c_mids, ndi.median_filter(c_dts, size=min(5, len(c_dts)), mode="nearest"))
+                if len(c_dts) >= 5
+                else None
+            )
+            bwd_ts, bwd_sc = viterbi_dir(anchors[0], start, -1, t_st, tl_st, first_period, muk_refs=all_ts, p_ov=p_ov, **p2_kw)
+            fwd_ts, fwd_sc = viterbi_dir(anchors[-1], t_end_act, +1, t_st, tl_st, last_period, muk_refs=all_ts, p_ov=p_ov, **p2_kw)
+            score_map = {**bwd_sc, **fwd_sc}
+            all_ts = _trim_trailing_silence(feats, sorted(bwd_ts + interior_ts + fwd_ts), start, end, anchors[-1])
+            if pass_idx == 0 and len(all_ts) < 6:
+                break
+
+    # Snap propagated Sams onto exact nearby Dha onset (leaving anchor/bridged Sams untouched)
+    hw = min(0.20, max(0.06, p_ref * 0.008))
+    bwd_snapped: list[dict] = []
+    prev_t = anchors[0]
+    for raw_t in sorted(bwd_ts, reverse=True):
+        if raw_t < start - 0.5:
+            continue
+        sn, _ = _snap_to_onset(feats, raw_t, half_win=hw)
+        bwd_snapped.append({
+            "t": round(sn, 3),
+            "cycle_s": round(abs(prev_t - sn), 2),
+            "corr": round(score_map.get(round(raw_t, 3), 0.0), 3),
+            "taal": taal,
+            "source": source,
+        })
+        prev_t = sn
+    bwd_snapped.reverse()
+
+    max_fwd_t = all_ts[-1] + 0.5 if all_ts else end
+    fwd_snapped: list[dict] = []
+    prev_t = anchors[-1]
+    for raw_t in sorted(fwd_ts):
+        if raw_t > max_fwd_t:
+            break
+        sn, _ = _snap_to_onset(feats, raw_t, half_win=hw)
+        fwd_snapped.append({
+            "t": round(sn, 3),
+            "cycle_s": round(abs(sn - prev_t), 2),
+            "corr": round(score_map.get(round(raw_t, 3), 0.0), 3),
+            "taal": taal,
+            "source": source,
+        })
+        prev_t = sn
+
+    sams: list[dict] = bwd_snapped + interior_sams + fwd_snapped
 
     # Deduplicate any sams closer than 40% of min cycle
     sams.sort(key=lambda x: x["t"])
@@ -702,6 +1097,11 @@ def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol:
 
     perf_path = d / "performance.json"
     perf_data = json.loads(perf_path.read_text()) if perf_path.exists() else None
+    pitch_grid = None
+    if perf_data is not None:
+        from . import find_mukhda
+
+        pitch_grid = find_mukhda.build_pitch_grid(perf_data, dt=0.1)
 
     all_sams: list[dict] = []
     kept_anchors: list[float] = []
@@ -715,7 +1115,9 @@ def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol:
             mk = find_mukhda.discover_section_anchors(perf_data, feats, sec, taps=sec_in)
             if mk.get("anchors"):
                 sec_in = _merge_anchors(mk["anchors"], sec_in, tol_s=merge_tol)
-        found, sec_kept, sec_rej = track_section(feats, sec, sec_in, return_anchor_audit=True)
+        found, sec_kept, sec_rej = track_section(
+            feats, sec, sec_in, return_anchor_audit=True, pitch_grid=pitch_grid
+        )
         all_sams.extend(found)
         kept_anchors.extend(sec_kept)
         rejected_anchors.extend(sec_rej)

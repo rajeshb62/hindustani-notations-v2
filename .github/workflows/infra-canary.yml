@@ -1,0 +1,40 @@
+name: Daily Infra Canary
+
+on:
+  schedule:
+    # Daily at 04:17 UTC
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-canary
+  cancel-in-progress: true
+
+jobs:
+  canary:
+    name: Archive.org Range-206 + Vercel/Upstash Health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run live infra canary
+        run: python -m evals.infra_canary --json-out eval-infra.json
+
+      - name: Upload canary report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-infra-canary
+          path: eval-infra.json
+          if-no-files-found: ignore

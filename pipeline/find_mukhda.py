@@ -156,10 +156,13 @@ def snap_mukhda_to_sam(
     dha = np.convolve(np.maximum(0.0, bayan_z) + 0.8 * comb, ker, mode="same")
     bayan_s = np.convolve(np.maximum(0.0, bayan_z), np.ones(15) / 15.0, mode="same")
 
+    best_d: float | None = None
     if seed_tap is not None and match_ts:
-        nearest = min(match_ts, key=lambda m: abs(m - seed_tap))
-        best_d = float(seed_tap - nearest)
-    else:
+        # Only pin directly when a mukhda match actually overlaps seed_tap (avoids huge multi-cycle offsets).
+        overlaps = [float(seed_tap - m) for m in match_ts if -1.5 <= (seed_tap - m) <= win_s + 1.5]
+        if overlaps:
+            best_d = min(overlaps, key=lambda d: abs(d - 0.7 * win_s))
+    if best_d is None:
         deltas = np.arange(-1.5, win_s + 1.5, 0.04)
         best_d, best_sc = 0.0, -1e9
         for d in deltas:
@@ -221,6 +224,186 @@ def discover_section_anchors(
         "phase_source": "seed_tap" if seed_tap is not None else "blind_tabla",
         "mukhda": found,
     }
+
+
+def discover_seed_aligned_anchors(
+    cents: np.ndarray,
+    voiced: np.ndarray,
+    feats: dict,
+    sec: dict,
+    seeds: list[float],
+    *,
+    dt: float = 0.1,
+) -> tuple[list[float], float | None]:
+    """Return high-precision vocal-mukhda Sam anchors pinned directly by overlapping seeds.
+
+    Requires:
+      1) >= 4 repeating mukhda matches in the section,
+      2) direct overlap between at least one seed Sam and a mukhda match (so delta is
+         unambiguously pinned without blind phase guessing; multiple overlaps must agree
+         within 0.50 s),
+      3) strong periodicity: >= 60% of consecutive match gaps are near integer multiples
+         of the estimated cycle period est_T (rejecting non-periodic vocal fragments).
+    """
+    if not seeds or len(cents) < 20:
+        return [], None
+    s0 = float(sec.get("start", 0.0))
+    s1 = float(sec["end"]) if sec.get("end") is not None else float(feats["dur"])
+    p_lo, p_hi = sorted(float(x) for x in (sec.get("cycle_s_approx") or [6.0, 8.0]))
+    win_s = 7.0 if p_hi >= 18.0 else 2.5
+    min_sep = max(3.5, 0.55 * p_lo)
+    found = find_mukhda_matches(cents, voiced, dt, s0, s1, win_s=win_s, min_sep_s=min_sep)
+    if not found or len(found["matches"]) < 4:
+        return [], None
+    matches = found["matches"]
+
+    overlaps = [float(st - m) for st in seeds for m in matches if -1.5 <= (st - m) <= win_s + 1.5]
+    if not overlaps:
+        return [], None
+    if len(overlaps) >= 2 and (max(overlaps) - min(overlaps)) > 0.50:
+        return [], None
+    best_d = float(np.median(overlaps))
+
+    est_T = estimate_cycle_period(matches, p_lo * 0.78, p_hi * 1.22)
+    gaps = [b - a for a, b in zip(matches, matches[1:])]
+    if not gaps:
+        return [], None
+    periodic_hits = sum(
+        1
+        for g in gaps
+        if g >= 0.75 * est_T and abs((g / est_T) - round(g / est_T)) <= 0.14
+    )
+    if periodic_hits / len(gaps) < 0.60:
+        return [], None
+
+    fps = float(feats["fps"])
+    bayan_z = np.asarray(feats["bayan_z"], dtype=np.float64)
+    comb = np.asarray(feats["comb"], dtype=np.float64)
+    n = len(comb)
+    ker = np.hanning(7)
+    ker /= ker.sum()
+    dha = np.convolve(np.maximum(0.0, bayan_z) + 0.8 * comb, ker, mode="same")
+    rad = int(round(0.35 * fps))
+    snapped: list[float] = []
+    for m in matches:
+        c = int(round((m + best_d) * fps))
+        lo, hi = max(0, c - rad), min(n, c + rad + 1)
+        if hi > lo:
+            pk = lo + int(np.argmax(dha[lo:hi]))
+            snapped.append(round(pk / fps, 3))
+    return snapped, est_T
+
+
+def build_vocal_mukhda_curve(
+    cents: np.ndarray,
+    voiced: np.ndarray,
+    dt: float,
+    grid_t: np.ndarray,
+    p_grid: np.ndarray,
+    ref_sams: list[float],
+    p_ref: float,
+    is_slow: bool,
+) -> np.ndarray:
+    """Compute self-gated cycle-fraction vocal mukhda similarity at each grid_t.
+
+    Sampling in cycle fraction [-f_pre * p(t), +f_post * p(t)] keeps the vocal mukhda
+    aligned even across 30-35% tempo accelerations. Returns zeros if no distinct
+    recurring melodic motif exists (peak-to-background lift gate).
+    """
+    m_pts = len(grid_t)
+    n_tot = len(cents)
+    if n_tot < 20 or not ref_sams or m_pts < 2:
+        return np.zeros(m_pts, dtype=np.float64)
+
+    w_pre_s = min(6.0, max(1.8, 0.30 * p_ref))
+    w_post_s = min(1.2, max(0.35, 0.10 * p_ref))
+    f_pre = w_pre_s / max(1e-6, p_ref)
+    f_post = w_post_s / max(1e-6, p_ref)
+    n_bins = 28 if is_slow else 20
+    rel_offs = np.linspace(-f_pre, f_post, n_bins)
+
+    c_clean = np.nan_to_num(cents, nan=0.0)
+    v_f = voiced.astype(np.float32)
+
+    def _sample(ts_arr: np.ndarray, ps_arr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        t_mat = ts_arr[:, None] + ps_arr[:, None] * rel_offs[None, :]
+        idx = np.clip(np.round(t_mat / dt).astype(np.int32), 0, n_tot - 1)
+        return c_clean[idx], v_f[idx]
+
+    asc = grid_t[0] < grid_t[-1]
+    gt_s = grid_t if asc else grid_t[::-1]
+    pg_s = p_grid if asc else p_grid[::-1]
+    ref_ts = np.asarray(ref_sams, dtype=np.float64)
+    ref_ps = np.interp(ref_ts, gt_s, pg_s)
+    ref_c, ref_v = _sample(ref_ts, ref_ps)
+
+    valid_tmpls: list[tuple[np.ndarray, np.ndarray]] = []
+    for k in range(len(ref_sams)):
+        vm = ref_v[k] > 0.5
+        if float(vm.mean()) < 0.38:
+            continue
+        if float(np.std(ref_c[k][vm])) < 90.0:
+            continue
+        valid_tmpls.append((ref_c[k], ref_v[k]))
+    if not valid_tmpls:
+        return np.zeros(m_pts, dtype=np.float64)
+
+    if len(valid_tmpls) >= 5:
+        k_cnt = len(valid_tmpls)
+        tc_all = np.vstack([x[0] for x in valid_tmpls])
+        tv_all = np.vstack([x[1] for x in valid_tmpls])
+        best_cluster = None
+        best_score = -1.0
+        for i in range(k_cnt):
+            both = tv_all * tv_all[i : i + 1]
+            ov = both.sum(axis=1)
+            min_ov = max(5.0, 0.50 * float(tv_all[i].sum()))
+            errs = np.where(
+                ov >= min_ov,
+                (np.abs(tc_all - tc_all[i : i + 1]) * both).sum(axis=1) / np.maximum(ov, 1.0),
+                999.0,
+            )
+            members = np.where(errs <= 85.0)[0]
+            sc = float(np.sum(np.maximum(0.0, 85.0 - errs[members])))
+            if len(members) >= 3 and sc > best_score:
+                best_score = sc
+                best_cluster = members
+        if best_cluster is None:
+            return np.zeros(m_pts, dtype=np.float64)
+        cl_c = tc_all[best_cluster]
+        cl_v = tv_all[best_cluster]
+        w_sum = cl_v.sum(axis=0)
+        v_mask = (w_sum >= max(2.0, 0.4 * len(best_cluster))).astype(np.float32)
+        if float(v_mask.mean()) < 0.35:
+            return np.zeros(m_pts, dtype=np.float64)
+        mean_c = np.where(w_sum > 0, (cl_c * cl_v).sum(axis=0) / np.maximum(w_sum, 1.0), 0.0)
+        tmpls = [(mean_c, v_mask)]
+    else:
+        tmpls = valid_tmpls
+
+    g_c, g_v = _sample(grid_t, p_grid)
+    sims = np.zeros(m_pts, dtype=np.float64)
+    max_err = 90.0
+    for tc, tv in tmpls:
+        both = g_v * tv[None, :]
+        ov = both.sum(axis=1)
+        min_ov = max(5.0, 0.50 * float(tv.sum()))
+        err = np.where(
+            ov >= min_ov,
+            (np.abs(g_c - tc[None, :]) * both).sum(axis=1) / np.maximum(ov, 1.0),
+            999.0,
+        )
+        sims = np.maximum(sims, np.maximum(0.0, (max_err - err) / max_err))
+
+    p99 = float(np.percentile(sims, 99))
+    bg = float(np.mean(sims))
+    if p99 < 0.35 or (p99 / (bg + 0.005)) < 4.5:
+        return np.zeros(m_pts, dtype=np.float64)
+
+    import scipy.ndimage as ndi
+
+    step_s = abs(float(grid_t[1] - grid_t[0]))
+    return ndi.gaussian_filter1d(sims, sigma=max(1.0, 0.12 / max(1e-6, step_s)))
 
 
 def main() -> int:
