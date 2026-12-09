@@ -1,7 +1,7 @@
 {
- "source": "audio + tabla autocorrelation + MMS_FA + ear verification (Dr. Prabha Atre, SKSS-O153-AC Side A): Raga Malkauns drut ektaal (12 matras, ~3.25s->2.68s cycle, 'Man samajh baavare', Sam Dha at 6.78s, 9.93s, 13.20s) 0:06-11:30; applause & pause 11:30-11:41; Raga Manjh Khamaj solo alap 11:41-13:55; Drut Keherwa thumri (8 matras, ~1.37s->1.26s cycle, 'Jamuna kinare mora gaanv / Saanware aai jaiyo', each 1.37s avartan lands on a Sam Dha — 'saan-' at 837.62s/840.33s, 'aai' at 838.96s/841.69s, 'gaanv' at 868.15s) 13:56-27:57.",
+ "source": "audio + tabla autocorrelation + MMS_FA + ear verification (Dr. Prabha Atre, SKSS-O153-AC Side A): Raga Malkauns drut ektaal (12 matras, ~3.25s->2.68s cycle, 'Man samajh baavare', Sam Dha at 6.78s, 9.93s, 13.20s) 0:06-11:30; applause & pause 11:30-11:41; Raga Manjh Khamaj solo alap 11:41-13:55; Drut Keherwa thumri (8 matras, ~2.74s->2.52s cycle, 'Jamuna kinare mora gaanv / Saanware aai jaiyo', Sam on 'saan-' at 837.62s/840.33s; 'aai' at 838.96s/841.69s is the half-cycle, not Sam — ear-verified) 13:56-27:57.",
  "sections": [
   {"start": 6, "end": 690, "taal": "ektaal", "matras": 12, "laya": "drut", "cycle_s_approx": [3.30, 2.65]},
-  {"start": 836, "end": 1677, "taal": "keherwa", "matras": 8, "laya": "drut", "cycle_s_approx": [1.45, 1.18]}
+  {"start": 836, "end": 1677, "taal": "keherwa", "matras": 8, "laya": "drut", "cycle_s_approx": [2.90, 2.36]}
  ]
 }

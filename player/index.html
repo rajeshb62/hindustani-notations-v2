@@ -1174,6 +1174,13 @@ function sampleContourCents(t){
   return ni >= 0 ? notes[ni].idealCents : null;
 }
 
+// Shortest believable Sam-to-Sam gap: 2 s by default, but a fast section
+// (e.g. Drut Keherwa at ~1.3 s/avartan) declares its own via cycle_s_approx.
+function minCycleGap(sec){
+  const c = sec?.cycle_s_approx;
+  return c && c.length ? Math.min(2.0, Math.min(...c) * 0.6) : 2.0;
+}
+
 function ambientAvartan(t){
   const sams = samTimes();
   if(sams.length >= 2){
@@ -1185,14 +1192,14 @@ function ambientAvartan(t){
       const sec0 = sectionForTime(s0);
       const sec1 = s1 !== null ? sectionForTime(s1) : null;
       const maxGap = sec0?.cycle_s_approx ? Math.max(...sec0.cycle_s_approx) * 1.45 : 85;
-      if(s1 !== null && sec0 === sec1 && (s1 - s0) <= maxGap && (s1 - s0) >= 2.0){
+      if(s1 !== null && sec0 === sec1 && (s1 - s0) <= maxGap && (s1 - s0) >= minCycleGap(sec0)){
         const dur = s1 - s0;
         const frac = Math.max(0, Math.min(1, (t - s0) / dur));
         const signed = frac > 0.5 ? frac - 1 : frac;
         return {cyclePos: si + frac, signed, dtSam: signed * dur, cycleDur: dur, samIdx: frac > 0.5 ? si + 1 : si, hasSam: true};
       } else if(si > 0 && sectionForTime(sams[si - 1]) === sec0){
         const prevDur = s0 - sams[si - 1];
-        if(prevDur >= 2.0 && prevDur <= maxGap && t - s0 < prevDur * 1.02){
+        if(prevDur >= minCycleGap(sec0) && prevDur <= maxGap && t - s0 < prevDur * 1.02){
           const frac = Math.max(0, Math.min(1, (t - s0) / prevDur));
           const signed = frac > 0.5 ? frac - 1 : frac;
           return {cyclePos: si + frac, signed, dtSam: signed * prevDur, cycleDur: prevDur, samIdx: si, hasSam: true};
@@ -2317,11 +2324,11 @@ function drawAvartan(t){
     const sec0 = sectionForTime(s0);
     const sec1 = s1 !== null ? sectionForTime(s1) : null;
     const maxGap = sec0?.cycle_s_approx ? Math.max(...sec0.cycle_s_approx) * 1.45 : 75;
-    if(s1 !== null && sec0 === sec1 && (s1 - s0) <= maxGap && (s1 - s0) >= 2.0){
+    if(s1 !== null && sec0 === sec1 && (s1 - s0) <= maxGap && (s1 - s0) >= minCycleGap(sec0)){
       u = Math.max(0, Math.min(0.9999, (t - s0) / (s1 - s0)));
     } else if(si > 0 && sectionForTime(sams[si - 1]) === sec0){
       const prevDur = s0 - sams[si - 1];
-      if(prevDur >= 2.0 && prevDur <= maxGap && t - s0 < prevDur * 1.02){
+      if(prevDur >= minCycleGap(sec0) && prevDur <= maxGap && t - s0 < prevDur * 1.02){
         u = Math.max(0, Math.min(0.9999, (t - s0) / prevDur));
       }
     }
