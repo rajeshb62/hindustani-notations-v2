@@ -165,10 +165,10 @@
      "score": 0.495
     },
     {
-     "sam": 171.787,
-     "start": 169.719,
-     "end": 172.787,
-     "score": 0.606
+     "sam": 171.788,
+     "start": 169.7,
+     "end": 172.788,
+     "score": 0.575
     },
     {
      "sam": 193.128,
@@ -299,78 +299,114 @@
    }
   },
   {
-   "laya": "madhya",
+   "laya": "drut",
    "taal": "keherwa",
    "start": 830,
    "end": 1677,
    "mukhda": "Jamuna kinare mora gaanv, saanware aai jaiyo",
-   "sam_word": "aai",
+   "sam_word": "saanware",
    "devanagari": "जमुना किनारे मोरा गाँव, साँवरे अइ जइयो",
    "spot_bol": "saanware aai jaiyo",
-   "pre_sam_s": 1.8,
-   "post_sam_s": 1.7,
+   "pre_sam_s": 0.4,
+   "post_sam_s": 2.3,
    "min_score": 0.25,
    "occurrences": [
     {
-     "sam": 841.697,
-     "start": 840.129,
-     "end": 842.862,
-     "score": 0.374
+     "sam": 870.965,
+     "start": 870.798,
+     "end": 873.434,
+     "score": 0.252
     },
     {
-     "sam": 911.152,
-     "start": 909.383,
-     "end": 912.152,
-     "score": 0.257
+     "sam": 908.452,
+     "start": 908.265,
+     "end": 910.941,
+     "score": 0.283
     },
     {
-     "sam": 939.106,
-     "start": 937.538,
-     "end": 940.291,
-     "score": 0.343
+     "sam": 937.719,
+     "start": 937.532,
+     "end": 940.188,
+     "score": 0.393
     },
     {
-     "sam": 941.799,
-     "start": 940.251,
-     "end": 942.924,
-     "score": 0.27
+     "sam": 1081.811,
+     "start": 1081.825,
+     "end": 1084.28,
+     "score": 0.276
     },
     {
-     "sam": 1034.312,
-     "start": 1032.825,
-     "end": 1035.396,
-     "score": 0.415
+     "sam": 1204.544,
+     "start": 1204.296,
+     "end": 1206.952,
+     "score": 0.356
     },
     {
-     "sam": 1053.343,
-     "start": 1051.795,
-     "end": 1054.468,
-     "score": 0.289
+     "sam": 1267.135,
+     "start": 1266.887,
+     "end": 1269.523,
+     "score": 0.386
     },
     {
-     "sam": 1083.182,
-     "start": 1081.835,
-     "end": 1084.347,
-     "score": 0.278
+     "sam": 1353.544,
+     "start": 1353.478,
+     "end": 1355.892,
+     "score": 0.411
     },
     {
-     "sam": 1446.552,
-     "start": 1444.743,
-     "end": 1447.552,
-     "score": 0.284
+     "sam": 1357.331,
+     "start": 1356.801,
+     "end": 1358.43,
+     "score": 0.283
     },
     {
-     "sam": 1507.746,
-     "start": 1505.816,
-     "end": 1508.746,
-     "score": 0.295
+     "sam": 1408.07,
+     "start": 1407.903,
+     "end": 1410.458,
+     "score": 0.32
+    },
+    {
+     "sam": 1505.365,
+     "start": 1505.137,
+     "end": 1507.652,
+     "score": 0.408
+    },
+    {
+     "sam": 1565.801,
+     "start": 1565.654,
+     "end": 1568.189,
+     "score": 0.29
+    },
+    {
+     "sam": 1640.551,
+     "start": 1640.585,
+     "end": 1642.939,
+     "score": 0.479
+    },
+    {
+     "sam": 1646.917,
+     "start": 1646.488,
+     "end": 1648.318,
+     "score": 0.28
+    },
+    {
+     "sam": 1660.939,
+     "start": 1660.752,
+     "end": 1663.267,
+     "score": 0.445
+    },
+    {
+     "sam": 1668.299,
+     "start": 1668.152,
+     "end": 1670.586,
+     "score": 0.375
     }
    ],
    "stats": {
-    "sams_checked": 318,
-    "detected": 9,
-    "median_detected_score": 0.289,
-    "median_all_score": 0.063
+    "sams_checked": 636,
+    "detected": 15,
+    "median_detected_score": 0.356,
+    "median_all_score": 0.05
    }
   }
  ]
