@@ -171,5 +171,32 @@
       "D",
       "N"
     ]
+  },
+  "malkauns": {
+    "aaroh": "n. S g M d n S'",
+    "avaroh": "S' n d M g S",
+    "note": "pentatonic Bhairavi-thaat raga (no Re, no Pa); komal Ga and shuddh Ma are the pillars",
+    "swaras": [
+      "S",
+      "g",
+      "M",
+      "d",
+      "n"
+    ]
+  },
+  "khamaj": {
+    "aaroh": "S G M P D N S'",
+    "avaroh": "S' n D P M G R S",
+    "note": "shuddh Ni going up, komal Ni coming down; Re skipped in ascent",
+    "swaras": [
+      "S",
+      "R",
+      "G",
+      "M",
+      "P",
+      "D",
+      "n",
+      "N"
+    ]
   }
 }

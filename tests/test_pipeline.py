@@ -1171,6 +1171,39 @@ class PhaseNotes(unittest.TestCase):
         self.assertEqual(st["sargam_notes"], [3, 2])
         self.assertTrue(all(n.get("raga_only") and "orn" not in n for n in second["notes"][3:]))
 
+    def test_dual_consensus_mask_keeps_loud_voice_and_drops_quiet_bleed(self):
+        import numpy as np
+        from pipeline.vad_filter import dual_consensus_mask
+
+        n = 120  # 1.2 s at 10 ms hop
+        rel_p = np.full(n, -40.0)
+        rel_a = np.full(n, -40.0)
+        hz_p = np.zeros(n)
+        hz_a = np.zeros(n)
+
+        # 0.0-0.25s: loud held Sa' in primary (-2 dB), muted in aux (-50 dB) -> must stay kept
+        rel_p[0:25] = -2.0
+        hz_p[0:25] = 470.0
+        # 0.35-0.60s: quiet tanpura bleed in primary (-16 dB), suppressed in aux (-48 dB) -> must drop
+        rel_p[35:60] = -16.0
+        hz_p[35:60] = 235.0
+        # 0.70-0.95s: soft singing present in both (-18 dB / -17 dB) with matching pitch -> must stay kept
+        rel_p[70:95] = -18.0
+        rel_a[70:95] = -17.0
+        hz_p[70:95] = 314.0
+        hz_a[70:95] = 316.0
+        # 1.00-1.15s: quiet harmonium in both (-18 dB / -18 dB) but discordant pitches -> must drop
+        rel_p[100:115] = -18.0
+        rel_a[100:115] = -18.0
+        hz_p[100:115] = 235.0
+        hz_a[100:115] = 353.0
+
+        mask = dual_consensus_mask(rel_p, rel_a, hz_p, hz_a)
+        self.assertTrue(mask[2:23].all())
+        self.assertFalse(mask[35:60].any())
+        self.assertTrue(mask[72:93].all())
+        self.assertFalse(mask[100:115].any())
+
 
 if __name__ == "__main__":
     unittest.main()

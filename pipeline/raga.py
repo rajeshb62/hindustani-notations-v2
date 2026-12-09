@@ -69,6 +69,10 @@ AAROH_AVAROH: dict[str, dict[str, str]] = {
               "note": "R and D skipped going up; tivra Ma only in P M+ G M G"},
     "marwa": {"aaroh": "N. r G M+ D N S'", "avaroh": "S' N D M+ G r S",
               "note": "no Pa; komal Re and shuddh Dha are the resting pillars, Sa is avoided or lightly touched"},
+    "malkauns": {"aaroh": "n. S g M d n S'", "avaroh": "S' n d M g S",
+                 "note": "pentatonic Bhairavi-thaat raga (no Re, no Pa); komal Ga and shuddh Ma are the pillars"},
+    "khamaj": {"aaroh": "S G M P D N S'", "avaroh": "S' n D P M G R S",
+               "note": "shuddh Ni going up, komal Ni coming down; Re skipped in ascent"},
 }
 
 # Authentic signature pakad / chalan motifs (swara tuples, octave-agnostic) per raga.
@@ -85,6 +89,8 @@ PAKADS: dict[str, list[tuple[str, ...]]] = {
     "marwa": [("D", "M+", "G", "r", "G"), ("N", "r", "G", "M+", "D"), ("G", "M+", "D", "M+", "G", "r"), ("r", "G", "M+", "G", "r", "S")],
     "bihag": [("N", "S", "G", "M", "P"), ("P", "M+", "G", "M", "G"), ("M", "G", "R", "S"), ("G", "M", "P", "N", "S")],
     "bhairavi": [("g", "M", "d", "P", "g", "M", "r", "S"), ("S", "r", "g", "M", "P"), ("d", "P", "M", "g", "r", "S")],
+    "malkauns": [("M", "g", "M", "d", "n", "d", "M"), ("g", "M", "g", "S"), ("n", "S", "g", "M", "g", "S"), ("d", "n", "S", "g", "M")],
+    "khamaj": [("n", "D", "M", "P", "D", "M", "G"), ("G", "M", "P", "D", "N", "S"), ("P", "D", "M", "G", "R", "S"), ("G", "M", "n", "D", "P")],
 }
 
 # Swaras characteristically sung with slow, expressive andolan in each raga.
@@ -101,6 +107,8 @@ ANDOLIT: dict[str, set[str]] = {
     "marwa": {"r", "D"},
     "bihag": {"G", "N"},
     "bhairavi": {"g", "d", "r"},
+    "malkauns": {"g", "d"},
+    "khamaj": {"G", "n"},
 }
 
 

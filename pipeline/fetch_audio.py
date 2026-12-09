@@ -67,6 +67,13 @@ SOURCES: dict[str, tuple[str, str, str, int]] = {
         "dni.ncaa.SKSS-F65-AC",
         "SKSS-F65-AC_SIDE_A.mp3", "SKSS-F65-AC_SIDE_A.mp3", 45077760,
     ),
+    "malkauns-prabha-atre": (
+        # Vocal Recital by Dr. Prabha Atre (SKSS) — Raga Malkauns ("Man samajh baavare",
+        # 0:00-11:34) & Manjh Khamaj thumri ("Jamuna kinare mora gaanv", 11:41-27:57).
+        # Studio-clean solo vocal, 16 dB dynamic range, 57 dB voice-over-hiss, no sarangi.
+        "dni.ncaa.SKSS-O153-AC",
+        "SKSS-O153-AC_SIDE_A.mp3", "SKSS-O153-AC_SIDE_A.mp3", 26837376,
+    ),
 }
 
 

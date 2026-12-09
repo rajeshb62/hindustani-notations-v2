@@ -1,0 +1,456 @@
+{
+ "note": "Curated from direct audio verification and listening feedback.",
+ "no_voice": [
+  {
+   "start": 121.88,
+   "end": 125.56,
+   "feedback": "there is no singing at all in this stretch only bg instruments (harmonium?)"
+  },
+  {
+   "start": 144.95,
+   "end": 148.97,
+   "feedback": "there is no singing at all in this stretch only bg instruments (harmonium and tabla; includes straddling bleed note from 144.99s)"
+  },
+  {
+   "start": 159.6,
+   "end": 160.25,
+   "feedback": "breath/tanpura pause between phrases immediately preceding [160.54, 161.04] where vocal Ma starts"
+  },
+  {
+   "start": 316.37,
+   "end": 319.15,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 321.81,
+   "end": 323.7,
+   "feedback": "only bg instruments / tanpura in this stretch, no singing"
+  },
+  {
+   "start": 347.21,
+   "end": 348.34,
+   "feedback": "no singing at all in this stretch, only bg instruments"
+  },
+  {
+   "start": 383.97,
+   "end": 385.77,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 453.66,
+   "end": 454.04,
+   "feedback": "no singing before 454.05s vocal S onset"
+  },
+  {
+   "start": 455.37,
+   "end": 456.34,
+   "feedback": "no singing at all in this stretch, only bg instruments"
+  },
+  {
+   "start": 502.73,
+   "end": 503.39,
+   "feedback": "no singing in this stretch, only bg instruments"
+  },
+  {
+   "start": 508.44,
+   "end": 510.71,
+   "feedback": "no singing in this stretch, only bg instruments"
+  },
+  {
+   "start": 516.74,
+   "end": 517.35,
+   "feedback": "no singing in this stretch, only bg instruments (verified by ear; already clean in dual-stem VAD)"
+  },
+  {
+   "start": 549.23,
+   "end": 550.03,
+   "feedback": "no singing in this stretch, bg instruments only (verified by ear; already clean in dual-stem VAD)"
+  },
+  {
+   "start": 555.6,
+   "end": 556.45,
+   "feedback": "no singing in this stretch before 556.57s vocal entry (verified by ear; already clean in dual-stem VAD)"
+  },
+  {
+   "start": 564.57,
+   "end": 566.32,
+   "feedback": "no singing at all in this stretch, only bg instruments"
+  },
+  {
+   "start": 573.44,
+   "end": 575.13,
+   "feedback": "no singing at all in this stretch, only bg instruments/tanpura decay after 573.27s S' (extended from 574.02s)"
+  },
+  {
+   "start": 593.19,
+   "end": 594.97,
+   "feedback": "no singing in this stretch (trimmed before 594.98s vocal onset)"
+  },
+  {
+   "start": 614.67,
+   "end": 615.45,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 622.92,
+   "end": 623.59,
+   "feedback": "no singing in this stretch (vocals -15 to -28 dB below accompaniment)"
+  },
+  {
+   "start": 631.4,
+   "end": 631.97,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 636.16,
+   "end": 636.9,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 637.17,
+   "end": 639.65,
+   "feedback": "no singing in this stretch (trimmed before vocal onset at end)"
+  },
+  {
+   "start": 642.38,
+   "end": 642.86,
+   "feedback": "no singing, reverb/harmonic bleed tail and pause before 642.87s ascending vocal glide (verified by ear)"
+  },
+  {
+   "start": 659.03,
+   "end": 660.44,
+   "feedback": "no singing in this stretch, only bg instruments"
+  },
+  {
+   "start": 672.58,
+   "end": 674.01,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 690.5,
+   "end": 702.4,
+   "why": "audience applause, silence, and opening tanpura drone between Malkauns and Khamaj"
+  },
+  {
+   "start": 705.93,
+   "end": 708.2,
+   "feedback": "no singing in this stretch at all, tanpura drone only"
+  },
+  {
+   "start": 714.82,
+   "end": 720.19,
+   "feedback": "no singing in this stretch, bg instruments / tanpura only"
+  },
+  {
+   "start": 725.13,
+   "end": 730.12,
+   "feedback": "no singing in this stretch, tanpura drone only (before 730.12s vocal R)"
+  },
+  {
+   "start": 734.84,
+   "end": 736.96,
+   "feedback": "no singing in this stretch, tanpura drone only (before 736.97s vocal entry)"
+  },
+  {
+   "start": 746.81,
+   "end": 748.08,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 756.93,
+   "end": 757.86,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 766.66,
+   "end": 771.68,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 793.03,
+   "end": 795.52,
+   "feedback": "no singing in this stretch, tanpura drone only (trimmed before 795.52s vocal R)"
+  },
+  {
+   "start": 799.9,
+   "end": 801.32,
+   "feedback": "no singing in this stretch, tanpura drone only (before 801.32s vocal entry)"
+  },
+  {
+   "start": 809.72,
+   "end": 811.27,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 821.04,
+   "end": 822.15,
+   "feedback": "no singing in this stretch, solo tanpura drone only (before 822.15s vocal re-entry)"
+  },
+  {
+   "start": 830.28,
+   "end": 830.78,
+   "feedback": "no singing, solo tanpura pause between vocal phrases"
+  },
+  {
+   "start": 855.68,
+   "end": 858.91,
+   "feedback": "no singing in this stretch, harmonium/tabla interlude (before 858.94s vocal entry)"
+  },
+  {
+   "start": 865.11,
+   "end": 865.64,
+   "feedback": "no singing, bg instruments only (between 865.11s vocal M end and 865.64s vocal G entry)"
+  },
+  {
+   "start": 879.25,
+   "end": 881.94,
+   "feedback": "no singing, harmonium/tabla interlude (before 881.94s vocal entry)"
+  },
+  {
+   "start": 885.43,
+   "end": 885.65,
+   "feedback": "no singing before vocal P onset at 885.65s, bg instruments only"
+  },
+  {
+   "start": 888.66,
+   "end": 889.66,
+   "feedback": "no singing, bg instruments only (between 888.655s vocal P end and 889.66s vocal entry)"
+  },
+  {
+   "start": 893.57,
+   "end": 894.13,
+   "feedback": "no singing, bg instruments only (includes straddling 893.57-893.97s G bleed note)"
+  },
+  {
+   "start": 899.19,
+   "end": 900.05,
+   "feedback": "no singing, bg instruments only (includes straddling 899.19-899.60s S' bleed note)"
+  },
+  {
+   "start": 915.36,
+   "end": 920.07,
+   "feedback": "no singing, harmonium/tabla interlude (before 920.07s vocal entry)"
+  },
+  {
+   "start": 943.24,
+   "end": 948.18,
+   "feedback": "no singing, harmonium/tabla interlude (trimmed right before 948.19s vocal G onset)"
+  },
+  {
+   "start": 952.52,
+   "end": 953.18,
+   "feedback": "no singing, bg instruments only (before 953.23s vocal entry)"
+  },
+  {
+   "start": 970.85,
+   "end": 971.97,
+   "feedback": "no singing, bg instruments/tanpura pause before vocal re-entry"
+  },
+  {
+   "start": 977.32,
+   "end": 978.03,
+   "feedback": "no singing at stray S note (977.32-978.03s) before vocal G"
+  },
+  {
+   "start": 989.38,
+   "end": 993.5,
+   "feedback": "no singing in this stretch, bg instruments only (includes straddling 989.38-989.55s D bleed)"
+  },
+  {
+   "start": 997.39,
+   "end": 999.7,
+   "feedback": "no singing, bg instruments only (before 999.74s vocal entry)"
+  },
+  {
+   "start": 1005.49,
+   "end": 1006.27,
+   "feedback": "no singing, bg instruments only"
+  },
+  {
+   "start": 1018.7,
+   "end": 1019.62,
+   "feedback": "no singing, instruments only (includes straddling 1018.70-1018.85s S bleed)"
+  },
+  {
+   "start": 1023.25,
+   "end": 1024.12,
+   "feedback": "no singing, stray S' bleed (1023.25-1024.11s) before 1024.18s vocal entry"
+  },
+  {
+   "start": 1035.5,
+   "end": 1037.82,
+   "feedback": "no singing, bg instruments only (before 1037.82s vocal G entry)"
+  },
+  {
+   "start": 1041.71,
+   "end": 1043.25,
+   "feedback": "no singing, bg instruments only (before 1043.31s vocal entry)"
+  },
+  {
+   "start": 1054.72,
+   "end": 1057.42,
+   "feedback": "no singing, bg instruments only (before 1057.43s vocal entry)"
+  },
+  {
+   "start": 1067.95,
+   "end": 1068.51,
+   "feedback": "no singing, bg instruments only (trimmed right before 1068.51s vocal M onset)"
+  },
+  {
+   "start": 1091.2,
+   "end": 1092.76,
+   "feedback": "no singing, bg instruments only (includes straddling 1091.20-1091.85s n bleed)"
+  },
+  {
+   "start": 1096.57,
+   "end": 1098.33,
+   "feedback": "no singing, bg instruments only (before 1098.43s vocal entry)"
+  },
+  {
+   "start": 1102.99,
+   "end": 1103.67,
+   "feedback": "no singing at stray S' note (1102.99-1103.67s) before vocal entry"
+  },
+  {
+   "start": 1107.29,
+   "end": 1107.94,
+   "feedback": "no singing, harmonium Ga bleed tail after 1107.28s vocal release before 1107.94s vocal re-entry"
+  },
+  {
+   "start": 1120.71,
+   "end": 1122.17,
+   "feedback": "no singing, harmonium/tabla interlude (including straddling 1120.71-1120.86s P bleed before 1122.18s vocal re-entry)"
+  },
+  {
+   "start": 1132.98,
+   "end": 1136.7,
+   "feedback": "no singing, bg instruments/tabla/tanpura interlude (including preceding 1132.98-1133.34s bleed tail)"
+  },
+  {
+   "start": 1170.0,
+   "end": 1170.33,
+   "feedback": "no singing, tanpura jawari pause (M/S/R bleed) between 1170.00s vocal D end and 1170.33s vocal M onset"
+  },
+  {
+   "start": 1208.24,
+   "end": 1211.41,
+   "feedback": "no singing, bg instruments/tabla interlude (trimmed after 1208.24s vocal release)"
+  },
+  {
+   "start": 1215.92,
+   "end": 1224.51,
+   "feedback": "no singing, harmonium/tabla/tanpura interlude (before 1224.52s vocal entry)"
+  },
+  {
+   "start": 1229.17,
+   "end": 1230.0,
+   "feedback": "no singing, bg instruments/tanpura pause (before 1230.01s vocal G entry)"
+  },
+  {
+   "start": 1237.88,
+   "end": 1239.44,
+   "feedback": "no singing, tanpura/tabla pause (trimmed right before 1239.44s vocal S entry)"
+  },
+  {
+   "start": 1244.0,
+   "end": 1245.43,
+   "feedback": "no singing, bg instruments/tabla pause (between 1243.99s vocal end and 1245.44s vocal entry)"
+  },
+  {
+   "start": 1251.52,
+   "end": 1252.44,
+   "feedback": "no singing, solo tanpura pause between phrases (before 1252.45s vocal entry)"
+  },
+  {
+   "start": 1255.36,
+   "end": 1255.9,
+   "feedback": "no singing, solo tanpura pause between phrases (between 1255.36s vocal R end and 1255.91s vocal entry)"
+  },
+  {
+   "start": 1259.91,
+   "end": 1260.27,
+   "feedback": "no singing, brief pause between vocal phrases (trimmed before 1260.27s vocal re-entry)"
+  },
+  {
+   "start": 1266.78,
+   "end": 1267.08,
+   "feedback": "no singing, brief tanpura Sa pause between vocal phrases (before 1267.08s vocal G entry)"
+  },
+  {
+   "start": 1270.97,
+   "end": 1274.55,
+   "feedback": "no singing, harmonium/tabla interlude (between 1270.97s vocal M end and 1274.56s vocal D entry)"
+  },
+  {
+   "start": 1281.45,
+   "end": 1282.84,
+   "feedback": "no singing, harmonium/tanpura interlude (before 1282.85s vocal entry)"
+  },
+  {
+   "start": 1289.14,
+   "end": 1290.1,
+   "feedback": "no singing, solo tanpura pause (before 1290.11s vocal R entry)"
+  },
+  {
+   "start": 1304.39,
+   "end": 1304.95,
+   "feedback": "no singing, solo tanpura pause (before 1304.96s vocal entry)"
+  },
+  {
+   "start": 1362.68,
+   "end": 1363.41,
+   "feedback": "no singing, bg instruments only"
+  },
+  {
+   "start": 1366.2,
+   "end": 1367.8,
+   "feedback": "no singing, bg instruments only (covering trailing bleed before 1367.80s vocal P entry)"
+  },
+  {
+   "start": 1377.64,
+   "end": 1379.71,
+   "feedback": "no singing, tanpura pause between 1377.64s vocal S' end and 1379.72s vocal entry"
+  },
+  {
+   "start": 1392.69,
+   "end": 1394.59,
+   "feedback": "no singing, bg instruments only"
+  },
+  {
+   "start": 1398.85,
+   "end": 1399.55,
+   "feedback": "no singing, bg instruments/tanpura pause (between 1398.80s vocal G end and 1399.60s vocal G entry)"
+  },
+  {
+   "start": 1410.61,
+   "end": 1412.57,
+   "feedback": "no singing, bg instruments only (including straddling 1410.61-1410.89s G bleed)"
+  },
+  {
+   "start": 1436.78,
+   "end": 1441.81,
+   "feedback": "no singing, bg instruments/harmonium interlude (before 1441.82s vocal entry)"
+  },
+  {
+   "start": 1457.26,
+   "end": 1461.55,
+   "feedback": "no singing, bg instruments/harmonium interlude (including straddling 1457.26-1457.39s bleed)"
+  },
+  {
+   "start": 1477.54,
+   "end": 1482.17,
+   "feedback": "no singing, fast harmonium taan and tabla interlude throughout (verified by ear, including preceding 1477.54-1478.08s bleed)"
+  },
+  {
+   "start": 1508.86,
+   "end": 1510.86,
+   "feedback": "no singing, bg instruments/tabla interlude (starting right after 1508.86s vocal M end)"
+  },
+  {
+   "start": 1673.8,
+   "end": 1677.3,
+   "why": "verified by ear: closing audience applause after final vocal phrase"
+  }
+ ],
+ "drop_notes": []
+}

@@ -388,6 +388,92 @@ def _rescue_held_from_accompaniment(
     return merged, len(added)
 
 
+# Dual-separator consensus gate (RoFormer + HTDemucs).
+# Single separators have complementary blind spots on Indian classical audio:
+# RoFormer can pass bright tanpura jawari or reed harmonium at -15..-26 dB,
+# while HTDemucs can occasionally mute a loud steady held Sa'. In the loud
+# zone (> DUAL_LOUD_DB) the primary stem is trusted directly; in the quiet
+# zone both stems must pass loudness AND pitch agreement (±DUAL_AGREE_CENTS
+# across ±DUAL_SHIFT_FRAMES), with a tight 20 ms hangover so brief breath
+# pauses are not bridged into square-wave tanpura Sa jumps.
+DUAL_LOUD_DB = -10.0
+DUAL_PRIMARY_DB = -24.0
+DUAL_AUX_DB = -22.0
+DUAL_HANGOVER_S = 0.02
+DUAL_AGREE_CENTS = 120.0
+DUAL_SHIFT_FRAMES = 2
+DUAL_MIN_RUN_FRAMES = 6
+
+
+def _dilate_mask(mask: np.ndarray, hangover_s: float) -> np.ndarray:
+    k = int(round(hangover_s / HOP_S))
+    if k <= 0:
+        return mask.copy()
+    return np.convolve(mask.astype(float), np.ones(2 * k + 1), mode="same") > 0
+
+
+def _drop_short_runs(mask: np.ndarray, min_frames: int) -> np.ndarray:
+    if min_frames <= 1:
+        return mask
+    out = mask.copy()
+    start = None
+    n = len(out)
+    for i in range(n + 1):
+        val = bool(out[i]) if i < n else False
+        if val and start is None:
+            start = i
+        elif not val and start is not None:
+            if i - start < min_frames:
+                out[start:i] = False
+            start = None
+    return out
+
+
+def dual_consensus_mask(
+    rel_primary: np.ndarray,
+    rel_aux: np.ndarray,
+    hz_primary: np.ndarray,
+    hz_aux: np.ndarray | None = None,
+    *,
+    loud_db: float = DUAL_LOUD_DB,
+    primary_db: float = DUAL_PRIMARY_DB,
+    aux_db: float = DUAL_AUX_DB,
+    hangover_s: float = DUAL_HANGOVER_S,
+    agree_cents: float = DUAL_AGREE_CENTS,
+    shift_frames: int = DUAL_SHIFT_FRAMES,
+    min_run_frames: int = DUAL_MIN_RUN_FRAMES,
+) -> np.ndarray:
+    """Boolean per-10ms-frame vocal activity combining primary and auxiliary stems."""
+    n = min(len(rel_primary), len(rel_aux), len(hz_primary))
+    if hz_aux is not None:
+        n = min(n, len(hz_aux))
+    rp = rel_primary[:n]
+    ra = rel_aux[:n]
+    hp = hz_primary[:n]
+
+    loud = _dilate_mask(rp > loud_db, hangover_s)
+    both_loud = _dilate_mask((rp > primary_db) & (ra > aux_db), hangover_s)
+    if hz_aux is not None:
+        ha = hz_aux[:n]
+        agree = np.zeros(n, dtype=bool)
+        for shift in range(-shift_frames, shift_frames + 1):
+            shifted = np.roll(ha, shift)
+            if shift > 0:
+                shifted[:shift] = 0.0
+            elif shift < 0:
+                shifted[shift:] = 0.0
+            bv = (hp > 50.0) & (shifted > 50.0)
+            ok = np.zeros(n, dtype=bool)
+            ok[bv] = np.abs(1200.0 * np.log2(hp[bv] / shifted[bv])) <= agree_cents
+            agree |= ok
+        quiet_ok = both_loud & agree
+    else:
+        quiet_ok = both_loud
+
+    keep = (loud | quiet_ok) & (hp > 50.0)
+    return _drop_short_runs(keep, min_run_frames)
+
+
 def filter_f0(
     f0_csv: Path,
     vocals_wav: Path,
@@ -397,6 +483,8 @@ def filter_f0(
     fallback_csv: Path | None = None,
     fallback_min_rel_db: float = STEADY_MIN_REL_DB,
     no_vocals_wav: Path | None = None,
+    aux_vocals_wav: Path | None = None,
+    aux_f0_csv: Path | None = None,
 ) -> dict:
     import librosa
 
@@ -410,6 +498,40 @@ def filter_f0(
                 rows.append((float(row["time"]), float(row["frequency"]), float(row["confidence"])))
             except (KeyError, ValueError):
                 continue
+
+    used_dual = False
+    if aux_vocals_wav and aux_vocals_wav.is_file():
+        y_aux, sr_aux = librosa.load(aux_vocals_wav, sr=16000, mono=True)
+        rel_aux, ref_aux = _voice_levels_from_audio(y_aux, sr_aux)
+        n_grid = min(len(rel_db), len(rel_aux))
+        hz_p = np.zeros(n_grid, dtype=np.float64)
+        for t, hz, _ in rows:
+            idx = int(round(t / HOP_S))
+            if 0 <= idx < n_grid and hz > 50:
+                hz_p[idx] = hz
+        hz_a = None
+        if aux_f0_csv and aux_f0_csv.is_file():
+            hz_a = np.zeros(n_grid, dtype=np.float64)
+            with aux_f0_csv.open() as afin:
+                for row in csv.DictReader(afin):
+                    try:
+                        idx = int(round(float(row["time"]) / HOP_S))
+                        hz = float(row["frequency"])
+                    except (KeyError, ValueError):
+                        continue
+                    if 0 <= idx < n_grid and hz > 50:
+                        hz_a[idx] = hz
+        active = dual_consensus_mask(rel_db, rel_aux, hz_p, hz_a)
+        level = {
+            "ref_db": round(ref, 1),
+            "aux_ref_db": round(ref_aux, 1),
+            "gate_db": DUAL_PRIMARY_DB,
+            "aux_gate_db": DUAL_AUX_DB,
+            "loud_db": DUAL_LOUD_DB,
+            "hangover_s": DUAL_HANGOVER_S,
+            "active_share": round(float(active.mean()), 3),
+        }
+        used_dual = True
     fallback_map: dict[float, tuple[float, float]] = {}
     if fallback_csv and fallback_csv.is_file():
         with fallback_csv.open() as ffin:
@@ -463,7 +585,7 @@ def filter_f0(
         w.writerow(["time", "frequency", "confidence"])
         for t, hz, c in kept_rows:
             w.writerow([f"{t:.4f}", f"{hz:.4f}", f"{c:.4f}"])
-    meta = {"method": "voice-stem-loudness", **level, "kept": len(kept_rows),
+    meta = {"method": "dual-stem-consensus" if used_dual else "voice-stem-loudness", **level, "kept": len(kept_rows),
             "rescued_low_conf": len(rescue), "octave_halved": octave_halved,
             "dropped_silent": dropped_silent, "dropped_low_conf": dropped_conf, "out": str(out_csv)}
     if fallback_csv:
