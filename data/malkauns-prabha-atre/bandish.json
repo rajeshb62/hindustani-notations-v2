@@ -318,16 +318,22 @@
      "score": 0.252
     },
     {
+     "sam": 908.452,
+     "start": 908.265,
+     "end": 910.941,
+     "score": 0.283
+    },
+    {
      "sam": 937.719,
      "start": 937.532,
      "end": 940.188,
      "score": 0.393
     },
     {
-     "sam": 1081.811,
-     "start": 1081.825,
-     "end": 1084.28,
-     "score": 0.276
+     "sam": 1204.544,
+     "start": 1204.296,
+     "end": 1206.952,
+     "score": 0.356
     },
     {
      "sam": 1267.135,
@@ -354,22 +360,28 @@
      "score": 0.408
     },
     {
-     "sam": 1565.801,
-     "start": 1565.654,
-     "end": 1568.189,
-     "score": 0.29
+     "sam": 1640.551,
+     "start": 1640.585,
+     "end": 1642.939,
+     "score": 0.479
     },
     {
-     "sam": 1646.917,
-     "start": 1646.488,
-     "end": 1648.318,
-     "score": 0.28
+     "sam": 1660.939,
+     "start": 1660.752,
+     "end": 1663.267,
+     "score": 0.445
+    },
+    {
+     "sam": 1668.299,
+     "start": 1668.152,
+     "end": 1670.586,
+     "score": 0.375
     }
    ],
    "stats": {
-    "sams_checked": 318,
-    "detected": 9,
-    "median_detected_score": 0.32,
+    "sams_checked": 317,
+    "detected": 11,
+    "median_detected_score": 0.386,
     "median_all_score": 0.05
    }
   }
