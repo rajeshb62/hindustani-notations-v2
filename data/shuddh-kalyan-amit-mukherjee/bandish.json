@@ -1,0 +1,383 @@
+{
+ "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Amit Mukherjee, Raga Shuddh Kalyan, ICCR-1634-AC Side A)",
+ "sections": [
+  {
+   "laya": "vilambit",
+   "taal": "jhoomra",
+   "start": 46,
+   "end": 2246,
+   "mukhda": "E karam karo, kripal dayal",
+   "sam_word": "karo",
+   "devanagari": "ए करम करो, कृपाल दयाल",
+   "composer": "Trad. (Indore Gharana / Ustad Amir Khan)",
+   "spot_bol": "karam karo",
+   "pre_sam_s": 6.5,
+   "post_sam_s": 2.5,
+   "min_score": 0.25,
+   "sthayi": [
+    {
+     "text": "E karam karo, kripal dayal",
+     "dev": "ए करम करो, कृपाल दयाल"
+    },
+    {
+     "text": "Tum ho sab jag ke data",
+     "dev": "तुम हो सब जग के दाता"
+    }
+   ],
+   "antara": [],
+   "meaning": "O merciful and compassionate Lord, shower your grace; you are the sustainer of the entire universe. (Following the Indore Gharana convention, this live vilambit unfolds entirely around the Sthayi.)",
+   "occurrences": [
+    {
+     "sam": 47.242,
+     "start": 46.0,
+     "end": 48.242,
+     "score": 0.438
+    },
+    {
+     "sam": 247.18,
+     "start": 246.323,
+     "end": 248.467,
+     "score": 0.309
+    },
+    {
+     "sam": 314.277,
+     "start": 313.46,
+     "end": 315.303,
+     "score": 0.284
+    },
+    {
+     "sam": 638.59,
+     "start": 637.893,
+     "end": 640.418,
+     "score": 0.261
+    },
+    {
+     "sam": 892.051,
+     "start": 891.374,
+     "end": 893.758,
+     "score": 0.422
+    },
+    {
+     "sam": 1083.1,
+     "start": 1078.655,
+     "end": 1084.1,
+     "score": 0.261
+    },
+    {
+     "sam": 1146.122,
+     "start": 1143.862,
+     "end": 1147.122,
+     "score": 0.351
+    },
+    {
+     "sam": 1208.475,
+     "start": 1207.838,
+     "end": 1210.884,
+     "score": 0.499
+    },
+    {
+     "sam": 1334.93,
+     "start": 1334.193,
+     "end": 1336.217,
+     "score": 0.339
+    },
+    {
+     "sam": 1398.547,
+     "start": 1397.83,
+     "end": 1401.337,
+     "score": 0.258
+    },
+    {
+     "sam": 1462.474,
+     "start": 1461.256,
+     "end": 1464.522,
+     "score": 0.376
+    },
+    {
+     "sam": 1525.41,
+     "start": 1524.733,
+     "end": 1526.556,
+     "score": 0.275
+    },
+    {
+     "sam": 1588.464,
+     "start": 1587.787,
+     "end": 1590.111,
+     "score": 0.288
+    },
+    {
+     "sam": 1651.05,
+     "start": 1650.393,
+     "end": 1652.838,
+     "score": 0.353
+    },
+    {
+     "sam": 1713.55,
+     "start": 1712.933,
+     "end": 1716.139,
+     "score": 0.486
+    },
+    {
+     "sam": 1776.446,
+     "start": 1775.749,
+     "end": 1778.414,
+     "score": 0.308
+    },
+    {
+     "sam": 1837.492,
+     "start": 1836.835,
+     "end": 1840.262,
+     "score": 0.686
+    },
+    {
+     "sam": 1896.666,
+     "start": 1893.263,
+     "end": 1897.666,
+     "score": 0.278
+    },
+    {
+     "sam": 1954.832,
+     "start": 1951.81,
+     "end": 1955.832,
+     "score": 0.321
+    },
+    {
+     "sam": 2014.086,
+     "start": 2013.489,
+     "end": 2016.876,
+     "score": 0.296
+    },
+    {
+     "sam": 2074.874,
+     "start": 2073.035,
+     "end": 2075.94,
+     "score": 0.701
+    },
+    {
+     "sam": 2130.574,
+     "start": 2129.977,
+     "end": 2133.204,
+     "score": 0.3
+    },
+    {
+     "sam": 2186.776,
+     "start": 2186.3,
+     "end": 2189.385,
+     "score": 0.59
+    },
+    {
+     "sam": 2244.734,
+     "start": 2241.953,
+     "end": 2245.734,
+     "score": 0.561
+    }
+   ],
+   "stats": {
+    "sams_checked": 36,
+    "detected": 24,
+    "median_detected_score": 0.33,
+    "median_all_score": 0.286
+   }
+  },
+  {
+   "laya": "drut",
+   "taal": "teentaal",
+   "start": 2250,
+   "end": 2751,
+   "mukhda": "Dim ta-na-na dere, ta-da-re ta-de-da-ni",
+   "sam_word": "dere",
+   "devanagari": "दीम तनाना देरे, तदारे तदेदानी",
+   "composer": "Trad. / Hazrat Amir Khusrau (Persian antara)",
+   "spot_bol": "dim tanana dere",
+   "pre_sam_s": 2.2,
+   "post_sam_s": 1.0,
+   "min_score": 0.25,
+   "sthayi": [
+    {
+     "text": "Dim ta-na-na dere, ta-da-re ta-de-da-ni",
+     "dev": "दीम तनाना देरे, तदारे तदेदानी"
+    },
+    {
+     "text": "Yala yali yala yala lali, ta-dim tom ta-na dim ta-na-na dere",
+     "dev": "यला यली यला यला लली, तदीम तोम तना दीम तनाना देरे"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Har shab manam futada ba-gird-e-sarai tu",
+     "dev": "हर शब मनम फ़तादह ब-गिर्द-ए-सराय-ए-तू"
+    },
+    {
+     "text": "Har roz ah-o-nala kunam az barai tu",
+     "dev": "हर रोज़ आह-ओ-नाला कुनम अज़ बराय-ए-तू"
+    }
+   ],
+   "antara_start": 2332.0,
+   "meaning": "Drut Teentaal tarana with a Persian couplet by Hazrat Amir Khusrau as the antara (explained in Hindi by Amit Mukherjee at 39:20): \"Every night I lie fallen around the courtyard of your dwelling; every day I cry out in sighs and yearning for you.\"",
+   "occurrences": [
+    {
+     "sam": 2250.146,
+     "start": 2250.0,
+     "end": 2251.146,
+     "score": 0.404
+    },
+    {
+     "sam": 2260.623,
+     "start": 2259.058,
+     "end": 2261.623,
+     "score": 0.486
+    },
+    {
+     "sam": 2271.207,
+     "start": 2269.38,
+     "end": 2272.207,
+     "score": 0.365
+    },
+    {
+     "sam": 2329.029,
+     "start": 2327.625,
+     "end": 2330.029,
+     "score": 0.41
+    },
+    {
+     "sam": 2334.124,
+     "start": 2333.505,
+     "end": 2335.454,
+     "score": 0.29
+    },
+    {
+     "sam": 2386.076,
+     "start": 2384.954,
+     "end": 2387.164,
+     "score": 0.298
+    },
+    {
+     "sam": 2416.9,
+     "start": 2415.516,
+     "end": 2417.9,
+     "score": 0.261
+    },
+    {
+     "sam": 2442.188,
+     "start": 2440.241,
+     "end": 2443.188,
+     "score": 0.408
+    },
+    {
+     "sam": 2451.525,
+     "start": 2449.94,
+     "end": 2452.525,
+     "score": 0.46
+    },
+    {
+     "sam": 2456.264,
+     "start": 2454.779,
+     "end": 2457.264,
+     "score": 0.252
+    },
+    {
+     "sam": 2472.141,
+     "start": 2469.952,
+     "end": 2473.141,
+     "score": 0.325
+    },
+    {
+     "sam": 2553.995,
+     "start": 2552.289,
+     "end": 2554.995,
+     "score": 0.305
+    },
+    {
+     "sam": 2562.425,
+     "start": 2560.92,
+     "end": 2563.433,
+     "score": 0.443
+    },
+    {
+     "sam": 2566.734,
+     "start": 2565.229,
+     "end": 2567.734,
+     "score": 0.271
+    },
+    {
+     "sam": 2587.717,
+     "start": 2586.474,
+     "end": 2588.717,
+     "score": 0.358
+    },
+    {
+     "sam": 2591.985,
+     "start": 2590.46,
+     "end": 2592.985,
+     "score": 0.452
+    },
+    {
+     "sam": 2617.015,
+     "start": 2615.249,
+     "end": 2618.015,
+     "score": 0.262
+    },
+    {
+     "sam": 2654.327,
+     "start": 2652.883,
+     "end": 2655.327,
+     "score": 0.326
+    },
+    {
+     "sam": 2666.557,
+     "start": 2665.274,
+     "end": 2667.557,
+     "score": 0.311
+    },
+    {
+     "sam": 2695.17,
+     "start": 2693.746,
+     "end": 2696.17,
+     "score": 0.352
+    },
+    {
+     "sam": 2703.27,
+     "start": 2702.369,
+     "end": 2704.27,
+     "score": 0.365
+    },
+    {
+     "sam": 2711.42,
+     "start": 2709.956,
+     "end": 2712.42,
+     "score": 0.531
+    },
+    {
+     "sam": 2719.519,
+     "start": 2718.115,
+     "end": 2720.519,
+     "score": 0.627
+    },
+    {
+     "sam": 2731.099,
+     "start": 2729.071,
+     "end": 2732.099,
+     "score": 0.398
+    },
+    {
+     "sam": 2734.861,
+     "start": 2733.477,
+     "end": 2735.861,
+     "score": 0.368
+    },
+    {
+     "sam": 2750.504,
+     "start": 2748.637,
+     "end": 2751.0,
+     "score": 0.442
+    }
+   ],
+   "stats": {
+    "sams_checked": 111,
+    "detected": 26,
+    "median_detected_score": 0.365,
+    "median_all_score": 0.184
+   }
+  }
+ ]
+}

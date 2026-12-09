@@ -1,0 +1,38 @@
+{
+ "source": "Ear-verified against vocal mukhda and tabla stem (no_vocals.wav): short alap 0:00-0:47 (no tabla); vilambit jhoomra (14 matras, 3+4+3+4) 0:47-37:26 (cycle 68 s -> 56 s, Sam on 'ka-RO' of 'E karam karo'); drut teentaal tarana 37:26-41:00 (cycle ~5.2 s, Sam on 'DE' of 'dim ta-na-na dere'); laya step at ~41:00 to ~4.2 s cycles through 45:51 where Shuddh Kalyan concludes (45:52-47:03 is an incomplete spliced recording in another raga, masked in corrections.json)",
+ "sections": [
+  {
+   "start": 46,
+   "end": 2246,
+   "taal": "jhoomra",
+   "matras": 14,
+   "laya": "vilambit",
+   "cycle_s_approx": [
+    69.0,
+    56.0
+   ]
+  },
+  {
+   "start": 2250,
+   "end": 2459,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "drut",
+   "cycle_s_approx": [
+    5.4,
+    4.7
+   ]
+  },
+  {
+   "start": 2460,
+   "end": 2751,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "drut",
+   "cycle_s_approx": [
+    4.4,
+    3.9
+   ]
+  }
+ ]
+}

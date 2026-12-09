@@ -55,12 +55,18 @@ def _runs(mask: np.ndarray, min_len: int) -> list[tuple[float, float]]:
     return out
 
 
-def coverage(perf: dict, vocals: Path) -> dict | None:
+def coverage(perf: dict, vocals: Path, corr: dict | None = None) -> dict | None:
     if not vocals.exists():
         return None
     from .vad_filter import voice_activity
 
     active, _ = voice_activity(vocals)
+    if corr:
+        active = active.copy()
+        for c in corr.get("no_voice", []):
+            i0 = max(0, int(c["start"] / HOP))
+            i1 = min(len(active), int(c["end"] / HOP) + 1)
+            active[i0:i1] = False
     on = _note_mask(perf["notes"], len(active))
     gaps = _runs(active & ~on, int(MIN_GAP_S / HOP))
     gaps.sort(key=lambda g: g[0] - g[1])
@@ -307,17 +313,18 @@ def sa_drift_summary(perf: dict) -> dict:
 def report(slug: str) -> dict:
     d = DATA / slug
     perf = json.loads((d / "performance.json").read_text())
+    from .corrections import load as load_corrections
+    corr = load_corrections(d)
     rep = {"slug": slug, "title": perf["title"], "notes": perf["stats"]["note_count"],
            "removed": perf["stats"].get("removed"),
-           "coverage": coverage(perf, d / "work" / "vocals.wav"),
+           "coverage": coverage(perf, d / "work" / "vocals.wav", corr),
            "fidelity": fidelity(perf),
            "sa_drift": sa_drift_summary(perf),
            "out_of_raga": out_of_raga(perf), "sa_estimate": perf.get("sa_estimate")}
     fb = d / "feedback.json"
-    from .corrections import load as load_corrections
     vad = d / "work" / "f0.vad.csv"
     pitched = [f.t for f in load_frames(vad)] if vad.exists() else None
-    rep["feedback"] = feedback_checks(perf, json.loads(fb.read_text()), load_corrections(d), pitched) if fb.exists() else []
+    rep["feedback"] = feedback_checks(perf, json.loads(fb.read_text()), corr, pitched) if fb.exists() else []
     lab = d / "sargam_labels.json"
     if lab.exists():
         rep["sargam"] = sargam_check(perf, d / "work" / "f0.vad.csv", json.loads(lab.read_text()))

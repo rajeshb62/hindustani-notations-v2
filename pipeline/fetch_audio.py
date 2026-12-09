@@ -67,6 +67,12 @@ SOURCES: dict[str, tuple[str, str, str, int]] = {
         "dni.ncaa.SKSS-F65-AC",
         "SKSS-F65-AC_SIDE_A.mp3", "SKSS-F65-AC_SIDE_A.mp3", 45077760,
     ),
+    "shuddh-kalyan-amit-mukherjee": (
+        # Vocal Recital by Shri Amit Mukherjee (ICCR) — Raga Shuddh Kalyan
+        # (tanpura + tabla; cleanest tape of the shortlist, voice 55 dB over hiss).
+        "dni.ncaa.ICCR-1634-AC",
+        "ICCR-1634-AC_SIDE_A.mp3", "ICCR-1634-AC_SIDE_A.mp3", 45177984,
+    ),
     "malkauns-prabha-atre": (
         # Vocal Recital by Dr. Prabha Atre (SKSS) — Raga Malkauns ("Man samajh baavare",
         # 0:00-11:34) & Manjh Khamaj thumri ("Jamuna kinare mora gaanv", 11:41-27:57).

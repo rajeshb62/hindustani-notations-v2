@@ -1,0 +1,31 @@
+{
+ "note": "Curated by hand from this recording's listening feedback (feedback.json) and ear audit. no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+ "no_voice": [
+  {
+   "start": 0.0,
+   "end": 1.96,
+   "why": "ICCR cassette intro chime before the opening mandra alap"
+  },
+  {
+   "start": 334.45,
+   "end": 336.63,
+   "feedback": "no singing"
+  },
+  {
+   "start": 1405.3,
+   "end": 1406.78,
+   "feedback": "these are some words spoken faintly by artist/s (among themselves? or faint cough?) and not singing"
+  },
+  {
+   "start": 2359.9,
+   "end": 2382.5,
+   "why": "artist pauses singing to explain Hazrat Amir Khusrau's Persian rubaiyat in Hindi to the audience"
+  },
+  {
+   "start": 2752.0,
+   "end": 2830.0,
+   "why": "incomplete spliced recording in a different raga at the end of cassette Side A (45:52-47:03), cut off mid-tarana"
+  }
+ ],
+ "drop_notes": []
+}

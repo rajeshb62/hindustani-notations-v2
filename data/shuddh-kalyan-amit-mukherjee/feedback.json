@@ -1,0 +1,24 @@
+[
+ {
+  "id": "mxf296fe-hlj7",
+  "start": 334.45,
+  "end": 336.63,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T18:56:47.306Z",
+  "applied_at": "2026-12-08T18:59:15Z",
+  "resolution": "Added [334.45, 336.63] to corrections.json no_voice (vocal stem -3 dB below accompaniment during inter-phrase pause) and retranscribed to remove the 4 stray bleed notes (r, R, S, N. at 336.03-336.32s)."
+ },
+ {
+  "id": "mxf344eq-m8qg",
+  "start": 1405.3,
+  "end": 1406.78,
+  "text": "these are some words spoken faintly by artist/s (among themselves? or faint cough?) and not singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T19:20:51.027Z",
+  "applied_at": "2026-12-08T19:23:53Z",
+  "resolution": "Added [1405.3, 1406.78] to corrections.json no_voice (faint spoken/non-singing vocal burst at 1406.14-1406.42s during inter-phrase silence) and retranscribed to remove the 7 spurious micro-notes (M+., P., d., M+., G., g., r.)."
+ }
+]

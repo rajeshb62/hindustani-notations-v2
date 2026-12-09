@@ -1,0 +1,141 @@
+{
+  "sa_hz": 148.968,
+  "sa_source": "voice-grid+raga:shuddh-kalyan",
+  "audio_used": "/Users/rajeshbhat/grok/hindustani notations/data/shuddh-kalyan-amit-mukherjee/work/no_vocals.wav",
+  "tanpura_candidates": [
+    {
+      "hz": 150.732,
+      "harmonic_score": 3.4137,
+      "band_energy": 1.0
+    },
+    {
+      "hz": 226.099,
+      "harmonic_score": 2.7689,
+      "band_energy": 0.6616
+    },
+    {
+      "hz": 113.049,
+      "harmonic_score": 2.3592,
+      "band_energy": 0.3832
+    },
+    {
+      "hz": 75.366,
+      "harmonic_score": 2.1876,
+      "band_energy": 0.4816
+    },
+    {
+      "hz": 88.824,
+      "harmonic_score": 1.8815,
+      "band_energy": 0.9708
+    },
+    {
+      "hz": 148.041,
+      "harmonic_score": 1.6512,
+      "band_energy": 0.7499
+    },
+    {
+      "hz": 169.574,
+      "harmonic_score": 1.6259,
+      "band_energy": 0.1909
+    },
+    {
+      "hz": 86.133,
+      "harmonic_score": 1.4681,
+      "band_energy": 0.6225
+    }
+  ],
+  "vocal_tonic_candidates": [
+    {
+      "hz": 93.188,
+      "count": 11911
+    },
+    {
+      "hz": 74.812,
+      "count": 11208
+    },
+    {
+      "hz": 111.562,
+      "count": 6577
+    },
+    {
+      "hz": 83.562,
+      "count": 6394
+    },
+    {
+      "hz": 72.188,
+      "count": 5994
+    },
+    {
+      "hz": 125.562,
+      "count": 4356
+    }
+  ],
+  "raga": "shuddh-kalyan",
+  "raga_choice": {
+    "sa_hz": 148.041,
+    "fit": 0.7899,
+    "madhya_share": 0.765,
+    "candidates": [
+      {
+        "hz": 148.041,
+        "peak": 148.041,
+        "peak_as": "sa",
+        "fit": 0.7899
+      },
+      {
+        "hz": 150.732,
+        "peak": 150.732,
+        "peak_as": "sa",
+        "fit": 0.7798
+      },
+      {
+        "hz": 150.733,
+        "peak": 226.099,
+        "peak_as": "pa",
+        "fit": 0.7798
+      },
+      {
+        "hz": 75.366,
+        "peak": 113.049,
+        "peak_as": "pa",
+        "fit": 0.7798
+      },
+      {
+        "hz": 75.366,
+        "peak": 75.366,
+        "peak_as": "sa",
+        "fit": 0.7798
+      },
+      {
+        "hz": 98.694,
+        "peak": 148.041,
+        "peak_as": "pa",
+        "fit": 0.7749
+      },
+      {
+        "hz": 100.488,
+        "peak": 150.732,
+        "peak_as": "pa",
+        "fit": 0.7584
+      },
+      {
+        "hz": 50.244,
+        "peak": 75.366,
+        "peak_as": "pa",
+        "fit": 0.7584
+      }
+    ]
+  },
+  "agreement": null,
+  "voice_grid": {
+    "sa_hz": 148.968,
+    "score": 0.924,
+    "without_raga": {
+      "sa_hz": 93.573,
+      "score": 0.139,
+      "cents_from_chosen": 395.0
+    },
+    "warning": "Sa from the voice alone is +395 cents from Sa with raga 'shuddh-kalyan': check the raga label"
+  },
+  "note": "Pin this in the player if the drone sounds off. Labels remap from stored Hz."
+}

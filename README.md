@@ -39,6 +39,7 @@ python3 -m pipeline.fetch_audio
 | Desh — Shri Kalyan Chattopadhyay (vilambit ektal, drut teentaal) | [ICCR-923-AC](https://archive.org/details/dni.ncaa.ICCR-923-AC) | A |
 | ~~Bihag — Ustad Khadim Hussain Khan~~ — hidden: tape noise drowns the singer (`data/<slug>/hidden.json` keeps a recording out of the player) | [SF-SFC001103-AC](https://archive.org/details/dni.ncaa.SF-SFC001103-AC) | A |
 | Yaman — Pandit Madhav Umdekar | [SF-SFC000980-AC](https://archive.org/details/dni.ncaa.SF-SFC000980-AC) | A |
+| Shuddh Kalyan — Shri Amit Mukherjee (vilambit jhoomra, then drut teentaal; Sa ≈ 148.5 Hz) | [ICCR-1634-AC](https://archive.org/details/dni.ncaa.ICCR-1634-AC) | A |
 | Malkauns & Khamaj — Dr. Prabha Atre (Malkauns drut ektaal 0:00–11:30, then Khamaj alap + keherwa thumri; Sa ≈ 235.5 Hz) | [SKSS-O153-AC](https://archive.org/details/dni.ncaa.SKSS-O153-AC) | A |
 
 ## Listen
@@ -115,7 +116,7 @@ CREPE is not installed in this venv. For long recordings run the chunked, resuma
     pipeline/crepe_chunked.py data/<slug>/work/vocals.wav data/<slug>/work/f0_crepe.csv
 ```
 
-**Voice separation** uses the MelBand RoFormer "bleedless" model (`audio-separator`, overlap 2; `pipeline/isolate.py`), with htdemucs as a fallback. On listener-labelled Desh stretches htdemucs had it backwards — singing lost to the accompaniment (−74 dB in the voice stem), harmonium leaked into it (−30 dB) — while RoFormer put singing at −25 dB, harmonium at −88 dB and silence at digital silence. Re-running all recordings with it raised agreement with Jasraj's sung sargam from 38/43 to 41/43 and fixed 10 of 12 feedback stretches. About 1.5× real time on Apple GPU. A sarangi (Paluskar 10:49–10:58) is still kept as "voice".
+**Voice separation** uses the MelBand RoFormer "bleedless" model (`audio-separator`, overlap 2; `pipeline/isolate.py`), with htdemucs as a fallback. On listener-labelled Desh stretches htdemucs had it backwards — singing lost to the accompaniment (−74 dB in the voice stem), harmonium leaked into it (−30 dB) — while RoFormer put singing at −25 dB, harmonium at −88 dB and silence at digital silence. Re-running all recordings with it raised agreement with Jasraj's sung sargam from 38/43 to 41/43 and fixed 10 of 12 feedback stretches. About 1.5× real time on Apple GPU. On an 8 GB machine a whole 47-minute side swaps instead (≈60 s per step, ~11 h); Amit Mukherjee's Shuddh Kalyan was separated with the same model and overlap in 10-minute pieces (`audio-separator … --chunk_duration 600`, ~16 min each) and the stems joined end to end. A sarangi (Paluskar 10:49–10:58) is still kept as "voice".
 
 Pitch is then kept only where the voice stem is within 30 dB of its 95th-percentile level (`pipeline/vad_filter.py`).
 
