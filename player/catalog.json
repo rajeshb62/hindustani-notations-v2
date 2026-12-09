@@ -10,8 +10,8 @@
     "id": "desh-kalyan-chattopadhyay",
     "title": "Desh \u2014 Kalyan Chattopadhyay",
     "path": "./data/desh-kalyan-chattopadhyay/performance.json",
-    "sa_hz": 142.61786445970685,
-    "notes": 13506
+    "sa_hz": 142.6306338242039,
+    "notes": 13354
   },
   {
     "id": "iccr-1854-side-b",
@@ -25,7 +25,7 @@
     "title": "Malkauns & Khamaj \u2014 Dr. Prabha Atre",
     "path": "./data/malkauns-prabha-atre/performance.json",
     "sa_hz": 235.49461821187805,
-    "notes": 7766
+    "notes": 7736
   },
   {
     "id": "marwa-maya-motagaonkar",
@@ -38,8 +38,8 @@
     "id": "pt-jasraj-side-a",
     "title": "Abiri Todi & Ramdasi Malhar \u2014 Pt. Jasraj (Side A)",
     "path": "./data/pt-jasraj-side-a/performance.json",
-    "sa_hz": 136.3342621857284,
-    "notes": 21420
+    "sa_hz": 136.33347469042403,
+    "notes": 21940
   },
   {
     "id": "pt-jasraj-side-b",
@@ -73,8 +73,8 @@
     "id": "todi-paluskar-side-a",
     "title": "Todi \u2014 Paluskar side A",
     "path": "./data/todi-paluskar-side-a/performance.json",
-    "sa_hz": 161.0068782382109,
-    "notes": 9886
+    "sa_hz": 160.96317359772192,
+    "notes": 9833
   },
   {
     "id": "yaman-madhav-umdekar",

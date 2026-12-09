@@ -447,6 +447,11 @@
    "feedback": "no singing, bg instruments/tabla interlude (starting right after 1508.86s vocal M end)"
   },
   {
+   "start": 1634.87,
+   "end": 1636.56,
+   "feedback": "spoken audience/male exclamation ('wah') during harmonium/tabla interlude, not singing (verified by ear)"
+  },
+  {
    "start": 1673.8,
    "end": 1677.3,
    "why": "verified by ear: closing audience applause after final vocal phrase"

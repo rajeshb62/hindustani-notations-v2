@@ -21,6 +21,17 @@
   "created": "2026-10-02T16:00:56.373Z"
  },
  {
+  "id": "mxehe5ix-bsiz",
+  "start": 44.2,
+  "end": 45.24,
+  "text": "there is no singing in this stretch at all. only bg instruments. harmonium?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:12:47.482Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [44.2, 45.24] to corrections.json no_voice (vocals -22 to -40 dB below accompaniment) and retranscribed to remove both stray harmonium S notes before vocal entry at 45.31s."
+ },
+ {
   "start": 93.29,
   "end": 99.12,
   "text": "this is continuous voice on, the singer has not taken a breath between this entire period yet there are gaps in notes. check",
@@ -33,6 +44,61 @@
   "text": "instruments / background only in thsi stretch no singing (the singer starts singing in the last second, there was a lag in my ending this period)",
   "mode": "audio",
   "created": "2026-10-02T16:22:26.007Z"
+ },
+ {
+  "id": "mxehhhax-9ph5",
+  "start": 144.52,
+  "end": 145.65,
+  "text": "there is no singing in this stretch. the singer does not sing or hold a note in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:15:22.713Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [144.45, 145.75] to corrections.json no_voice (vocals -12 to -25 dB below accompaniment) and retranscribed to remove the stray harmonium P' bleed note."
+ },
+ {
+  "id": "mxehi542-mpbw",
+  "start": 152.54,
+  "end": 153.22,
+  "text": "there is no singing in this stretch. singer does not sing or hold a note in this stretch. can hear harmonium in the bg",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:15:53.570Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [152.45, 153.23] to corrections.json no_voice (vocals -14 to -17 dB below accompaniment) and retranscribed to remove the stray harmonium N note before vocal entry at 153.27s."
+ },
+ {
+  "id": "mxehitd3-1un7",
+  "start": 165.45,
+  "end": 166.05,
+  "text": "there is no singing in this stretch. can hear harmonium in the bg here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:16:24.999Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Verified by ear as harmonium-only before vocal entry at 166.92s, added [165.45, 166.91] to corrections.json no_voice (covering both overlapping items), and retranscribed to remove all stray harmonium notes."
+ },
+ {
+  "id": "mxehjizb-zrcm",
+  "start": 165.45,
+  "end": 166.93,
+  "text": "harmonium playing, no singing in this stretch (at the absolute instant that the period ends singer may have started singing)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:16:58.199Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Verified by ear as harmonium-only up to the vocal Ni onset at 166.92s, added [165.45, 166.91] to corrections.json no_voice, and retranscribed to remove all 5 harmonium bleed notes while preserving vocal entry."
+ },
+ {
+  "id": "mxehkqmo-sadr",
+  "start": 216.64,
+  "end": 218.36,
+  "text": "there is no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:17:54.768Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [216.64, 218.36] to corrections.json no_voice (vocals -9 to -77 dB below accompaniment) and retranscribed to remove both stray notes (G, M)."
  },
  {
   "id": "mx6bpoo6-uk1k",
@@ -97,6 +163,17 @@
   "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false ~10s subharmonic Sam."
  },
  {
+  "id": "mxehn2si-oilz",
+  "start": 295.7,
+  "end": 298.15,
+  "text": "there is no singing in this stretch. can hear harmonium and tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:19:43.842Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [295.7, 298.15] to corrections.json no_voice (vocals -5 to -86 dB below accompaniment) and retranscribed to remove all 10 stray harmonium/tabla bleed notes."
+ },
+ {
   "id": "mx6bs138-ff1v",
   "start": 303.33,
   "end": 304.13,
@@ -108,6 +185,17 @@
   "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras), cleared stale 303.63s anchor, and re-ran track_sam to remove this false Sam."
  },
  {
+  "id": "mxehnhp9-xwt5",
+  "start": 305.88,
+  "end": 306.72,
+  "text": "there is no singing in thsi stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T09:20:03.165Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [305.88, 306.7] to corrections.json no_voice (trimmed before vocal entry at 306.74s) and retranscribed to remove both stray notes (P, S')."
+ },
+ {
   "id": "mx6btuea-1bqx",
   "start": 364.44,
   "end": 365.81,
@@ -117,6 +205,72 @@
   "created": "2026-12-02T16:14:52.450Z",
   "applied_at": "2026-12-02T16:37:32.051Z",
   "resolution": "Updated taal.json section 1 to Ati-Vilambit Ektaal (~64-56s, 12 matras) and re-ran track_sam, removing this false Sam (real Sams now track at 327.68s and 388.56s)."
+ },
+ {
+  "id": "mxed8e0x-6gq3",
+  "start": 522.2,
+  "end": 523.24,
+  "text": "there is no singing in this stretch at all. there is only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:16:20.098Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [522.2, 523.2] to corrections.json no_voice (vocals -9 to -78 dB below accompaniment) and retranscribed to remove both stray notes (d, D) before vocal entry at 523.32s."
+ },
+ {
+  "id": "mxed9u7l-jwbn",
+  "start": 575.79,
+  "end": 577.88,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:17:27.729Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [575.79, 577.88] to corrections.json no_voice (vocals -9 to -57 dB below accompaniment) and retranscribed to remove all 7 stray bleed notes."
+ },
+ {
+  "id": "mxeda8bx-sago",
+  "start": 584.35,
+  "end": 584.91,
+  "text": "there is no singing in this stretch only bg instruments (harmonium?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:17:46.029Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [584.33, 584.91] to corrections.json no_voice (vocals -22 to -41 dB below accompaniment) and retranscribed to remove both stray harmonium notes (N, S')."
+ },
+ {
+  "id": "mxedavuz-h9nw",
+  "start": 595.07,
+  "end": 595.57,
+  "text": "there is no singing in this stretch only bg instruments. harmonium?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:18:16.523Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Merged with [595.42, 597.91] into [595.07, 597.91] in corrections.json no_voice (vocals -24 to -138 dB below accompaniment) and retranscribed to remove all 3 stray harmonium notes."
+ },
+ {
+  "id": "mxedbdpp-bq2a",
+  "start": 595.42,
+  "end": 597.91,
+  "text": "there is no singing in this stretch. only bg instruments. harmonium?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:18:39.661Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Merged with [595.07, 595.57] into [595.07, 597.91] in corrections.json no_voice (vocals -24 to -138 dB below accompaniment) and retranscribed to remove all 3 stray harmonium notes."
+ },
+ {
+  "id": "mxedc3gb-kr88",
+  "start": 605.44,
+  "end": 608.09,
+  "text": "there is no singingin this stretch at all only bg instruments. harmonium prominent?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:19:13.020Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [605.44, 608.09] to corrections.json no_voice (trimmed right before vocal return at 608.10s) and retranscribed to remove all 10 stray harmonium bleed notes."
  },
  {
   "id": "mx6c3cv6-zm1i",
@@ -225,11 +379,55 @@
   "resolution": "Confirmed vocals.wav drops 16-159 dB below accompaniment across [877.35, 878.15], added it to corrections.json no_voice, and retranscribed to remove the stray N note."
  },
  {
+  "id": "mxedm8j3-1v38",
+  "start": 1058.72,
+  "end": 1059.73,
+  "text": "there is no singing in this stretch at all only bg instruments. harmonium?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:27:06.159Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1058.72, 1059.73] to corrections.json no_voice and retranscribed to remove all 4 stray harmonium notes before vocal return at 1059.86s."
+ },
+ {
   "start": 1155.39,
   "end": 1157.89,
   "text": "this P* in this segment is probably from bg instruments. no voice at this time",
   "mode": "audio",
   "created": "2026-10-10T21:48:45.687Z"
+ },
+ {
+  "id": "mxedolit-bs74",
+  "start": 1156.55,
+  "end": 1159.23,
+  "text": "there is no singing in this stretch at all. only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:28:56.309Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1156.55, 1159.23] to corrections.json no_voice (vocals -15 to -138 dB below accompaniment) and retranscribed to remove both stray bleed notes (P', d')."
+ },
+ {
+  "id": "mxedp9m8-slxm",
+  "start": 1171.97,
+  "end": 1173.69,
+  "text": "there is no singing in this stretch at all. only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:29:27.536Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1171.97, 1173.69] to corrections.json no_voice (vocals -11 to -139 dB below accompaniment) and retranscribed to remove both stray d bleed notes."
+ },
+ {
+  "id": "mxedptye-wld7",
+  "start": 1180.3,
+  "end": 1181.67,
+  "text": "there is no singing in this stretch at all. only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:29:53.894Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1180.3, 1181.78] to corrections.json no_voice (vocals -11 to -42 dB below accompaniment) and retranscribed to remove all 6 stray notes before vocal return at 1181.83s."
  },
  {
   "start": 1269.21,
@@ -378,6 +576,28 @@
   "created": "2026-10-05T17:22:13.245Z"
  },
  {
+  "id": "mxeduas0-6tgh",
+  "start": 1365.73,
+  "end": 1371.55,
+  "text": "there is no singing in this stretch. can hear harmonium play prominently and tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:33:22.320Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1365.73, 1371.55] to corrections.json no_voice (vocals -34 to -142 dB below accompaniment) and retranscribed to remove both stray bleed notes (S', R)."
+ },
+ {
+  "id": "mxedvgcb-g2vm",
+  "start": 1377.32,
+  "end": 1379.57,
+  "text": "there is no singing in this stretrch at all, can hear harmonium prominently and tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:34:16.187Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1377.28, 1379.57] to corrections.json no_voice and retranscribed to remove all 10 stray harmonium/tabla bleed notes."
+ },
+ {
   "id": "mx6cwp36-ni5i",
   "start": 1382.16,
   "end": 1392.62,
@@ -387,6 +607,39 @@
   "created": "2026-12-02T16:45:05.154Z",
   "applied_at": "2026-12-02T16:47:24.689Z",
   "resolution": "Verified sargam across [1382.16, 1392.62] is cleanly tracked in performance.json (127 notes, 92.5% coverage, 1018/1018 voiced frames, 0 gaps >0.25s, 0 octave jumps), so no change was needed."
+ },
+ {
+  "id": "mxedx120-njrg",
+  "start": 1395.06,
+  "end": 1403.88,
+  "text": "is this stretch sargam or taan? yes the singer is singing swars here",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-08T07:35:29.688Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Confirmed by ear this stretch is Sargam (fast sargam taan singing explicit swara names: Ma Pa Ni Sa Re Re Re Ni Sa Re Ma Ma Ma...), which is already labeled Sargam (1395-1409s) in expression.json."
+ },
+ {
+  "id": "mxee2ean-1t6d",
+  "start": 1605.59,
+  "end": 1610.68,
+  "text": "there is no singing in this stretch at all. only bg instruments. can hear harmonium prominently and tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:39:40.128Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [1605.51, 1610.68] to corrections.json no_voice (vocals -22 to -143 dB below accompaniment) and retranscribed to remove all 10 stray bleed notes before vocal return at 1610.71s."
+ },
+ {
+  "id": "mxee39r6-dz4r",
+  "start": 1610.71,
+  "end": 1619.73,
+  "text": "singer is singing swars right through this section. yet is it sargam or taan?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:40:20.898Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Confirmed by ear this entire stretch is Sargam (fast sargam taan: Re Ma Pa Ni Ni Ni Ni Da Pa Da Ma Pa Ni Sa Re...), and extended the Sargam phase in expression.json from 1610-1618s to 1610-1620s (removing the overlapping 1618-1624s Vistar label)."
  },
  {
   "id": "mx6d2159-m589",
@@ -407,6 +660,17 @@
   "created": "2026-10-05T17:21:34.944Z"
  },
  {
+  "id": "mxee42jo-ydnh",
+  "start": 1630.35,
+  "end": 1632.04,
+  "text": "there is no singing at all in this stretch only bg instruments. can hear harmonium prominently and tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:40:58.212Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Verified by ear as harmonium and tabla only before vocal return at 1632.07s, added [1630.35, 1632.04] to corrections.json no_voice, and retranscribed to remove all 6 stray notes."
+ },
+ {
   "id": "mxc8jexd-fnw2",
   "start": 1638.2,
   "end": 1640.05,
@@ -416,6 +680,17 @@
   "created": "2026-12-06T19:29:24.049Z",
   "applied_at": "2026-12-06T19:35:05.000Z",
   "resolution": "Confirmed vocals.wav drops 4-23 dB below accompaniment across [1638.2, 1640.05] (harmonium bleed) between vocal exit at 1638.12s and return at 1640.11s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 16 stray notes."
+ },
+ {
+  "id": "mxee72zq-ht1f",
+  "start": 1654.46,
+  "end": 1668.9,
+  "text": "(kaari?) badariya ghar aayi aayi bol starts right here in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:43:18.758Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Confirmed by ear that Drut Teentaal ('Badariyaa gheri aayi / Kaari badariyaa gheri aayi') begins at 1655s right after Madhya Jhaptaal ends at 1654s; updated taal.json, sam.json (dropped bogus 1657.89s Jhaptaal Sam, added Drut Sams at 1659.15s and 1664.42s), bandish.json, and removed the false 1660-1668s Alap label from expression.json."
  },
  {
   "start": 1726.41,
@@ -476,6 +751,17 @@
   "resolution": "Confirmed vocals.wav stays 4-157 dB below accompaniment across [1924.97, 1926.63] (harmonium N bleed at 271 Hz) before vocal entry at 1926.67s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove both stray N notes."
  },
  {
+  "id": "mxeedydh-tuyu",
+  "start": 1926.3,
+  "end": 1946.84,
+  "text": "this entire stretch singer is singing swars. but is it taan or sargam?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:48:39.365Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Confirmed by ear both halves are Sargam (fast sargam taan: 1926.7-1935.3s 'Pa Ni Sa Ni...' and 1937.6-1946.8s 'Re Re Re Re Ma Ma Ma Ma...', separated by the 1935.3-1937.35s pause), and added the missing 1927-1935s Sargam phase to expression.json alongside 1938-1949s."
+ },
+ {
   "id": "mxc8gp8f-or7x",
   "start": 1935.3,
   "end": 1937.35,
@@ -487,6 +773,17 @@
   "resolution": "Confirmed vocals.wav drops 8-161 dB below accompaniment across [1935.3, 1937.35] (harmonium bleed) before vocal return at 1937.60s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 9 stray notes."
  },
  {
+  "id": "mxeefjd2-icp5",
+  "start": 1960.67,
+  "end": 1967.25,
+  "text": "the singer is singign swars the entire stretch (except subseconds at the end as singer is preparing to go to sam starts to sing mukda). yet is it taan or sargam?",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-08T07:49:53.222Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Confirmed by ear this stretch is Sargam (fast sargam taan: 'Re Ma Re Pa Ma Ga Re, Re Ma Pa Ni Da Pa Ma Ga Re...' resolving into the mukhda at the end), already labeled Sargam (1961-1967s) in expression.json."
+ },
+ {
   "start": 2021.91,
   "end": 2024.77,
   "text": "this section is just bg instruments, no voice",
@@ -494,11 +791,55 @@
   "created": "2026-10-09T16:41:53.571Z"
  },
  {
+  "id": "mxeehoqi-nats",
+  "start": 2025.83,
+  "end": 2027.96,
+  "text": "there is no singing in this stretch at all. only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:51:33.499Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Added [2025.83, 2027.96] to corrections.json no_voice (vocals -5 to -138 dB below accompaniment) and retranscribed to remove all 5 stray bleed notes before vocal return at 2027.99s."
+ },
+ {
   "start": 2045.58,
   "end": 2048.56,
   "text": "can hear voice in the first second or so, swaras, followed by instruments playing similar swaras, then voice starts at the fag end of the section, instrument bg right through these seconds",
   "mode": "audio",
   "created": "2026-10-05T18:07:20.517Z"
+ },
+ {
+  "id": "mxeeit7e-vviz",
+  "start": 2045.88,
+  "end": 2046.38,
+  "text": "there is no singing in this stretch. singing starts at absolutely the last sub second (millisecond?) of this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:52:25.947Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Verified by ear that vocal entry ('Ma Pa Ni...') begins at 2046.20s, added [2045.88, 2046.19] to corrections.json no_voice, and retranscribed while preserving the vocal onset from 2046.20s onward."
+ },
+ {
+  "id": "mxeejjcy-776p",
+  "start": 2047.87,
+  "end": 2049.24,
+  "text": "there is no singing in this stretch at all. only can harmonium and maybe tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:52:59.842Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Extended existing [2046.6, 2047.9] to [2046.6, 2049.24] in corrections.json no_voice (vocals -8 to -139 dB below accompaniment) and retranscribed to remove all 3 stray harmonium notes."
+ },
+ {
+  "id": "mxeekeyx-irb8",
+  "start": 2053.55,
+  "end": 2054.27,
+  "text": "there is no singing in this stretch at all. can hear harmonium prominently",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-08T07:53:40.809Z",
+  "applied_at": "2026-12-08T18:26:44Z",
+  "resolution": "Verified by ear as harmonium-only between vocal exit at 2053.45s and return at 2054.41s, added [2053.55, 2054.37] to corrections.json no_voice, and retranscribed to remove all stray harmonium notes."
  },
  {
   "id": "mx82tt9f-zg7b",

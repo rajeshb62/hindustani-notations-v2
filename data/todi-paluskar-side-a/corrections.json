@@ -12,9 +12,39 @@
       "feedback": "all instrument here only instrument no voice"
     },
     {
+      "start": 134.92,
+      "end": 136.44,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo N-d-S'-d between S ending and mandra d. entry)"
+    },
+    {
+      "start": 216.88,
+      "end": 218.03,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi/tanpura bleed between S ending and r-S-N. vocal entry)"
+    },
+    {
+      "start": 270.02,
+      "end": 289.49,
+      "feedback": "no singing at all in this stretch, only bg instruments (extended sarangi solo between S ending and mandra S-n.-D.-d.-P.-M+. vocal entry)"
+    },
+    {
       "start": 386.1,
       "end": 388.7,
       "feedback": "almost entirely instrument only (maybe first half second is voice)"
+    },
+    {
+      "start": 413.1,
+      "end": 414.52,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo S'-N-d-n-d-N between S ending and r-g-M+ vocal entry)"
+    },
+    {
+      "start": 461.33,
+      "end": 467.25,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo N-P-S'-r'-g'-M+'-d'-P'-g'-r' between S ending and vocal re-entry)"
+    },
+    {
+      "start": 509.63,
+      "end": 514.56,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo S'-N-d-r'-g'-M+'-d'-P'-r'-d-r between S ending and N. vocal entry)"
     },
     {
       "start": 556.39,
@@ -22,19 +52,79 @@
       "feedback": "just the bg music likely the sarangi (the singer starts in the last second or so)"
     },
     {
-      "start": 649.59,
-      "end": 658.18,
-      "feedback": "the notes are transcribing the instrument in the bg (sarangi, confirmed)"
+      "start": 602.5,
+      "end": 606.76,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo S'-N-r'-N-d-P-M+-g-r-N-d-N-S' between S ending and vocal entry)"
     },
     {
-      "start": 674.3,
-      "end": 678.54,
-      "feedback": "bg instruments only here tabla and (sarangi?)"
+      "start": 627.5,
+      "end": 630.53,
+      "feedback": "no singing in this stretch, only bg instruments (upper-octave sarangi solo d'-P'-M+'-d'-N'-d' between d ending and lower-octave vocal entry)"
     },
     {
-      "start": 1008.72,
+      "start": 647.92,
+      "end": 681.86,
+      "feedback": "extended bg-instruments-only interlude (sarangi/tabla/tanpura from S ending through Sam and S drone until P.-n.-g-M+-d-N-d vocal entry)"
+    },
+    {
+      "start": 783.65,
+      "end": 786.65,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi/tanpura P-M+-P-P.-D.-S drone before 786.69s vocal entry)"
+    },
+    {
+      "start": 800.0,
+      "end": 801.35,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo r'-S'-N-r'-S'-d between d ending and 801.38s vocal entry)"
+    },
+    {
+      "start": 827.78,
+      "end": 830.4,
+      "feedback": "no singing in this stretch, only bg instruments (upper-octave sarangi solo between S ending and 830.41s vocal re-entry)"
+    },
+    {
+      "start": 922.38,
+      "end": 923.6,
+      "feedback": "no singing in this stretch, only bg instruments (upper-octave sarangi bleed M'-P'-d'-N'-S''-r'' between 922.38s r' ending and 923.61s vocal re-entry)"
+    },
+    {
+      "start": 954.97,
+      "end": 958.37,
+      "feedback": "no singing at all in this stretch, only bg instruments (sarangi solo N-S'-d-r'-N-S' and tabla across 955.02s Sam between 954.96s S ending and 958.38s vocal re-entry)"
+    },
+    {
+      "start": 978.1,
+      "end": 979.63,
+      "feedback": "no singing at all in this stretch, only bg instruments (sarangi bleed P-d-N-S'-M+' between 978.10s S' ending and 979.64s vocal re-entry)"
+    },
+    {
+      "start": 1008.15,
       "end": 1013.9,
-      "feedback": "only instrument/ background instruments, no voice"
+      "feedback": "only instrument/ background instruments, no voice (widened start from 1008.72 to 1008.15 to cover upper-octave sarangi N'-S'' echo immediately after 1008.15s d ending)"
+    },
+    {
+      "start": 1023.98,
+      "end": 1025.83,
+      "feedback": "no singing at all in this stretch, only bg instruments (upper-octave sarangi solo S'-r'-g'-M+'-d'-S''-N' between 1023.97s S' ending and 1025.84s vocal re-entry)"
+    },
+    {
+      "start": 1042.0,
+      "end": 1045.73,
+      "feedback": "no singing at all in this stretch, only bg instruments (sarangi solo through upper-octave N' between 1041.98s S ending and 1045.75s vocal re-entry)"
+    },
+    {
+      "start": 1061.15,
+      "end": 1064.22,
+      "feedback": "no singing at all in this stretch, only bg instruments (sarangi solo S'-N-S'-d-r'-g'-M+'-r' between 1061.15s S ending and 1064.24s vocal re-entry)"
+    },
+    {
+      "start": 1102.99,
+      "end": 1105.83,
+      "feedback": "no singing at all in this stretch, only bg instruments (upper-octave sarangi solo N-S'-...-S''-R''-d'-M+'-n' between 1102.99s S ending and 1105.84s vocal re-entry)"
+    },
+    {
+      "start": 1125.76,
+      "end": 1127.24,
+      "feedback": "no singing at all in this stretch, only bg instruments (sarangi solo P-d'-g'-r'-g'-M+'-g'-r'-S'-N-S' between 1125.73s S ending and 1127.26s vocal re-entry)"
     },
     {
       "start": 1277.14,
@@ -42,9 +132,29 @@
       "feedback": "breath-gap sarangi bleed (d'/M+') after |mamama da da re.. sa sa| before next phrase"
     },
     {
-      "start": 1464.7,
+      "start": 1309.92,
+      "end": 1312.5,
+      "feedback": "no singing in this stretch, only bg instruments (sarangi solo n'-N'-r''-...-S' across 1312.40s Sam between 1309.54-1309.94s silence and 1312.70s vocal re-entry)"
+    },
+    {
+      "start": 1369.0,
+      "end": 1374.83,
+      "feedback": "no singing at all in this stretch, continuous bg instrument (sarangi bleed d'/P'/N' from 1369.07s through 1374.82s before 1374.83s vocal re-entry)"
+    },
+    {
+      "start": 1415.59,
+      "end": 1418.64,
+      "feedback": "no singing at all in this stretch, continuous bg instrument (upper-octave sarangi solo r'-...-r''-S''-d'-P'-M+'-d' between 1415.58s vocal release and 1418.64s vocal re-entry)"
+    },
+    {
+      "start": 1423.93,
+      "end": 1429.31,
+      "feedback": "no singing at all in this stretch, only bg instruments (sarangi solo S'-r'-g'-G'-M'-N'-n'-d'-M+'-d'-M+'-g'-M' between 1423.61s d ending and 1429.54s vocal re-entry)"
+    },
+    {
+      "start": 1463.9,
       "end": 1471.33,
-      "feedback": "no voice in this stretch only instruments"
+      "feedback": "no voice in this stretch only instruments (widened start from 1464.7 to 1463.9 to cover upper-octave sarangi d'-P'-M+'-d'-P'-M+' immediately after 1463.89s d ending)"
     }
   ],
   "drop_notes": [

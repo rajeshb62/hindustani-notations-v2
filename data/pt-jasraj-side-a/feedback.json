@@ -7,6 +7,39 @@
   "created": "2026-10-05T17:56:18.151Z"
  },
  {
+  "id": "mxda09z7-u0sw",
+  "start": 613.45,
+  "end": 639.45,
+  "text": "is this phase here sargam or is it taan? (yes singer is singing swars)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:58:16.579Z",
+  "applied_at": "2026-12-07T13:30:26.998Z",
+  "resolution": "Answered: sargam taan (swara names sung at brisk taan speed, ~21.6 raw pitch changes/s, 57 sargam consonant pulses / 30 pitch-matched); removed the stale low-score (0.271) bandish.json hit at 614.09-618.12s so 612-642s remains labeled Sargam."
+ },
+ {
+  "id": "mxd9ys9w-ofv9",
+  "start": 621.57,
+  "end": 622.33,
+  "text": "there is no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:57:06.980Z",
+  "applied_at": "2026-12-07T13:30:26.998Z",
+  "resolution": "Added [621.57, 622.33] to corrections.json no_voice and retranscribed, removing 3 background-instrument bleed notes (R' G' R' at 621.77-622.00s)."
+ },
+ {
+  "id": "mxdaq0u2-b16s",
+  "start": 927.5,
+  "end": 933.28,
+  "text": "is this sargam or taan (swars are being sung by singer here)",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-07T13:18:17.786Z",
+  "applied_at": "2026-12-07T13:30:26.998Z",
+  "resolution": "Answered: sargam taan (swara names sung at taan speed, ~24.3 raw pitch changes/s, 100% sargam-consonant share across 5 pulses / 3 pitch-matched), already labeled Sargam (927-932s)."
+ },
+ {
   "start": 934.02,
   "end": 938.79,
   "text": "this part is instruments only, at about 15:38 singing starts and continues from there",
@@ -19,6 +52,17 @@
   "text": "the section after sa* (where ma* appears onwards) is instrument - maybe bg harmonium no voice",
   "mode": "audio",
   "created": "2026-10-04T18:25:57.268Z"
+ },
+ {
+  "id": "mxdath4a-65vj",
+  "start": 1038.38,
+  "end": 1040.91,
+  "text": "there is only bg instruments in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T13:20:58.858Z",
+  "applied_at": "2026-12-07T13:30:26.998Z",
+  "resolution": "Added [1038.28, 1040.91] to corrections.json no_voice (starting right after the singer's S' ends at 1038.26s) and retranscribed, removing 8 harmonium-bleed notes (1038.29-1039.80s) and the false Taar Saptak phase at 1038-1040s."
  },
  {
   "start": 1055.63,
@@ -37,6 +81,28 @@
   "created": "2026-12-02T14:27:44.264Z",
   "applied_at": "2026-12-02T15:38:00.394Z",
   "resolution": "Added [1083.63, 1084.32] to corrections.json no_voice and retranscribed, removing 6 stray notes."
+ },
+ {
+  "id": "mxdav0yv-xu2n",
+  "start": 1100.11,
+  "end": 1101.04,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T13:22:11.239Z",
+  "applied_at": "2026-12-07T13:30:26.998Z",
+  "resolution": "Added [1100.09, 1101.04] to corrections.json no_voice and retranscribed, removing 5 background-instrument notes (S, N., M, g, P at 1100.10-1100.96s)."
+ },
+ {
+  "id": "mxdaw7so-0gcp",
+  "start": 1132.54,
+  "end": 1139.34,
+  "text": "there is no swar singing by singer in this stretch. so no sargam phase here",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T13:23:06.744Z",
+  "applied_at": "2026-12-07T13:30:26.998Z",
+  "resolution": "Added [1132.54, 1139.34] to corrections.json sahitya and retranscribed, removing the false Sargam phase at 1134-1138s."
  },
  {
   "id": "mx688yr6-3cbm",

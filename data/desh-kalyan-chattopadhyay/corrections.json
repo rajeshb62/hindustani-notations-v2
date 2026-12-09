@@ -12,9 +12,69 @@
       "feedback": "no singer just background instrument (harmonium?) and tanpura, maybe towards end last second or 2 voice starts again"
     },
     {
+      "start": 44.2,
+      "end": 45.24,
+      "feedback": "no singing in this stretch at all, only bg instruments / harmonium"
+    },
+    {
       "start": 120.89,
       "end": 123.86,
       "feedback": "instruments / background only ... the singer starts singing in the last second"
+    },
+    {
+      "start": 144.45,
+      "end": 145.75,
+      "feedback": "no singing in this stretch, harmonium bleed"
+    },
+    {
+      "start": 152.45,
+      "end": 153.23,
+      "feedback": "no singing in this stretch, harmonium bleed"
+    },
+    {
+      "start": 165.45,
+      "end": 166.91,
+      "feedback": "harmonium playing, no singing in this stretch (trimmed before 166.92s vocal entry)"
+    },
+    {
+      "start": 216.64,
+      "end": 218.36,
+      "feedback": "no singing in this stretch"
+    },
+    {
+      "start": 295.7,
+      "end": 298.15,
+      "feedback": "no singing in this stretch, harmonium and tabla only"
+    },
+    {
+      "start": 305.88,
+      "end": 306.7,
+      "feedback": "no singing in this stretch (trimmed before 306.74s vocal entry)"
+    },
+    {
+      "start": 522.2,
+      "end": 523.2,
+      "feedback": "no singing in this stretch at all, only bg instruments"
+    },
+    {
+      "start": 575.79,
+      "end": 577.88,
+      "feedback": "no singing in this stretch, only bg instruments"
+    },
+    {
+      "start": 584.33,
+      "end": 584.91,
+      "feedback": "no singing in this stretch, only bg instruments / harmonium"
+    },
+    {
+      "start": 595.07,
+      "end": 597.91,
+      "feedback": "no singing in this stretch, only bg instruments / harmonium"
+    },
+    {
+      "start": 605.44,
+      "end": 608.09,
+      "feedback": "no singing in this stretch at all, only bg instruments / harmonium"
     },
     {
       "start": 664.52,
@@ -57,6 +117,26 @@
       "feedback": "only bg instruments in this stretch"
     },
     {
+      "start": 1058.72,
+      "end": 1059.73,
+      "feedback": "no singing in this stretch at all, only bg instruments / harmonium"
+    },
+    {
+      "start": 1156.55,
+      "end": 1159.23,
+      "feedback": "no singing in this stretch at all, only bg instruments"
+    },
+    {
+      "start": 1171.97,
+      "end": 1173.69,
+      "feedback": "no singing in this stretch at all, only bg instruments"
+    },
+    {
+      "start": 1180.3,
+      "end": 1181.78,
+      "feedback": "no singing in this stretch at all, only bg instruments"
+    },
+    {
       "start": 1269.21,
       "end": 1270.94,
       "feedback": "no singing in this stretch, bg instrument bleed"
@@ -87,9 +167,29 @@
       "feedback": "no voice, only bg instruments / harmonium clearly heard"
     },
     {
+      "start": 1365.73,
+      "end": 1371.55,
+      "feedback": "no singing in this stretch, harmonium and tabla only"
+    },
+    {
+      "start": 1377.28,
+      "end": 1379.57,
+      "feedback": "no singing in this stretch at all, harmonium and tabla only"
+    },
+    {
+      "start": 1605.51,
+      "end": 1610.68,
+      "feedback": "no singing in this stretch at all, harmonium and tabla only"
+    },
+    {
       "start": 1619.68,
       "end": 1623.57,
       "feedback": "no singing, only bg instruments / harmonium clearly heard"
+    },
+    {
+      "start": 1630.35,
+      "end": 1632.04,
+      "feedback": "no singing at all in this stretch, harmonium and tabla only"
     },
     {
       "start": 1638.2,
@@ -122,9 +222,24 @@
       "why": "listener: just background instruments, no voice"
     },
     {
+      "start": 2025.83,
+      "end": 2027.96,
+      "feedback": "no singing in this stretch at all, only bg instruments"
+    },
+    {
+      "start": 2045.88,
+      "end": 2046.19,
+      "feedback": "no singing before 2046.20s vocal onset"
+    },
+    {
       "start": 2046.6,
-      "end": 2047.9,
-      "feedback": "voice in the first second ... followed by instruments playing similar swaras, then voice starts at the fag end"
+      "end": 2049.24,
+      "feedback": "harmonium and tabla only after brief vocal burst at 2046.20-2046.60s"
+    },
+    {
+      "start": 2053.55,
+      "end": 2054.37,
+      "feedback": "no singing in this stretch at all, harmonium prominent"
     },
     {
       "start": 2395.2,

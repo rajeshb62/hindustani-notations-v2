@@ -1087,5 +1087,16 @@
   "created": "2026-12-08T18:49:02.505Z",
   "applied_at": "2026-12-08T18:53:11Z",
   "resolution": "Added [1508.86, 1510.86] to corrections.json no_voice (starting right after 1508.86s vocal M end) and retranscribed to remove all stray interlude notes."
+ },
+ {
+  "id": "mxg60zlb-nfbo",
+  "start": 1634.87,
+  "end": 1636.56,
+  "text": "maybe audience or someone's voice spoken not sung",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-09T13:30:09.839Z",
+  "applied_at": "2026-12-09T13:35:30Z",
+  "resolution": "Verified by ear that [1634.87, 1636.56] is a spoken audience exclamation over the harmonium/tabla interlude (not singing), added it to corrections.json no_voice, and retranscribed to remove the 7 stray notes (1635.11-1635.92s)."
  }
 ]

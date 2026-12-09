@@ -772,9 +772,18 @@ function drive(t){
   updateDroneSa(t);
 }
 
-const audioTicker = new Worker(URL.createObjectURL(new Blob(
-  ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
-audioTicker.onmessage = () => { checkLoop(); drive(tnow()); driveTicks(tnow()); };
+// A Worker keeps ticking while the tab is in the background; if it can't start (e.g. a
+// Content-Security-Policy without worker-src blob:), fall back to a main-thread timer --
+// otherwise Notes mode schedules one lookahead and then holds the first note.
+function audioTick(){ checkLoop(); drive(tnow()); driveTicks(tnow()); }
+let tickFallback = null;
+function startTickFallback(){ if(!tickFallback) tickFallback = setInterval(audioTick, 50); }
+try{
+  const audioTicker = new Worker(URL.createObjectURL(new Blob(
+    ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
+  audioTicker.onmessage = audioTick;
+  audioTicker.onerror = startTickFallback;
+}catch(e){ startTickFallback(); }
 
 function savePos(){
   if(!slug || !isFinite(audio.currentTime)) return;

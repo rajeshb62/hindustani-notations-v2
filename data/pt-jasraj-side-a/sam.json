@@ -1,14 +1,16 @@
 {
  "slug": "pt-jasraj-side-a",
- "taps_used": 21,
+ "taps_used": 23,
  "pruned_manual_taps": 3,
  "rejected_anchors": [],
  "anchors": [
+  47.006,
   109.591,
   243.586,
   321.39,
   331.147,
   340.746,
+  1020.957,
   1105.787,
   1137.515,
   1168.724,
@@ -71,6 +73,15 @@
   }
  ],
  "sams": [
+  {
+   "t": 47.006,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 47.021,
+   "cycle_s": 0.0
+  },
   {
    "t": 98.975,
    "cycle_s": 10.62,
@@ -807,15 +818,18 @@
    "source": "seeded"
   },
   {
-   "t": 1022.696,
-   "cycle_s": 7.8,
-   "corr": 0.782,
+   "t": 1020.957,
+   "cycle_s": 6.06,
+   "corr": 1.0,
    "taal": "teentaal",
-   "source": "seeded"
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1021.041,
+   "t_tracked": 1022.696
   },
   {
    "t": 1030.358,
-   "cycle_s": 7.66,
+   "cycle_s": 9.4,
    "corr": 0.573,
    "taal": "teentaal",
    "source": "seeded"

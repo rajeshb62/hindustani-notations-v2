@@ -1,6 +1,6 @@
 {
  "slug": "todi-paluskar-side-a",
- "taps_used": 29,
+ "taps_used": 31,
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
  "anchors": [
@@ -17,8 +17,10 @@
   647.089,
   670.177,
   714.057,
-  758.815,
+  758.829,
   826.142,
+  937.915,
+  955.019,
   1041.613,
   1061.228,
   1081.442,
@@ -258,15 +260,18 @@
    "source": "seeded"
   },
   {
-   "t": 758.815,
-   "cycle_s": 22.47,
+   "t": 758.829,
+   "cycle_s": 22.78,
    "corr": 1.0,
    "taal": "ektaal",
-   "source": "tap"
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 759.075,
+   "t_tracked": 758.815
   },
   {
    "t": 781.304,
-   "cycle_s": 22.49,
+   "cycle_s": 22.48,
    "corr": 0.562,
    "taal": "ektaal",
    "source": "seeded"
@@ -314,22 +319,28 @@
    "source": "seeded"
   },
   {
-   "t": 936.472,
-   "cycle_s": 22.07,
-   "corr": 0.376,
+   "t": 937.915,
+   "cycle_s": 23.51,
+   "corr": 1.0,
    "taal": "ektaal",
-   "source": "seeded"
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 938.116,
+   "t_tracked": 936.472
   },
   {
-   "t": 958.362,
-   "cycle_s": 21.89,
-   "corr": 0.484,
+   "t": 955.019,
+   "cycle_s": 17.1,
+   "corr": 1.0,
    "taal": "ektaal",
-   "source": "seeded"
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 955.127,
+   "t_tracked": 958.362
   },
   {
    "t": 980.212,
-   "cycle_s": 21.85,
+   "cycle_s": 25.19,
    "corr": 0.415,
    "taal": "ektaal",
    "source": "seeded"

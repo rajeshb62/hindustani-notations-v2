@@ -130,12 +130,6 @@
      "score": 0.34
     },
     {
-     "sam": 617.117,
-     "start": 614.092,
-     "end": 618.117,
-     "score": 0.271
-    },
-    {
      "sam": 689.992,
      "start": 688.593,
      "end": 690.992,
@@ -180,8 +174,8 @@
    ],
    "stats": {
     "sams_checked": 113,
-    "detected": 27,
-    "median_detected_score": 0.327,
+    "detected": 26,
+    "median_detected_score": 0.329,
     "median_all_score": 0.164
    },
    "composer": "Traditional (Mewati Gharana)",

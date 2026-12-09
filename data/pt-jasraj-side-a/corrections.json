@@ -2,14 +2,29 @@
  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
  "no_voice": [
   {
+   "start": 621.57,
+   "end": 622.33,
+   "feedback": "there is no singing in this stretch at all only bg instruments"
+  },
+  {
    "start": 934.02,
    "end": 938.0,
    "feedback": "instruments only, at about 15:38 singing starts"
   },
   {
+   "start": 1038.28,
+   "end": 1040.91,
+   "feedback": "there is only bg instruments in this stretch (after S' ending at 1038.26s)"
+  },
+  {
    "start": 1083.63,
    "end": 1084.32,
    "feedback": "no singing in this stretch"
+  },
+  {
+   "start": 1100.09,
+   "end": 1101.04,
+   "feedback": "there is no singing in this stretch only bg instruments"
   },
   {
    "start": 1399.81,
@@ -55,6 +70,13 @@
     "M+'"
    ],
    "feedback": "this M+* i think is not from voice probably bg instruments"
+  }
+ ],
+ "sahitya": [
+  {
+   "start": 1132.54,
+   "end": 1139.34,
+   "feedback": "there is no swar singing by singer in this stretch. so no sargam phase here"
   }
  ]
 }

@@ -565,16 +565,24 @@ def detect_phases(
     pos_map = perf.get("swara_positions") or {}
 
     for n in notes:
-        bi = min(n_sec - 1, max(0, int(n["t"])))
-        note_cnt[bi] += 1.0
-        voiced_s[bi] = min(1.0, voiced_s[bi] + float(n["dur"]))
+        t0 = float(n["t"])
+        dur = float(n["dur"])
+        t1 = t0 + max(0.0, dur)
+        bi0 = min(n_sec - 1, max(0, int(t0)))
+        bi1 = min(n_sec - 1, max(bi0, int(math.floor(max(t0, t1 - 1e-6)))))
+        note_cnt[bi0] += 1.0
         c = n["octave"] * 1200.0 + float(pos_map.get(n["swara"], 0.0))
-        if n["octave"] >= 1:
-            taar_s[bi] = min(1.0, taar_s[bi] + float(n["dur"]))
-        if c < min_c[bi]:
-            min_c[bi] = c
-        if c > max_c[bi]:
-            max_c[bi] = c
+        for bi in range(bi0, bi1 + 1):
+            ov = min(float(bi + 1), t1) - max(float(bi), t0)
+            if ov <= 0.0:
+                continue
+            voiced_s[bi] = min(1.0, voiced_s[bi] + ov)
+            if n["octave"] >= 1:
+                taar_s[bi] = min(1.0, taar_s[bi] + ov)
+            if c < min_c[bi]:
+                min_c[bi] = c
+            if c > max_c[bi]:
+                max_c[bi] = c
 
     # Identify unmetered (alap) windows: before first Sam and long inter-section gaps (>= 25s)
     metered = np.zeros(n_sec, dtype=bool)

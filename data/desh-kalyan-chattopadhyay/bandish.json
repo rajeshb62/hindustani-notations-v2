@@ -8,7 +8,7 @@
    "end": 1015,
    "mukhda": "Saawan gheri aayi",
    "sam_word": "aayi",
-   "devanagari": "सावन घेरी आई",
+   "devanagari": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908",
    "spot_bol": "savan geri ai",
    "pre_sam_s": 5.0,
    "post_sam_s": 3.2,
@@ -24,7 +24,7 @@
    "sthayi": [
     {
      "text": "Saawan gheri aayi badariyaa",
-     "dev": "सावन घेरी आई बदरिया"
+     "dev": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908 \u092c\u0926\u0930\u093f\u092f\u093e"
     }
    ],
    "antara": [],
@@ -35,19 +35,19 @@
    "laya": "madhya",
    "taal": "jhaptaal",
    "start": 1020,
-   "end": 1660,
+   "end": 1654,
    "mukhda": "Saawan gheri aayi",
    "sam_word": "aayi",
-   "devanagari": "सावन घेरी आई",
+   "devanagari": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908",
    "spot_bol": "savan geri ai",
    "pre_sam_s": 4.5,
    "post_sam_s": 2.2,
    "min_score": 0.24,
    "occurrences": [
     {
-     "sam": 1128.016,
+     "sam": 1128.029,
      "start": 1123.466,
-     "end": 1129.016,
+     "end": 1129.029,
      "score": 0.272
     },
     {
@@ -57,13 +57,13 @@
      "score": 0.528
     },
     {
-     "sam": 1178.342,
+     "sam": 1178.311,
      "start": 1177.042,
      "end": 1179.342,
      "score": 0.289
     },
     {
-     "sam": 1184.029,
+     "sam": 1184.027,
      "start": 1182.448,
      "end": 1185.029,
      "score": 0.406
@@ -181,17 +181,11 @@
      "start": 1640.897,
      "end": 1645.103,
      "score": 0.311
-    },
-    {
-     "sam": 1657.892,
-     "start": 1656.371,
-     "end": 1659.359,
-     "score": 0.326
     }
    ],
    "stats": {
     "sams_checked": 120,
-    "detected": 24,
+    "detected": 23,
     "median_detected_score": 0.295,
     "median_all_score": 0.151
    },
@@ -199,7 +193,7 @@
    "sthayi": [
     {
      "text": "Saawan gheri aayi badariyaa",
-     "dev": "सावन घेरी आई बदरिया"
+     "dev": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908 \u092c\u0926\u0930\u093f\u092f\u093e"
     }
    ],
    "antara": [],
@@ -209,16 +203,34 @@
   {
    "laya": "drut",
    "taal": "teentaal",
-   "start": 1668,
+   "start": 1655,
    "end": 2395,
    "mukhda": "Kaari badariyaa gheri aayi",
    "sam_word": "aayi",
-   "devanagari": "कारी बदरिया घेरी आई",
+   "devanagari": "\u0915\u093e\u0930\u0940 \u092c\u0926\u0930\u093f\u092f\u093e \u0918\u0947\u0930\u0940 \u0906\u0908",
    "spot_bol": "badariya geri aai",
    "pre_sam_s": 3.8,
    "post_sam_s": 1.4,
    "min_score": 0.24,
    "occurrences": [
+    {
+     "sam": 1659.146,
+     "start": 1655.3,
+     "end": 1660.146,
+     "score": 0.35
+    },
+    {
+     "sam": 1664.417,
+     "start": 1660.9,
+     "end": 1665.417,
+     "score": 0.42
+    },
+    {
+     "sam": 1669.605,
+     "start": 1666.0,
+     "end": 1670.605,
+     "score": 0.45
+    },
     {
      "sam": 1674.854,
      "start": 1672.048,
@@ -226,7 +238,7 @@
      "score": 0.37
     },
     {
-     "sam": 1685.19,
+     "sam": 1685.182,
      "start": 1682.404,
      "end": 1686.19,
      "score": 0.361
@@ -390,7 +402,7 @@
    ],
    "stats": {
     "sams_checked": 148,
-    "detected": 28,
+    "detected": 31,
     "median_detected_score": 0.334,
     "median_all_score": 0.122
    },
@@ -398,21 +410,21 @@
    "sthayi": [
     {
      "text": "Kaari badariyaa gheri aayi",
-     "dev": "कारी बदरिया घेरी आई"
+     "dev": "\u0915\u093e\u0930\u0940 \u092c\u0926\u0930\u093f\u092f\u093e \u0918\u0947\u0930\u0940 \u0906\u0908"
     },
     {
      "text": "Piya bin laage naa mora jiyaa",
-     "dev": "पिया बिन लागे ना मोरा जिया"
+     "dev": "\u092a\u093f\u092f\u093e \u092c\u093f\u0928 \u0932\u093e\u0917\u0947 \u0928\u093e \u092e\u094b\u0930\u093e \u091c\u093f\u092f\u093e"
     }
    ],
    "antara": [
     {
      "text": "Chahun disi se daamini chamak janaayi",
-     "dev": "चहुँ दिसि से दामिनी चमक जनाई"
+     "dev": "\u091a\u0939\u0941\u0901 \u0926\u093f\u0938\u093f \u0938\u0947 \u0926\u093e\u092e\u093f\u0928\u0940 \u091a\u092e\u0915 \u091c\u0928\u093e\u0908"
     },
     {
      "text": "Koyal kuhu-kuhu hiya mein birahaa agan badhaayi",
-     "dev": "कोयल कुहू-कुहू हिया में बिरहा अगन बढ़ाई"
+     "dev": "\u0915\u094b\u092f\u0932 \u0915\u0941\u0939\u0942-\u0915\u0941\u0939\u0942 \u0939\u093f\u092f\u093e \u092e\u0947\u0902 \u092c\u093f\u0930\u0939\u093e \u0905\u0917\u0928 \u092c\u0922\u093c\u093e\u0908"
     }
    ],
    "meaning": "Dark monsoon clouds have gathered and my heart finds no rest without my beloved; lightning flashes on all sides as the koel deepens the fire of longing.",

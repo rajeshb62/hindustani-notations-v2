@@ -40,8 +40,54 @@
   "end": 136.24,
   "text": "there is no singing in this stretch at all only bg instruments",
   "mode": "audio",
-  "status": "new",
-  "created": "2026-12-06T19:36:49.105Z"
+  "status": "applied",
+  "created": "2026-12-06T19:36:49.105Z",
+  "applied_at": "2026-12-07T11:55:31.000Z",
+  "resolution": "Added no_voice span [134.92, 136.44] in corrections.json to drop the sarangi N-d-S'-d interlude between held S and the mandra d. entry, and retranscribed."
+ },
+ {
+  "id": "mxd7kdwc-sphw",
+  "start": 135.07,
+  "end": 136.32,
+  "text": "there is no singing at all in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:49:55.932Z",
+  "applied_at": "2026-12-07T11:55:31.000Z",
+  "resolution": "Covered by no_voice span [134.92, 136.44] in corrections.json (drops the sarangi N-d-S'-d interlude cleanly before the 136.44s mandra d. vocal entry) and retranscribed."
+ },
+ {
+  "id": "mxd7mh8y-2nbg",
+  "start": 217.01,
+  "end": 217.58,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:51:33.586Z",
+  "applied_at": "2026-12-07T11:55:31.000Z",
+  "resolution": "Added no_voice span [216.88, 218.03] in corrections.json to drop the sarangi/tanpura bleed between held S and the 218.03s r-S-N. vocal entry, and retranscribed."
+ },
+ {
+  "id": "mxd7pc3i-rhjs",
+  "start": 270.49,
+  "end": 288.63,
+  "text": "there is no singing at all in this stretch. only bg instruments (sarangi ? being the prominent one)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:53:46.878Z",
+  "applied_at": "2026-12-07T11:55:31.000Z",
+  "resolution": "Added no_voice span [270.02, 289.49] in corrections.json to drop the extended sarangi solo cleanly up to the 289.49s vocal entry, and retranscribed."
+ },
+ {
+  "id": "mxd7pocs-p2n1",
+  "start": 288.25,
+  "end": 289.49,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:54:02.764Z",
+  "applied_at": "2026-12-07T11:55:55.000Z",
+  "resolution": "Already covered by no_voice span [270.02, 289.49] in corrections.json (drops the sarangi tail cleanly up to the 289.49s vocal entry) and retranscribed."
  },
  {
   "start": 365.65,
@@ -65,6 +111,28 @@
   "created": "2026-10-05T09:44:09.416Z"
  },
  {
+  "id": "mxd7d4nl-nmfw",
+  "start": 413.23,
+  "end": 414.32,
+  "text": "there is no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:44:17.361Z",
+  "applied_at": "2026-12-07T11:55:31.000Z",
+  "resolution": "Added no_voice span [413.10, 414.52] in corrections.json to drop the sarangi S'-N-d-n-d-N solo between held S and the 414.52s r-g-M+ vocal entry, and retranscribed."
+ },
+ {
+  "id": "mxd7tvr4-pf8d",
+  "start": 461.49,
+  "end": 467.16,
+  "text": "there is no singing in this stretch at all only bg instruments (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:57:18.976Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Added no_voice range 461.33-467.25s in corrections.json for the sarangi solo between the held S and vocal re-entry, and retranscribed todi-paluskar-side-a."
+ },
+ {
   "start": 461.75,
   "end": 467.82,
   "text": "this section, all but the last second or so when there is a flurry of notes, is bg instruments entirely. only in the last second or so voice starts back up",
@@ -77,6 +145,17 @@
   "text": "starting from S* here towards the beginning, it is entirely bg instrument no singer's voice until the last second or so when the singer's voice starts back up with a flurry of notes/ fast transitions",
   "mode": "audio",
   "created": "2026-10-11T04:23:42.947Z"
+ },
+ {
+  "id": "mxd7vqyc-1b12",
+  "start": 509.75,
+  "end": 514.37,
+  "text": "there is only bg instruments in this stretch. there is no singing at all",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T11:58:46.068Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Added no_voice range 509.63-514.56s in corrections.json for the sarangi solo between the held S and mandra N. vocal entry, and retranscribed todi-paluskar-side-a."
  },
  {
   "start": 556.39,
@@ -93,11 +172,55 @@
   "created": "2026-10-05T09:49:43.152Z"
  },
  {
+  "id": "mxd7y66r-stjr",
+  "start": 602.59,
+  "end": 604.56,
+  "text": "there is no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:00:39.124Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Added no_voice range 602.5-606.76s in corrections.json for the sarangi solo between S and vocal entry at 606.77s, and retranscribed todi-paluskar-side-a."
+ },
+ {
+  "id": "mxd7yk1o-qsp7",
+  "start": 603.62,
+  "end": 606.69,
+  "text": "there is no singing in this stretch at all. only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:00:57.084Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Added no_voice range 602.5-606.76s in corrections.json covering the full sarangi solo before the 606.77s vocal entry, and retranscribed todi-paluskar-side-a."
+ },
+ {
+  "id": "mxd7zpsv-u71t",
+  "start": 627.56,
+  "end": 630.5,
+  "text": "there is no singing in this stretch at all, only bg instruments. singing starts sub seconds after this at a lower note than where this ends",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:01:51.199Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Added no_voice range 627.5-630.53s in corrections.json for the upper-octave sarangi solo ending right before the lower-octave vocal entry at 630.54s, and retranscribed todi-paluskar-side-a."
+ },
+ {
   "start": 627.95,
   "end": 631.39,
   "text": "this set of high notes here M+*, d* are probably from bg notes and not singing",
   "mode": "audio",
   "created": "2026-10-09T12:49:12.761Z"
+ },
+ {
+  "id": "mxd80ox7-9h12",
+  "start": 648.02,
+  "end": 655.97,
+  "text": "there is no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:02:36.715Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Extended and merged the no_voice range to 647.92-681.86s in corrections.json covering the sarangi solo from S ending through the instrumental interlude, and retranscribed todi-paluskar-side-a."
  },
  {
   "start": 649.59,
@@ -112,6 +235,17 @@
   "text": "this entire stretch there is no singing, there is only bg instruments (sarangi?) and hence note transcriptions are for bg instrument/s",
   "mode": "audio",
   "created": "2026-10-09T12:50:56.343Z"
+ },
+ {
+  "id": "mxd82257-a9vu",
+  "start": 657.9,
+  "end": 674.64,
+  "text": "there is no singing at all in this stretch. only bg instruments right through to sam (sarangi?) there is no singing at all",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:03:40.507Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Merged the continuous instrumental interlude through Sam into no_voice 647.92-681.86s in corrections.json, and retranscribed todi-paluskar-side-a."
  },
  {
   "start": 658.68,
@@ -135,6 +269,17 @@
   "created": "2026-10-09T12:51:49.472Z"
  },
  {
+  "id": "mxd82l72-on52",
+  "start": 677.82,
+  "end": 681.82,
+  "text": "there is no singing at all in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:04:05.198Z",
+  "applied_at": "2026-12-07T12:06:37.000Z",
+  "resolution": "Extended the merged no_voice range to 647.92-681.86s in corrections.json through the final S drone right before the 681.88s vocal entry, and retranscribed todi-paluskar-side-a."
+ },
+ {
   "start": 677.96,
   "end": 681.89,
   "text": "this is entirely isntruments no singing",
@@ -149,11 +294,44 @@
   "created": "2026-10-09T12:54:33.935Z"
  },
  {
+  "id": "mxd85dg7-pqet",
+  "start": 783.63,
+  "end": 786.57,
+  "text": "there is no singing in this stretch at all only bg instruments (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:06:15.128Z",
+  "applied_at": "2026-12-07T12:08:07.000Z",
+  "resolution": "Added no_voice range 783.65-786.65s in corrections.json for the bg-instruments-only sarangi/tanpura stretch before the 786.69s vocal entry, and retranscribed todi-paluskar-side-a."
+ },
+ {
   "start": 787.06,
   "end": 789.81,
   "text": "singing is prominent here, bg instrument(sarangi?) comes into play midway through this period",
   "mode": "audio",
   "created": "2026-10-09T12:55:08.781Z"
+ },
+ {
+  "id": "mxd860ti-b970",
+  "start": 800.13,
+  "end": 801.26,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:06:45.415Z",
+  "applied_at": "2026-12-07T12:14:33.000Z",
+  "resolution": "Added no_voice range 800.0-801.35s in corrections.json for the sarangi solo between d ending and the 801.38s vocal entry, and retranscribed todi-paluskar-side-a."
+ },
+ {
+  "id": "mxd86pyl-okim",
+  "start": 804.39,
+  "end": 815.33,
+  "text": "is some of this taar saptak phase?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:07:17.997Z",
+  "applied_at": "2026-12-07T12:14:33.000Z",
+  "resolution": "Fixed multi-second note binning in pipeline/analyze_performance.py so held upper-octave notes count across every second they span (not just their start bin), refreshed expression.json on raw notes during retranscribe, and labeled 805-811s (the 4.7s held Taar Sa) as Taar Saptak."
  },
  {
   "start": 828.19,
@@ -163,11 +341,66 @@
   "created": "2026-10-09T12:56:42.050Z"
  },
  {
+  "id": "mxd87gev-fjsz",
+  "start": 828.2,
+  "end": 829.88,
+  "text": "there is no singing in this stretch at all. only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:07:52.279Z",
+  "applied_at": "2026-12-07T12:14:33.000Z",
+  "resolution": "Added no_voice range 827.78-830.4s in corrections.json for the upper-octave sarangi solo between S ending and the 830.41s vocal re-entry, and retranscribed todi-paluskar-side-a."
+ },
+ {
+  "id": "mxd8gewg-8a42",
+  "start": 922.47,
+  "end": 923.44,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:14:50.224Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [922.38, 923.60] in corrections.json to drop the upper-octave sarangi bleed (M'-P'-d'-N'-S''-r'') between the 922.38s r' ending and 923.61s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8i2w1-xasn",
+  "start": 955.19,
+  "end": 958.08,
+  "text": "there is no singing at all in this stretch only bg instruments (sarangi?) adn tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:16:07.969Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [954.97, 958.37] in corrections.json to drop the sarangi solo and tabla break across the 955.02s Sam between the 954.96s S ending and 958.38s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8j84n-7yi0",
+  "start": 978.19,
+  "end": 979.6,
+  "text": "there is no singing at all in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:17:01.415Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [978.10, 979.63] in corrections.json to drop the sarangi bleed (P-d-N-S'-M+') between the 978.10s S' ending and 979.64s vocal re-entry, and retranscribed."
+ },
+ {
   "start": 1007.67,
   "end": 1009.11,
   "text": "this N* in this stretch is likely coming from bg instrument/s (sarangi?)",
   "mode": "audio",
   "created": "2026-10-09T13:00:33.020Z"
+ },
+ {
+  "id": "mxd8k97a-951x",
+  "start": 1008.19,
+  "end": 1009.01,
+  "text": "there is no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:17:49.462Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Widened existing no_voice [1008.72, 1013.90] to [1008.15, 1013.90] in corrections.json to drop the upper-octave sarangi N'-S'' echo immediately after the 1008.15s d ending, and retranscribed."
  },
  {
   "start": 1008.72,
@@ -191,11 +424,75 @@
   "created": "2026-10-09T13:01:10.864Z"
  },
  {
+  "id": "mxd8kyep-56n8",
+  "start": 1024.67,
+  "end": 1025.8,
+  "text": "there is no singing at all in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:18:22.129Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [1023.98, 1025.83] in corrections.json to drop the upper-octave sarangi solo (S'-r'-g'-M+'-d'-S''-N') between the 1023.97s S' ending and 1025.84s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8lrue-v6n9",
+  "start": 1042.39,
+  "end": 1045.76,
+  "text": "there is no singing in this stretch at all only bg instruments- sarangi?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:19:00.278Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [1042.00, 1045.73] in corrections.json to drop the sarangi solo between the 1041.98s S ending and 1045.75s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8mhgj-dctm",
+  "start": 1061.28,
+  "end": 1064.13,
+  "text": "there is no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:19:33.475Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [1061.15, 1064.22] in corrections.json to drop the sarangi solo (S'-N-S'-d-r'-g'-M+'-r') between the 1061.15s S ending and 1064.24s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8oh3a-f43f",
+  "start": 1102.96,
+  "end": 1105.73,
+  "text": "no singing in this stretch at all only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:21:06.310Z",
+  "applied_at": "2026-12-07T12:22:29.000Z",
+  "resolution": "Added no_voice [1102.99, 1105.83] in corrections.json to drop the upper-octave sarangi solo between the 1102.99s S ending and 1105.84s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8pbk1-q0tn",
+  "start": 1125.88,
+  "end": 1127.09,
+  "text": "there is no singing in this stretch at all only bg instruments (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:21:45.793Z",
+  "applied_at": "2026-12-07T12:23:29.000Z",
+  "resolution": "Added no_voice [1125.76, 1127.24] in corrections.json to drop the sarangi solo (P-d'-g'-r'-g'-M+'-g'-r'-S'-N-S') between the 1125.73s S ending and 1127.26s vocal re-entry, and retranscribed."
+ },
+ {
   "start": 1185.66,
   "end": 1191.18,
   "text": "singing by singer. yes i can hear sarangi too in this section",
   "mode": "audio",
   "created": "2026-10-05T17:22:59.334Z"
+ },
+ {
+  "id": "mxg8ivbn-zg15",
+  "start": 1259.13,
+  "end": 1261.21,
+  "text": "no singing only bg instruments can hear sarangi clearly",
+  "mode": "audio",
+  "status": "new",
+  "created": "2026-12-09T14:40:03.348Z"
  },
  {
   "id": "mx61bzab-w59b",
@@ -231,6 +528,39 @@
   "resolution": "Dropped spurious FCPE consonant-release M+ (1282.90s) and n/D (1283.48-1283.52s) dips in corrections.json and retranscribed for a clean r' (400ms) -> S' (500ms) -> S' (150ms) ending."
  },
  {
+  "id": "mxd8wqmh-ia2k",
+  "start": 1309.92,
+  "end": 1312.13,
+  "text": "ther eis no singing in this stretch only bg instruments",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:27:31.913Z",
+  "applied_at": "2026-12-07T12:36:28.000Z",
+  "resolution": "Added no_voice [1309.92, 1312.50] in corrections.json to drop the sarangi solo (n'-N'-r''-...-S') across the 1312.40s Sam between the 1309.54-1309.94s silence and 1312.70s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8ylau-vr2k",
+  "start": 1369.04,
+  "end": 1374.18,
+  "text": "there is no singing in this stretch at all. bg instrument is playing continuously (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:28:58.326Z",
+  "applied_at": "2026-12-07T12:36:28.000Z",
+  "resolution": "Added no_voice [1369.00, 1374.83] in corrections.json to drop the sarangi bleed (d'/P'/N' from 1369.07s through 1374.82s) before the 1374.83s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd8zxp5-6acg",
+  "start": 1415.64,
+  "end": 1417.25,
+  "text": "there is no singing in this stretch at all can hear bg instrument right through (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:30:01.050Z",
+  "applied_at": "2026-12-07T12:36:28.000Z",
+  "resolution": "Added no_voice [1415.59, 1418.64] in corrections.json to drop the continuous upper-octave sarangi solo between the 1415.58s vocal release and 1418.64s vocal re-entry, and retranscribed."
+ },
+ {
   "start": 1416.13,
   "end": 1417.33,
   "text": "this section is entirely bg instruments. no voice plays here",
@@ -238,11 +568,44 @@
   "created": "2026-10-11T04:42:10.817Z"
  },
  {
+  "id": "mxd90c7x-i5tc",
+  "start": 1416.88,
+  "end": 1418.64,
+  "text": "no singing in this stretch. can hear bg instrument right through (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:30:19.869Z",
+  "applied_at": "2026-12-07T12:36:28.000Z",
+  "resolution": "Covered by no_voice [1415.59, 1418.64] in corrections.json dropping the upper-octave sarangi solo through 1418.63s immediately before the 1418.64s vocal re-entry, and retranscribed."
+ },
+ {
+  "id": "mxd90x55-38vo",
+  "start": 1423.93,
+  "end": 1429.31,
+  "text": "there is no singing in this stretch at all only bg instruments (sarangi?)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:30:46.985Z",
+  "applied_at": "2026-12-07T12:36:28.000Z",
+  "resolution": "Added no_voice [1423.93, 1429.31] in corrections.json to drop the sarangi solo (S'-r'-g'-M'-N'-d'-M+'-g'-M') between the 1423.61s d ending and 1429.54s vocal re-entry, and retranscribed."
+ },
+ {
   "start": 1424.79,
   "end": 1430.07,
   "text": "this section is bg instruments except the last second or so with a flurry of notes/ fast transitions voice starts back",
   "mode": "audio",
   "created": "2026-10-11T04:42:58.035Z"
+ },
+ {
+  "id": "mxd92a6g-bqh0",
+  "start": 1463.95,
+  "end": 1465.99,
+  "text": "there is no singing in this stretch at all only bg instrument is playing continuously (sarangi?) with tabla",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-07T12:31:50.536Z",
+  "applied_at": "2026-12-07T12:36:28.000Z",
+  "resolution": "Widened existing no_voice [1464.70, 1471.33] to [1463.90, 1471.33] in corrections.json to drop the upper-octave sarangi bleed (d'-P'-M+'-d'-P'-M+') immediately after the 1463.89s d ending, and retranscribed."
  },
  {
   "start": 1464.7,
