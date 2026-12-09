@@ -19,6 +19,10 @@ data/**/*.mp3
 
 # Pitch tracks from before a re-separation (kept locally for comparison)
 data/*/work/*.demucs.csv
+data/*/work/*_demucs.csv
+
+# Local listener Wah! clicks (public site stores Wah!s in Upstash Redis)
+data/*/wah.json
 
 # Local secrets / webhook config (never commit)
 .local/

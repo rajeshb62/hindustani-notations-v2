@@ -145,6 +145,34 @@ def check_linked(out: Path) -> None:
                          f"(expected {link}); run `vercel link` there first.")
 
 
+def dirty_publish_files(root: Path, slugs: list[str]) -> list[str]:
+    """Return uncommitted git paths that affect the published site."""
+    paths = [
+        *(f"player/{name}" for name in PLAYER_FILES),
+        "player/catalog.json",
+        "player/thekas",
+        "deploy",
+    ]
+    for slug in slugs:
+        for name in TRACK_FILES:
+            p = root / "data" / slug / name
+            if p.is_file():
+                paths.append(f"data/{slug}/{name}")
+    try:
+        res = subprocess.run(
+            ["git", "status", "--porcelain", "--", *paths],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return []
+    if res.returncode != 0:
+        return []
+    return [line[3:].strip() for line in res.stdout.splitlines() if line.strip()]
+
+
 def sync(built: Path, out: Path) -> None:
     for p in out.iterdir():
         if p.name in KEEP:
@@ -184,9 +212,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Vercel-linked deploy folder")
     ap.add_argument("--dry-run", action="store_true", help="show what would change; touch nothing")
     ap.add_argument("--no-deploy", action="store_true", help="update the deploy folder but do not deploy")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="deploy even if published player/deploy/data files have uncommitted edits")
     args = ap.parse_args(argv)
 
     slugs = published_slugs(ROOT)
+    if not args.dry_run and not args.no_deploy and not args.allow_dirty:
+        dirty = dirty_publish_files(ROOT, slugs)
+        if dirty:
+            raise SystemExit(
+                "Refusing to deploy with uncommitted changes in published files:\n  "
+                + "\n  ".join(dirty)
+                + "\nCommit these first (so production matches a git commit), or pass --allow-dirty."
+            )
     with tempfile.TemporaryDirectory() as tmp:
         built = Path(tmp)
         build(ROOT, built, slugs)

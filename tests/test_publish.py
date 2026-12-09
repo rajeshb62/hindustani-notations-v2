@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.publish import build, changes
+from pipeline.publish import build, changes, dirty_publish_files
 
 
 def make_repo(root: Path) -> None:
@@ -85,6 +85,32 @@ class Publish(unittest.TestCase):
             (out / ".vercel").mkdir()
             (out / ".vercel" / "project.json").write_text("{}")
             self.assertEqual(changes(built, out), ([], ["index.html"], ["stale.json"]))
+
+    def test_dirty_publish_files_detects_uncommitted_published_edits(self):
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_repo(root)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=root, check=True)
+
+            slugs = ["todi-ashwini-bhide"]
+            self.assertEqual(dirty_publish_files(root, slugs), [])
+
+            # Editing an unpublished track should not block publishing
+            (root / "data" / "desh-kalyan-chattopadhyay" / "sam.json").write_text("[1]")
+            self.assertEqual(dirty_publish_files(root, slugs), [])
+
+            # Editing a published track or player file MUST be caught
+            (root / "player" / "index.html").write_text("<!doctype html>edited")
+            (root / "data" / "todi-ashwini-bhide" / "sam.json").write_text("[2]")
+            dirty = dirty_publish_files(root, slugs)
+            self.assertIn("player/index.html", dirty)
+            self.assertIn("data/todi-ashwini-bhide/sam.json", dirty)
 
 
 if __name__ == "__main__":
