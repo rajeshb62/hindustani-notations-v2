@@ -2957,7 +2957,7 @@ async function loadPerf(url, fromStart = false){
   stopScale(false);
   const saved = fromStart ? 0 : parseFloat(localStorage.getItem('hn.pos.' + slug) || '0');
   renderRaga(isFinite(saved) && saved > 1 ? saved : 0, true);
-  audio.addEventListener('loadedmetadata', () => {
+  const restore = () => {
     if(isFinite(saved) && saved > 1 && saved < (audio.duration || 0) - 2){
       audio.currentTime = saved;
     }
@@ -2965,7 +2965,12 @@ async function loadPerf(url, fromStart = false){
     renderSams();
     renderWahs();
     renderLoopUI();
-  }, {once: true});
+  };
+  // The awaits above (feedback/sams/wahs/ragas fetches) can outlast the audio's metadata
+  // load; if 'loadedmetadata' has already fired, a listener added now would never run and
+  // the recording would start from 0:00 while the raga view sits at the saved time.
+  if(audio.readyState >= 1) restore();
+  else audio.addEventListener('loadedmetadata', restore, {once: true});
 }
 
 let READONLY = false;
@@ -2999,6 +3004,18 @@ async function init(){
   }
 
   $('play').onclick=toggle;
+  // Keep the button and Notes/drone in step when playback is started or stopped outside the
+  // page's own controls (keyboard media keys, headphones, the browser/OS media controls).
+  audio.addEventListener('play', () => {
+    if(playing || reprimeBusy) return;
+    playing = true; $('play').textContent = '❚❚';
+    applyMix(); drive(tnow()); guardSeek(tnow()); syncDrone();
+  });
+  audio.addEventListener('pause', () => {
+    if(!playing || reprimeBusy || audio.ended) return;
+    schedStop(); stopFlute(); playing = false; $('play').textContent = '▶';
+    savePos(); syncDrone();
+  });
   // When a recording ends during normal play, the next one in the menu starts from the
   // beginning (no autoplay past the last one, or while a loop is set).
   audio.addEventListener('ended', async () => {
