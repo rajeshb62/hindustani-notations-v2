@@ -53,6 +53,133 @@ def sanitize_performance(perf: dict) -> dict:
 
     return _scrub(out)
 
+
+def pack_notes(notes: list[dict]) -> dict:
+    """Pack verbose note dicts into delta-encoded columnar integer arrays for fast transfer & parsing."""
+    dt: list[int] = []
+    dur: list[int] = []
+    dh: list[int] = []
+    conf: list[int] = []
+    flags: list[int] = []
+    glides: list[int] = []
+    prev_t = 0
+    prev_h = 0
+    for n in notes:
+        ti = round(float(n["t"]) * 1000)
+        dt.append(ti - prev_t)
+        prev_t = ti
+        dur.append(round(float(n["dur"]) * 1000))
+        hi = round(float(n["hz"]) * 10)
+        dh.append(hi - prev_h)
+        prev_h = hi
+        conf.append(round(float(n.get("conf", 0.0)) * 100))
+        fl = (
+            (1 if n.get("orn") else 0)
+            | (2 if n.get("onset") else 0)
+            | (4 if n.get("raga_only") else 0)
+        )
+        g = n.get("glide")
+        if g:
+            fl |= 8
+            glides.append(round(float(g) * 1000))
+        flags.append(fl)
+    return {"tScale": 1000, "hScale": 10, "dt": dt, "d": dur, "dh": dh, "c": conf, "f": flags, "g": glides}
+
+
+def pack_contour(contour: dict) -> dict:
+    """Delta-encode contour runs into compact integers (step + [[t0_cs, [c0, dc1, ...]], ...])."""
+    runs = contour.get("runs") or []
+    druns: list[list] = []
+    for run in runs:
+        if not (isinstance(run, list) and len(run) == 2 and run[1]):
+            continue
+        rt0, arr = run
+        r0 = round(float(rt0) * 100)
+        c0 = round(float(arr[0]))
+        diffs = [c0]
+        prev = c0
+        for v in arr[1:]:
+            iv = round(float(v))
+            diffs.append(iv - prev)
+            prev = iv
+        druns.append([r0, diffs])
+    return {"step": contour.get("step", 0.01), "druns": druns}
+
+
+def compute_pitch_range(perf: dict) -> list[float] | None:
+    """Precompute [lo, hi] ambient pitch range (0.5th..99.5th percentile +/- 80c)."""
+    vals: list[float] = []
+    runs = (perf.get("contour") or {}).get("runs") if isinstance(perf.get("contour"), dict) else None
+    if runs:
+        stride = max(1, len(runs) // 400)
+        for ri in range(0, len(runs), stride):
+            arr = runs[ri][1]
+            for k in range(0, len(arr), 8):
+                vals.append(float(arr[k]))
+    if len(vals) < 20:
+        return None
+    vals.sort()
+    lo = vals[int(len(vals) * 0.005)] - 80.0
+    hi = vals[int(len(vals) * 0.995)] + 80.0
+    if hi - lo < 1100.0:
+        mid = (lo + hi) * 0.5
+        lo, hi = mid - 550.0, mid + 550.0
+    return [round(lo, 1), round(hi, 1)]
+
+
+def build_listener_track(perf: dict, track_dir: Path) -> tuple[dict, dict | None]:
+    """Produce a slim, fast-loading listener performance.json plus an optional lazy detail.json."""
+    out = sanitize_performance(perf)
+    out.pop("removed_notes", None)
+
+    pitch_range = compute_pitch_range(out)
+    if pitch_range is not None:
+        out["pitch_range"] = pitch_range
+
+    detail: dict = {}
+    contour = out.pop("contour", None)
+    if isinstance(contour, dict) and contour.get("runs"):
+        detail["contour_p"] = pack_contour(contour)
+    envelope = out.pop("envelope", None)
+    if isinstance(envelope, dict) and envelope.get("b64"):
+        if "ref_db" in envelope:
+            out["envelope_ref_db"] = envelope["ref_db"]
+        detail["envelope"] = envelope
+    if detail:
+        out["detail"] = "detail.json"
+
+    notes = out.get("notes")
+    if isinstance(notes, list) and notes:
+        out["notes_p"] = pack_notes(notes)
+        out.pop("notes", None)
+
+    # Bundle small overlay JSONs directly into performance.json so each track loads in 1 request.
+    overlay: dict = {}
+    taal_path = track_dir / "taal.json"
+    taal_obj = None
+    if taal_path.is_file():
+        taal_obj = json.loads(taal_path.read_text())
+        overlay["taal"] = taal_obj
+    sam_path = track_dir / "sam.json"
+    if sam_path.is_file():
+        sam_obj = json.loads(sam_path.read_text())
+        if isinstance(sam_obj, dict):
+            compact_sam: dict = {
+                "sams": [round(float(x["t"]), 3) if isinstance(x, dict) else round(float(x), 3)
+                         for x in (sam_obj.get("sams") or [])]
+            }
+            if not (isinstance(taal_obj, dict) and taal_obj.get("sections")) and sam_obj.get("sections"):
+                compact_sam["sections"] = sam_obj["sections"]
+            overlay["sam"] = compact_sam
+    for key, fname in (("bandish", "bandish.json"), ("expression", "expression.json")):
+        fp = track_dir / fname
+        if fp.is_file():
+            overlay[key] = json.loads(fp.read_text())
+    if overlay:
+        out["overlay"] = overlay
+
+    return out, (detail or None)
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = Path.home() / "hn_deploy" / "yaman"
 PROJECT = "hindustani-notations"
@@ -102,7 +229,7 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     (dest / "config.json").write_text(json.dumps({"readonly": True}))
     (dest / ".gitignore").write_text(".vercel\n")
     (dest / "catalog.json").write_text(
-        json.dumps([catalog[s] for s in slugs], indent=2, ensure_ascii=False) + "\n")
+        json.dumps([{**catalog[s], "bundled": True} for s in slugs], indent=2, ensure_ascii=False) + "\n")
 
     for slug in slugs:
         out = dest / "data" / slug
@@ -112,11 +239,14 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
             if not src.is_file():
                 continue
             if name == "performance.json":
-                perf = sanitize_performance(json.loads(src.read_text()))
+                perf, detail = build_listener_track(json.loads(src.read_text()), data / slug)
                 ident, file, _, _ = SOURCES[slug]
                 perf["audio"] = f"https://archive.org/download/{ident}/{file}"
                 (out / name).write_text(
                     json.dumps(perf, ensure_ascii=False, separators=(",", ":")))
+                if detail is not None:
+                    (out / "detail.json").write_text(
+                        json.dumps(detail, ensure_ascii=False, separators=(",", ":")))
             else:
                 shutil.copy2(src, out / name)
 

@@ -112,6 +112,54 @@ class Publish(unittest.TestCase):
             self.assertIn("player/index.html", dirty)
             self.assertIn("data/todi-ashwini-bhide/sam.json", dirty)
 
+    def test_build_packs_notes_bundles_overlays_and_splits_detail(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            root, out = Path(a), Path(b)
+            make_repo(root)
+            d = root / "data" / "todi-ashwini-bhide"
+            (d / "performance.json").write_text(json.dumps({
+                "title": "Todi",
+                "audio": "local.mp3",
+                "sa_hz": 235.1,
+                "notes": [
+                    {"t": 1.25, "dur": 0.4, "hz": 235.1, "conf": 0.85, "swara": "S", "octave": 0, "snap_quality": 0.9},
+                    {"t": 1.75, "dur": 0.12, "hz": 264.5, "conf": 0.62, "swara": "R", "octave": 0, "orn": 1, "glide": 0.04, "raga_only": 1},
+                ],
+                "removed_notes": [{"t": 0.1, "dur": 0.05, "hz": 100.0}],
+                "contour": {"step": 0.01, "runs": [[1.25, [0, 2, 5, 3, -1] * 40]]},
+                "envelope": {"step": 0.02, "ref_db": -19.5, "b64": "AAAA"},
+                "pipeline": {"secret": "/Users/dev/x"},
+            }))
+            (d / "sam.json").write_text(json.dumps({"sams": [{"t": 10.5}, {"t": 22.3}]}))
+            (d / "taal.json").write_text(json.dumps({"sections": [{"start": 0, "taal": "teentaal", "matras": 16}]}))
+
+            build(root, out, ["todi-ashwini-bhide"])
+
+            todi = out / "data" / "todi-ashwini-bhide"
+            perf = json.loads((todi / "performance.json").read_text())
+            self.assertNotIn("notes", perf)
+            self.assertNotIn("removed_notes", perf)
+            self.assertNotIn("contour", perf)
+            self.assertNotIn("envelope", perf)
+            self.assertEqual(perf["envelope_ref_db"], -19.5)
+            self.assertEqual(perf["detail"], "detail.json")
+            self.assertEqual(perf["notes_p"]["dt"], [1250, 500])
+            self.assertEqual(perf["notes_p"]["d"], [400, 120])
+            self.assertEqual(perf["notes_p"]["dh"], [2351, 294])
+            self.assertEqual(perf["notes_p"]["f"], [0, 1 | 4 | 8])
+            self.assertEqual(perf["notes_p"]["g"], [40])
+            self.assertEqual(perf["overlay"]["sam"]["sams"], [10.5, 22.3])
+            self.assertEqual(perf["overlay"]["taal"]["sections"][0]["taal"], "teentaal")
+            self.assertEqual(len(perf["pitch_range"]), 2)
+
+            detail = json.loads((todi / "detail.json").read_text())
+            self.assertEqual(detail["envelope"]["b64"], "AAAA")
+            self.assertEqual(detail["contour_p"]["druns"][0][0], 125)
+            self.assertEqual(detail["contour_p"]["druns"][0][1][:5], [0, 2, 3, -2, -4])
+
+            cat = json.loads((out / "catalog.json").read_text())
+            self.assertTrue(cat[0]["bundled"])
+
 
 if __name__ == "__main__":
     unittest.main()
