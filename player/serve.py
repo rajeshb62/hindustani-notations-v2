@@ -25,6 +25,7 @@ Also handles live feedback & Sam loop:
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import math
 import mimetypes
@@ -323,6 +324,20 @@ class Handler(SimpleHTTPRequestHandler):
         length = path.stat().st_size
         ctype = mimetypes.guess_type(str(path))[0] or "application/octet-stream"
         range_h = self.headers.get("Range")
+        accept_enc = self.headers.get("Accept-Encoding", "")
+        compressible = path.suffix.lower() in {".html", ".json", ".js", ".css", ".svg", ".txt"}
+        if not range_h and compressible and length >= 512 and "gzip" in accept_enc:
+            gz = gzip.compress(path.read_bytes(), compresslevel=5)
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
+            self.send_header("Content-Length", str(len(gz)))
+            self.end_headers()
+            if not head_only:
+                self.wfile.write(gz)
+            return
+
         start, end = 0, length - 1
         status = 200
         if range_h and range_h.startswith("bytes=") and length:
