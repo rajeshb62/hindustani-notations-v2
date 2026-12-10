@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import filecmp
+import hashlib
 import json
 import re
 import shutil
@@ -200,6 +201,58 @@ def published_slugs(root: Path) -> list[str]:
     return list(json.loads((root / "deploy" / "published.json").read_text())["tracks"])
 
 
+def _short_hash(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:8]
+
+
+def _safe_inline_json(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def minify_html(html: str) -> str:
+    """Safely shrink published HTML by stripping HTML/CSS/full-line JS comments and indentation."""
+    parts = re.split(r"(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>)", html, flags=re.DOTALL | re.IGNORECASE)
+    out: list[str] = []
+    for part in parts:
+        if not part:
+            continue
+        low = part.lower()
+        if low.startswith("<style"):
+            m = re.match(r"(<style\b[^>]*>)(.*?)(</style>)", part, flags=re.DOTALL | re.IGNORECASE)
+            if m:
+                css = re.sub(r"/\*.*?\*/", "", m.group(2), flags=re.DOTALL)
+                css = "\n".join(line.strip() for line in css.splitlines() if line.strip())
+                out.append(m.group(1) + css + m.group(3))
+            else:
+                out.append(part)
+        elif low.startswith("<script"):
+            m = re.match(r"(<script\b[^>]*>)(.*?)(</script>)", part, flags=re.DOTALL | re.IGNORECASE)
+            if m and 'type="application/json"' not in m.group(1).lower():
+                js_lines = []
+                for line in m.group(2).splitlines():
+                    s = line.strip()
+                    if not s or s.startswith("//"):
+                        continue
+                    js_lines.append(s)
+                out.append(m.group(1) + "\n".join(js_lines) + m.group(3))
+            else:
+                out.append(part)
+        else:
+            chunk = re.sub(r"<!--.*?-->", "", part, flags=re.DOTALL)
+            chunk = "\n".join(line.strip() for line in chunk.splitlines() if line.strip())
+            out.append(chunk)
+    return "\n".join(p for p in out if p) + "\n"
+
+
+def _inject_early_head(html: str, snippet: str) -> str:
+    low = html.lower()
+    for marker in ("<style", "</head>"):
+        idx = low.find(marker)
+        if idx >= 0:
+            return html[:idx] + snippet + html[idx:]
+    return html
+
+
 def build(root: Path, dest: Path, slugs: list[str]) -> None:
     """Write the complete listener site into an empty folder ``dest``."""
     player, data = root / "player", root / "data"
@@ -228,9 +281,8 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     (dest / "api" / "_tracks.json").write_text(json.dumps(slugs) + "\n")
     (dest / "config.json").write_text(json.dumps({"readonly": True}))
     (dest / ".gitignore").write_text(".vercel\n")
-    (dest / "catalog.json").write_text(
-        json.dumps([{**catalog[s], "bundled": True} for s in slugs], indent=2, ensure_ascii=False) + "\n")
 
+    perf_hashes: dict[str, str] = {}
     for slug in slugs:
         out = dest / "data" / slug
         out.mkdir(parents=True)
@@ -242,13 +294,66 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
                 perf, detail = build_listener_track(json.loads(src.read_text()), data / slug)
                 ident, file, _, _ = SOURCES[slug]
                 perf["audio"] = f"https://archive.org/download/{ident}/{file}"
-                (out / name).write_text(
-                    json.dumps(perf, ensure_ascii=False, separators=(",", ":")))
                 if detail is not None:
-                    (out / "detail.json").write_text(
-                        json.dumps(detail, ensure_ascii=False, separators=(",", ":")))
+                    det_bytes = json.dumps(detail, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                    (out / "detail.json").write_bytes(det_bytes)
+                    perf["detail"] = f"detail.json?v={_short_hash(det_bytes)}"
+                perf_bytes = json.dumps(perf, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                (out / name).write_bytes(perf_bytes)
+                perf_hashes[slug] = _short_hash(perf_bytes)
             else:
                 shutil.copy2(src, out / name)
+
+    pub_catalog = []
+    for s in slugs:
+        entry = dict(catalog[s])
+        base_path = entry.get("path") or f"./data/{s}/performance.json"
+        h = perf_hashes.get(s)
+        if h and "path" in entry:
+            entry["path"] = f"{base_path.split('?')[0]}?v={h}"
+        entry["bundled"] = True
+        pub_catalog.append(entry)
+    (dest / "catalog.json").write_text(
+        json.dumps(pub_catalog, indent=2, ensure_ascii=False) + "\n")
+
+    # Inline tiny site bootstrap into published index.html and start fetching the initial track
+    # from <head> before the browser even finishes parsing the body/styles/script.
+    idx_path = dest / "index.html"
+    idx_html = idx_path.read_text()
+    if "</head>" in idx_html.lower():
+        ragas_obj = json.loads((player / "ragas.json").read_text()) if (player / "ragas.json").is_file() else {}
+        boot_json = _safe_inline_json({"readonly": True, "catalog": pub_catalog, "ragas": ragas_obj})
+        prefetch_js = (
+            "(function(){try{"
+            "var b=JSON.parse(document.getElementById('hn-boot').textContent);"
+            "window.__hnBoot=b;"
+            "var c=b.catalog||[];"
+            "if(!c.length)return;"
+            "var ls=null;try{ls=localStorage.getItem('hn.lastSlug');}catch(e){}"
+            "var init=c.find(function(x){return x.id===ls;})||c[0];"
+            "if(init&&init.path){"
+            "window.__hnPrefetch={url:init.path,p:fetch(init.path).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})};"
+            "}"
+            "}catch(e){}})();"
+        )
+        snippet = f'<script id="hn-boot" type="application/json">{boot_json}</script><script>{prefetch_js}</script>'
+        idx_html = _inject_early_head(minify_html(idx_html), snippet)
+        idx_path.write_text(idx_html)
+
+    # Inline thekas.json into published basics.html and minify it as well.
+    basics_path = dest / "basics.html"
+    basics_html = basics_path.read_text()
+    if "</head>" in basics_html.lower():
+        thekas_file = player / "thekas" / "thekas.json"
+        if thekas_file.is_file():
+            thekas_json = _safe_inline_json(json.loads(thekas_file.read_text()))
+            basics_html = _inject_early_head(
+                minify_html(basics_html),
+                f'<script id="hn-thekas" type="application/json">{thekas_json}</script>',
+            )
+        else:
+            basics_html = minify_html(basics_html)
+        basics_path.write_text(basics_html)
 
 
 def _files(base: Path) -> set[str]:

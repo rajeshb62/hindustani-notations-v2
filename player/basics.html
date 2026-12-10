@@ -611,13 +611,23 @@ TAALS.forEach(taal => {
   drawRing(cv, taal, 0);
 });
 
-fetch('/thekas/thekas.json', {cache: 'no-store'})
-  .then(r => r.ok ? r.json() : {})
-  .then(j => {
-    THEKAS = j || {};
-    cardRefs.forEach(ref => { ref.srcLine.innerHTML = sourceLine(ref.taal); });
-  })
-  .catch(() => {});
+(function(){
+  const inline = document.getElementById('hn-thekas');
+  if(inline){
+    try{
+      THEKAS = JSON.parse(inline.textContent) || {};
+      cardRefs.forEach(ref => { ref.srcLine.innerHTML = sourceLine(ref.taal); });
+      return;
+    }catch(e){}
+  }
+  fetch('/thekas/thekas.json', {cache: 'no-store'})
+    .then(r => r.ok ? r.json() : {})
+    .then(j => {
+      THEKAS = j || {};
+      cardRefs.forEach(ref => { ref.srcLine.innerHTML = sourceLine(ref.taal); });
+    })
+    .catch(() => {});
+})();
 </script>
 </body>
 </html>

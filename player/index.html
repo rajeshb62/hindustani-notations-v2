@@ -3416,10 +3416,25 @@ async function loadPerf(url, fromStart = false){
   const cachedPerf = READONLY ? perfCache.get(url) : null;
 
   // Kick off performance.json (+ unbundled overlays in local mode) and Wah!s in parallel.
-  const perfP = cachedPerf ? Promise.resolve(cachedPerf) : fetch(url).then(res => {
-    if(!res.ok) throw new Error('Could not load ' + url + ' (' + res.status + ')');
-    return res.json();
-  });
+  let perfP;
+  if(cachedPerf){
+    perfP = Promise.resolve(cachedPerf);
+  } else if(window.__hnPrefetch && window.__hnPrefetch.url === url){
+    const pre = window.__hnPrefetch.p;
+    window.__hnPrefetch = null;
+    perfP = pre.then(data => {
+      if(data) return data;
+      return fetch(url).then(res => {
+        if(!res.ok) throw new Error('Could not load ' + url + ' (' + res.status + ')');
+        return res.json();
+      });
+    });
+  } else {
+    perfP = fetch(url).then(res => {
+      if(!res.ok) throw new Error('Could not load ' + url + ' (' + res.status + ')');
+      return res.json();
+    });
+  }
   const fbP = READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${nextSlug}/feedback.json`);
   const samsP = expectBundled ? null : [
     READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${nextSlug}/sam_taps.json`),
@@ -3607,11 +3622,23 @@ function wireControls(){
 }
 
 async function init(){
-  const [cfg, cat, ragas] = await Promise.all([
-    fetchJsonOptional('./config.json'),
-    fetchJsonOptional('./catalog.json'),
-    fetchJsonOptional('./ragas.json'),
-  ]);
+  let boot = window.__hnBoot || null;
+  if(!boot){
+    const bootEl = $('hn-boot');
+    if(bootEl){ try{ boot = JSON.parse(bootEl.textContent); }catch(e){} }
+  }
+  let cfg, cat, ragas;
+  if(boot){
+    cfg = {readonly: !!boot.readonly};
+    cat = boot.catalog;
+    ragas = boot.ragas;
+  } else {
+    [cfg, cat, ragas] = await Promise.all([
+      fetchJsonOptional('./config.json'),
+      fetchJsonOptional('./catalog.json'),
+      fetchJsonOptional('./ragas.json'),
+    ]);
+  }
   READONLY = !!(cfg && cfg.readonly);
   if(ragas) RAGAS = ragas;
   if(READONLY){
