@@ -146,24 +146,19 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wahm{position:absolute;top:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px rgba(255,210,122,.7);opacity:.8;cursor:pointer;pointer-events:auto;transition:transform .12s,opacity .12s}
 .wahm:hover{opacity:1;transform:scale(1.5)}
 #wah-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-.wah-pop{position:absolute;bottom:16%;width:120px;margin-left:-60px;display:flex;flex-direction:column;align-items:center;color:var(--amber);animation:wahRise 1.9s linear forwards}
-/* The gesture, from the listener's video of a Wah!: the hand comes up as a bud (wrist bent,
-   fingers pinched together and leaning toward the singer, the thumb a bump on the left) and,
-   on the way up, opens as the video shows: the little and ring fingers splay out, the thumb
-   comes in front of the palm, and the hand lands in the pose of the listener's photo, which the
-   button shows (wrist tilted back, fingers fanned toward the singer, thumb tucked). The hand
-   passes through keyframes traced from the video at the video's own times (wahMorph, JS), while
-   the whole hand turns a little (wahTurn); the crease between thumb and forefinger shows
-   throughout. "Wah!" arrives as the hand lands, at 1.2 s of 1.9 s; it is held a moment and
-   fades. The hand rises steadily from the first frame to the last (wahRise, linear), so the
-   movement happens on the way up.
-   (Earlier: a fanned side-on hand opening into a flat palm; an open palm tilting into this
-   pose; two-pose morphs from a bud; a version following an earlier video, bud to flat palm.) */
-.wah-pop .hand{width:90px;height:76px;overflow:hidden;filter:drop-shadow(0 0 18px rgba(255,210,122,.45));transform-origin:33% 100%;animation:wahTurn 1.9s ease-out forwards}
-.wah-pop span{animation:wahWord 1.9s ease-out forwards;margin-top:2px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
-@keyframes wahRise{0%{opacity:0;transform:translateY(20px) scale(.92)}6%{opacity:1;transform:translateY(15px) scale(.96)}74%{transform:translateY(-22px) scale(1)}82%{opacity:1;transform:translateY(-28px) scale(1.01)}100%{opacity:0;transform:translateY(-38px) scale(1.02)}}
-@keyframes wahTurn{0%{transform:translateY(8px) rotate(-12deg) scale(.96)}38%{transform:translateY(0) rotate(-6deg) scale(.98)}74%{transform:rotate(1deg) scale(1)}81%{transform:rotate(0) scale(1)}100%{transform:rotate(0) scale(1.02)}}
-@keyframes wahWord{0%,56%{opacity:0;transform:scale(.8)}68%{opacity:1;transform:scale(1.08)}78%,100%{opacity:1;transform:scale(1)}}
+.wah-pop{position:absolute;bottom:16%;width:120px;margin-left:-60px;display:flex;flex-direction:column;align-items:center;color:var(--amber);animation:wahRise 1.65s linear forwards}
+/* The gesture, from the final phase of the listener's video of a Wah!: the hand enters already
+   fanned open (thumb between middle and index finger) and swings back into the pose of the
+   listener's photo, which the button shows (wrist tilted back, fingers fanned toward the singer,
+   thumb tucked). The hand morphs across those final keyframes over 0.56 s (wahMorph, JS) while
+   rising steadily and turning gently (wahRise, wahTurn), with the thumb crease fading in as the
+   thumb tucks. "Wah!" arrives once the hand has risen and landed (~0.79 s of 1.65 s), holds,
+   and fades out as it finishes rising. */
+.wah-pop .hand{width:90px;height:76px;overflow:hidden;filter:drop-shadow(0 0 18px rgba(255,210,122,.45));transform-origin:33% 100%;animation:wahTurn 1.65s ease-out forwards}
+.wah-pop span{animation:wahWord 1.65s ease-out forwards;margin-top:2px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
+@keyframes wahRise{0%{opacity:0;transform:translateY(34px) scale(.91)}7%{opacity:1;transform:translateY(27px) scale(.95)}48%{transform:translateY(-18px) scale(1)}79%{opacity:1;transform:translateY(-32px) scale(1.01)}100%{opacity:0;transform:translateY(-44px) scale(1.02)}}
+@keyframes wahTurn{0%{transform:translateY(7px) rotate(-10deg) scale(.96)}40%{transform:translateY(0) rotate(1deg) scale(1)}50%{transform:rotate(0) scale(1)}100%{transform:rotate(0) scale(1.02)}}
+@keyframes wahWord{0%,48%{opacity:0;transform:scale(.8)}60%{opacity:1;transform:scale(1.08)}70%,100%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){
   .wah-pop,.wah-pop span,.wah-pop .hand,#wah.hit svg{animation:none}
   .wah-pop{animation:wahFade 1.4s ease forwards}
@@ -292,10 +287,10 @@ body.menu-open #menu-sheet{display:block}
      i-wah (the button): the hand raised toward the singer, wrist tilted back, fingers fanned,
      thumb tucked across the palm (the dark line: its top edge). Drawn a little bolder than the photo so it
      reads at 20 px without its "Wah!" label.
-     The hand rising over the stage ends in the same pose. It passes through keyframes traced
-     from the listener's video (WAH_KEYS, wahMorph): the bud (fingers pinched, thumb the bump on
-     the left), the fingers splaying out with the thumb in front of the palm, then this pose;
-     the crease between thumb and forefinger shows in the bud and as the hand lands.
+     The hand rising over the stage ends in the same pose. It morphs across the final opening
+     keyframes traced from the listener's video (WAH_KEYS, wahMorph): already fanned open with
+     the thumb between the middle and index fingers, tilting back into this pose as the thumb
+     tucks and its crease fades in.
      (A side-on trace with the fingers fanned wide read as a shrub or fountain.) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-wah" viewBox="0 0 64 64"><path fill="currentColor" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" d="M3.9 58.1C3.4 57.6 4.0 57.3 4.2 55.5C4.4 53.8 4.7 49.6 5.0 47.4C5.4 45.2 5.7 43.8 6.2 42.3C6.8 40.9 7.7 39.5 8.6 38.5C9.5 37.5 10.4 37.1 11.6 36.3C12.9 35.5 14.8 34.7 16.2 33.7C17.5 32.8 19.5 32.2 19.7 30.7C20.0 29.2 18.5 26.5 17.7 24.6C16.9 22.7 15.9 20.7 15.2 19.0C14.4 17.4 13.5 15.7 13.3 14.8C13.2 13.8 13.8 13.4 14.2 13.2C14.5 13.1 15.0 13.0 15.7 13.7C16.4 14.5 17.3 16.5 18.2 18.0C19.1 19.6 20.2 21.5 21.3 23.1C22.4 24.6 24.0 27.4 24.8 27.4C25.6 27.4 25.7 24.8 25.8 23.1C25.9 21.3 25.4 19.0 25.3 17.0C25.2 15.0 25.2 12.6 25.3 10.9C25.4 9.2 25.5 7.7 25.8 6.9C26.1 6.0 26.7 5.9 27.1 5.8C27.6 5.8 28.2 5.6 28.6 6.7C28.9 7.7 29.1 10.0 29.4 11.9C29.7 13.8 30.0 16.1 30.4 18.0C30.7 19.9 31.1 21.6 31.4 23.1C31.7 24.6 31.9 27.0 32.4 26.9C32.9 26.8 33.6 24.1 34.4 22.6C35.3 21.1 36.5 19.4 37.5 18.0C38.4 16.6 39.2 15.3 40.0 14.0C40.8 12.6 41.4 10.9 42.0 9.9C42.7 8.9 43.2 8.2 43.8 8.1C44.3 7.9 45.2 8.2 45.4 8.9C45.5 9.6 45.0 11.1 44.6 12.4C44.1 13.8 43.2 15.5 42.5 17.0C41.9 18.5 41.0 19.8 40.5 21.6C40.0 23.3 38.8 26.5 39.5 27.3C40.2 28.1 43.1 26.9 44.6 26.4C46.1 25.9 47.3 25.2 48.6 24.5C50.0 23.8 51.3 23.1 52.7 22.5C54.0 21.8 55.6 20.9 56.7 20.4C57.9 20.0 58.9 19.5 59.6 19.6C60.2 19.7 60.7 20.5 60.7 21.0C60.6 21.6 59.9 22.1 59.3 22.7C58.6 23.2 57.8 23.7 56.7 24.5C55.6 25.3 54.0 26.6 52.7 27.5C51.3 28.5 49.8 29.2 48.6 30.0C47.4 30.7 46.6 31.3 45.6 32.0C44.6 32.7 43.7 33.5 42.5 34.2C41.4 35.0 39.8 35.8 38.5 36.7C37.1 37.5 35.8 38.2 34.4 39.2C33.1 40.2 31.7 41.6 30.4 42.8C29.0 44.0 27.7 45.2 26.3 46.4C25.0 47.6 23.4 48.9 22.3 49.9C21.1 51.0 20.2 51.6 19.5 52.5C18.9 53.4 18.5 54.6 18.2 55.5C17.9 56.5 18.5 57.6 17.9 58.1C17.3 58.5 15.6 58.2 14.5 58.3C13.3 58.3 12.1 58.4 10.9 58.4C9.7 58.4 8.5 58.3 7.4 58.3C6.2 58.2 4.4 58.5 3.9 58.1Z"/><path fill="none" stroke="rgba(8,7,15,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M23.1 34.1C23.4 33.8 24.5 32.8 25.3 32.2C26.1 31.6 26.8 31.2 27.6 30.7C28.5 30.2 29.2 29.5 30.4 29.1C31.5 28.6 33.1 28.2 34.4 27.8C35.7 27.5 37.2 27.2 38.2 27.1C39.2 27.1 40.0 27.5 40.3 27.5"/></symbol>
@@ -2452,7 +2447,7 @@ function renderWahs(){
   $('wah').title = `W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest` + (wahs.length ? ` · ${wahs.length} on this recording` : '');
 }
 let wahLastPop = null;   // the hand most recently sent up: {el, at, n}
-const WAH_JOIN_MS = 1400;
+const WAH_JOIN_MS = 1250;
 function wahBurst(own = true, n = 1){
   if(own){
     const btn = $('wah'); btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
@@ -2482,25 +2477,16 @@ function wahBurst(own = true, n = 1){
   wahLastPop = {el: pop, at: performance.now(), n};
   wahMorph(pop.querySelector('path'), pop.querySelector('.thumb'), pop.querySelector('.lines'));
 }
-// Keyframes of the gesture traced from the listener's video (frames 3, 12, 17, 21 and 26, at their own
-// times) and, last, the pose from their photo that the button shows. In each, the hand (palm and
-// four fingers: wrist, little, ring, middle, index, wrist) and the thumb are separate outlines,
-// each matched point for point across keyframes (fingertips and the dips between them line up),
-// so the animation passes through what the video shows:
-//   0.2 s  the bud: forearm up, wrist bent, fingers pinched and leaning toward the singer; the
-//          thumb is the bump on the left
-//   0.4 s  the thumb, wide, comes up in front on the left, index up and right (motion-blurred
-//          frame: approximate)
-//   0.57 s little and ring fingers splay out to the left, index up, thumb in front of the palm
-//   0.7 s  the same, opening further
-//   0.87 s further still, the thumb between the middle and index fingers
-//          (while the thumb is in front of the palm the crease is hidden; it shows in the bud
-//          and again as the hand lands)
-//   1.2 s  the Wah! pose: wrist tilted back, fingers fanned toward the singer, thumb tucked
+// Keyframes of the gesture's final opening phase (frame 26 of the listener's video, then the pose
+// from their photo that the button shows). In each, the hand (palm and four fingers: wrist, little,
+// ring, middle, index, wrist) and the thumb are separate outlines, matched point for point across
+// keyframes (fingertips and the dips between them line up):
+//   0.00 s fingers fanned open, the thumb between the middle and index fingers
+//   0.56 s the Wah! pose: wrist tilted back, fingers fanned toward the singer, thumb tucked
 // The crease between thumb and forefinger (and the thumb) are kept relative to the hand - the dip
 // between middle and index finger (outline point WAH_CD) and the wrist's centre, in that frame's
 // axes - so they travel and turn with the palm. Units of the pop's 76x64 frame.
-const WAH_KEYS = [{"t":0.2,"hand":[16.5,68.0,16.3,65.3,16.1,62.6,15.8,59.9,15.6,57.1,15.4,54.4,15.2,51.7,15.0,49.0,14.9,46.3,14.9,43.5,14.9,40.8,14.9,38.1,15.8,35.8,17.9,34.1,20.0,32.4,22.1,30.6,24.1,28.8,26.1,26.9,28.2,25.2,30.4,23.5,32.5,21.8,34.5,20.0,36.2,17.9,38.0,15.8,39.9,13.9,40.2,13.7,40.4,13.6,40.6,13.5,40.9,13.3,41.1,13.2,41.3,13.0,41.6,12.9,41.8,12.8,42.0,12.8,42.3,12.8,42.5,12.7,42.7,12.7,43.0,12.6,43.2,12.6,43.3,12.8,43.3,13.0,43.4,13.2,43.5,13.4,43.6,13.6,43.6,13.8,43.7,14.0,43.6,14.3,43.6,14.6,43.6,14.9,43.5,15.2,43.5,15.4,43.4,15.7,43.4,16.0,43.3,16.3,43.1,16.6,43.0,16.9,42.9,17.1,42.8,17.4,42.7,17.7,42.5,18.0,42.6,18.3,42.6,18.7,42.6,19.1,42.6,19.5,42.7,19.8,42.7,20.2,42.7,20.6,42.7,20.9,42.7,23.6,42.0,26.3,41.0,28.8,39.6,31.1,38.9,33.6,38.6,36.3,38.4,39.0,38.1,41.7,37.4,44.4,36.5,46.9,35.2,49.3,34.3,51.8,33.7,54.5,33.4,57.2,33.4,59.9,33.4,62.6,33.5,65.3,33.5,68.0],"thumb":[0.499,0.376,0.458,0.396,0.413,0.403,0.369,0.395,0.324,0.384,0.279,0.374,0.234,0.368,0.188,0.364,0.151,0.337,0.166,0.306,0.195,0.291,0.229,0.281,0.262,0.273,0.297,0.273,0.332,0.274,0.376,0.295,0.419,0.32,0.461,0.345],"crease":[0.349,0.284,0.382,0.312,0.425,0.323,0.463,0.31,0.495,0.289,0.529,0.264,0.563,0.242]},{"t":0.4,"hand":[18.1,68.0,18.2,66.3,18.2,64.6,18.3,62.9,18.4,61.2,18.5,59.5,18.6,57.8,18.7,56.1,18.8,54.4,18.9,52.7,18.6,51.1,18.3,49.4,17.9,47.7,17.5,46.1,17.2,44.4,16.9,42.7,16.6,41.1,16.5,39.4,16.6,37.7,16.7,36.0,17.1,34.3,17.6,32.7,18.1,31.1,16.8,30.0,16.0,28.6,16.5,27.9,17.2,27.5,18.1,27.4,19.0,27.5,19.8,27.7,20.6,27.5,21.4,27.0,22.0,25.8,22.7,24.5,23.2,23.2,23.6,21.9,24.1,20.6,24.5,19.3,25.0,18.0,25.9,18.7,26.9,19.4,27.6,20.3,28.3,21.3,28.8,22.3,29.2,23.4,29.6,24.5,30.4,22.9,31.2,21.3,32.0,19.8,32.8,18.2,33.6,16.6,34.7,15.2,36.2,14.2,37.2,15.2,37.6,16.6,37.7,18.0,37.7,19.4,37.6,20.9,37.4,22.3,37.1,23.7,38.4,22.3,39.4,20.6,40.2,18.8,41.1,17.1,42.0,15.4,42.8,13.6,43.8,12.0,45.2,10.6,45.8,13.7,45.1,16.9,44.3,20.1,43.4,23.3,42.8,26.6,41.8,29.8,40.9,32.9,40.0,36.1,38.9,39.2,38.0,42.4,37.0,45.6,35.6,48.6,34.4,51.6,33.7,54.9,33.1,58.1,32.7,61.4,32.4,64.7,32.1,68.0],"thumb":[0.237,0.328,0.186,0.322,0.135,0.319,0.083,0.319,0.031,0.322,-0.02,0.327,-0.072,0.331,-0.12,0.314,-0.157,0.28,-0.145,0.224,-0.1,0.187,-0.046,0.163,0.01,0.148,0.069,0.145,0.128,0.143,0.177,0.175,0.215,0.217,0.236,0.27],"crease":[-0.134,0.214,-0.096,0.193,-0.053,0.174,-0.009,0.158,0.038,0.153,0.081,0.148,0.122,0.148]},{"t":0.57,"hand":[16.8,68.0,17.1,65.9,17.4,63.7,17.7,61.6,18.0,59.5,18.2,57.3,18.4,55.2,18.3,53.0,18.2,50.9,18.1,48.7,18.2,46.6,18.3,44.4,18.5,42.3,18.7,40.1,18.9,38.0,19.4,35.9,20.0,33.8,20.9,31.9,21.5,30.0,19.9,28.5,18.3,27.2,16.5,26.0,14.6,24.9,12.8,23.8,11.6,22.1,13.1,21.0,15.1,21.3,17.0,22.0,18.9,22.8,20.7,23.7,22.5,24.7,24.2,25.9,23.5,24.1,22.8,22.4,22.0,20.7,21.3,19.0,20.4,17.4,19.5,15.7,19.3,13.9,20.6,13.5,21.7,14.0,22.9,14.7,23.9,15.6,24.9,16.6,25.9,17.4,27.0,18.3,27.0,16.7,27.1,15.1,27.4,13.5,27.7,11.9,28.4,10.4,29.2,9.1,30.7,8.5,32.5,10.1,33.4,12.4,33.9,14.8,34.2,17.2,34.5,19.7,34.8,22.1,35.2,24.5,35.9,22.2,36.6,19.9,37.3,17.5,38.0,15.1,38.6,12.7,39.1,10.3,40.0,8.0,41.7,6.5,43.7,9.4,44.2,12.9,44.2,16.4,43.7,19.9,42.8,23.4,41.5,26.7,40.1,30.0,38.6,33.2,37.2,36.5,36.3,39.9,35.4,43.3,34.3,46.7,33.7,50.2,33.3,53.8,33.2,57.3,33.2,60.9,33.2,64.4,33.2,68.0],"thumb":[0.303,0.069,0.237,0.098,0.169,0.119,0.099,0.135,0.027,0.144,-0.044,0.152,-0.116,0.159,-0.187,0.164,-0.258,0.155,-0.224,0.115,-0.184,0.083,-0.137,0.06,-0.09,0.038,-0.041,0.018,0.007,-0.002,0.084,0.004,0.161,0.012,0.236,0.031],"crease":[-0.267,0.115,-0.226,0.098,-0.184,0.085,-0.142,0.071,-0.101,0.054,-0.059,0.037,-0.012,0.014]},{"t":0.7,"hand":[16.1,68.0,16.5,65.9,16.8,63.8,17.2,61.7,17.5,59.6,17.8,57.5,18.0,55.4,18.3,53.2,18.7,51.2,19.2,49.1,19.7,47.0,20.1,44.9,20.5,42.8,20.8,40.7,21.0,38.6,21.4,36.5,21.7,34.4,21.2,32.5,20.0,30.7,18.4,29.3,16.8,27.9,15.1,26.6,13.4,25.3,12.0,23.7,11.2,21.8,13.0,21.1,14.9,22.0,16.7,23.0,18.5,24.0,20.3,25.1,21.9,26.4,23.7,27.5,22.9,25.6,21.9,23.8,20.9,22.1,19.8,20.3,18.8,18.6,18.1,16.6,17.5,14.7,19.0,13.9,20.5,14.8,21.9,15.9,23.2,17.1,24.4,18.4,25.5,19.8,26.5,21.3,26.3,19.4,26.0,17.6,25.9,15.7,25.7,13.9,25.7,12.0,25.7,10.2,26.8,8.6,28.7,11.4,30.1,12.6,32.4,10.2,34.8,12.0,35.8,15.3,36.3,18.7,37.1,22.1,37.3,20.1,37.5,18.1,37.6,16.2,37.6,14.2,37.6,12.2,37.9,10.3,38.4,8.3,39.1,6.5,41.6,8.9,43.0,12.2,43.4,15.7,43.6,19.3,43.0,22.8,42.4,26.3,41.6,29.8,40.8,33.3,39.8,36.7,38.7,40.1,37.4,43.5,36.1,46.8,35.3,50.2,34.6,53.7,34.4,57.3,34.1,60.9,34.0,64.4,33.9,68.0],"thumb":[0.303,0.106,0.242,0.134,0.177,0.149,0.11,0.159,0.043,0.164,-0.024,0.168,-0.091,0.172,-0.159,0.171,-0.222,0.148,-0.201,0.105,-0.165,0.077,-0.124,0.054,-0.081,0.034,-0.037,0.016,0.007,-0.002,0.09,0.001,0.171,0.016,0.247,0.047],"crease":[-0.274,0.072,-0.242,0.057,-0.203,0.043,-0.156,0.031,-0.109,0.022,-0.061,0.013,-0.013,0.004]},{"t":0.87,"hand":[16.3,68.0,16.6,65.4,16.8,62.8,17.1,60.2,17.3,57.7,17.6,55.1,17.9,52.5,18.3,49.9,18.8,47.4,20.1,45.1,21.4,42.9,22.5,40.5,23.6,38.1,24.6,35.8,25.8,33.4,27.0,31.1,28.6,29.1,27.6,27.1,25.9,25.2,24.0,23.4,22.0,21.7,20.0,20.0,18.3,18.1,16.6,16.1,16.3,13.9,18.9,14.0,21.2,15.7,23.3,17.7,25.3,19.8,27.2,21.9,28.9,24.2,30.6,26.5,29.4,23.7,28.3,20.8,27.1,18.0,26.0,15.2,24.9,12.3,23.6,9.5,24.5,6.8,26.5,7.4,27.5,9.3,28.6,11.0,29.8,12.8,31.2,14.4,32.7,15.9,34.3,17.2,34.3,15.2,34.1,13.3,33.8,11.3,33.5,9.4,33.2,7.5,33.1,5.6,34.3,4.0,37.7,7.7,39.3,12.9,41.7,14.9,44.0,10.2,45.6,14.1,44.7,19.5,43.5,24.9,44.9,22.8,46.4,20.8,47.2,18.4,47.9,16.0,48.5,13.6,48.9,11.1,49.6,8.7,50.7,6.5,53.0,9.0,53.2,12.7,52.6,16.3,51.3,19.8,50.3,23.3,48.8,26.7,47.2,30.0,45.5,33.3,43.9,36.6,42.2,40.0,40.6,43.3,38.9,46.6,37.4,49.9,36.1,53.4,35.5,57.0,34.9,60.7,34.4,64.3,33.9,68.0],"thumb":[0.123,0.039,0.069,0.048,0.015,0.058,-0.038,0.072,-0.091,0.085,-0.144,0.098,-0.197,0.111,-0.251,0.118,-0.304,0.107,-0.272,0.064,-0.219,0.047,-0.165,0.034,-0.11,0.022,-0.056,0.009,-0.001,-0.003,0.033,0.001,0.067,0.005,0.1,0.014],"crease":[-0.282,0.087,-0.244,0.07,-0.201,0.055,-0.156,0.044,-0.112,0.033,-0.067,0.021,-0.018,0.011]},{"t":1.2,"hand":[17.8,68.0,18.0,65.5,18.3,63.0,18.5,60.6,18.8,58.1,19.0,55.6,19.3,53.1,19.5,50.6,20.0,48.2,20.6,45.8,21.7,43.6,23.0,41.4,24.9,39.9,27.0,38.5,29.1,37.3,31.2,36.0,33.1,34.3,33.7,32.4,32.9,30.0,32.1,27.6,31.1,25.4,30.1,23.1,29.1,20.8,28.1,18.5,28.6,16.3,30.6,17.6,31.9,19.8,33.2,22.0,34.5,24.2,35.9,26.3,37.5,28.3,39.1,30.3,39.8,27.2,39.9,24.1,39.7,21.0,39.6,17.8,39.6,14.6,39.9,11.5,41.4,9.0,43.0,11.3,43.5,14.4,44.0,17.5,44.5,20.6,45.1,23.7,45.8,26.8,46.6,29.8,47.9,27.0,49.4,24.3,51.2,21.7,52.8,19.0,54.4,16.4,55.8,13.6,57.8,11.2,59.1,13.2,58.3,16.1,57.1,18.8,55.9,21.6,54.7,24.3,54.1,27.2,53.6,30.2,56.4,29.7,59.2,29.0,61.9,27.8,64.4,26.5,67.0,25.2,69.6,23.9,72.3,22.9,74.5,24.0,71.9,26.5,69.0,28.6,66.1,30.7,63.1,32.5,60.1,34.5,57.1,36.6,54.1,38.5,51.1,40.4,48.1,42.4,45.4,44.8,42.7,47.1,40.0,49.5,37.3,51.9,34.7,54.3,32.9,57.3,32.5,60.8,32.3,64.4,32.2,68.0],"thumb":[0.354,0.142,0.311,0.115,0.268,0.088,0.225,0.062,0.184,0.032,0.144,0.001,0.104,-0.03,0.061,-0.057,0.011,-0.056,0.007,0.011,0.057,0.064,0.115,0.109,0.179,0.144,0.247,0.17,0.319,0.187,0.328,0.176,0.337,0.166,0.346,0.154],"crease":[-0.007,-0.016,0.013,0.024,0.072,0.078,0.143,0.13,0.204,0.155,0.259,0.174,0.319,0.187]}];
+const WAH_KEYS = [{"t":0,"hand":[16.3,68.0,16.6,65.4,16.8,62.8,17.1,60.2,17.3,57.7,17.6,55.1,17.9,52.5,18.3,49.9,18.8,47.4,20.1,45.1,21.4,42.9,22.5,40.5,23.6,38.1,24.6,35.8,25.8,33.4,27.0,31.1,28.6,29.1,27.6,27.1,25.9,25.2,24.0,23.4,22.0,21.7,20.0,20.0,18.3,18.1,16.6,16.1,16.3,13.9,18.9,14.0,21.2,15.7,23.3,17.7,25.3,19.8,27.2,21.9,28.9,24.2,30.6,26.5,29.4,23.7,28.3,20.8,27.1,18.0,26.0,15.2,24.9,12.3,23.6,9.5,24.5,6.8,26.5,7.4,27.5,9.3,28.6,11.0,29.8,12.8,31.2,14.4,32.7,15.9,34.3,17.2,34.3,15.2,34.1,13.3,33.8,11.3,33.5,9.4,33.2,7.5,33.1,5.6,34.3,4.0,37.7,7.7,39.3,12.9,41.7,14.9,44.0,10.2,45.6,14.1,44.7,19.5,43.5,24.9,44.9,22.8,46.4,20.8,47.2,18.4,47.9,16.0,48.5,13.6,48.9,11.1,49.6,8.7,50.7,6.5,53.0,9.0,53.2,12.7,52.6,16.3,51.3,19.8,50.3,23.3,48.8,26.7,47.2,30.0,45.5,33.3,43.9,36.6,42.2,40.0,40.6,43.3,38.9,46.6,37.4,49.9,36.1,53.4,35.5,57.0,34.9,60.7,34.4,64.3,33.9,68.0],"thumb":[0.123,0.039,0.069,0.048,0.015,0.058,-0.038,0.072,-0.091,0.085,-0.144,0.098,-0.197,0.111,-0.251,0.118,-0.304,0.107,-0.272,0.064,-0.219,0.047,-0.165,0.034,-0.11,0.022,-0.056,0.009,-0.001,-0.003,0.033,0.001,0.067,0.005,0.1,0.014],"crease":[-0.282,0.087,-0.244,0.07,-0.201,0.055,-0.156,0.044,-0.112,0.033,-0.067,0.021,-0.018,0.011]},{"t":0.56,"hand":[17.8,68.0,18.0,65.5,18.3,63.0,18.5,60.6,18.8,58.1,19.0,55.6,19.3,53.1,19.5,50.6,20.0,48.2,20.6,45.8,21.7,43.6,23.0,41.4,24.9,39.9,27.0,38.5,29.1,37.3,31.2,36.0,33.1,34.3,33.7,32.4,32.9,30.0,32.1,27.6,31.1,25.4,30.1,23.1,29.1,20.8,28.1,18.5,28.6,16.3,30.6,17.6,31.9,19.8,33.2,22.0,34.5,24.2,35.9,26.3,37.5,28.3,39.1,30.3,39.8,27.2,39.9,24.1,39.7,21.0,39.6,17.8,39.6,14.6,39.9,11.5,41.4,9.0,43.0,11.3,43.5,14.4,44.0,17.5,44.5,20.6,45.1,23.7,45.8,26.8,46.6,29.8,47.9,27.0,49.4,24.3,51.2,21.7,52.8,19.0,54.4,16.4,55.8,13.6,57.8,11.2,59.1,13.2,58.3,16.1,57.1,18.8,55.9,21.6,54.7,24.3,54.1,27.2,53.6,30.2,56.4,29.7,59.2,29.0,61.9,27.8,64.4,26.5,67.0,25.2,69.6,23.9,72.3,22.9,74.5,24.0,71.9,26.5,69.0,28.6,66.1,30.7,63.1,32.5,60.1,34.5,57.1,36.6,54.1,38.5,51.1,40.4,48.1,42.4,45.4,44.8,42.7,47.1,40.0,49.5,37.3,51.9,34.7,54.3,32.9,57.3,32.5,60.8,32.3,64.4,32.2,68.0],"thumb":[0.354,0.142,0.311,0.115,0.268,0.088,0.225,0.062,0.184,0.032,0.144,0.001,0.104,-0.03,0.061,-0.057,0.011,-0.056,0.007,0.011,0.057,0.064,0.115,0.109,0.179,0.144,0.247,0.17,0.319,0.187,0.328,0.176,0.337,0.166,0.346,0.154],"crease":[-0.007,-0.016,0.013,0.024,0.072,0.078,0.143,0.13,0.204,0.155,0.259,0.174,0.319,0.187]}];
 const WAH_CD = 59;
 const WAH_PIVOT = [25.0, 83.0];
 function wahPath(pts){
@@ -2548,8 +2534,8 @@ function wahMorph(path, thumbPath, crease){
   };
   const mix = (A, B, u) => A.map((v, i) => v + (B[i] - v) * u);
   const K = WAH_KEYS, last = K[K.length - 1];
-  // seconds, the video's own pace: the bud holds a moment as it rises, the fingers splay out
-  // (0.57 s, 0.7 s), and the hand lands in the Wah! pose at 1.2 s of 1.9 s; held, then it fades.
+  // Morphs across the final opening keyframes over 0.56 s as the hand rises; "Wah!" arrives at
+  // ~0.79 s of 1.65 s once the hand has climbed and landed, holds, then fades out.
   const draw = t => {
     let a = K[0], b = K[0], u = 0;
     if(t >= last.t){ a = b = last; }
@@ -2558,9 +2544,8 @@ function wahMorph(path, thumbPath, crease){
     path.setAttribute('d', wahPath(H));
     thumbPath.setAttribute('d', wahPath(wahWorld(mix(a.thumb, b.thumb, u), H)));
     crease.setAttribute('d', wahLine(wahWorld(mix(a.crease, b.crease, u), H)));
-    // the crease shows in the bud and as the hand lands, not while the thumb is in front of the
-    // palm (0.34-0.88 s): there a line along one side of the thumb read as a split finger
-    const op = t < 0.22 ? 1 : t < 0.34 ? (0.34 - t) / 0.12 : t < 0.88 ? 0 : t < 0.98 ? (t - 0.88) / 0.1 : 1;
+    // fade the crease in across the first third of the opening morph as the thumb tucks down
+    const op = t < 0.02 ? 0 : t < 0.19 ? (t - 0.02) / 0.17 : 1;
     crease.setAttribute('stroke-opacity', op.toFixed(2));
   };
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ draw(last.t); return; }
