@@ -13,6 +13,9 @@ feedback.json (only entries that clearly say what is there):
   transcription and audited in removed_notes with reason "listener".
 - sahitya: ranges where the listener hears words (bandish text), not sargam.
   Used by analyze_performance so no Sargam phase is formed there.
+- tihai: listener-confirmed tihais missed by detect_tihais (e.g. a bol tihai
+  that lands on the mukhda pickup before Sam rather than squarely on Sam).
+  Merged into expression.json by analyze_performance.
 - voice_in_accompaniment: ranges where the listener hears the singer right
   through, but the vocal stem has gaps because the separator put the voice in
   no_vocals.wav (a very low voice sitting on the tanpura's mandra Sa: Yaman

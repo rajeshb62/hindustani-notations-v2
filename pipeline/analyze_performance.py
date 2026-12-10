@@ -714,6 +714,43 @@ def sahitya_ranges(d: Path) -> list[tuple[float, float]]:
     return out
 
 
+def merge_curated_tihais(detected: list[dict], d: Path) -> list[dict]:
+    """Merge listener-confirmed tihais from corrections.json into detected tihais.
+    Curated entries override any overlapping automatic detection and keep start-order."""
+    cp = d / "corrections.json"
+    if not cp.exists():
+        return detected
+    raw = json.loads(cp.read_text()).get("tihai", [])
+    if not raw:
+        return detected
+    curated: list[dict] = []
+    for c in raw:
+        pulses = [round(float(p), 2) for p in c["pulses"]]
+        if len(pulses) < 2:
+            continue
+        period = round(float(c.get("period_s", (pulses[-1] - pulses[0]) / (len(pulses) - 1))), 2)
+        sam = round(float(c["sam"]), 3) if c.get("sam") is not None else None
+        start = round(float(c.get("start", max(0.0, pulses[0] - 0.1))), 2)
+        default_end = max(pulses[-1] + period, (sam + 0.15) if sam is not None else 0.0)
+        end = round(float(c.get("end", default_end)), 2)
+        entry = {
+            "start": start,
+            "end": end,
+            "period_s": period,
+            "pulses": pulses,
+            "score": round(float(c.get("score", 1.0)), 3),
+            "source": "listener",
+        }
+        if sam is not None:
+            entry["sam"] = sam
+        curated.append(entry)
+    kept = [
+        t for t in detected
+        if not any(not (t["end"] < c["start"] or t["start"] > c["end"]) for c in curated)
+    ]
+    return sorted(kept + curated, key=lambda x: x["start"])
+
+
 def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
     d = DATA / slug
     p_path = d / "performance.json"
@@ -749,7 +786,7 @@ def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
     andolans = detect_andolans(contour, notes, perf)
     gamaks = detect_gamaks(contour, env_arr, env_step)
     pakads = detect_pakads(notes, perf)
-    tihais = detect_tihais(contour, env_arr, env_step, sams, duration)
+    tihais = merge_curated_tihais(detect_tihais(contour, env_arr, env_step, sams, duration), d)
 
     out = {
         "schema": "hindustani-expression-v1",

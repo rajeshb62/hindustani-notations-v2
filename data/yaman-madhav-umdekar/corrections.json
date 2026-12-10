@@ -10,5 +10,15 @@
   "voice_in_accompaniment": [
     {"start": 354.37, "end": 361.07, "feedback": "singer is singing in this entire stretch, low notes right through (listener, 2026-12-03)"},
     {"start": 362.74, "end": 365.88, "feedback": "singer is singing right through this stretch, no gaps (listener, 2026-12-03)"}
+  ],
+  "tihai": [
+    {
+      "start": 1230.95,
+      "end": 1236.52,
+      "sam": 1236.368,
+      "period_s": 1.48,
+      "pulses": [1231.05, 1232.56, 1233.98],
+      "why": "3-fold 'kaise' bol tihai closing vilambit Ektaal bada khayal into mukhda pickup -> Sam at 20:36.37"
+    }
   ]
 }

@@ -1104,6 +1104,35 @@ class DynamicsAndGlide(unittest.TestCase):
             held_phases,
         )
 
+    def test_merge_curated_tihais(self) -> None:
+        import json
+        import tempfile
+        from pathlib import Path
+        from pipeline.analyze_performance import merge_curated_tihais
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            detected = [
+                {"start": 100.0, "end": 104.5, "sam": 104.35, "period_s": 1.5, "pulses": [100.0, 101.5, 103.0], "score": 0.8},
+                {"start": 200.0, "end": 204.5, "sam": 204.35, "period_s": 1.5, "pulses": [200.0, 201.5, 203.0], "score": 0.75},
+            ]
+            # Without corrections.json, returns detected untouched.
+            self.assertEqual(merge_curated_tihais(detected, d), detected)
+
+            # Curated tihais merge in start order and override overlapping automatic ones.
+            (d / "corrections.json").write_text(json.dumps({
+                "tihai": [
+                    {"pulses": [150.0, 151.5, 153.0], "sam": 155.4},
+                    {"start": 199.5, "end": 205.0, "sam": 204.35, "period_s": 1.5, "pulses": [199.6, 201.1, 202.6]},
+                ]
+            }))
+            merged = merge_curated_tihais(detected, d)
+            self.assertEqual([m["start"] for m in merged], [100.0, 149.9, 199.5])
+            self.assertEqual(merged[1]["source"], "listener")
+            self.assertEqual(merged[1]["period_s"], 1.5)
+            self.assertEqual(merged[2]["source"], "listener")
+            self.assertEqual(merged[2]["pulses"], [199.6, 201.1, 202.6])
+
 
 class PhaseNotes(unittest.TestCase):
     def test_taan_notes_named_from_raga_and_fragments_merged(self):
