@@ -459,32 +459,140 @@ function currentSa(t){
   return h0 * Math.pow(h1 / h0, (t - t0) / (t1 - t0));
 }
 
+let envRaw = null;
+function setPos(nextPos){
+  POS = nextPos || TABLE_POS;
+  posKeys = Object.keys(POS);
+  posCents = new Float64Array(posKeys.length);
+  posColors = new Array(posKeys.length);
+  posKomal = new Uint8Array(posKeys.length);
+  posNames = new Array(posKeys.length);
+  posIndex = Object.create(null);
+  for(let i = 0; i < posKeys.length; i++){
+    const k = posKeys[i];
+    posIndex[k] = i;
+    posCents[i] = POS[k];
+    posColors[i] = COLORS[k] || '#fff';
+    posKomal[i] = KOMAL.has(k) ? 1 : 0;
+    posNames[i] = NAMES[k] || k;
+  }
+}
+let posKeys = [], posCents = new Float64Array(0), posColors = [], posKomal = new Uint8Array(0), posNames = [], posIndex = Object.create(null);
+setPos(TABLE_POS);
+
+function swaraMask(list){
+  if(!list || !list.length) return -1;
+  let m = 0;
+  for(let i = 0; i < list.length; i++){
+    const idx = posIndex[list[i]];
+    if(idx !== undefined) m |= (1 << idx);
+  }
+  return m || -1;
+}
+
+const LOG2_INV = 1200 / Math.LN2;
+function labelFor(sw, bo){
+  if(bo === 0) return sw;
+  if(bo === 1) return sw + "'";
+  if(bo === -1) return sw + '.';
+  return bo > 0 ? sw + "'".repeat(bo) : sw + '.'.repeat(-bo);
+}
+
 function mapHz(hz, t, only){
   // `only`: restrict the name to these swaras (taan notes named from the raga, pipeline.phase_notes)
   const sa = currentSa(t);
-  const cents = 1200 * Math.log2(hz/sa);
-  let oct = Math.floor(cents/1200);
-  let local = cents - oct*1200;
-  let best='S', err=1e9, bo=oct;
-  for (const [name, sc] of Object.entries(POS)){
-    if(only && !only.includes(name)) continue;
-    let e = local-sc, o=oct;
-    if(name==='S' && Math.abs(local-1200)<Math.abs(e)){ e=local-1200; o=oct+1; }
-    if(Math.abs(e)<Math.abs(err)){ err=e; best=name; bo=o; }
+  const mask = Array.isArray(only) ? swaraMask(only) : (typeof only === 'number' ? only : -1);
+  const cents = Math.log(hz / sa) * LOG2_INV;
+  const oct = Math.floor(cents / 1200);
+  const local = cents - oct * 1200;
+  let bestIdx = 0, err = 1e9, bo = oct;
+  const nPos = posKeys.length;
+  for(let j = 0; j < nPos; j++){
+    if(mask !== -1 && (mask & (1 << j)) === 0) continue;
+    let e = local - posCents[j], o = oct;
+    if(posKeys[j] === 'S'){
+      const eHi = local - 1200;
+      if(Math.abs(eHi) < Math.abs(e)){ e = eHi; o = oct + 1; }
+    }
+    if(Math.abs(e) < Math.abs(err)){ err = e; bestIdx = j; bo = o; }
   }
-  const idealCents = POS[best] + 1200*bo;
+  const best = posKeys[bestIdx];
+  const idealCents = posCents[bestIdx] + 1200 * bo;
   const ideal = sa * Math.pow(2, idealCents / 1200);
-  const label = bo>0 ? best+"'".repeat(bo) : bo<0 ? best+'.'.repeat(-bo) : best;
-  return {swara:best, octave:bo, cents_off:err, idealCents, label, ideal, color:COLORS[best]||'#fff', komal:KOMAL.has(best), name:NAMES[best]||best};
+  return {
+    swara: best, octave: bo, cents_off: err, idealCents,
+    label: labelFor(best, bo), ideal,
+    color: posColors[bestIdx], komal: posKomal[bestIdx] === 1, name: posNames[bestIdx],
+  };
 }
 
 function remap(){
   if(!perf) return;
   // Taan notes are named from the raga playing at that moment (phase_notes.swaras_at; older files: one list)
   const pn = perf.phase_notes || {};
-  const only = t => { for(const s of pn.swaras_at || []) if(t >= s.start && (s.end == null || t < s.end)) return s.swaras;
-                      return pn.swaras || (pn.swaras_at && pn.swaras_at.length ? pn.swaras_at[pn.swaras_at.length - 1].swaras : null); };
-  allNotes = perf.notes.map(n => ({...n, ...mapHz(n.hz, n.t + n.dur * 0.5, n.raga_only ? only(n.t) : null)}));
+  const swarasAt = Array.isArray(pn.swaras_at) ? pn.swaras_at.map(s => ({
+    start: s.start, end: s.end, mask: swaraMask(s.swaras)
+  })) : null;
+  const defaultMask = swaraMask(pn.swaras || (pn.swaras_at && pn.swaras_at.length ? pn.swaras_at[pn.swaras_at.length - 1].swaras : null));
+  const curve = perf.sa_curve && perf.sa_curve.length ? perf.sa_curve : null;
+  const curveLen = curve ? curve.length : 0;
+  const srcNotes = perf.notes || [];
+  const N = srcNotes.length;
+  const out = new Array(N);
+  const nPos = posKeys.length;
+  const sIdx = posIndex['S'] ?? 0;
+  let ci = 0, si = 0;
+
+  for(let i = 0; i < N; i++){
+    const n = srcNotes[i];
+    const tMid = n.t + n.dur * 0.5;
+    let sa = baseSa;
+    if(curve){
+      if(curveLen === 1 || tMid <= curve[0][0]){
+        sa = curve[0][1];
+      } else if(tMid >= curve[curveLen - 1][0]){
+        sa = curve[curveLen - 1][1];
+      } else {
+        while(ci + 1 < curveLen - 1 && curve[ci + 1][0] <= tMid) ci++;
+        const t0 = curve[ci][0], h0 = curve[ci][1], t1 = curve[ci + 1][0], h1 = curve[ci + 1][1];
+        sa = t1 <= t0 ? h0 : h0 * Math.pow(h1 / h0, (tMid - t0) / (t1 - t0));
+      }
+    }
+    let mask = -1;
+    if(n.raga_only){
+      mask = defaultMask;
+      if(swarasAt){
+        while(si < swarasAt.length && swarasAt[si].end != null && n.t >= swarasAt[si].end) si++;
+        if(si < swarasAt.length && n.t >= swarasAt[si].start && (swarasAt[si].end == null || n.t < swarasAt[si].end)){
+          mask = swarasAt[si].mask;
+        }
+      }
+    }
+    const cents = Math.log(n.hz / sa) * LOG2_INV;
+    const oct = Math.floor(cents / 1200);
+    const local = cents - oct * 1200;
+    let bestIdx = 0, err = 1e9, bo = oct;
+    for(let j = 0; j < nPos; j++){
+      if(mask !== -1 && (mask & (1 << j)) === 0) continue;
+      let e = local - posCents[j], o = oct;
+      if(j === sIdx){
+        const eHi = local - 1200;
+        if(Math.abs(eHi) < Math.abs(e)){ e = eHi; o = oct + 1; }
+      }
+      if(Math.abs(e) < Math.abs(err)){ err = e; bestIdx = j; bo = o; }
+    }
+    const best = posKeys[bestIdx];
+    const idealCents = posCents[bestIdx] + 1200 * bo;
+    const ideal = sa * Math.pow(2, idealCents / 1200);
+    out[i] = {
+      t: n.t, dur: n.dur, hz: n.hz, conf: n.conf,
+      glide: n.glide || 0, onset: n.onset || 0, orn: n.orn || 0, raga_only: n.raga_only || 0,
+      swara: best, octave: bo, cents_off: err, idealCents,
+      label: labelFor(best, bo), ideal,
+      color: posColors[bestIdx], komal: posKomal[bestIdx] === 1, name: posNames[bestIdx],
+    };
+  }
+  allNotes = out;
   applyView();
 }
 
@@ -545,13 +653,20 @@ function stopFlute(){
 }
 
 function decodeEnvelope(env){
-  envData = null; envStep = 0.02;
-  if(!env || !env.b64) return;
-  const bin = atob(env.b64);
+  envData = null;
+  envRaw = (env && env.b64) ? env : null;
+  envStep = (env && env.step) || 0.02;
+}
+
+function ensureEnvDecoded(){
+  if(envData || !envRaw) return envData;
+  const bin = atob(envRaw.b64);
   const arr = new Uint8Array(bin.length);
   for(let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   envData = arr;
-  envStep = env.step || 0.02;
+  envStep = envRaw.step || 0.02;
+  envRaw = null;
+  return envData;
 }
 
 function vocalRms(){
@@ -571,6 +686,7 @@ function droneLevel(){
 }
 
 function envMult(t){
+  if(!envData && envRaw && playing) ensureEnvDecoded();
   if(!envData || !envData.length) return 1.0;
   const k = t / envStep;
   const i = Math.min(envData.length - 1, Math.max(0, Math.floor(k)));
@@ -759,7 +875,9 @@ function pump(t){
 }
 
 function pumpDynamics(t){
-  if(!dynGain || !ctx || !envData) return;
+  if(!dynGain || !ctx) return;
+  if(!envData && envRaw) ensureEnvDecoded();
+  if(!envData) return;
   const now = ctx.currentTime;
   if(!dsched){
     dsched = {tNext: t, minAt: now + 0.015};
@@ -928,7 +1046,8 @@ function drawRoll(t){
   g.font = '600 10px "Space Grotesk", sans-serif';
   g.textBaseline = 'middle';
   for(let oct = -2; oct <= 2; oct++){
-    for(const [sw, sc] of Object.entries(POS)){
+    for(let j = 0; j < posKeys.length; j++){
+      const sw = posKeys[j], sc = posCents[j];
       if(!ragaSw.has(sw)) continue;
       const c = oct * 1200 + sc;
       if(c < loC || c > hiC) continue;
@@ -1192,34 +1311,42 @@ const amb = {
 
 function initAmbientRange(){
   let lo = -360, hi = 1320;
-  const vals = [];
-  const runs = perf?.contour?.runs;
-  if(runs && runs.length){
-    const stride = Math.max(1, Math.floor(runs.length / 400));
-    for(let ri = 0; ri < runs.length; ri += stride){
-      const arr = runs[ri][1];
-      for(let k = 0; k < arr.length; k += 8) vals.push(arr[k]);
+  if(Array.isArray(perf?.pitch_range) && perf.pitch_range.length === 2){
+    lo = perf.pitch_range[0];
+    hi = perf.pitch_range[1];
+  } else {
+    const vals = [];
+    const runs = perf?.contour?.runs;
+    if(runs && runs.length){
+      const stride = Math.max(1, Math.floor(runs.length / 240));
+      for(let ri = 0; ri < runs.length; ri += stride){
+        const arr = runs[ri][1];
+        const kStride = Math.max(8, Math.floor(arr.length / 16));
+        for(let k = 0; k < arr.length; k += kStride) vals.push(arr[k]);
+      }
+    } else if(notes.length){
+      const stride = Math.max(1, Math.floor(notes.length / 600));
+      for(let i = 0; i < notes.length; i += stride) vals.push(notes[i].idealCents);
     }
-  } else if(notes.length){
-    for(let i = 0; i < notes.length; i++) vals.push(notes[i].idealCents);
-  }
-  if(vals.length >= 20){
-    vals.sort((a, b) => a - b);
-    // Fixed absolute performance pitch span: nearly the whole sung range (0.5th..99.5th
-    // percentile) plus a small margin, so the rare highest taar and lowest mandra notes still
-    // rise above or dip below their neighbours instead of being clipped to the same height.
-    // Mandra skims low near the river and Taar Saptak soars high near the top of the sky.
-    lo = vals[Math.floor(vals.length * 0.005)] - 80;
-    hi = vals[Math.floor(vals.length * 0.995)] + 80;
-    if(hi - lo < 1100){
-      const mid = (lo + hi) * 0.5;
-      lo = mid - 550; hi = mid + 550;
+    if(vals.length >= 20){
+      vals.sort((a, b) => a - b);
+      // Fixed absolute performance pitch span: nearly the whole sung range (0.5th..99.5th
+      // percentile) plus a small margin, so the rare highest taar and lowest mandra notes still
+      // rise above or dip below their neighbours instead of being clipped to the same height.
+      // Mandra skims low near the river and Taar Saptak soars high near the top of the sky.
+      lo = vals[Math.floor(vals.length * 0.005)] - 80;
+      hi = vals[Math.floor(vals.length * 0.995)] + 80;
+      if(hi - lo < 1100){
+        const mid = (lo + hi) * 0.5;
+        lo = mid - 550; hi = mid + 550;
+      }
     }
   }
   amb.cMin = lo; amb.cMax = hi;
   amb.trail.length = 0;
   amb.lastAudioT = -1;
   amb.silentS = 0;
+  ambDirty = true;
 }
 
 function sampleContourCents(t){
@@ -1451,26 +1578,44 @@ function drawAmbFish(g, x, y, tilt, swimPh, wagAmp, scale, T, rim, finColor, alp
   g.restore();
 }
 
+let ambStageRect = null;
+let ambGradCache = {key: '', skyG: null, waterG: null, midC: null, topFade: null, botFade: null};
+let ambDirty = true;
+let ambLastDrawMs = 0;
+function invalidateAmbLayout(){ ambStageRect = null; ambDirty = true; }
+window.addEventListener('resize', invalidateAmbLayout, {passive: true});
+if(typeof ResizeObserver !== 'undefined' && $('stage')){
+  new ResizeObserver(invalidateAmbLayout).observe($('stage'));
+}
+
 function drawAmbientBg(t){
   const cv = $('ambient-bg');
   if(!cv) return;
+  const now = performance.now();
+  // When paused after initial paint, throttle idle background animation to ~15 fps.
+  if(!playing && !ambDirty && ambLastDrawMs && (now - ambLastDrawMs) < 66 && Math.abs(t - amb.lastAudioT) < 0.001){
+    return;
+  }
+  ambDirty = false;
+  ambLastDrawMs = now;
   const dpr = Math.min(1.5, window.devicePixelRatio || 1);
   const W = window.innerWidth, H = window.innerHeight;
   if(!W || !H) return;
   if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ambStageRect = null;
   }
   const g = cv.getContext('2d');
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const now = performance.now();
   const dt = amb.lastWall ? Math.min(0.05, Math.max(0.001, (now - amb.lastWall) / 1000)) : 0.016;
   amb.lastWall = now;
   amb.wallT += dt;
 
   // Pick prahar river palette automatically from active raga (supports multi-raga tapes)
   const ragaKey = activeRagaKey(t);
-  const T = AMBIENT_THEMES[RAGA_PRAHAR[ragaKey] || 'dusk'];
+  const themeName = RAGA_PRAHAR[ragaKey] || 'dusk';
+  const T = AMBIENT_THEMES[themeName];
 
   // Fish listens and glides in the singer's wake (~260ms perceptual lag + soft fluid inertia)
   const FISH_FOLLOW_LAG_S = 0.26;
@@ -1553,13 +1698,39 @@ function drawAmbientBg(t){
   }
 
   // Align water surface gracefully just below the header & phase whisper, and riverbed above controls
-  const stageEl = $('stage');
-  const sr = stageEl ? stageEl.getBoundingClientRect() : {top: 52, bottom: H * 0.82};
+  if(!ambStageRect){
+    const stageEl = $('stage');
+    ambStageRect = stageEl ? stageEl.getBoundingClientRect() : {top: 52, bottom: H * 0.82};
+  }
+  const sr = ambStageRect;
   const surfY = Math.max(sr.top + 42, Math.min(H * 0.23, sr.top + 74));
   const bedY = Math.max(surfY + 160, Math.min(H * 0.86, sr.bottom - 16));
   const waterH = Math.max(120, bedY - surfY);
   const swimTop = surfY + 28;
   const swimLow = bedY - 26;
+
+  // Cache static gradients across frames until viewport, stage layout, or prahar theme changes
+  const gKey = `${themeName}|${W}|${H}|${surfY.toFixed(1)}|${waterH.toFixed(1)}`;
+  if(ambGradCache.key !== gKey){
+    const skyG = g.createLinearGradient(0, 0, 0, surfY);
+    T.sky.forEach((c, idx) => skyG.addColorStop(idx / (T.sky.length - 1), c));
+    const waterG = g.createLinearGradient(0, surfY, 0, H);
+    waterG.addColorStop(0, T.water[0]);
+    waterG.addColorStop(0.22, T.water[1]);
+    waterG.addColorStop(0.54, T.water[2]);
+    waterG.addColorStop(0.82, T.water[3]);
+    waterG.addColorStop(1, T.water[4]);
+    const midC = g.createRadialGradient(W * 0.5, surfY + waterH * 0.48, 28, W * 0.5, surfY + waterH * 0.48, Math.min(W * 0.34, 240));
+    midC.addColorStop(0, 'rgba(6, 18, 26, 0.34)');
+    midC.addColorStop(1, 'rgba(6, 18, 26, 0)');
+    const topFade = g.createLinearGradient(0, 0, 0, 62);
+    topFade.addColorStop(0, 'rgba(6, 12, 18, 0.52)');
+    topFade.addColorStop(1, 'rgba(6, 12, 18, 0)');
+    const botFade = g.createLinearGradient(0, H - 86, 0, H);
+    botFade.addColorStop(0, 'rgba(6, 10, 16, 0)');
+    botFade.addColorStop(1, 'rgba(6, 10, 16, 0.72)');
+    ambGradCache = {key: gKey, skyG, waterG, midC, topFade, botFade};
+  }
 
   const av = ambientAvartan(t);
   const cyclePos = av.cyclePos;
@@ -1628,9 +1799,7 @@ function drawAmbientBg(t){
   }
 
   // 1. Slender Prahar sky strip above the water surface
-  const skyG = g.createLinearGradient(0, 0, 0, surfY);
-  T.sky.forEach((c, idx) => skyG.addColorStop(idx / (T.sky.length - 1), c));
-  g.fillStyle = skyG;
+  g.fillStyle = ambGradCache.skyG;
   g.fillRect(0, 0, W, surfY + 2);
 
   if(T.stars > 0.05){
@@ -1657,13 +1826,7 @@ function drawAmbientBg(t){
   g.beginPath(); g.arc(sx, sy, sunR * (1 + samGlow * 0.06), 0, Math.PI * 2); g.fill();
 
   // 2. Fresh sunlit shallow-to-deep river water column
-  const waterG = g.createLinearGradient(0, surfY, 0, H);
-  waterG.addColorStop(0, T.water[0]);
-  waterG.addColorStop(0.22, T.water[1]);
-  waterG.addColorStop(0.54, T.water[2]);
-  waterG.addColorStop(0.82, T.water[3]);
-  waterG.addColorStop(1, T.water[4]);
-  g.fillStyle = waterG;
+  g.fillStyle = ambGradCache.waterG;
   g.fillRect(0, surfY, W, H - surfY);
 
   // 3. Feathered diagonal sunlit / moonlit shafts pouring into the clear river
@@ -1729,10 +1892,7 @@ function drawAmbientBg(t){
   }
 
   // 4. Subtle organic deeper-water cushion behind the center swara so foreground text stays jewel-crisp
-  const midC = g.createRadialGradient(W * 0.5, surfY + waterH * 0.48, 28, W * 0.5, surfY + waterH * 0.48, Math.min(W * 0.34, 240));
-  midC.addColorStop(0, 'rgba(6, 18, 26, 0.34)');
-  midC.addColorStop(1, 'rgba(6, 18, 26, 0)');
-  g.fillStyle = midC;
+  g.fillStyle = ambGradCache.midC;
   g.fillRect(0, surfY, W, waterH);
 
   // 5. Horizontal Taan current flow filaments
@@ -1973,17 +2133,12 @@ function drawAmbientBg(t){
   }
 
   // 12. Subtle top & bottom control veils (leaves pebbles & rivergrass clearly visible)
-  const topFade = g.createLinearGradient(0, 0, 0, 62);
-  topFade.addColorStop(0, 'rgba(6, 12, 18, 0.52)');
-  topFade.addColorStop(1, 'rgba(6, 12, 18, 0)');
-  g.fillStyle = topFade; g.fillRect(0, 0, W, 62);
-
-  const botFade = g.createLinearGradient(0, H - 86, 0, H);
-  botFade.addColorStop(0, 'rgba(6, 10, 16, 0)');
-  botFade.addColorStop(1, 'rgba(6, 10, 16, 0.72)');
-  g.fillStyle = botFade; g.fillRect(0, H - 86, W, 86);
+  g.fillStyle = ambGradCache.topFade; g.fillRect(0, 0, W, 62);
+  g.fillStyle = ambGradCache.botFade; g.fillRect(0, H - 86, W, 86);
 }
 let lastSaveWall = 0;
+let lastTimeLabel = '';
+let lastScrubVal = -1;
 function tick(){
   checkLoop();
   const t = tnow();
@@ -1995,13 +2150,17 @@ function tick(){
   drawBandish(t);
   drawExpressionPhase(t);
   wahReplay(t);
-  if($('wah').disabled === playing){
-    $('wah').disabled = !playing;
-    $('wah').setAttribute('aria-label', playing ? 'Wah!' : 'Wah! (while the track plays)');
+  const wahBtn = $('wah');
+  if(wahBtn.disabled === playing){
+    wahBtn.disabled = !playing;
+    wahBtn.setAttribute('aria-label', playing ? 'Wah!' : 'Wah! (while the track plays)');
   }
   renderRaga(t, false);
-  $('scrub').value = audio.duration ? (t/audio.duration)*100 : 0;
-  $('time').textContent = `${fmt(t)} / ${fmt(audio.duration||0)}`;
+  const dur = audio.duration || 0;
+  const pct = dur ? Math.round((t / dur) * 10000) / 100 : 0;
+  if(pct !== lastScrubVal){ lastScrubVal = pct; $('scrub').value = pct; }
+  const tLabel = `${fmt(t)} / ${fmt(dur)}`;
+  if(tLabel !== lastTimeLabel){ lastTimeLabel = tLabel; $('time').textContent = tLabel; }
   if(playing && performance.now() - lastSaveWall > 1500){
     lastSaveWall = performance.now();
     savePos();
@@ -3116,7 +3275,7 @@ async function reloadPerfInPlace(){
     perf = await res.json();
     decodeEnvelope(perf.envelope);
     baseSa = perf.sa_hz;
-    POS = perf.swara_positions || TABLE_POS;
+    setPos(perf.swara_positions);
     remap();
     initAmbientRange();
     renderSams();
@@ -3180,7 +3339,7 @@ async function loadPerf(url, fromStart = false){
   perf = nextPerf;
   decodeEnvelope(perf.envelope);
   baseSa = perf.sa_hz;
-  POS = perf.swara_positions || TABLE_POS;
+  setPos(perf.swara_positions);
   audio.preload = READONLY ? 'metadata' : 'auto';
   audio.src = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
   applyMix();
@@ -3364,11 +3523,13 @@ async function init(){
   });
   // Hand focus back to the page once a recording is picked, so ←/→ seek instead of changing it
   sel.onchange=()=>{ sel.blur(); loadPerf(sel.value); };
-  wireControls();
   const lastSlug = (() => { try{ return localStorage.getItem('hn.lastSlug'); }catch(e){ return null; } })();
   const initial = catalog.find(c => c.id === lastSlug) || catalog[0];
+  let loadP = null;
+  if(initial){ sel.value = initial.path; loadP = loadPerf(initial.path); }
+  wireControls();
   try{
-    if(initial){ sel.value = initial.path; await loadPerf(initial.path); }
+    if(loadP) await loadP;
   }catch(err){
     $('meta').textContent = 'Could not load track: '+err.message;
   }
