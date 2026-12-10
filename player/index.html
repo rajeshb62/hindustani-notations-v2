@@ -46,20 +46,19 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #ab-badge.on{display:inline-block}
 #ab-badge.notes{border-color:rgba(82,183,136,.5);background:rgba(82,183,136,.15);color:var(--green)}
 
-#swara-box{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+#swara-box{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;--sam-glow:0}
 #swara-box::before{content:'';position:absolute;left:50%;top:50%;width:236px;height:208px;transform:translate(-50%,-50%) scale(.92);border-radius:50%;background:radial-gradient(ellipse,rgba(244,218,176,.22) 0%,rgba(232,192,138,.08) 48%,transparent 74%);pointer-events:none;z-index:-1;opacity:0;transition:opacity .38s ease,transform .42s ease}
 #swara-box::after{content:'';position:absolute;left:50%;bottom:4px;width:96px;height:1.5px;transform:translateX(-50%) scaleX(.35);border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,216,138,.78),transparent);box-shadow:0 0 12px rgba(255,204,114,.55);pointer-events:none;opacity:0;transition:opacity .32s ease,transform .36s ease}
 #swara-box.pakad-glow::before{background:radial-gradient(ellipse,rgba(255,206,118,.16) 0%,rgba(242,174,82,.06) 48%,transparent 74%);opacity:1;transform:translate(-50%,-50%) scale(.98)}
 #swara-box.pakad-glow::after{opacity:.5;transform:translateX(-50%) scaleX(.8)}
 #swara-box.andolan-glow::before{background:radial-gradient(ellipse,rgba(226,236,255,.16) 0%,rgba(196,214,248,.06) 50%,transparent 74%);animation:andolanHalo 1.35s ease-in-out infinite}
-#swara-box.sam-glow::before{background:radial-gradient(ellipse,rgba(255,224,154,.34) 0%,rgba(255,192,102,.13) 48%,transparent 74%);opacity:1;transform:translate(-50%,-50%) scale(1.1);transition:opacity .12s ease,transform .18s ease}
-#swara-box.sam-glow::after{opacity:0}
+#sam-halo{position:absolute;left:50%;top:50%;width:248px;height:218px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,234,172,.34) 0%,rgba(255,198,114,.14) 48%,transparent 74%);pointer-events:none;z-index:-1;opacity:var(--sam-glow,0);transform:translate(-50%,-50%) scale(calc(.64 + var(--sam-glow,0) * .48));will-change:opacity,transform}
 @keyframes andolanHalo{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.97)}50%{opacity:.75;transform:translate(-50%,-50%) scale(1.03)}}
 #note{font-family:'EB Garamond',Georgia,serif;font-size:clamp(64px,11vw,116px);font-weight:700;line-height:.96;text-shadow:0 4px 26px rgba(8,7,15,.72);transition:text-shadow .42s ease,transform .08s ease,opacity .08s ease,translate .32s ease}
 #note.pakad-glow{text-shadow:0 0 16px rgba(255,214,134,.40),0 0 36px rgba(244,182,92,.22),0 4px 26px rgba(8,7,15,.72);transition:text-shadow .28s ease,transform .08s ease,opacity .08s ease}
 @keyframes andolanBreathe{0%{translate:0 0;text-shadow:0 0 16px rgba(232,240,255,.26),0 0 36px rgba(206,222,252,.13),0 4px 26px rgba(8,7,15,.72)}25%{translate:1px 0;text-shadow:0 0 20px rgba(240,245,255,.38),0 0 44px rgba(210,226,255,.20),0 4px 26px rgba(8,7,15,.72)}50%{translate:0 0;text-shadow:0 0 16px rgba(232,240,255,.25),0 0 36px rgba(206,222,252,.12),0 4px 26px rgba(8,7,15,.72)}75%{translate:-1px 0;text-shadow:0 0 20px rgba(240,245,255,.38),0 0 44px rgba(210,226,255,.20),0 4px 26px rgba(8,7,15,.72)}100%{translate:0 0;text-shadow:0 0 16px rgba(232,240,255,.26),0 0 36px rgba(206,222,252,.13),0 4px 26px rgba(8,7,15,.72)}}
 #note.andolan-glow{animation:andolanBreathe 1.35s ease-in-out infinite}
-#note.sam-glow{text-shadow:0 0 38px rgba(255,218,144,.75),0 0 64px rgba(255,198,108,.38),0 4px 26px rgba(8,7,15,.72);transition:text-shadow .12s ease,transform .08s ease,opacity .08s ease;animation:none;translate:0 0}
+#note.sam-glow{transition:transform .08s ease,opacity .08s ease,translate .32s ease;animation:none}
 #note.komal{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
 /* Ornament (kan swara, glide end, passing touch; `orn` from pipeline.phase_notes): shown small and dim */
 #note.orn{transform:scale(.6);opacity:.55}
@@ -316,6 +315,7 @@ body.menu-open #menu-sheet{display:block}
       <canvas id="avartan" width="132" height="132" aria-label="Avartan cycle"></canvas>
       <div id="stage-main">
         <div id="swara-box">
+          <div id="sam-halo" aria-hidden="true"></div>
           <div id="oct-a">●</div>
           <div id="note">—</div>
           <div id="oct-b">●</div>
@@ -1321,6 +1321,7 @@ const amb = {
   trail: [],
   sparks: [],
   lastSamIdx: -999,
+  lastSamGlow: 0,
   meendMix: 0,
   gamakMix: 0,
   andolanMix: 0,
@@ -1776,21 +1777,42 @@ function drawAmbientBg(t){
   const tilt = Math.max(-0.36, Math.min(0.32, -amb.vel * 0.46 + Math.cos(amb.wallT * 3.8) * 0.022 * amb.andolanMix));
   const wagAmp = Math.max(1.8, (2.8 + Math.abs(amb.vel) * 2.2 + amb.env * 1.1 + amb.taanMix * 1.4 + amb.gamakMix * 1.8) * (1 - amb.andolanMix * 0.18));
 
-  // Sync foreground swara cues: Sam (brightest), Pakad (warm amber), Andolan (silver-pearl breathing aura)
+  // Sync foreground swara cues: Sam shares the exact continuous samGlow curve with the fish & diya
   const noteEl = $('note');
   const swaraBoxEl = $('swara-box');
   if(noteEl){
-    const isSamHit = av.hasSam && av.dtSam >= -0.05 && av.dtSam < Math.min(0.85, postWin * 0.55);
-    const isPakadOn = !isSamHit && !!activePakad;
-    const isAndolanOn = !isSamHit && !activePakad && !!activeAndolan;
-    noteEl.classList.toggle('sam-glow', isSamHit);
-    noteEl.classList.toggle('pakad-glow', isPakadOn);
-    noteEl.classList.toggle('andolan-glow', isAndolanOn);
+    const samAmt = samGlow > 0.004 ? samGlow : 0;
+    const isSamOn = samAmt > 0;
+    const isPakadOn = !!activePakad;
+    const isAndolanOn = !isPakadOn && !!activeAndolan;
+    noteEl.classList.toggle('sam-glow', isSamOn);
+    noteEl.classList.toggle('pakad-glow', !isSamOn && isPakadOn);
+    noteEl.classList.toggle('andolan-glow', !isSamOn && isAndolanOn);
     if(swaraBoxEl){
-      swaraBoxEl.classList.toggle('sam-glow', isSamHit);
+      swaraBoxEl.classList.toggle('sam-glow', isSamOn);
       swaraBoxEl.classList.toggle('pakad-glow', isPakadOn);
       swaraBoxEl.classList.toggle('andolan-glow', isAndolanOn);
+      if(samAmt !== amb.lastSamGlow){
+        swaraBoxEl.style.setProperty('--sam-glow', samAmt.toFixed(4));
+      }
     }
+    if(isSamOn){
+      const p = amb.pakadMix;
+      const a = isPakadOn ? 0 : amb.andolanMix * (1 - samAmt);
+      const r1 = (14 + 2 * p) * (1 - samAmt) + 38 * samAmt;
+      const a1 = (0.40 * p) * (1 - samAmt) + 0.75 * samAmt;
+      const r2 = (28 + 8 * p) * (1 - samAmt) + 64 * samAmt;
+      const a2 = (0.22 * p) * (1 - samAmt) + 0.38 * samAmt;
+      let shadow = `0 0 ${r1.toFixed(1)}px rgba(255,226,158,${a1.toFixed(3)}),0 0 ${r2.toFixed(1)}px rgba(255,198,112,${a2.toFixed(3)})`;
+      if(a > 0.02){
+        const br = 0.5 + 0.5 * Math.sin(amb.wallT * 4.65);
+        shadow += `,0 0 ${(16 + br * 4).toFixed(1)}px rgba(236,242,255,${(a * (0.26 + br * 0.12)).toFixed(3)})`;
+      }
+      noteEl.style.textShadow = shadow + ',0 4px 26px rgba(8,7,15,.72)';
+    } else if(amb.lastSamGlow > 0){
+      noteEl.style.textShadow = '';
+    }
+    amb.lastSamGlow = samAmt;
   }
 
   // Spawn serene rising golden light-bubbles/motes on each Sam crossing
