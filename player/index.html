@@ -536,16 +536,39 @@ function remap(){
   const defaultMask = swaraMask(pn.swaras || (pn.swaras_at && pn.swaras_at.length ? pn.swaras_at[pn.swaras_at.length - 1].swaras : null));
   const curve = perf.sa_curve && perf.sa_curve.length ? perf.sa_curve : null;
   const curveLen = curve ? curve.length : 0;
-  const srcNotes = perf.notes || [];
-  const N = srcNotes.length;
+  const packed = perf.notes_p && Array.isArray(perf.notes_p.dt) ? perf.notes_p : null;
+  const srcNotes = packed ? null : (perf.notes || []);
+  const N = packed ? packed.dt.length : srcNotes.length;
   const out = new Array(N);
   const nPos = posKeys.length;
   const sIdx = posIndex['S'] ?? 0;
+  const tInv = packed ? (1 / (packed.tScale || 1000)) : 1;
+  const hInv = packed ? (1 / (packed.hScale || 10)) : 1;
+  const pDt = packed ? packed.dt : null, pDur = packed ? packed.d : null, pDh = packed ? packed.dh : null;
+  const pConf = packed ? packed.c : null, pFlags = packed ? packed.f : null, pGlides = packed ? packed.g : null;
+  let accT = 0, accH = 0, gi = 0;
   let ci = 0, si = 0;
 
   for(let i = 0; i < N; i++){
-    const n = srcNotes[i];
-    const tMid = n.t + n.dur * 0.5;
+    let nt, ndur, nhz, nconf, nglide, nonset, norn, nragaOnly;
+    if(packed){
+      accT += pDt[i];
+      accH += pDh[i];
+      nt = accT * tInv;
+      ndur = pDur[i] * tInv;
+      nhz = accH * hInv;
+      nconf = pConf[i] * 0.01;
+      const fl = pFlags[i];
+      norn = (fl & 1) ? 1 : 0;
+      nonset = (fl & 2) ? 1 : 0;
+      nragaOnly = (fl & 4) ? 1 : 0;
+      nglide = (fl & 8) ? (pGlides[gi++] * 0.001) : 0;
+    } else {
+      const n = srcNotes[i];
+      nt = n.t; ndur = n.dur; nhz = n.hz; nconf = n.conf;
+      nglide = n.glide || 0; nonset = n.onset || 0; norn = n.orn || 0; nragaOnly = n.raga_only || 0;
+    }
+    const tMid = nt + ndur * 0.5;
     let sa = baseSa;
     if(curve){
       if(curveLen === 1 || tMid <= curve[0][0]){
@@ -559,16 +582,16 @@ function remap(){
       }
     }
     let mask = -1;
-    if(n.raga_only){
+    if(nragaOnly){
       mask = defaultMask;
       if(swarasAt){
-        while(si < swarasAt.length && swarasAt[si].end != null && n.t >= swarasAt[si].end) si++;
-        if(si < swarasAt.length && n.t >= swarasAt[si].start && (swarasAt[si].end == null || n.t < swarasAt[si].end)){
+        while(si < swarasAt.length && swarasAt[si].end != null && nt >= swarasAt[si].end) si++;
+        if(si < swarasAt.length && nt >= swarasAt[si].start && (swarasAt[si].end == null || nt < swarasAt[si].end)){
           mask = swarasAt[si].mask;
         }
       }
     }
-    const cents = Math.log(n.hz / sa) * LOG2_INV;
+    const cents = Math.log(nhz / sa) * LOG2_INV;
     const oct = Math.floor(cents / 1200);
     const local = cents - oct * 1200;
     let bestIdx = 0, err = 1e9, bo = oct;
@@ -585,8 +608,8 @@ function remap(){
     const idealCents = posCents[bestIdx] + 1200 * bo;
     const ideal = sa * Math.pow(2, idealCents / 1200);
     out[i] = {
-      t: n.t, dur: n.dur, hz: n.hz, conf: n.conf,
-      glide: n.glide || 0, onset: n.onset || 0, orn: n.orn || 0, raga_only: n.raga_only || 0,
+      t: nt, dur: ndur, hz: nhz, conf: nconf,
+      glide: nglide, onset: nonset, orn: norn, raga_only: nragaOnly,
       swara: best, octave: bo, cents_off: err, idealCents,
       label: labelFor(best, bo), ideal,
       color: posColors[bestIdx], komal: posKomal[bestIdx] === 1, name: posNames[bestIdx],
@@ -670,7 +693,7 @@ function ensureEnvDecoded(){
 }
 
 function vocalRms(){
-  const db = perf?.envelope?.ref_db;
+  const db = perf?.envelope?.ref_db ?? perf?.envelope_ref_db;
   return Math.pow(10, (isFinite(db) ? db : -22) / 20);
 }
 
@@ -990,7 +1013,10 @@ function toggleRoll(){
   $('roll-wrap').classList.toggle('on', rollOpen);
   $('roll-toggle').classList.toggle('on', rollOpen);
   $('roll-toggle').textContent = rollOpen ? 'Pitch roll ▴' : 'Pitch roll ▾';
-  if(rollOpen) drawRoll(tnow());
+  if(rollOpen){
+    ensureDetailLoaded();
+    drawRoll(tnow());
+  }
 }
 
 function drawRoll(t){
@@ -2176,6 +2202,7 @@ async function toggle(){
     audio.pause(); schedStop(); stopFlute(); playing=false; $('play').textContent='▶';
     savePos();
   } else {
+    ensureDetailLoaded();
     applyMix();
     try{ await audio.play(); }catch(e){}
     playing=true; $('play').textContent='❚❚';
@@ -2275,7 +2302,7 @@ async function saveFeedback(){
   renderFeedback();
 }
 function renderFeedback(){
-  const dur = audio.duration || perf?.notes?.at(-1)?.t || 1;
+  const dur = audio.duration || notes.at(-1)?.t || 1;
   const marks = $('fb-marks'); marks.innerHTML = '';
   const span = (a, b, cls, title, onclick) => {
     const d = document.createElement('div'); d.className = 'fbm ' + cls;
@@ -2407,7 +2434,7 @@ function wahLabel(t){
   return `Wah! at ${fmtPrecise(t)}` + (p && p.label ? ` · ${p.label}` : '');
 }
 function renderWahs(){
-  const dur = audio.duration || perf?.notes?.at(-1)?.t || 1;
+  const dur = audio.duration || notes.at(-1)?.t || 1;
   const box = $('wah-marks'); box.innerHTML = '';
   wahs.forEach(w => {
     const d = document.createElement('div'); d.className = 'wahm';
@@ -3198,7 +3225,7 @@ function renderLoopUI(){
   $('loop').classList.toggle('on', loopMode !== 'off');
   updateABBadge();
   const bar = $('loop-bar'), sp = $('loop-span'), rl = $('roll-loop');
-  const dur = audio.duration || perf?.notes?.at(-1)?.t || 0;
+  const dur = audio.duration || notes.at(-1)?.t || 0;
   if(loopMode !== 'off' && selected && dur > 0){
     const label = `${fmtPrecise(selected.start)}–${fmtPrecise(selected.end)}`;
     bar.style.display = 'block';
@@ -3307,24 +3334,94 @@ async function pollUpdates(){
 }
 
 let perfLoadSeq = 0;
+let perfDir = '';
+const catalogByPath = new Map();
+const perfCache = new Map();
+const detailPromises = new Map();
+let detailIdleTimer = 0;
+
+function unpackContour(cp){
+  if(!cp || !Array.isArray(cp.druns)) return null;
+  const druns = cp.druns;
+  const runs = new Array(druns.length);
+  for(let i = 0; i < druns.length; i++){
+    const dr = druns[i];
+    const diffs = dr[1];
+    const arr = new Int16Array(diffs.length);
+    let acc = 0;
+    for(let k = 0; k < diffs.length; k++){
+      acc += diffs[k];
+      arr[k] = acc;
+    }
+    runs[i] = [dr[0] * 0.01, arr];
+  }
+  return {step: cp.step || 0.01, runs};
+}
+
+function ensureDetailLoaded(){
+  if(!perf || !perf.detail || perf._detailLoaded) return Promise.resolve();
+  const targetPerf = perf;
+  const targetSeq = perfLoadSeq;
+  const detailUrl = perfDir + targetPerf.detail;
+  let p = detailPromises.get(detailUrl);
+  if(!p){
+    p = fetchJsonOptional(detailUrl).then(det => {
+      if(det){
+        if(det.contour_p) targetPerf.contour = unpackContour(det.contour_p);
+        else if(det.contour) targetPerf.contour = det.contour;
+        if(det.envelope) targetPerf.envelope = det.envelope;
+        targetPerf._detailLoaded = true;
+      }
+      return det;
+    });
+    detailPromises.set(detailUrl, p);
+  }
+  return p.then(() => {
+    if(targetSeq !== perfLoadSeq || perf !== targetPerf) return;
+    if(targetPerf.envelope && !envData && !envRaw) decodeEnvelope(targetPerf.envelope);
+    if(rollOpen) drawRoll(tnow());
+    ambDirty = true;
+  });
+}
+
+function scheduleDetailIdle(seq){
+  if(detailIdleTimer){ clearTimeout(detailIdleTimer); detailIdleTimer = 0; }
+  if(!perf || !perf.detail || perf._detailLoaded) return;
+  detailIdleTimer = setTimeout(() => {
+    detailIdleTimer = 0;
+    if(seq !== perfLoadSeq) return;
+    if(typeof requestIdleCallback === 'function'){
+      requestIdleCallback(() => { if(seq === perfLoadSeq) ensureDetailLoaded(); }, {timeout: 3000});
+    } else {
+      ensureDetailLoaded();
+    }
+  }, 1500);
+}
+
 async function loadPerf(url, fromStart = false){
   if(playing) await toggle();
   const seq = ++perfLoadSeq;
   lastStatus = null;
+  if(detailIdleTimer){ clearTimeout(detailIdleTimer); detailIdleTimer = 0; }
   const dir = url.split('?')[0].replace(/[^/]*$/, '');  // the recording's folder (performance.json or a trial file in it)
+  perfDir = dir;
   const nextSlug = dir.split('/').filter(Boolean).pop();
   slug = nextSlug;
   try{ localStorage.setItem('hn.lastSlug', slug); }catch(e){}
   fbStart = null; selected = null; setLoopMode('off', false);
   stopScale(false);
 
-  // Kick off performance.json, all overlay files, and Wah!s in parallel (0 extra serial RTTs).
-  const perfP = fetch(url).then(res => {
+  const catEntry = catalogByPath.get(url);
+  const expectBundled = !!(catEntry && catEntry.bundled);
+  const cachedPerf = READONLY ? perfCache.get(url) : null;
+
+  // Kick off performance.json (+ unbundled overlays in local mode) and Wah!s in parallel.
+  const perfP = cachedPerf ? Promise.resolve(cachedPerf) : fetch(url).then(res => {
     if(!res.ok) throw new Error('Could not load ' + url + ' (' + res.status + ')');
     return res.json();
   });
   const fbP = READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${nextSlug}/feedback.json`);
-  const samsP = [
+  const samsP = expectBundled ? null : [
     READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${nextSlug}/sam_taps.json`),
     fetchJsonOptional(`./data/${nextSlug}/sam.json`),
     fetchJsonOptional(`./data/${nextSlug}/taal.json`),
@@ -3336,6 +3433,7 @@ async function loadPerf(url, fromStart = false){
 
   const nextPerf = await perfP;
   if(seq !== perfLoadSeq) return;
+  if(READONLY && !cachedPerf) perfCache.set(url, nextPerf);
   perf = nextPerf;
   decodeEnvelope(perf.envelope);
   baseSa = perf.sa_hz;
@@ -3349,7 +3447,14 @@ async function loadPerf(url, fromStart = false){
   $('meta').textContent = perf.title + ' · press play';
   audio.playbackRate = rate;
 
-  await Promise.all([loadFeedback(fbP), loadSams(samsP)]);
+  if(perf.overlay){
+    const ov = perf.overlay;
+    applySamsData(null, ov.sam || null, ov.taal || null, ov.bandish || null, ov.expression || null);
+    if(!READONLY) await loadFeedback(fbP);
+    else { feedback = []; renderFeedback(); }
+  } else {
+    await Promise.all([loadFeedback(fbP), loadSams(samsP)]);
+  }
   if(seq !== perfLoadSeq) return;
   if(!RAGAS){ RAGAS = (await fetchJsonOptional('./ragas.json')) || {}; }
   const saved = fromStart ? 0 : parseFloat(localStorage.getItem('hn.pos.' + slug) || '0');
@@ -3368,6 +3473,9 @@ async function loadPerf(url, fromStart = false){
   // fired, a listener added now would never run and the recording would start from 0:00.
   if(audio.readyState >= 1) restore();
   else audio.addEventListener('loadedmetadata', restore, {once: true});
+
+  if(rollOpen) ensureDetailLoaded();
+  else scheduleDetailIdle(seq);
 }
 
 let READONLY = false;
@@ -3377,6 +3485,7 @@ function wireControls(){
   // page's own controls (keyboard media keys, headphones, the browser/OS media controls).
   audio.addEventListener('play', () => {
     if(playing || reprimeBusy) return;
+    ensureDetailLoaded();
     playing = true; $('play').textContent = '❚❚';
     applyMix(); drive(tnow()); guardSeek(tnow()); syncDrone();
   });
@@ -3517,6 +3626,7 @@ async function init(){
     $('meta').textContent='No performances yet. Run pipeline.run or bootstrap_legacy.py';
   }
   catalog.forEach(c => {
+    catalogByPath.set(c.path, c);
     const o=document.createElement('option');
     o.value=c.path; o.textContent=c.title;
     sel.appendChild(o);
