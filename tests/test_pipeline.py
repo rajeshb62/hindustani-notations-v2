@@ -1133,6 +1133,44 @@ class DynamicsAndGlide(unittest.TestCase):
             self.assertEqual(merged[2]["source"], "listener")
             self.assertEqual(merged[2]["pulses"], [199.6, 201.1, 202.6])
 
+    def test_analyze_recording_guards_cleaned_notes_and_supports_events_only(self) -> None:
+        import json
+        import tempfile
+        from pathlib import Path
+        from pipeline.analyze_performance import analyze_recording
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td)
+            slug = "demo-track"
+            d = data_dir / slug
+            d.mkdir()
+            (d / "performance.json").write_text(json.dumps({
+                "raga": "yaman",
+                "sa_hz": 135.0,
+                "notes": [{"t": 1.0, "dur": 1.0, "hz": 135.0, "swara": "S", "octave": 0}],
+                "contour": {"step": 0.01, "runs": [[1.0, [0.0] * 100]]},
+                "phase_notes": {"types": ["taan", "sargam"]},
+            }))
+            existing_phases = [{"start": 10.0, "end": 20.0, "type": "taan", "label": "Taan"}]
+            (d / "expression.json").write_text(json.dumps({
+                "schema": "hindustani-expression-v1",
+                "slug": slug,
+                "phases": existing_phases,
+                "events": {"meend": [], "andolan": [], "gamak": [], "pakad": [], "tihai": []},
+            }))
+            (d / "corrections.json").write_text(json.dumps({
+                "tihai": [{"pulses": [30.0, 31.5, 33.0], "sam": 35.4}]
+            }))
+
+            with self.assertRaises(RuntimeError):
+                analyze_recording(slug, data_dir=data_dir)
+
+            out = analyze_recording(slug, events_only=True, data_dir=data_dir)
+            self.assertEqual(out["phases"], existing_phases)
+            self.assertEqual(out["stats"]["phases"]["taan"], 1)
+            self.assertEqual(len(out["events"]["tihai"]), 1)
+            self.assertEqual(out["events"]["tihai"][0]["pulses"], [30.0, 31.5, 33.0])
+
 
 class PhaseNotes(unittest.TestCase):
     def test_taan_notes_named_from_raga_and_fragments_merged(self):

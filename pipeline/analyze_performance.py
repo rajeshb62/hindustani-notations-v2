@@ -751,12 +751,28 @@ def merge_curated_tihais(detected: list[dict], d: Path) -> list[dict]:
     return sorted(kept + curated, key=lambda x: x["start"])
 
 
-def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
-    d = DATA / slug
+def analyze_recording(
+    slug: str,
+    *,
+    aligner_bundle=None,
+    events_only: bool = False,
+    allow_cleaned: bool = False,
+    data_dir: Path | None = None,
+) -> dict:
+    d = (data_dir or DATA) / slug
     p_path = d / "performance.json"
     if not p_path.exists():
         raise FileNotFoundError(f"Missing {p_path}")
     perf = json.loads(p_path.read_text())
+    if not events_only and not allow_cleaned and perf.get("phase_notes"):
+        types = ", ".join(perf["phase_notes"].get("types") or [])
+        raise RuntimeError(
+            f"{slug}: performance.json already has phase_notes applied ({types}); "
+            "re-running phase detection on merged notes drops Taan phases. "
+            f"Run `python3 -m pipeline.retranscribe {slug}` to rebuild phases from raw notes, "
+            "pass --events-only to refresh ornaments/curated tihais while keeping existing phases, "
+            "or pass --allow-cleaned to override."
+        )
     notes = perf.get("notes") or []
     contour = perf.get("contour") or {}
     env_arr, env_step = _decode_envelope(perf.get("envelope"))
@@ -774,14 +790,20 @@ def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
     if (d / "taal.json").exists():
         taal_sections = json.loads((d / "taal.json").read_text()).get("sections", [])
 
-    phonetic = extract_phonetic_grid(
-        d / "work" / "vocals.wav",
-        notes,
-        duration,
-        aligner_bundle=aligner_bundle,
-        cache_path=d / "work" / "phonetic_grid.npz",
-    )
-    phases = detect_phases(perf, sams, taal_sections, phonetic, duration, sahitya=sahitya_ranges(d))
+    if events_only:
+        e_path = d / "expression.json"
+        if not e_path.exists():
+            raise FileNotFoundError(f"Missing {e_path}; cannot run --events-only without existing phases")
+        phases = json.loads(e_path.read_text()).get("phases", [])
+    else:
+        phonetic = extract_phonetic_grid(
+            d / "work" / "vocals.wav",
+            notes,
+            duration,
+            aligner_bundle=aligner_bundle,
+            cache_path=d / "work" / "phonetic_grid.npz",
+        )
+        phases = detect_phases(perf, sams, taal_sections, phonetic, duration, sahitya=sahitya_ranges(d))
     meends = detect_meends(contour)
     andolans = detect_andolans(contour, notes, perf)
     gamaks = detect_gamaks(contour, env_arr, env_step)
@@ -817,24 +839,45 @@ def analyze_recording(slug: str, *, aligner_bundle=None) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Detect Hindustani musical expression phases and ornaments.")
     ap.add_argument("slug", help="Recording folder name under data/, or 'all' for every catalog track")
+    ap.add_argument(
+        "--events-only",
+        action="store_true",
+        help="Keep existing phases in expression.json and only refresh events (meend/andolan/gamak/pakad/tihai)",
+    )
+    ap.add_argument(
+        "--allow-cleaned",
+        action="store_true",
+        help="Allow full phase re-detection even when performance.json already has phase_notes applied",
+    )
     args = ap.parse_args()
     if args.slug == "all":
-        import torch
-        import torchaudio
+        shared = None
+        if not args.events_only:
+            import torch
+            import torchaudio
 
-        bundle = torchaudio.pipelines.MMS_FA
-        device = torch.device(
-            "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-        )
-        model = bundle.get_model(with_star=False).to(device)
-        model.eval()
-        shared = (bundle, device, model, bundle.get_labels(star=None))
+            bundle = torchaudio.pipelines.MMS_FA
+            device = torch.device(
+                "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+            )
+            model = bundle.get_model(with_star=False).to(device)
+            model.eval()
+            shared = (bundle, device, model, bundle.get_labels(star=None))
         cat = json.loads((DATA.parent / "player" / "catalog.json").read_text())
         for item in cat:
-            res = analyze_recording(item["id"], aligner_bundle=shared)
+            res = analyze_recording(
+                item["id"],
+                aligner_bundle=shared,
+                events_only=args.events_only,
+                allow_cleaned=args.allow_cleaned,
+            )
             print(f"=== {item['id']} ===", res["stats"], flush=True)
     else:
-        res = analyze_recording(args.slug)
+        res = analyze_recording(
+            args.slug,
+            events_only=args.events_only,
+            allow_cleaned=args.allow_cleaned,
+        )
         print(f"=== {args.slug} ===", res["stats"])
 
 

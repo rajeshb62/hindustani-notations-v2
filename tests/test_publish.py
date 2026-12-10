@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.publish import build, changes, dirty_publish_files
+from pipeline.publish import build, changes, dirty_publish_files, live_verify_paths, stale_upstream
 
 
 def make_repo(root: Path) -> None:
@@ -189,6 +189,59 @@ class Publish(unittest.TestCase):
 
             cat = json.loads((out / "catalog.json").read_text())
             self.assertRegex(cat[0]["path"], r"^\./data/todi-ashwini-bhide/performance\.json\?v=[0-9a-f]{8}$")
+
+    def test_stale_upstream_detects_commits_behind_remote(self):
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            remote = base / "remote.git"
+            c1, c2 = base / "c1", base / "c2"
+            subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+            subprocess.run(["git", "init", "-q", str(c1)], check=True)
+            subprocess.run(["git", "remote", "add", "origin", str(remote)], cwd=c1, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=c1, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=c1, check=True)
+            (c1 / "a.txt").write_text("v1")
+            subprocess.run(["git", "add", "a.txt"], cwd=c1, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=c1, check=True)
+            branch = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=c1, text=True).strip()
+            subprocess.run(["git", "push", "-q", "-u", "origin", branch], cwd=c1, check=True)
+
+            # Up to date
+            behind, upstream = stale_upstream(c1, fetch=True)
+            self.assertEqual(behind, 0)
+            self.assertEqual(upstream, f"origin/{branch}")
+
+            # Another clone pushes a commit ahead
+            subprocess.run(["git", "clone", "-q", str(remote), str(c2)], check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=c2, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=c2, check=True)
+            (c2 / "a.txt").write_text("v2")
+            subprocess.run(["git", "commit", "-q", "-am", "upstream change"], cwd=c2, check=True)
+            subprocess.run(["git", "push", "-q", "origin", branch], cwd=c2, check=True)
+
+            behind, upstream = stale_upstream(c1, fetch=True)
+            self.assertEqual(behind, 1)
+            self.assertEqual(upstream, f"origin/{branch}")
+
+    def test_live_verify_paths_includes_changed_data_files_and_skips_non_static(self):
+        paths = live_verify_paths([
+            "index.html",
+            "api/_tracks.json",
+            "api/wah/[slug].js",
+            "vercel.json",
+            ".gitignore",
+            "data/yaman-madhav-umdekar/expression.json",
+            "data/yaman-madhav-umdekar/performance.json",
+        ])
+        self.assertIn("data/yaman-madhav-umdekar/expression.json", paths)
+        self.assertIn("data/yaman-madhav-umdekar/performance.json", paths)
+        self.assertNotIn("api/_tracks.json", paths)
+        self.assertNotIn("api/wah/[slug].js", paths)
+        self.assertNotIn("vercel.json", paths)
+        self.assertNotIn(".gitignore", paths)
+        self.assertEqual(len(paths), len(set(paths)))
 
 
 if __name__ == "__main__":

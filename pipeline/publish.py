@@ -408,6 +408,54 @@ def dirty_publish_files(root: Path, slugs: list[str]) -> list[str]:
     return [line[3:].strip() for line in res.stdout.splitlines() if line.strip()]
 
 
+def stale_upstream(root: Path, *, fetch: bool = True) -> tuple[int, str | None]:
+    """Return (commits_behind, upstream_ref) for HEAD vs its tracking branch.
+    Returns (0, None) when not in a git repo or HEAD has no upstream branch."""
+    try:
+        up = subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return 0, None
+    if up.returncode != 0:
+        return 0, None
+    upstream = up.stdout.strip()
+    if not upstream:
+        return 0, None
+    if fetch and "/" in upstream:
+        remote = upstream.split("/", 1)[0]
+        res = subprocess.run(
+            ["git", "fetch", "--quiet", remote],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0:
+            err = res.stderr.strip() or f"git fetch {remote} exited {res.returncode}"
+            raise SystemExit(
+                f"Cannot verify whether HEAD is up to date with {upstream} ({err}).\n"
+                "Check your connection or pass --allow-stale."
+            )
+    cnt = subprocess.run(
+        ["git", "rev-list", "--count", f"HEAD..{upstream}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if cnt.returncode != 0:
+        return 0, upstream
+    try:
+        return int(cnt.stdout.strip()), upstream
+    except ValueError:
+        return 0, upstream
+
+
 def sync(built: Path, out: Path) -> None:
     for p in out.iterdir():
         if p.name in KEEP:
@@ -417,8 +465,24 @@ def sync(built: Path, out: Path) -> None:
         (shutil.copytree if p.is_dir() else shutil.copy2)(p, out / p.name)
 
 
-def verify_live(built: Path) -> list[str]:
-    """Fetch a few published files back from the site and compare them, and ask the Wah!
+NON_STATIC_BUILD_FILES = {"vercel.json", ".gitignore"}
+
+
+def live_verify_paths(extra_paths: list[str] | None = None) -> list[str]:
+    """Return static relative paths to fetch and byte-compare after deploy."""
+    base = ["catalog.json", "config.json", "basics.html", "index.html", "thekas/thekas.json"]
+    seen = set(base)
+    out = list(base)
+    for rel in extra_paths or []:
+        if rel in seen or rel in NON_STATIC_BUILD_FILES or rel.startswith("api/"):
+            continue
+        seen.add(rel)
+        out.append(rel)
+    return out
+
+
+def verify_live(built: Path, extra_paths: list[str] | None = None) -> list[str]:
+    """Fetch published files back from the site and compare them, and ask the Wah!
     endpoint for the first recording's Wah!s."""
     bad = []
     slug = json.loads((built / "api" / "_tracks.json").read_text())[0]
@@ -428,7 +492,7 @@ def verify_live(built: Path) -> list[str]:
                 bad.append("api/wah: unexpected reply")
     except (OSError, ValueError) as exc:
         bad.append(f"api/wah/{slug}: {exc}")
-    for rel in ["catalog.json", "config.json", "basics.html", "index.html", "thekas/thekas.json"]:
+    for rel in live_verify_paths(extra_paths):
         url = f"{SITE}/{rel}"
         try:
             req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
@@ -449,17 +513,27 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-deploy", action="store_true", help="update the deploy folder but do not deploy")
     ap.add_argument("--allow-dirty", action="store_true",
                     help="deploy even if published player/deploy/data files have uncommitted edits")
+    ap.add_argument("--allow-stale", action="store_true",
+                    help="deploy even if HEAD is behind its upstream branch (or git fetch fails)")
     args = ap.parse_args(argv)
 
     slugs = published_slugs(ROOT)
-    if not args.dry_run and not args.no_deploy and not args.allow_dirty:
-        dirty = dirty_publish_files(ROOT, slugs)
-        if dirty:
-            raise SystemExit(
-                "Refusing to deploy with uncommitted changes in published files:\n  "
-                + "\n  ".join(dirty)
-                + "\nCommit these first (so production matches a git commit), or pass --allow-dirty."
-            )
+    if not args.dry_run and not args.no_deploy:
+        if not args.allow_dirty:
+            dirty = dirty_publish_files(ROOT, slugs)
+            if dirty:
+                raise SystemExit(
+                    "Refusing to deploy with uncommitted changes in published files:\n  "
+                    + "\n  ".join(dirty)
+                    + "\nCommit these first (so production matches a git commit), or pass --allow-dirty."
+                )
+        if not args.allow_stale:
+            behind, upstream = stale_upstream(ROOT)
+            if behind > 0:
+                raise SystemExit(
+                    f"Refusing to deploy: HEAD is {behind} commit(s) behind {upstream}.\n"
+                    "Pull/merge first (so production does not roll back merged changes), or pass --allow-stale."
+                )
     with tempfile.TemporaryDirectory() as tmp:
         built = Path(tmp)
         build(ROOT, built, slugs)
@@ -484,8 +558,9 @@ def main(argv: list[str] | None = None) -> int:
             print("vercel deploy failed", file=sys.stderr)
             return res.returncode
         # The new version can take a few seconds to reach every edge after aliasing.
+        verify_extra = added + changed
         for _ in range(12):
-            bad = verify_live(built)
+            bad = verify_live(built, extra_paths=verify_extra)
             if not bad:
                 break
             time.sleep(5)
