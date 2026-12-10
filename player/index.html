@@ -1067,40 +1067,55 @@ function initRollPointer(){
   cv.addEventListener('pointerleave', () => { if(!rollDrag) tip.style.display = 'none'; });
 }
 
-// ---- Calm full-viewport ambient scenic canvas (seeded by live pitch roll & avartan) ----
+// ---- Calm full-viewport sunlit river ambient canvas (seeded by live pitch roll, phases & avartan) ----
 const AMBIENT_THEMES = {
+  dawn: {
+    sky: ['#263a52', '#7a6872', '#e4b386'],
+    sunColor: '#fff0c8', sunGlow: 'rgba(255, 228, 174, 0.42)',
+    sunX: 0.78, sunY: 0.52, sunR: 16, stars: 0.10,
+    surface: 'rgba(255, 240, 200, 0.84)',
+    water: ['#2c8c90', '#1e6b74', '#124656', '#0a2534', '#07141f'],
+    shaft: [255, 236, 184],
+    caustic: 'rgba(182, 244, 232, 0.15)',
+    bedBack: '#12313b', bedMid: '#0d242e', bedNear: '#081720',
+    pebbles: ['#4b6568', '#687066', '#82735e', '#3c555c', '#5a6e65'],
+    grassBack: 'rgba(42, 114, 92, 0.62)', grassFront: 'rgba(66, 148, 108, 0.78)',
+    leaf: 'rgba(54, 134, 98, 0.82)', lily: 'rgba(68, 142, 100, 0.76)',
+    fishTop: '#ffe3b0', fishMid: '#d68256', fishBelly: '#453542',
+    fishRim: 'rgba(255, 246, 218, 0.95)', fishFin: 'rgba(255, 212, 154, 0.56)',
+    mote: '#e8f8d8'
+  },
   dusk: {
-    sky: ['#08070f', '#151025', '#341e34', '#7a3f3a', '#ba744b'],
-    sunColor: '#f6d298', sunGlow: 'rgba(240, 174, 102, 0.28)',
-    sunX: 0.72, sunY: 0.48, sunR: 28, stars: 0.48,
-    farHill: '#1d1429', midHill: '#140e1f', nearBank: '#0b0812',
-    mist: 'rgba(218, 152, 114, 0.11)',
-    waterTop: '#1b1222', waterBot: '#08070f',
-    shimmer: 'rgba(244, 188, 122, 0.26)', lantern: '#ffcf7d',
-    birdFill: '#0e0a16', birdRim: 'rgba(248, 206, 146, 0.72)',
-    landmark: 'ghat', clouds: 'rgba(224, 162, 128, 0.09)', fireflies: '#f8cb82'
+    sky: ['#1c1630', '#7e4142', '#df8d56'],
+    sunColor: '#ffd99c', sunGlow: 'rgba(252, 190, 118, 0.38)',
+    sunX: 0.76, sunY: 0.54, sunR: 17, stars: 0.34,
+    surface: 'rgba(255, 216, 152, 0.80)',
+    water: ['#2b7876', '#1e5a64', '#133a4c', '#0b1e2e', '#07101b'],
+    shaft: [255, 202, 132],
+    caustic: 'rgba(255, 218, 158, 0.14)',
+    bedBack: '#142b35', bedMid: '#0e1f2a', bedNear: '#08121b',
+    pebbles: ['#5a5d5e', '#7c6556', '#45575c', '#695c54', '#394c52'],
+    grassBack: 'rgba(46, 104, 82, 0.58)', grassFront: 'rgba(78, 132, 92, 0.72)',
+    leaf: 'rgba(62, 118, 86, 0.78)', lily: 'rgba(66, 118, 82, 0.74)',
+    fishTop: '#ffd699', fishMid: '#cf6d48', fishBelly: '#38253a',
+    fishRim: 'rgba(255, 236, 190, 0.94)', fishFin: 'rgba(255, 188, 126, 0.54)',
+    mote: '#f8d28e'
   },
   night: {
-    sky: ['#060710', '#0a1123', '#111e36', '#1a2f4b', '#223d5a'],
-    sunColor: '#e8effc', sunGlow: 'rgba(182, 210, 248, 0.22)',
-    sunX: 0.76, sunY: 0.27, sunR: 22, stars: 0.82,
-    farHill: '#0e1b30', midHill: '#0a1424', nearBank: '#070c16',
-    mist: 'rgba(158, 192, 228, 0.10)',
-    waterTop: '#0f1f36', waterBot: '#08070f',
-    shimmer: 'rgba(204, 224, 250, 0.24)', lantern: '#ffe09a',
-    birdFill: '#d8e4f2', birdRim: 'rgba(255, 255, 255, 0.85)',
-    landmark: 'pier', clouds: 'rgba(166, 194, 226, 0.07)', fireflies: '#bfe8d0'
-  },
-  dawn: {
-    sky: ['#090b16', '#1b2036', '#42364d', '#865b5a', '#c48f6b'],
-    sunColor: '#fae6ba', sunGlow: 'rgba(248, 210, 152, 0.30)',
-    sunX: 0.26, sunY: 0.50, sunR: 26, stars: 0.16,
-    farHill: '#342c3e', midHill: '#231e2c', nearBank: '#13101a',
-    mist: 'rgba(244, 212, 178, 0.14)',
-    waterTop: '#332833', waterBot: '#08070f',
-    shimmer: 'rgba(248, 218, 168, 0.28)', lantern: '#ffe49e',
-    birdFill: '#16121e', birdRim: 'rgba(252, 226, 182, 0.72)',
-    landmark: 'banyan', clouds: 'rgba(242, 206, 176, 0.11)', fireflies: '#fae6b0'
+    sky: ['#070b18', '#122442', '#20426a'],
+    sunColor: '#eaf3ff', sunGlow: 'rgba(186, 220, 255, 0.30)',
+    sunX: 0.78, sunY: 0.46, sunR: 15, stars: 0.82,
+    surface: 'rgba(206, 234, 255, 0.74)',
+    water: ['#1d6282', '#144768', '#0d2e4a', '#081b30', '#050d1a'],
+    shaft: [184, 224, 255],
+    caustic: 'rgba(168, 222, 255, 0.13)',
+    bedBack: '#0b2236', bedMid: '#081828', bedNear: '#050f1b',
+    pebbles: ['#314c64', '#405a6e', '#263e54', '#4c6272', '#2b475c'],
+    grassBack: 'rgba(30, 94, 104, 0.54)', grassFront: 'rgba(48, 128, 132, 0.68)',
+    leaf: 'rgba(42, 114, 118, 0.74)', lily: 'rgba(44, 112, 110, 0.70)',
+    fishTop: '#eaf5ff', fishMid: '#86b2d8', fishBelly: '#203c5a',
+    fishRim: 'rgba(255, 255, 255, 0.96)', fishFin: 'rgba(196, 232, 255, 0.54)',
+    mote: '#c2f0e2'
   }
 };
 const RAGA_PRAHAR = {
@@ -1108,28 +1123,54 @@ const RAGA_PRAHAR = {
   abhogi: 'night', bihag: 'night', desh: 'night', darbari: 'night', malkauns: 'night', bageshri: 'night', 'ramdasi-malhar': 'night',
   todi: 'dawn', 'gujari-todi': 'dawn', 'abiri-todi': 'dawn', bhairavi: 'dawn', bhairav: 'dawn', bilaskhani: 'dawn', ahir: 'dawn'
 };
-const AMB_STARS = Array.from({length: 68}, (_, i) => ({
+const AMB_STARS = Array.from({length: 44}, (_, i) => ({
   x: ((i * 197.3) % 1000) / 1000,
-  y: ((i * 89.7) % 480) / 1000,
-  r: 0.55 + (i % 3) * 0.42,
+  y: ((i * 89.7) % 850) / 1000,
+  r: 0.55 + (i % 3) * 0.40,
   tw: (i * 1.7) % 6.28
 }));
-const AMB_CLOUDS = Array.from({length: 6}, (_, i) => ({
-  u: i / 6,
-  y: 0.15 + (i % 3) * 0.11,
-  w: 130 + (i % 3) * 55,
-  h: 20 + (i % 2) * 10
+const AMB_PEBBLES = Array.from({length: 36}, (_, i) => ({
+  u: (i * 0.029 + ((i * 17) % 11) * 0.004) % 1,
+  rx: 7 + (i * 13) % 13,
+  ry: 3.4 + (i * 7) % 5,
+  yOff: (i * 11) % 18,
+  col: i % 5,
+  rot: ((i % 7) - 3) * 0.07
 }));
-const AMB_MOTES = Array.from({length: 20}, (_, i) => ({
+const AMB_PLANTS = Array.from({length: 16}, (_, i) => ({
+  u: (i / 16 + (i % 3) * 0.019) % 1,
+  blades: 3 + (i % 3),
+  h: 24 + (i * 17) % 42,
+  ph: i * 1.15,
+  hasLeaves: i % 3 === 0
+}));
+const AMB_LILIES = Array.from({length: 5}, (_, i) => ({
+  u: (i * 0.21 + 0.07) % 1,
+  rx: 13 + (i % 3) * 5,
+  stemH: 18 + (i % 2) * 10
+}));
+const AMB_MOTES = Array.from({length: 26}, (_, i) => ({
   u: ((i * 313) % 1000) / 1000,
-  y: 0.54 + ((i * 71) % 150) / 1000,
+  v: 0.08 + ((i * 137) % 820) / 1000,
   ph: i * 1.3,
-  r: 1.0 + (i % 3) * 0.45
+  r: 0.95 + (i % 3) * 0.48
+}));
+const AMB_STREAKS = Array.from({length: 16}, (_, i) => ({
+  u: ((i * 193) % 1000) / 1000,
+  v: 0.14 + ((i * 113) % 740) / 1000,
+  len: 42 + (i % 4) * 28
+}));
+const AMB_BUBBLES = Array.from({length: 14}, (_, i) => ({
+  offX: -10 - (i * 13) % 78,
+  phase: i / 14,
+  r: 1.2 + (i % 3) * 0.75
 }));
 const amb = {
-  alt: 0.42, vel: 0, env: 0.35, flapPh: 0,
+  alt: 0.46, vel: 0, env: 0.35, swimPh: 0,
   wallT: 0, lastWall: 0, lastAudioT: -1,
   silentS: 0,
+  flowPos: 0, phaseFlow: 0.65,
+  sargamMix: 0, taanMix: 0, taarMix: 0,
   cMin: -420, cMax: 1280,
   trail: [],
   sparks: [],
@@ -1246,207 +1287,160 @@ function ambRidgeY(u, base, amp, seed){
     - Math.cos(a * 3 - seed) * amp * 0.22;
 }
 
-function drawAmbHill(g, W, waterY, cyclePos, speedMul, baseY, amp, seed, color){
+function drawRiverBed(g, W, H, pos, speedMul, baseY, amp, seed, color){
   g.beginPath();
-  g.moveTo(0, waterY);
-  const steps = 88;
+  g.moveTo(0, H);
+  const steps = 80;
   for(let i = 0; i <= steps; i++){
     const x = (i / steps) * W;
-    const u = (((x / (W * 1.45) + cyclePos * speedMul) % 1) + 1) % 1;
+    const u = (((x / (W * 1.45) + pos * speedMul) % 1) + 1) % 1;
     g.lineTo(x, ambRidgeY(u, baseY, amp, seed));
   }
-  g.lineTo(W, waterY);
+  g.lineTo(W, H);
   g.closePath();
   g.fillStyle = color;
   g.fill();
 }
 
-function drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, wt){
+function drawSamDiyaLandmark(g, T, lx, surfY, bedY, samGlow, rippleProg, wt){
   g.save();
-  if(T.landmark === 'ghat'){
-    g.fillStyle = T.nearBank;
-    g.beginPath();
-    g.moveTo(lx - 82, waterY + 2);
-    g.quadraticCurveTo(lx - 26, waterY - 18, lx, waterY - 18);
-    g.quadraticCurveTo(lx + 38, waterY - 18, lx + 86, waterY + 2);
-    g.closePath();
-    g.fill();
-    for(let s = 0; s < 3; s++) g.fillRect(lx - 32 + s * 3, waterY - 12 + s * 4, 64 - s * 6, 3.5);
-    g.beginPath();
-    g.moveTo(lx - 13, waterY - 17);
-    g.lineTo(lx - 11, waterY - 34);
-    g.quadraticCurveTo(lx - 9, waterY - 52, lx, waterY - 62);
-    g.quadraticCurveTo(lx + 9, waterY - 52, lx + 11, waterY - 34);
-    g.lineTo(lx + 13, waterY - 17);
-    g.closePath();
-    g.fill();
-    g.beginPath(); g.moveTo(lx, waterY - 62); g.lineTo(lx, waterY - 70);
-    g.strokeStyle = T.nearBank; g.lineWidth = 1.6; g.stroke();
-    g.fillRect(lx - 28, waterY - 26, 2.2, 12);
-    for(const [ox, oy, rx, ry] of [[-33,-29,8,6],[-26,-34,9,7],[-20,-28,7,5]]){
-      g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
-    }
-    g.fillRect(lx + 24, waterY - 24, 2.2, 11);
-    for(const [ox, oy, rx, ry] of [[20,-27,8,6],[27,-31,9,6.5],[33,-26,7,5]]){
-      g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
-    }
-    const gRad = 20 + samGlow * 28;
-    const lg = g.createRadialGradient(lx, waterY - 26, 1, lx, waterY - 26, gRad);
-    lg.addColorStop(0, `rgba(255, 234, 174, ${0.72 + samGlow * 0.16})`);
-    lg.addColorStop(0.36, `rgba(255, 188, 100, ${0.22 + samGlow * 0.20})`);
-    lg.addColorStop(1, 'rgba(255, 160, 70, 0)');
-    g.fillStyle = lg; g.beginPath(); g.arc(lx, waterY - 26, gRad, 0, Math.PI * 2); g.fill();
-    g.fillStyle = T.lantern;
-    g.beginPath(); g.arc(lx, waterY - 24, 2.4 + samGlow * 0.45, Math.PI, 0); g.lineTo(lx + 2.4 + samGlow * 0.45, waterY - 18); g.lineTo(lx - 2.4 - samGlow * 0.45, waterY - 18); g.closePath(); g.fill();
-    for(let k = 0; k < 7; k++){
-      const ry = waterY + 6 + k * 7;
-      const rw = (10 - k * 0.9) + Math.sin(wt * 2.1 + k) * 2.2 + samGlow * 6;
-      g.fillStyle = `rgba(255, 206, 126, ${(0.20 - k * 0.022) * (0.75 + samGlow * 0.50)})`;
-      g.fillRect(lx - rw / 2, ry, rw, 1.7 + samGlow * 0.25);
-    }
-  } else if(T.landmark === 'pier'){
-    g.fillStyle = T.nearBank;
-    g.beginPath();
-    g.moveTo(lx - 68, waterY + 2);
-    g.quadraticCurveTo(lx - 30, waterY - 14, lx - 14, waterY - 10);
-    g.lineTo(lx - 14, waterY + 2);
-    g.closePath(); g.fill();
-    g.fillRect(lx - 18, waterY - 10, 46, 3.5);
-    for(const px of [-10, 4, 20]) g.fillRect(lx + px, waterY - 10, 2.5, 12);
-    g.fillRect(lx + 21, waterY - 36, 2, 27);
-    g.fillRect(lx + 21, waterY - 36, 8, 1.8);
-    const gRad = 20 + samGlow * 28;
-    const lg = g.createRadialGradient(lx + 28, waterY - 30, 1, lx + 28, waterY - 30, gRad);
-    lg.addColorStop(0, `rgba(255, 242, 190, ${0.80 + samGlow * 0.14})`);
-    lg.addColorStop(0.36, `rgba(255, 210, 132, ${0.22 + samGlow * 0.20})`);
-    lg.addColorStop(1, 'rgba(255, 206, 126, 0)');
-    g.fillStyle = lg; g.beginPath(); g.arc(lx + 28, waterY - 30, gRad, 0, Math.PI * 2); g.fill();
-    g.fillStyle = T.lantern; g.beginPath(); g.arc(lx + 28, waterY - 30, 2.5 + samGlow * 0.45, 0, Math.PI * 2); g.fill();
-    for(let k = 0; k < 7; k++){
-      const ry = waterY + 5 + k * 7;
-      const rw = (9 - k * 0.8) + Math.sin(wt * 2.0 + k) * 2.0 + samGlow * 6;
-      g.fillStyle = `rgba(255, 224, 156, ${(0.18 - k * 0.022) * (0.75 + samGlow * 0.50)})`;
-      g.fillRect(lx + 28 - rw / 2, ry, rw, 1.6 + samGlow * 0.25);
-    }
-  } else {
-    g.fillStyle = T.nearBank;
-    g.beginPath();
-    g.moveTo(lx - 86, waterY + 2);
-    g.quadraticCurveTo(lx - 20, waterY - 24, lx, waterY - 24);
-    g.quadraticCurveTo(lx + 26, waterY - 24, lx + 86, waterY + 2);
-    g.closePath(); g.fill();
-    // Soft dawn rays behind the banyan tree on Sam
-    if(samGlow > 0.05){
-      g.save();
-      g.translate(lx, waterY - 46);
-      for(let r = -2; r <= 2; r++){
-        const ang = -Math.PI * 0.5 + r * 0.30;
-        const len = 64 + samGlow * 64;
-        const spread = 0.075;
-        const rg = g.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
-        rg.addColorStop(0, `rgba(255, 232, 168, ${samGlow * (0.11 - Math.abs(r) * 0.018)})`);
-        rg.addColorStop(1, 'rgba(255, 220, 148, 0)');
-        g.fillStyle = rg;
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(Math.cos(ang - spread) * len, Math.sin(ang - spread) * len);
-        g.lineTo(Math.cos(ang + spread) * len, Math.sin(ang + spread) * len);
-        g.closePath();
-        g.fill();
-      }
-      g.restore();
-    }
-    const gRad = 26 + samGlow * 26;
-    const lg = g.createRadialGradient(lx, waterY - 46, 2, lx, waterY - 46, gRad);
-    lg.addColorStop(0, `rgba(255, 236, 184, ${0.18 + samGlow * 0.20})`);
-    lg.addColorStop(1, 'rgba(255, 220, 148, 0)');
-    g.fillStyle = lg; g.beginPath(); g.arc(lx, waterY - 46, gRad, 0, Math.PI * 2); g.fill();
-    g.fillStyle = T.nearBank;
-    g.fillRect(lx - 4, waterY - 46, 8, 25);
-    g.fillRect(lx - 14, waterY - 42, 1.6, 18);
-    g.fillRect(lx + 11, waterY - 41, 1.6, 17);
-    for(const [ox, oy, rx, ry] of [[-18,-46,16,10],[0,-54,22,13],[18,-46,15,10],[-8,-51,14,10],[10,-50,14,10]]){
-      g.beginPath(); g.ellipse(lx + ox, waterY + oy, rx, ry, 0, 0, Math.PI * 2); g.fill();
-    }
+  const bob = Math.sin(wt * 2.1 + lx * 0.01) * 1.4;
+  const dy = surfY + bob;
+  const waterH = Math.max(80, bedY - surfY);
+
+  // Feathered golden light curtain pouring down through the water on Sam
+  if(samGlow > 0.03){
+    g.save();
+    g.translate(lx, dy);
+    const rw = 64 + samGlow * 54;
+    const len = waterH * (0.76 + samGlow * 0.24);
+    g.scale(1, len / rw);
+    const bg = g.createRadialGradient(0, 0, 4, 0, 0, rw);
+    bg.addColorStop(0, `rgba(255, 232, 166, ${samGlow * 0.34})`);
+    bg.addColorStop(0.45, `rgba(255, 198, 114, ${samGlow * 0.14})`);
+    bg.addColorStop(1, 'rgba(255, 192, 104, 0)');
+    g.fillStyle = bg;
+    g.beginPath(); g.arc(0, 0, rw, 0, Math.PI); g.fill();
+    g.restore();
   }
-  // Gentle outward water ripples radiating as Sam lands
+
+  // Delicate lotus stem reaching softly down beneath the floating diya pad
+  g.strokeStyle = T.grassBack;
+  g.lineWidth = 1.35;
+  g.beginPath();
+  g.moveTo(lx, dy + 3);
+  g.quadraticCurveTo(lx - 8 + Math.sin(wt * 1.3) * 4, dy + waterH * 0.28, lx - 3, dy + Math.min(waterH * 0.52, 115));
+  g.stroke();
+
+  // Floating lotus pad + glowing warm diya flame on the surface
+  g.fillStyle = T.lily;
+  g.beginPath();
+  g.ellipse(lx, dy + 1.5, 16 + samGlow * 3, 3.2, 0, 0, Math.PI * 2);
+  g.fill();
+
+  const gRad = 22 + samGlow * 42;
+  const lg = g.createRadialGradient(lx, dy - 3, 1, lx, dy - 3, gRad);
+  lg.addColorStop(0, `rgba(255, 240, 186, ${0.72 + samGlow * 0.24})`);
+  lg.addColorStop(0.38, `rgba(255, 196, 108, ${0.22 + samGlow * 0.24})`);
+  lg.addColorStop(1, 'rgba(255, 170, 78, 0)');
+  g.fillStyle = lg;
+  g.beginPath(); g.arc(lx, dy - 3, gRad, 0, Math.PI * 2); g.fill();
+
+  // Clay diya bowl + flame
+  g.fillStyle = '#3b2416';
+  g.beginPath(); g.ellipse(lx, dy + 0.5, 8.5, 3.0, 0, 0, Math.PI); g.fill();
+  g.fillStyle = '#ffeb9e';
+  const flH = 4.6 + samGlow * 2.2 + Math.sin(wt * 8.5) * 0.4;
+  g.beginPath(); g.ellipse(lx, dy - flH * 0.72, 2.4 + samGlow * 0.6, flH, 0, 0, Math.PI * 2); g.fill();
+
+  // Expanding golden surface ripples radiating outward as Sam lands
   if(rippleProg >= 0 && rippleProg < 1){
     for(let k = 0; k < 2; k++){
-      const p = rippleProg - k * 0.20;
+      const p = rippleProg - k * 0.22;
       if(p <= 0 || p >= 1) continue;
-      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.80) * (0.30 - k * 0.10);
+      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.75) * (0.42 - k * 0.12);
       g.beginPath();
-      g.ellipse(lx, waterY + 12, 12 + p * 84, 3 + p * 14, 0, 0, Math.PI * 2);
-      g.strokeStyle = `rgba(255, 232, 176, ${Math.max(0, al)})`;
-      g.lineWidth = 1.2; g.stroke();
+      g.ellipse(lx, dy + 1, 16 + p * 110, 2.5 + p * 9, 0, 0, Math.PI * 2);
+      g.strokeStyle = `rgba(255, 232, 174, ${Math.max(0, al)})`;
+      g.lineWidth = 1.4 * (1 - p * 0.4);
+      g.stroke();
     }
   }
   g.restore();
 }
 
-function drawAmbBird(g, x, y, tilt, flapVal, glideFactor, scale, fill, rim, alpha){
+function drawAmbFish(g, x, y, tilt, swimPh, wagAmp, scale, T, rim, finColor, alpha){
   g.save();
   g.globalAlpha = alpha;
   g.translate(x, y);
   g.rotate(tilt);
   g.scale(scale, scale);
 
-  const beat = flapVal * (1 - glideFactor * 0.65);
-  const upFar = 10 + beat * 15;
-  const upNear = 4 + beat * 19;
-
-  // Far wing
-  g.save();
-  g.globalAlpha = alpha * 0.78;
-  g.beginPath();
-  g.moveTo(4, -2);
-  g.quadraticCurveTo(-2, -10 - upFar * 0.65, -13, -13 - upFar * 0.85);
-  g.quadraticCurveTo(-22, -15 - upFar, -29, -8 - upFar * 0.72);
-  g.quadraticCurveTo(-20, -6 - upFar * 0.45, -11, -5 - upFar * 0.35);
-  g.quadraticCurveTo(-4, -2, -5, 1);
-  g.closePath();
-  g.fillStyle = fill; g.fill();
-  g.restore();
-
-  // Body + arched neck + tail
-  g.beginPath();
-  g.moveTo(22, -3.5);
-  g.quadraticCurveTo(17, -6.2, 13, -5.2);
-  g.quadraticCurveTo(9, -3.5, 4, -2.2);
-  g.quadraticCurveTo(-4, -3.2, -12, -1.2);
-  g.lineTo(-24, -4.2);
-  g.quadraticCurveTo(-19, 0.2, -23.5, 3.6);
-  g.lineTo(-11, 2.5);
-  g.quadraticCurveTo(-1, 5.0, 9, 0.8);
-  g.quadraticCurveTo(14, -1.6, 22, -3.5);
-  g.closePath();
-  g.fillStyle = fill; g.fill();
-
-  if(rim && rim !== 'transparent'){
-    g.beginPath();
-    g.moveTo(20, -2.8);
-    g.quadraticCurveTo(10, 2.8, -10, 2.2);
-    g.strokeStyle = rim; g.lineWidth = 1.05; g.stroke();
+  // 7-segment articulated spine flexing smoothly along a traveling sinusoidal wave
+  const N = 7;
+  const xs = [], ys = [], halfW = [0.6, 5.6, 8.0, 7.0, 4.5, 2.2, 1.1];
+  for(let i = 0; i < N; i++){
+    const frac = i / (N - 1);
+    xs.push(24 - frac * 48);
+    ys.push(Math.sin(swimPh - frac * 3.1) * wagAmp * Math.pow(frac, 1.45));
   }
 
-  // Near wing
-  const wristX = -3, wristY = -4 - upNear * 0.58;
-  const tipX = -26, tipY = -2 - upNear * 1.08;
+  // Flowing translucent caudal tailfin
+  const tailX = xs[N - 1], tailY = ys[N - 1];
+  const tailWag = Math.sin(swimPh - 3.9) * wagAmp * 1.45;
+  const tailG = g.createLinearGradient(tailX, tailY, tailX - 25, tailY + tailWag);
+  tailG.addColorStop(0, finColor);
+  tailG.addColorStop(1, 'rgba(255, 240, 212, 0.05)');
   g.beginPath();
-  g.moveTo(6, -0.5);
-  g.quadraticCurveTo(2, wristY - 3, wristX, wristY);
-  g.quadraticCurveTo(-14, wristY - 4 - upNear * 0.32, tipX, tipY);
-  g.quadraticCurveTo(tipX + 5, tipY + 5.5 + beat * 2, -14, wristY + 7.5 + beat * 3);
-  g.quadraticCurveTo(-6, 4.5 - upNear * 0.15, -7, 1.8);
+  g.moveTo(tailX, tailY - 1.5);
+  g.quadraticCurveTo(tailX - 11, tailY - 12 + tailWag * 0.6, tailX - 25, tailY - 14 + tailWag);
+  g.quadraticCurveTo(tailX - 15, tailY + tailWag * 0.75, tailX - 23, tailY + 13 + tailWag);
+  g.quadraticCurveTo(tailX - 10, tailY + 10 + tailWag * 0.5, tailX, tailY + 1.5);
   g.closePath();
-  g.fillStyle = fill; g.fill();
+  g.fillStyle = tailG;
+  g.fill();
 
+  // Flowing dorsal fin
+  g.beginPath();
+  g.moveTo(xs[1], ys[1] - halfW[1] * 0.85);
+  g.quadraticCurveTo(xs[2] - 4, ys[2] - 16, xs[4] - 3, ys[4] - 5.5);
+  g.lineTo(xs[4], ys[4] - halfW[4] * 0.6);
+  g.closePath();
+  g.fillStyle = finColor;
+  g.fill();
+
+  // Pectoral silk fin sweeping gracefully beneath body
+  const pecWag = Math.sin(swimPh * 0.7) * 2.2;
+  g.beginPath();
+  g.moveTo(xs[1] - 2, ys[1] + 2);
+  g.quadraticCurveTo(xs[2] - 6, ys[2] + 15 + pecWag, xs[3] - 13, ys[3] + 11 + pecWag);
+  g.quadraticCurveTo(xs[2] - 2, ys[2] + 6, xs[2], ys[2] + 3);
+  g.closePath();
+  g.fillStyle = finColor;
+  g.fill();
+
+  // Top-lit sunlit koi/mahseer body gradient (reads clearly across bright shallows & deep water)
+  const bodyG = g.createLinearGradient(0, -9, 0, 10);
+  bodyG.addColorStop(0, T.fishTop);
+  bodyG.addColorStop(0.52, T.fishMid);
+  bodyG.addColorStop(1, T.fishBelly);
+  g.beginPath();
+  g.moveTo(xs[0] + 2, ys[0]);
+  for(let i = 1; i < N; i++) g.lineTo(xs[i], ys[i] - halfW[i]);
+  for(let i = N - 1; i >= 1; i--) g.lineTo(xs[i], ys[i] + halfW[i]);
+  g.closePath();
+  g.fillStyle = bodyG;
+  g.fill();
+
+  // Luminous sunlit dorsal ridge catchlight
   if(rim && rim !== 'transparent'){
     g.beginPath();
-    g.moveTo(6, -0.6);
-    g.quadraticCurveTo(2, wristY - 3, wristX, wristY);
-    g.quadraticCurveTo(-14, wristY - 4 - upNear * 0.32, tipX, tipY);
-    g.strokeStyle = rim; g.lineWidth = 0.9; g.stroke();
+    g.moveTo(xs[0] + 1, ys[0] - 0.5);
+    for(let i = 1; i < N - 1; i++) g.lineTo(xs[i], ys[i] - halfW[i] + 0.6);
+    g.strokeStyle = rim;
+    g.lineWidth = 1.3;
+    g.lineCap = 'round';
+    g.stroke();
   }
   g.restore();
 }
@@ -1468,21 +1462,31 @@ function drawAmbientBg(t){
   amb.lastWall = now;
   amb.wallT += dt;
 
-  // Pick prahar sky automatically from active raga (supports multi-raga tapes)
+  // Pick prahar river palette automatically from active raga (supports multi-raga tapes)
   const ragaKey = activeRagaKey(t);
   const T = AMBIENT_THEMES[RAGA_PRAHAR[ragaKey] || 'dusk'];
 
-  // Bird listens and follows in the singer's wake (~260ms perceptual lag + soft wing inertia)
-  // so the voice stays the hero and the bird feels like a living presence responding to the phrase.
-  const BIRD_FOLLOW_LAG_S = 0.26;
+  // Fish listens and glides in the singer's wake (~260ms perceptual lag + soft fluid inertia)
+  const FISH_FOLLOW_LAG_S = 0.26;
   const jumped = amb.lastAudioT >= 0 && Math.abs(t - amb.lastAudioT) > 0.7;
   amb.lastAudioT = t;
-  const tFollow = playing ? Math.max(0, t - BIRD_FOLLOW_LAG_S) : t;
+  const tFollow = playing ? Math.max(0, t - FISH_FOLLOW_LAG_S) : t;
   const cents = perf ? sampleContourCents(tFollow) : null;
   const rawEnv = perf ? Math.max(0, Math.min(1, (envMult(tFollow) - 0.12) / 0.95)) : 0.25;
   amb.env += (rawEnv - amb.env) * Math.min(1, dt * 4.5);
 
-  // Sample subtle micro-artistry events (meend/gamak follow the bird; andolan/pakad/tihai align live)
+  // Sample macro phase (shapes river current, bubbles, flow filaments & surface brightness)
+  const activePhase = (exprData && Array.isArray(exprData.phases)) ? findActiveInterval(exprData.phases, t) : null;
+  const pType = activePhase ? activePhase.type : 'vistar';
+  const targetFlow = !playing ? 0.22 : (pType === 'alap' ? 0.34 : pType === 'taan' ? 2.15 : pType === 'sargam' ? 1.15 : pType === 'taar' ? 0.95 : 0.72);
+  const phaseRate = Math.min(1, dt * 1.1);
+  amb.phaseFlow += (targetFlow - amb.phaseFlow) * phaseRate;
+  amb.sargamMix += (((playing && pType === 'sargam') ? 1 : 0) - amb.sargamMix) * phaseRate;
+  amb.taanMix += (((playing && pType === 'taan') ? 1 : 0) - amb.taanMix) * phaseRate;
+  amb.taarMix += (((playing && pType === 'taar') ? 1 : 0) - amb.taarMix) * phaseRate;
+  amb.flowPos += amb.phaseFlow * dt * 0.045;
+
+  // Sample micro-artistry events (meend/gamak follow the fish; andolan/pakad/tihai align live)
   const ev = exprData && exprData.events;
   const activeMeend = (playing && ev) ? findActiveInterval(ev.meend, tFollow) : null;
   const activeGamak = (playing && ev) ? findActiveInterval(ev.gamak, tFollow) : null;
@@ -1519,14 +1523,14 @@ function drawAmbientBg(t){
     targetAlt = Math.max(0.02, Math.min(0.98, (cents - amb.cMin) / Math.max(1, amb.cMax - amb.cMin)));
   } else {
     amb.silentS += dt;
-    // Hold the bird's absolute pitch height across normal breaths; only gently cruise after >4s silence
-    targetAlt = amb.silentS > 4.0 ? (amb.alt * 0.996 + 0.42 * 0.004) : amb.alt;
+    // Hold depth calmly across breaths; only gently drift toward mid-water after >4s silence
+    targetAlt = amb.silentS > 4.0 ? (amb.alt * 0.996 + 0.46 * 0.004) : amb.alt;
   }
   if(jumped){
     amb.alt = targetAlt;
     amb.vel = 0;
     amb.silentS = 0;
-    amb.lastSamIdx = -999;  // after a seek/rewind, a replayed Sam sparks again
+    amb.lastSamIdx = -999;
     amb.trail.length = 0;
     amb.meendMix = 0; amb.gamakMix = 0; amb.andolanMix = 0; amb.pakadMix = 0; amb.tihaiMix = 0; amb.tihaiPulse = 0; amb.tihaiU = 0;
   } else {
@@ -1534,22 +1538,26 @@ function drawAmbientBg(t){
     const acc = (targetAlt - amb.alt) * 14.5 - amb.vel * 6.6;
     amb.vel += acc * stepDt;
     amb.alt = Math.max(0.01, Math.min(0.99, amb.alt + amb.vel * stepDt));
-    const climbEffort = Math.max(0, amb.vel * 1.55);
-    const activeSing = (playing && cents !== null) ? amb.env : 0.12;
-    const flapHz = playing ? (0.40 + climbEffort * 1.35 + activeSing * 0.58 + amb.gamakMix * 1.45) : 0.28;
-    amb.flapPh += flapHz * Math.PI * 2 * dt;
+    const effort = Math.abs(amb.vel) * 1.4;
+    const activeSing = (playing && cents !== null) ? amb.env : 0.14;
+    const swimHz = playing
+      ? Math.max(0.55, 0.78 + effort * 1.2 + activeSing * 0.55 + amb.taanMix * 0.95 + amb.gamakMix * 2.4 - amb.andolanMix * 0.32)
+      : 0.45;
+    amb.swimPh += swimHz * Math.PI * 2 * dt;
   }
 
-  // Align horizon gracefully with #stage so the sky sits behind the main listening area
+  // Align water surface gracefully just below the header & phase whisper, and riverbed above controls
   const stageEl = $('stage');
-  const sr = stageEl ? stageEl.getBoundingClientRect() : {top: 52, bottom: H * 0.72};
-  const skyTop = Math.max(40, sr.top + 10);
-  const waterY = Math.max(H * 0.56, Math.min(H * 0.76, sr.bottom - 14));
-  const skyLow = Math.max(skyTop + 60, waterY - 12);
+  const sr = stageEl ? stageEl.getBoundingClientRect() : {top: 52, bottom: H * 0.82};
+  const surfY = Math.max(sr.top + 42, Math.min(H * 0.23, sr.top + 74));
+  const bedY = Math.max(surfY + 160, Math.min(H * 0.86, sr.bottom - 16));
+  const waterH = Math.max(120, bedY - surfY);
+  const swimTop = surfY + 28;
+  const swimLow = bedY - 26;
 
   const av = ambientAvartan(t);
   const cyclePos = av.cyclePos;
-  // Time-based Sam energy envelope so Sam feels equally radiant in 60s Vilambit AND 3.5s Tarana!
+  const riverPos = cyclePos + amb.flowPos;
   const preWin = Math.min(2.0, av.cycleDur * 0.26);
   const postWin = Math.min(2.4, av.cycleDur * 0.44);
   let samGlow = 0;
@@ -1562,18 +1570,15 @@ function drawAmbientBg(t){
   }
   const rippleProg = (av.hasSam && av.dtSam >= 0 && av.dtSam < postWin) ? (av.dtSam / postWin) : -1;
 
-  // Place bird in open sky left of center so it complements the foreground swara/Avartan peacefully
-  const birdX = W >= 820 ? Math.max(100, Math.min(W * 0.28, W * 0.5 - 245)) : (W < 560 ? W * 0.16 : W * 0.22);
-  const andolanSway = Math.sin(amb.wallT * 3.8) * 3.2 * amb.andolanMix;
-  const gamakTremor = Math.sin(amb.wallT * 34) * 2.2 * amb.gamakMix;
-  const birdY = skyLow - amb.alt * (skyLow - skyTop) + Math.sin(amb.wallT * 1.7) * 2.4 + andolanSway + gamakTremor - samGlow * 4.5;
-  const tilt = Math.max(-0.34, Math.min(0.28, -amb.vel * 0.42 - samGlow * 0.05 + Math.cos(amb.wallT * 3.8) * 0.05 * amb.andolanMix));
-  const glideFactor = Math.min(0.94, (amb.vel < 0.04
-    ? Math.min(0.88, 0.48 + Math.abs(amb.vel) * 0.85) * (1 - samGlow * 0.45)
-    : Math.max(0.06, 0.36 - amb.vel * 0.75)) + amb.andolanMix * 0.34);
-  const flapVal = Math.sin(amb.flapPh);
+  // Place fish in open river water left of center so it harmonizes peacefully with foreground swara/Avartan
+  const fishX = W >= 820 ? Math.max(110, Math.min(W * 0.28, W * 0.5 - 245)) : (W < 560 ? W * 0.18 : W * 0.23);
+  const andolanSway = Math.sin(amb.wallT * 3.8) * 3.4 * amb.andolanMix;
+  const gamakTremor = Math.sin(amb.wallT * 32) * 2.4 * amb.gamakMix;
+  const fishY = swimLow - amb.alt * (swimLow - swimTop) + Math.sin(amb.wallT * 1.5) * 2.6 + andolanSway + gamakTremor - samGlow * 3.5;
+  const tilt = Math.max(-0.36, Math.min(0.32, -amb.vel * 0.46 + Math.cos(amb.wallT * 3.8) * 0.05 * amb.andolanMix));
+  const wagAmp = Math.max(1.8, (2.8 + Math.abs(amb.vel) * 2.2 + amb.env * 1.1 + amb.taanMix * 1.4 + amb.gamakMix * 3.0) * (1 - amb.andolanMix * 0.35));
 
-  // Sync subtle foreground swara cues: Sam (brightest), Pakad (warm amber), Andolan (slow breathing aura)
+  // Sync foreground swara cues: Sam (brightest), Pakad (warm amber), Andolan (silver-pearl breathing aura)
   const noteEl = $('note');
   const swaraBoxEl = $('swara-box');
   if(noteEl){
@@ -1590,225 +1595,279 @@ function drawAmbientBg(t){
     }
   }
 
-  // Spawn serene rising golden embers/fireflies from landmark + wingtips once per Sam crossing
+  // Spawn serene rising golden light-bubbles/motes on each Sam crossing
   if(playing && av.hasSam && av.dtSam >= 0 && av.dtSam < 0.25 && av.samIdx !== amb.lastSamIdx){
     amb.lastSamIdx = av.samIdx;
-    const lx0 = birdX - av.signed * (W * 2.4);
+    const lx0 = fishX - av.signed * (W * 2.4);
     for(let k = 0; k < 10; k++){
-      const fromBird = k < 4;
+      const fromFish = k < 4;
       amb.sparks.push({
-        x: (fromBird ? birdX - 8 : lx0) + (Math.random() - 0.5) * (fromBird ? 28 : 44),
-        y: (fromBird ? birdY : waterY - 28) + (Math.random() - 0.5) * 14,
-        vx: (fromBird ? -18 - Math.random() * 14 : (Math.random() - 0.5) * 16),
-        vy: -16 - Math.random() * 24,
+        x: (fromFish ? fishX - 6 : lx0) + (Math.random() - 0.5) * (fromFish ? 30 : 48),
+        y: (fromFish ? fishY : bedY - 18) + (Math.random() - 0.5) * 18,
+        vx: (fromFish ? -14 - Math.random() * 14 : (Math.random() - 0.5) * 14),
+        vy: -22 - Math.random() * 28,
         age: 0,
-        life: 1.2 + Math.random() * 0.9,
-        r: 1.2 + Math.random() * 1.5
+        life: 1.3 + Math.random() * 0.9,
+        r: 1.2 + Math.random() * 1.6
       });
     }
     if(amb.sparks.length > 40) amb.sparks.splice(0, amb.sparks.length - 40);
   }
   if(jumped) amb.sparks.length = 0;
 
-  // Record tiny air-mote history for subtle wingtip dust
-  if(!amb.trail.length || now - amb.trail[amb.trail.length - 1].ms > 90){
-    amb.trail.push({ms: now, y: birdY});
+  // Record smooth tail wake history for Meend slipstream ribbons
+  if(!amb.trail.length || now - amb.trail[amb.trail.length - 1].ms > 80){
+    amb.trail.push({ms: now, y: fishY});
     if(amb.trail.length > 16) amb.trail.shift();
   }
 
-  // 1. Sky + gentle warm Sam breath + 3 progressively warmer Tihai horizon breaths
-  const skyG = g.createLinearGradient(0, 0, 0, waterY);
+  // 1. Slender Prahar sky strip above the water surface
+  const skyG = g.createLinearGradient(0, 0, 0, surfY);
   T.sky.forEach((c, idx) => skyG.addColorStop(idx / (T.sky.length - 1), c));
   g.fillStyle = skyG;
-  g.fillRect(0, 0, W, waterY + 2);
-  if(samGlow > 0.02){
-    const breathG = g.createRadialGradient(birdX, waterY - 12, 18, birdX, waterY - 12, Math.max(W * 0.44, 300));
-    breathG.addColorStop(0, `rgba(255, 214, 138, ${samGlow * 0.13})`);
-    breathG.addColorStop(0.55, `rgba(244, 174, 98, ${samGlow * 0.055})`);
-    breathG.addColorStop(1, 'rgba(244, 174, 98, 0)');
-    g.fillStyle = breathG;
-    g.fillRect(0, 0, W, waterY + 2);
-  }
-  if(amb.tihaiMix > 0.02){
-    const tp = Math.min(2, amb.tihaiPulse || 0);
-    // Warmth deepens across the three pulses: champagne -> amber -> radiant gold
-    const tr = 255, tg = Math.round(226 - tp * 16), tb = Math.round(166 - tp * 34);
-    const bandH = Math.min(waterY * 0.72, 175 + tp * 38);
-    const bandG = g.createLinearGradient(0, waterY - bandH, 0, waterY);
-    bandG.addColorStop(0, `rgba(${tr}, ${tg}, ${tb}, 0)`);
-    bandG.addColorStop(0.58, `rgba(${tr}, ${tg}, ${tb}, ${amb.tihaiMix * (0.14 + tp * 0.04)})`);
-    bandG.addColorStop(1, `rgba(${tr}, ${tg}, ${tb}, ${amb.tihaiMix * (0.30 + tp * 0.07)})`);
-    g.fillStyle = bandG;
-    g.fillRect(0, waterY - bandH, W, bandH + 2);
-    // Rising luminous dawn-arc cresting upward on each of the 3 strikes
-    const arcCx = W * 0.5;
-    const arcR = Math.max(W * 0.34, 240) * (0.62 + amb.tihaiU * 0.55 + tp * 0.14);
-    const arcG = g.createRadialGradient(arcCx, waterY, arcR * 0.12, arcCx, waterY, arcR);
-    arcG.addColorStop(0, `rgba(255, ${Math.round(234 - tp * 12)}, ${Math.round(182 - tp * 28)}, ${amb.tihaiMix * (0.22 + tp * 0.06)})`);
-    arcG.addColorStop(0.55, `rgba(${tr}, ${tg}, ${tb}, ${amb.tihaiMix * (0.10 + tp * 0.03)})`);
-    arcG.addColorStop(1, `rgba(${tr}, ${tg}, ${tb}, 0)`);
-    g.fillStyle = arcG;
-    g.fillRect(0, 0, W, waterY + 2);
-  }
+  g.fillRect(0, 0, W, surfY + 2);
 
-  // 2. Twinkling stars
   if(T.stars > 0.05){
     g.save();
     for(const s of AMB_STARS){
       const tw = 0.45 + 0.55 * Math.sin(amb.wallT * 1.4 + s.tw);
       g.fillStyle = `rgba(255, 248, 232, ${T.stars * tw * 0.55})`;
-      g.beginPath(); g.arc(s.x * W, s.y * waterY, s.r, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(s.x * W, s.y * surfY, s.r, 0, Math.PI * 2); g.fill();
     }
     g.restore();
   }
 
-  // 3. Sun / Moon + halo (swells gently on Sam)
-  // Phones: park the sun top-left, clear of the swara, gauge and the top-right Avartan
-  const sx = W < 560 ? W * 0.27 : W * T.sunX, sy = W < 560 ? waterY * 0.27 : waterY * (T.sunY / 0.71);
-  const haloR = T.sunR * (5.6 + samGlow * 2.2);
-  const halo = g.createRadialGradient(sx, sy, T.sunR * 0.4, sx, sy, haloR);
+  // Sun / Moon peeking warmly above the river surface
+  const sx = W < 560 ? W * 0.80 : W * T.sunX;
+  const sy = surfY * T.sunY;
+  const sunR = T.sunR * (W < 560 ? 0.8 : 1.0);
+  const haloR = sunR * (4.8 + samGlow * 1.8 + amb.taarMix * 1.0);
+  const halo = g.createRadialGradient(sx, sy, sunR * 0.3, sx, sy, haloR);
   halo.addColorStop(0, T.sunGlow);
-  halo.addColorStop(1, 'rgba(255,220,160,0)');
+  halo.addColorStop(1, 'rgba(255, 224, 168, 0)');
   g.fillStyle = halo;
   g.beginPath(); g.arc(sx, sy, haloR, 0, Math.PI * 2); g.fill();
   g.fillStyle = T.sunColor;
-  g.beginPath(); g.arc(sx, sy, T.sunR * (1 + samGlow * 0.06), 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(sx, sy, sunR * (1 + samGlow * 0.06), 0, Math.PI * 2); g.fill();
 
-  // 4. Feathered atmospheric clouds (continuous unwrapped cyclePos — zero jump at Sam!)
+  // 2. Fresh sunlit shallow-to-deep river water column
+  const waterG = g.createLinearGradient(0, surfY, 0, H);
+  waterG.addColorStop(0, T.water[0]);
+  waterG.addColorStop(0.22, T.water[1]);
+  waterG.addColorStop(0.54, T.water[2]);
+  waterG.addColorStop(0.82, T.water[3]);
+  waterG.addColorStop(1, T.water[4]);
+  g.fillStyle = waterG;
+  g.fillRect(0, surfY, W, H - surfY);
+
+  // 3. Feathered diagonal sunlit / moonlit shafts pouring into the clear river
+  const [cr, cg, cb] = T.shaft;
+  const rayBoost = 1.0 + amb.taarMix * 0.55 + samGlow * 0.45 + amb.tihaiMix * 0.4;
   g.save();
-  for(const cl of AMB_CLOUDS){
-    const cx = (((cl.u - cyclePos * 0.35) % 1) + 1) % 1 * (W + 260) - 130;
-    const cy = cl.y * waterY;
-    const rad = cl.w * 0.78;
+  for(let k = 0; k < 5; k++){
+    const rx0 = W * (0.12 + k * 0.195) + Math.sin(amb.wallT * 0.42 + k * 1.8) * 18;
+    const rw = (W < 560 ? 52 : 96) + (k % 2) * 28;
+    const len = waterH * (0.68 + (k % 3) * 0.12 + amb.taarMix * 0.14);
+    const al = Math.min(0.24, (0.12 + (k === 1 ? 0.03 : 0)) * rayBoost);
     g.save();
-    g.translate(cx, cy);
-    g.scale(1, cl.h / rad);
-    const cg = g.createRadialGradient(0, 0, rad * 0.05, 0, 0, rad);
-    cg.addColorStop(0, T.clouds);
-    cg.addColorStop(1, 'rgba(255, 220, 190, 0)');
-    g.fillStyle = cg;
-    g.beginPath(); g.arc(0, 0, rad, 0, Math.PI * 2); g.fill();
+    g.translate(rx0, surfY);
+    g.transform(1, 0, -0.22, 1, 0, 0);
+    g.scale(1, len / rw);
+    const rg = g.createRadialGradient(0, 0, 4, 0, 0, rw);
+    rg.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${al})`);
+    rg.addColorStop(0.52, `rgba(${cr}, ${cg}, ${cb}, ${al * 0.34})`);
+    rg.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(0, 0, rw, 0, Math.PI); g.fill();
     g.restore();
   }
   g.restore();
 
-  // 5. Continuous parallax ridges (unwrapped cyclePos — completely seamless across Sam!)
-  drawAmbHill(g, W, waterY, cyclePos, 0.5, waterY - 52, 40, 1.1, T.farHill);
-  const mistG = g.createLinearGradient(0, waterY - 68, 0, waterY);
-  mistG.addColorStop(0, 'rgba(255,255,255,0)');
-  mistG.addColorStop(1, T.mist);
-  g.fillStyle = mistG; g.fillRect(0, waterY - 68, W, 68);
-  drawAmbHill(g, W, waterY, cyclePos, 1.0, waterY - 24, 26, 3.4, T.midHill);
-  drawAmbHill(g, W, waterY, cyclePos, 1.5, waterY - 5, 11, 5.2, T.nearBank);
-
-  // 6. Calm mirror river
-  const waterG = g.createLinearGradient(0, waterY, 0, H);
-  waterG.addColorStop(0, T.waterTop);
-  waterG.addColorStop(0.65, T.waterBot);
-  waterG.addColorStop(1, '#08070f');
-  g.fillStyle = waterG;
-  g.fillRect(0, waterY, W, H - waterY);
-
+  // 3b. Dancing shallow caustic ripples right beneath the sunlit surface
   g.save();
-  for(let k = 0; k < 12; k++){
-    const ry = waterY + 6 + k * 8.5;
-    const rw = (T.sunR * 2.1 - k * 2.4) + Math.sin(amb.wallT * 1.8 + k * 0.9) * 8;
-    if(rw <= 2) continue;
-    g.fillStyle = T.shimmer;
-    g.globalAlpha = Math.max(0.05, 0.46 - k * 0.034);
-    g.fillRect(sx - rw / 2, ry, rw, 1.7);
+  for(let k = 0; k < 4; k++){
+    const cy = surfY + 8 + k * 11;
+    g.beginPath();
+    for(let i = 0; i <= 54; i++){
+      const px = (i / 54) * W;
+      const py = cy + Math.sin(px * 0.026 + amb.wallT * (1.2 + amb.phaseFlow * 0.6) + k * 1.9) * 2.2;
+      if(i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.strokeStyle = T.caustic;
+    g.lineWidth = (2.2 - k * 0.35) * (1 + amb.taarMix * 0.3);
+    g.stroke();
   }
   g.restore();
 
-  // 6b. Tihai golden horizon seam + soft river reflection (sits above ridges so each of the 3 pulses reads cleanly)
+  // 3c. Tihai 3-pulse progressively warmer golden light curtains descending from surface into Sam
   if(amb.tihaiMix > 0.02){
     const tp = Math.min(2, amb.tihaiPulse || 0);
-    const tg = Math.round(224 - tp * 16), tb = Math.round(162 - tp * 34);
-    const halfSpan = W * (0.34 + tp * 0.12 + amb.tihaiU * 0.08);
+    const tg = Math.round(228 - tp * 16), tb = Math.round(168 - tp * 34);
+    const curH = waterH * (0.42 + tp * 0.20 + amb.tihaiU * 0.16);
+    const curG = g.createLinearGradient(0, surfY, 0, surfY + curH);
+    curG.addColorStop(0, `rgba(255, ${tg}, ${tb}, ${amb.tihaiMix * (0.34 + tp * 0.09)})`);
+    curG.addColorStop(0.50, `rgba(255, ${tg}, ${tb}, ${amb.tihaiMix * (0.14 + tp * 0.04)})`);
+    curG.addColorStop(1, `rgba(255, ${tg}, ${tb}, 0)`);
+    g.fillStyle = curG;
+    g.fillRect(0, surfY, W, curH);
+
+    // Warm horizon glow right along the surface meniscus
+    const halfSpan = W * (0.36 + tp * 0.12 + amb.tihaiU * 0.08);
     const cx = W * 0.5;
-    g.save();
-    // Luminous golden seam along the waterline
-    const seamG = g.createLinearGradient(cx - halfSpan, waterY, cx + halfSpan, waterY);
+    const seamG = g.createLinearGradient(cx - halfSpan, surfY, cx + halfSpan, surfY);
     seamG.addColorStop(0, `rgba(255, ${tg}, ${tb}, 0)`);
-    seamG.addColorStop(0.28, `rgba(255, ${tg}, ${tb}, ${amb.tihaiMix * (0.34 + tp * 0.11)})`);
-    seamG.addColorStop(0.5, `rgba(255, ${Math.min(248, tg + 18)}, ${Math.min(210, tb + 32)}, ${amb.tihaiMix * (0.58 + tp * 0.14)})`);
-    seamG.addColorStop(0.72, `rgba(255, ${tg}, ${tb}, ${amb.tihaiMix * (0.34 + tp * 0.11)})`);
+    seamG.addColorStop(0.5, `rgba(255, ${Math.min(248, tg + 18)}, ${Math.min(212, tb + 32)}, ${amb.tihaiMix * (0.62 + tp * 0.14)})`);
     seamG.addColorStop(1, `rgba(255, ${tg}, ${tb}, 0)`);
     g.fillStyle = seamG;
-    g.fillRect(cx - halfSpan, waterY - 1.5, halfSpan * 2, 3.2 + tp * 0.8);
-    // Warm reflected golden bloom spilling onto the mirror river
-    const reflH = 44 + tp * 16;
-    const refG = g.createLinearGradient(0, waterY, 0, waterY + reflH);
-    refG.addColorStop(0, `rgba(255, ${tg}, ${tb}, ${amb.tihaiMix * (0.28 + tp * 0.08)})`);
-    refG.addColorStop(0.45, `rgba(255, ${tg}, ${tb}, ${amb.tihaiMix * (0.11 + tp * 0.03)})`);
-    refG.addColorStop(1, `rgba(255, ${tg}, ${tb}, 0)`);
-    g.fillStyle = refG;
-    g.fillRect(cx - halfSpan, waterY, halfSpan * 2, reflH);
-    g.restore();
+    g.fillRect(cx - halfSpan, surfY - 2, halfSpan * 2, 4.2 + tp * 0.8);
   }
 
-  // 7. Sam landmark passing right beneath the bird every Avartan (wrap far offscreen at ±1.2W)
-  if(av.hasSam){
-    const lx = birdX - av.signed * (W * 2.4);
-    if(lx > -160 && lx < W + 160){
-      drawAmbLandmark(g, T, lx, waterY, samGlow, rippleProg, amb.wallT);
+  // 4. Subtle organic deeper-water cushion behind the center swara so foreground text stays jewel-crisp
+  const midC = g.createRadialGradient(W * 0.5, surfY + waterH * 0.48, 28, W * 0.5, surfY + waterH * 0.48, Math.min(W * 0.34, 240));
+  midC.addColorStop(0, 'rgba(6, 18, 26, 0.34)');
+  midC.addColorStop(1, 'rgba(6, 18, 26, 0)');
+  g.fillStyle = midC;
+  g.fillRect(0, surfY, W, waterH);
+
+  // 5. Horizontal Taan current flow filaments
+  if(amb.taanMix > 0.04){
+    g.save();
+    for(const st of AMB_STREAKS){
+      const sx2 = (((st.u - amb.flowPos * 6.5) % 1) + 1) % 1 * (W + 140) - 70;
+      const sy2 = surfY + st.v * waterH;
+      const sg = g.createLinearGradient(sx2, sy2, sx2 + st.len, sy2);
+      sg.addColorStop(0, 'rgba(224, 244, 255, 0)');
+      sg.addColorStop(0.5, `rgba(224, 244, 255, ${0.16 * amb.taanMix})`);
+      sg.addColorStop(1, 'rgba(224, 244, 255, 0)');
+      g.strokeStyle = sg;
+      g.lineWidth = 1.15;
+      g.beginPath(); g.moveTo(sx2, sy2); g.lineTo(sx2 + st.len, sy2); g.stroke();
     }
+    g.restore();
   }
 
-  // 7b. Resonant acoustic water ripples beneath the bird during Gamak
-  if(amb.gamakMix > 0.03){
-    g.save();
-    // Soft glowing acoustic pool on the river surface beneath the bird
-    g.save();
-    g.translate(birdX, waterY + 14);
-    g.scale(1, 0.20);
-    const poolR = 78 + amb.gamakMix * 32;
-    const poolG = g.createRadialGradient(0, 0, 4, 0, 0, poolR);
-    poolG.addColorStop(0, `rgba(255, 206, 152, ${0.26 * amb.gamakMix})`);
-    poolG.addColorStop(0.55, `rgba(244, 154, 110, ${0.11 * amb.gamakMix})`);
-    poolG.addColorStop(1, 'rgba(244, 154, 110, 0)');
-    g.fillStyle = poolG;
-    g.beginPath(); g.arc(0, 0, poolR, 0, Math.PI * 2); g.fill();
-    g.restore();
-    for(let k = 0; k < 4; k++){
-      const p = ((amb.wallT * 1.35 + k / 4) % 1);
-      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.55) * 0.62 * amb.gamakMix;
-      if(al <= 0.008) continue;
+  // 6. Shimmering water surface meniscus (ripples overhead during Gamak!) + floating lily pads
+  g.save();
+  g.beginPath();
+  for(let i = 0; i <= 72; i++){
+    const px = (i / 72) * W;
+    const gamakWave = amb.gamakMix > 0.03
+      ? Math.sin(px * 0.085 - amb.wallT * 15) * Math.exp(-Math.pow((px - fishX) / Math.max(120, W * 0.22), 2)) * 4.2 * amb.gamakMix
+      : 0;
+    const py = surfY + Math.sin(px * 0.022 + amb.wallT * (1.2 + amb.phaseFlow * 0.65)) * 1.8 + gamakWave;
+    if(i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  }
+  g.strokeStyle = amb.tihaiMix > 0.05 ? `rgba(255, 232, 168, ${0.72 + amb.tihaiMix * 0.28})` : T.surface;
+  g.lineWidth = 2.0 + amb.taarMix * 0.7 + amb.tihaiMix * 0.9;
+  g.stroke();
+
+  // Sparse floating lily pads scrolling gently with the Avartan current
+  for(const li of AMB_LILIES){
+    const lx2 = (((li.u - riverPos * 0.45) % 1) + 1) % 1 * (W + 80) - 40;
+    const ly2 = surfY + Math.sin(lx2 * 0.022 + amb.wallT * (1.2 + amb.phaseFlow * 0.65)) * 1.8 + 1.2;
+    g.fillStyle = T.lily;
+    g.beginPath(); g.ellipse(lx2, ly2, li.rx, 2.6, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = T.grassBack; g.lineWidth = 0.9;
+    g.beginPath(); g.moveTo(lx2, ly2 + 2); g.quadraticCurveTo(lx2 - 5, ly2 + li.stemH * 0.55, lx2 - 2, ly2 + li.stemH); g.stroke();
+  }
+  g.restore();
+
+  // 7. Continuous parallax riverbed contours, swaying fresh green vegetation & smooth pebbles
+  drawRiverBed(g, W, H, riverPos, 0.45, bedY - 10, 11, 1.2, T.bedBack);
+  drawRiverBed(g, W, H, riverPos, 0.95, bedY + 2, 7, 3.6, T.bedMid);
+
+  g.save();
+  for(const pl of AMB_PLANTS){
+    const bx = (((pl.u - riverPos * 0.95) % 1) + 1) % 1 * (W + 60) - 30;
+    const basePlY = bedY + 18;
+    for(let b = 0; b < pl.blades; b++){
+      const off = (b - (pl.blades - 1) * 0.5) * 4.8;
+      const bh = pl.h * (0.72 + (b % 2) * 0.30);
+      const sway = (5 + amb.phaseFlow * 6.5) + Math.sin(amb.wallT * (1.1 + amb.phaseFlow * 0.65) + pl.ph + b) * (4.5 + amb.phaseFlow * 2.5);
+      g.strokeStyle = b % 2 === 0 ? T.grassBack : T.grassFront;
+      g.lineWidth = b % 2 === 0 ? 1.8 : 2.3;
+      g.lineCap = 'round';
       g.beginPath();
-      g.ellipse(birdX, waterY + 14, 14 + p * 142, 3.2 + p * 21, 0, 0, Math.PI * 2);
-      g.strokeStyle = `rgba(255, 212, 162, ${al})`;
-      g.lineWidth = 2.2 * (1 - p * 0.55);
+      g.moveTo(bx + off, basePlY);
+      g.quadraticCurveTo(bx + off + sway * 0.45, basePlY - bh * 0.55, bx + off + sway, basePlY - bh);
       g.stroke();
     }
-    g.restore();
+    if(pl.hasLeaves){
+      g.fillStyle = T.leaf;
+      for(let l = 0; l < 3; l++){
+        g.save();
+        g.translate(bx + (l - 1) * 6.5, bedY + 8 - l * 3);
+        g.rotate((l - 1) * 0.45 + Math.sin(amb.wallT * 1.4 + pl.ph) * 0.08);
+        g.beginPath(); g.ellipse(0, 0, 6.8, 2.9, 0, 0, Math.PI * 2); g.fill();
+        g.restore();
+      }
+    }
   }
 
-  // 8. Soft drifting fireflies / dusk motes
+  for(const pb of AMB_PEBBLES){
+    const px = (((pb.u - riverPos * 1.15) % 1) + 1) % 1 * (W + 40) - 20;
+    const py = bedY + 4 + pb.yOff;
+    g.save();
+    g.translate(px, py); g.rotate(pb.rot);
+    g.fillStyle = T.pebbles[pb.col];
+    g.beginPath(); g.ellipse(0, 0, pb.rx, pb.ry, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, 0.22)`;
+    g.lineWidth = 0.9;
+    g.beginPath(); g.ellipse(0, -pb.ry * 0.2, pb.rx * 0.72, pb.ry * 0.55, 0, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    g.restore();
+  }
+  g.restore();
+
+  // 8. Sam floating diya landmark gliding right above the fish every Avartan
+  if(av.hasSam){
+    const lx = fishX - av.signed * (W * 2.4);
+    if(lx > -160 && lx < W + 160){
+      drawSamDiyaLandmark(g, T, lx, surfY, bedY, samGlow, rippleProg, amb.wallT);
+    }
+  }
+
+  // 9. Drifting sunlit water motes + Sargam articulated rising pearl bubbles
   g.save();
   for(const m of AMB_MOTES){
-    const mx = (((m.u - cyclePos * 1.4) % 1) + 1) % 1 * W;
-    const my = m.y * H + Math.sin(amb.wallT * 1.2 + m.ph) * 8;
-    const al = 0.18 + 0.48 * (0.5 + 0.5 * Math.sin(amb.wallT * 2.1 + m.ph));
-    g.fillStyle = T.fireflies;
-    g.globalAlpha = al * (T === AMBIENT_THEMES.night ? 0.72 : 0.38);
+    const mx = (((m.u - riverPos * 1.15) % 1) + 1) % 1 * W;
+    const my = surfY + m.v * waterH + Math.sin(amb.wallT * 1.2 + m.ph) * 6;
+    const al = 0.14 + 0.34 * (0.5 + 0.5 * Math.sin(amb.wallT * 2.0 + m.ph));
+    g.fillStyle = T.mote;
+    g.globalAlpha = al;
     g.beginPath(); g.arc(mx, my, m.r, 0, Math.PI * 2); g.fill();
   }
   g.restore();
 
-  // 9. Delicate sunlit dust motes behind wingtips + silky luminous wake ribbon during Meend
-  if(playing && amb.trail.length > 2){
-    if(amb.meendMix > 0.03 && amb.trail.length >= 4){
-      g.save();
+  const bubbleStrength = Math.max(amb.sargamMix, playing ? 0.16 * amb.env : 0);
+  if(bubbleStrength > 0.08){
+    g.save();
+    for(const b of AMB_BUBBLES){
+      const p = (amb.wallT * (0.42 + amb.phaseFlow * 0.22) + b.phase) % 1;
+      const bx = fishX + b.offX - p * 28 + Math.sin(amb.wallT * 3.0 + b.phase * 9) * 3.2;
+      const by = fishY - p * Math.max(24, fishY - surfY - 6);
+      const al = Math.sin(Math.PI * p) * 0.44 * bubbleStrength;
+      if(al <= 0.015) continue;
+      g.strokeStyle = `rgba(226, 246, 255, ${al})`;
+      g.lineWidth = 0.95;
+      g.beginPath(); g.arc(bx, by, b.r, 0, Math.PI * 2); g.stroke();
+    }
+    g.restore();
+  }
+
+  // 10. Silky dual slipstream current ribbons behind the fish during Meend
+  if(playing && amb.meendMix > 0.03 && amb.trail.length >= 4){
+    g.save();
+    const nPts = Math.min(12, amb.trail.length);
+    for(const offY of [-3.6, 3.6]){
       const pts = [];
-      const nPts = Math.min(11, amb.trail.length);
       for(let k = 0; k < nPts; k++){
         const tr = amb.trail[amb.trail.length - 1 - k];
-        pts.push({x: birdX - 18 - k * 11.5, y: tr.y});
+        pts.push({x: fishX - 32 - k * 11.5, y: tr.y + offY * (1 - k * 0.045)});
       }
       const grad = g.createLinearGradient(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y);
-      grad.addColorStop(0, `rgba(255, 236, 194, ${0.34 * amb.meendMix})`);
-      grad.addColorStop(0.55, `rgba(244, 206, 150, ${0.15 * amb.meendMix})`);
-      grad.addColorStop(1, 'rgba(244, 206, 150, 0)');
+      grad.addColorStop(0, `rgba(255, 240, 206, ${0.42 * amb.meendMix})`);
+      grad.addColorStop(0.55, `rgba(206, 240, 236, ${0.18 * amb.meendMix})`);
+      grad.addColorStop(1, 'rgba(206, 240, 236, 0)');
       g.beginPath();
       g.moveTo(pts[0].x, pts[0].y);
       for(let k = 1; k < pts.length - 1; k++){
@@ -1817,132 +1876,107 @@ function drawAmbientBg(t){
         g.quadraticCurveTo(pts[k].x, pts[k].y, mx, my);
       }
       g.strokeStyle = grad;
-      g.lineWidth = 2.0;
+      g.lineWidth = 1.85;
       g.lineCap = 'round';
       g.stroke();
-      g.restore();
-    }
-    g.save();
-    for(let k = 1; k <= Math.min(6, amb.trail.length - 1); k++){
-      const tr = amb.trail[amb.trail.length - 1 - k * 2] || amb.trail[0];
-      const wx = birdX - 20 - k * 14 + Math.sin(amb.wallT * 2.8 + k * 2.1) * 3.5;
-      const wy = tr.y + Math.cos(amb.wallT * 2.1 + k * 1.7) * 4.5;
-      const fade = (1 - k / 7) * (0.22 + amb.env * 0.36);
-      g.fillStyle = T.fireflies;
-      g.globalAlpha = fade;
-      g.beginPath(); g.arc(wx, wy, 0.95 + (1 - k / 7) * 1.0, 0, Math.PI * 2); g.fill();
     }
     g.restore();
   }
 
-  // 9b. Delicate downward acoustic shimmer arcs radiating from the bird during Gamak
+  // 10b. Concentric underwater acoustic pressure rings around the fish during Gamak
   if(amb.gamakMix > 0.03){
     g.save();
-    for(let k = 0; k < 3; k++){
-      const p = ((amb.wallT * 2.2 + k / 3) % 1);
-      const al = Math.sin(Math.PI * p) * (1 - p * 0.45) * 0.36 * amb.gamakMix;
+    for(let k = 0; k < 4; k++){
+      const p = ((amb.wallT * 1.45 + k / 4) % 1);
+      const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.55) * 0.58 * amb.gamakMix;
       if(al <= 0.01) continue;
-      const r = 16 + p * 32;
       g.beginPath();
-      g.arc(birdX - 2, birdY + 6 + p * 22, r, Math.PI * 0.20, Math.PI * 0.80);
-      g.strokeStyle = `rgba(255, 206, 154, ${al})`;
-      g.lineWidth = 1.6 * (1 - p * 0.4);
-      g.lineCap = 'round';
+      g.ellipse(fishX, fishY, 18 + p * 112, 10 + p * 54, 0, 0, Math.PI * 2);
+      g.strokeStyle = `rgba(255, 214, 162, ${al})`;
+      g.lineWidth = 2.0 * (1 - p * 0.5);
       g.stroke();
     }
     g.restore();
   }
 
-  // 10. Faint mirror reflection when bird dips close to water
-  const distWater = Math.max(0, waterY - birdY);
-  const reflAlpha = Math.max(0, 0.22 - (distWater / H) * 0.34);
-  if(reflAlpha > 0.015){
-    g.save();
-    g.translate(0, waterY * 2);
-    g.scale(1, -0.52);
-    drawAmbBird(g, birdX + Math.sin(amb.wallT * 2.6) * 1.5, birdY, tilt, flapVal, glideFactor, 1.02, T.birdFill, 'transparent', reflAlpha);
-    g.restore();
-  }
-
-  // 11. The Bird + radiant Sam golden aura, Andolan cradling breath, Pakad subtle gold rim & rising sparks
+  // 11. The Fish + Andolan pearl cradling eddy, Pakad golden sunbeam catchlight & Sam golden bloom
   if(amb.andolanMix > 0.03){
     g.save();
     const breath = 0.55 + 0.45 * Math.sin(amb.wallT * 4.2);
     const haloR = 46 + breath * 18;
-    const ag = g.createRadialGradient(birdX, birdY, 4, birdX, birdY, haloR);
-    ag.addColorStop(0, `rgba(232, 240, 255, ${0.24 * amb.andolanMix * breath})`);
-    ag.addColorStop(0.55, `rgba(204, 220, 250, ${0.10 * amb.andolanMix * breath})`);
-    ag.addColorStop(1, 'rgba(204, 220, 250, 0)');
+    const ag = g.createRadialGradient(fishX, fishY, 4, fishX, fishY, haloR);
+    ag.addColorStop(0, `rgba(220, 244, 255, ${0.24 * amb.andolanMix * breath})`);
+    ag.addColorStop(0.55, `rgba(176, 220, 250, ${0.10 * amb.andolanMix * breath})`);
+    ag.addColorStop(1, 'rgba(176, 220, 250, 0)');
     g.fillStyle = ag;
-    g.beginPath(); g.arc(birdX, birdY, haloR, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(fishX, fishY, haloR, 0, Math.PI * 2); g.fill();
     for(let k = 0; k < 2; k++){
       const p = ((amb.wallT * 0.72 + k * 0.5) % 1);
-      const al = Math.sin(Math.PI * p) * (1 - p * 0.35) * 0.38 * amb.andolanMix;
+      const al = Math.sin(Math.PI * p) * (1 - p * 0.35) * 0.42 * amb.andolanMix;
       if(al <= 0.01) continue;
-      const rx = 24 + p * 32, ry = 16 + p * 16;
-      g.strokeStyle = `rgba(232, 240, 255, ${al})`;
-      g.lineWidth = 1.45 * (1 - p * 0.35);
+      const rx = 28 + p * 34, ry = 15 + p * 16;
+      g.strokeStyle = `rgba(226, 246, 255, ${al})`;
+      g.lineWidth = 1.5 * (1 - p * 0.35);
       g.lineCap = 'round';
-      // Soft open cradling arcs left & right of the hovering bird
-      g.beginPath(); g.ellipse(birdX, birdY, rx, ry, 0, -Math.PI * 0.32, Math.PI * 0.32); g.stroke();
-      g.beginPath(); g.ellipse(birdX, birdY, rx, ry, 0, Math.PI * 0.68, Math.PI * 1.32); g.stroke();
+      g.beginPath(); g.ellipse(fishX, fishY, rx, ry, 0, -Math.PI * 0.32, Math.PI * 0.32); g.stroke();
+      g.beginPath(); g.ellipse(fishX, fishY, rx, ry, 0, Math.PI * 0.68, Math.PI * 1.32); g.stroke();
     }
     g.restore();
   }
   if(amb.pakadMix > 0.03 && samGlow < 0.4){
-    const pg = g.createRadialGradient(birdX, birdY, 3, birdX, birdY, 44 + amb.pakadMix * 16);
-    pg.addColorStop(0, `rgba(255, 214, 134, ${0.20 * amb.pakadMix})`);
-    pg.addColorStop(0.55, `rgba(244, 182, 92, ${0.08 * amb.pakadMix})`);
-    pg.addColorStop(1, 'rgba(244, 182, 92, 0)');
+    const pg = g.createRadialGradient(fishX, fishY, 3, fishX, fishY, 48 + amb.pakadMix * 18);
+    pg.addColorStop(0, `rgba(255, 220, 142, ${0.24 * amb.pakadMix})`);
+    pg.addColorStop(0.55, `rgba(244, 184, 96, ${0.09 * amb.pakadMix})`);
+    pg.addColorStop(1, 'rgba(244, 184, 96, 0)');
     g.fillStyle = pg;
-    g.beginPath(); g.arc(birdX, birdY, 44 + amb.pakadMix * 16, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(fishX, fishY, 48 + amb.pakadMix * 18, 0, Math.PI * 2); g.fill();
   }
   if(samGlow > 0.04){
-    const sg = g.createRadialGradient(birdX, birdY, 3, birdX, birdY, 56 + samGlow * 54);
-    sg.addColorStop(0, `rgba(255, 234, 178, ${samGlow * 0.34})`);
-    sg.addColorStop(0.45, `rgba(255, 198, 118, ${samGlow * 0.14})`);
-    sg.addColorStop(1, 'rgba(255, 198, 118, 0)');
+    const sg = g.createRadialGradient(fishX, fishY, 3, fishX, fishY, 56 + samGlow * 50);
+    sg.addColorStop(0, `rgba(255, 236, 178, ${samGlow * 0.34})`);
+    sg.addColorStop(0.45, `rgba(255, 200, 118, ${samGlow * 0.14})`);
+    sg.addColorStop(1, 'rgba(255, 200, 118, 0)');
     g.fillStyle = sg;
-    g.beginPath(); g.arc(birdX, birdY, 56 + samGlow * 54, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(fishX, fishY, 56 + samGlow * 50, 0, Math.PI * 2); g.fill();
   }
-  const birdRim = samGlow > 0.25
-    ? 'rgba(255, 236, 186, 0.96)'
-    : (amb.pakadMix > 0.2 ? `rgba(255, 218, 142, ${(0.45 + amb.pakadMix * 0.45).toFixed(2)})` : T.birdRim);
-  drawAmbBird(g, birdX, birdY, tilt, flapVal, glideFactor, 1.12 + samGlow * 0.05, T.birdFill, birdRim, 0.96);
+  const fishRim = samGlow > 0.25
+    ? 'rgba(255, 242, 194, 0.98)'
+    : (amb.pakadMix > 0.2 ? `rgba(255, 224, 148, ${(0.55 + amb.pakadMix * 0.42).toFixed(2)})` : T.fishRim);
+  const fishFin = (samGlow > 0.25 || amb.pakadMix > 0.25) ? 'rgba(255, 218, 142, 0.62)' : T.fishFin;
+  drawAmbFish(g, fishX, fishY, tilt, amb.swimPh, wagAmp, 1.08 + samGlow * 0.05, T, fishRim, fishFin, 0.96);
 
   if(amb.sparks.length){
     g.save();
     for(let k = amb.sparks.length - 1; k >= 0; k--){
       const sp = amb.sparks[k];
       sp.age += dt;
-      if(sp.age >= sp.life){ amb.sparks.splice(k, 1); continue; }
+      if(sp.age >= sp.life || sp.y < surfY){ amb.sparks.splice(k, 1); continue; }
       sp.x += sp.vx * dt + Math.sin(amb.wallT * 3.0 + k) * 6 * dt;
       sp.y += sp.vy * dt;
-      sp.vy *= Math.pow(0.55, dt);
+      sp.vy *= Math.pow(0.65, dt);
       const p = sp.age / sp.life;
       const al = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.5) * 0.85;
-      const rad = sp.r * (1.1 - p * 0.4);
+      const rad = sp.r * (1.1 - p * 0.35);
       const sg = g.createRadialGradient(sp.x, sp.y, 0.2, sp.x, sp.y, rad * 3.2);
-      sg.addColorStop(0, `rgba(255, 242, 198, ${al})`);
-      sg.addColorStop(1, 'rgba(255, 200, 118, 0)');
+      sg.addColorStop(0, `rgba(255, 244, 204, ${al})`);
+      sg.addColorStop(1, 'rgba(255, 204, 124, 0)');
       g.fillStyle = sg;
       g.beginPath(); g.arc(sp.x, sp.y, rad * 3.2, 0, Math.PI * 2); g.fill();
     }
     g.restore();
   }
 
-  // 12. Subtle dark veil & top/bottom blend into the full black background so foreground controls stay crisp
-  const topFade = g.createLinearGradient(0, 0, 0, 90);
-  topFade.addColorStop(0, 'rgba(8, 7, 15, 0.55)');
-  topFade.addColorStop(1, 'rgba(8, 7, 15, 0)');
-  g.fillStyle = topFade; g.fillRect(0, 0, W, 90);
+  // 12. Subtle top & bottom control veils (leaves pebbles & rivergrass clearly visible)
+  const topFade = g.createLinearGradient(0, 0, 0, 62);
+  topFade.addColorStop(0, 'rgba(6, 12, 18, 0.52)');
+  topFade.addColorStop(1, 'rgba(6, 12, 18, 0)');
+  g.fillStyle = topFade; g.fillRect(0, 0, W, 62);
 
-  const botFade = g.createLinearGradient(0, H - 150, 0, H);
-  botFade.addColorStop(0, 'rgba(8, 7, 15, 0)');
-  botFade.addColorStop(1, 'rgba(8, 7, 15, 0.72)');
-  g.fillStyle = botFade; g.fillRect(0, H - 150, W, 150);
+  const botFade = g.createLinearGradient(0, H - 86, 0, H);
+  botFade.addColorStop(0, 'rgba(6, 10, 16, 0)');
+  botFade.addColorStop(1, 'rgba(6, 10, 16, 0.72)');
+  g.fillStyle = botFade; g.fillRect(0, H - 86, W, 86);
 }
-
 let lastSaveWall = 0;
 function tick(){
   checkLoop();
