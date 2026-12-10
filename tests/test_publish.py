@@ -142,7 +142,7 @@ class Publish(unittest.TestCase):
             self.assertNotIn("contour", perf)
             self.assertNotIn("envelope", perf)
             self.assertEqual(perf["envelope_ref_db"], -19.5)
-            self.assertEqual(perf["detail"], "detail.json")
+            self.assertTrue(perf["detail"].startswith("detail.json?v="))
             self.assertEqual(perf["notes_p"]["dt"], [1250, 500])
             self.assertEqual(perf["notes_p"]["d"], [400, 120])
             self.assertEqual(perf["notes_p"]["dh"], [2351, 294])
@@ -159,6 +159,36 @@ class Publish(unittest.TestCase):
 
             cat = json.loads((out / "catalog.json").read_text())
             self.assertTrue(cat[0]["bundled"])
+
+    def test_build_inlines_bootstrap_and_minifies_html(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            root, out = Path(a), Path(b)
+            make_repo(root)
+            (root / "player" / "catalog.json").write_text(json.dumps([
+                {"id": "todi-ashwini-bhide", "title": "Todi", "path": "./data/todi-ashwini-bhide/performance.json"},
+            ]))
+            (root / "player" / "index.html").write_text(
+                "<!doctype html><html><head><!-- html comment --><style>/* css */ body { color: #fff; }</style></head>"
+                "<body><script>\n  // js comment\n  const x = 'https://archive.org/x';\n</script></body></html>"
+            )
+            (root / "player" / "basics.html").write_text(
+                "<!doctype html><html><head><style>body{margin:0}</style></head><body>hi</body></html>"
+            )
+            build(root, out, ["todi-ashwini-bhide"])
+
+            idx = (out / "index.html").read_text()
+            self.assertIn('id="hn-boot"', idx)
+            self.assertIn("window.__hnPrefetch", idx)
+            self.assertIn("https://archive.org/x", idx)
+            self.assertNotIn("html comment", idx)
+            self.assertNotIn("/* css */", idx)
+            self.assertNotIn("// js comment", idx)
+
+            basics = (out / "basics.html").read_text()
+            self.assertIn('id="hn-thekas"', basics)
+
+            cat = json.loads((out / "catalog.json").read_text())
+            self.assertRegex(cat[0]["path"], r"^\./data/todi-ashwini-bhide/performance\.json\?v=[0-9a-f]{8}$")
 
 
 if __name__ == "__main__":
