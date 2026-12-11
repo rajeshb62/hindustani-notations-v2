@@ -1463,6 +1463,72 @@ class TapPropagation(unittest.TestCase):
         # The other Sams stay where the tabla has them.
         self.assertTrue(all(any(abs(g - t) < 0.05 for g in got) for i, t in enumerate(true) if i != 6))
 
+    def test_empirical_profile_learns_player_bayan_and_diagnoses_localized_phase_run(self):
+        import tempfile
+        import pipeline.propagate_taps as pt
+        # Localized 1-matra phase run inside an otherwise aligned grid must be diagnosed as "phase",
+        # while sub-matra timing jitter stays "timing".
+        old_aligned = [4.0 + 4.8 * k for k in range(15)]
+        new_shifted = list(old_aligned)
+        for k in range(5, 9):
+            new_shifted[k] += 0.30  # 4 consecutive Sams shifted by 1.0 matra
+        diag_run = pt._diagnose(old_aligned, new_shifted, matra=0.30)
+        self.assertEqual(diag_run["cause"], "phase")
+        diag_jitter = pt._diagnose(old_aligned, [t + 0.04 for t in old_aligned], matra=0.30)
+        self.assertEqual(diag_jitter["cause"], "none")
+
+        # _FastGrid.empirical_profiles returns a (len(bt), matras) matrix aligned with canonical profile.
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self._recording(tmp)
+            sec = {"start": 0, "end": 70, "taal": "teentaal", "matras": 16, "cycle_s_approx": [4.8, 4.8]}
+            fg = pt._FastGrid(d / "work" / "no_vocals.wav", 0.0, 70.0, sec)
+            W = fg.empirical_profiles(self.SAMS[:6])
+            self.assertEqual(W.shape, (len(fg.bt), 16))
+            # Khali matras (9-12) stay negative and Sam (0) stays strongly positive.
+            mean_w = W.mean(axis=0)
+            self.assertGreater(mean_w[0], 0.3)
+            self.assertLess(mean_w[9:13].mean(), -0.3)
+
+    def test_track_sam_fast_khali_rescue_handles_harmonic_lock_on_acceleration(self):
+        import tempfile
+        import numpy as np
+        import soundfile as sf
+        from pathlib import Path
+        from pipeline.track_sam import extract_tabla_features, track_section
+
+        sr = 22050
+        # Teentaal accelerating abruptly mid-section: 0.32s/matra (5.12s cyc) -> 0.21s/matra (3.36s cyc)
+        beat_ts = []
+        t = 1.0
+        for cyc in range(18):
+            m = 0.32 if cyc < 9 else 0.21
+            for q in range(16):
+                beat_ts.append((t, q))
+                t += m
+        dur = t + 2.0
+        rng = np.random.default_rng(7)
+        y = 0.002 * rng.standard_normal(int(dur * sr))
+        for bt_t, q in beat_ts:
+            i = int(bt_t * sr)
+            nd = int(0.025 * sr)
+            if i + nd < len(y):
+                y[i:i + nd] += 0.25 * np.sin(2 * np.pi * 2400 * np.arange(nd) / sr) * np.exp(-np.arange(nd) / (0.008 * sr))
+            if q not in (9, 10, 11, 12):
+                nb = int(0.16 * sr)
+                if i + nb < len(y):
+                    amp = 0.8 if q == 0 else 0.45
+                    y[i:i + nb] += amp * np.sin(2 * np.pi * 95 * np.arange(nb) / sr) * np.exp(-np.arange(nb) / (0.07 * sr))
+        true_sams = [bt_t for bt_t, q in beat_ts if q == 0]
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = Path(tmp) / "no_vocals.wav"
+            sf.write(str(wav), y.astype(np.float32), sr)
+            feats = extract_tabla_features(wav)
+            sec = {"start": 0.0, "end": dur, "taal": "teentaal", "matras": 16, "cycle_s_approx": [5.2, 3.3]}
+            found = track_section(feats, sec, true_sams[:2])
+        pred_ts = [s["t"] for s in found]
+        matched = sum(1 for g in true_sams[2:] if min(abs(p - g) for p in pred_ts) <= 0.12)
+        self.assertGreaterEqual(matched, len(true_sams[2:]) - 2)
+
 
 if __name__ == "__main__":
     unittest.main()

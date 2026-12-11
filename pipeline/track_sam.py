@@ -89,6 +89,7 @@ def extract_tabla_features(no_vocals_wav: Path, hop_s: float = 0.02) -> dict:
         "dha": dha_score,
         "perc_e": bayan_e + dayan_e,
         "comb": bayan_f + 0.7 * dayan_f,
+        "wav_path": str(no_vocals_wav),
     }
 
 
@@ -530,6 +531,189 @@ def _trim_trailing_silence(
         else:
             break
     return out
+
+
+def _comb_matra_curve_feats(
+    comb: np.ndarray,
+    fps: float,
+    start: float,
+    end: float,
+    lo: float,
+    hi: float,
+    win: float = 12.0,
+    step: float = 2.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Harmonic-comb (L + 0.5*2L + 0.5*4L) matra period curve on `feats['comb']`.
+
+    Resists 1.5x / 2x harmonic locks during fast-laya accelerations.
+    """
+    i0_s = max(0, int(round(start * fps)))
+    i1_s = min(len(comb), int(round(end * fps)))
+    on = comb[i0_s:i1_s].astype(np.float64)
+    t0 = i0_s / fps
+    h = 1.0 / fps
+    T = len(on) * h
+    lags = np.arange(max(2, int(round(lo / h))), max(3, int(round(hi / h))) + 1)
+    centers = np.arange(min(win / 2, T / 2), max(T - win / 2, T / 2) + 1e-9, step)
+    if len(centers) == 0 or len(lags) == 0:
+        return np.array([start, end]), np.array([0.5 * (lo + hi)] * 2)
+    S = np.zeros((len(centers), len(lags)), dtype=np.float64)
+    for ci, c in enumerate(centers):
+        a = int(max(0.0, c - win / 2) / h)
+        b = int(min(T, c + win / 2) / h)
+        o = on[a:b] - np.mean(on[a:b])
+        if len(o) < 8:
+            continue
+        spec = np.fft.rfft(o, 2 * len(o))
+        ac = np.fft.irfft(spec * np.conj(spec))[: len(o)]
+        ac /= ac[0] + 1e-9
+        n_ac = len(ac)
+        for li, L in enumerate(lags):
+            v = float(ac[L]) if L < n_ac else 0.0
+            if 2 * L < n_ac:
+                v += 0.5 * float(ac[2 * L])
+            if 4 * L < n_ac:
+                v += 0.5 * float(ac[4 * L])
+            S[ci, li] = v
+    n_w, n_l = S.shape
+    D = S[0].copy()
+    back = np.zeros((n_w, n_l), dtype=int)
+    for i in range(1, n_w):
+        nd = np.full(n_l, -1e9)
+        for j in range(n_l):
+            k = np.arange(max(0, j - 2), min(n_l, j + 3))
+            v = D[k] - 0.25 * np.abs(k - j)
+            b = int(np.argmax(v))
+            nd[j], back[i, j] = v[b] + S[i, j], k[b]
+        D = nd
+    path = [int(np.argmax(D))]
+    for i in range(n_w - 1, 0, -1):
+        path.append(back[i, path[-1]])
+    path = path[::-1]
+    ps = np.empty(n_w, dtype=np.float64)
+    for i in range(n_w):
+        j = path[i]
+        L = float(lags[j])
+        if 0 < j < n_l - 1:
+            y0, y1, y2 = S[i, j - 1], S[i, j], S[i, j + 1]
+            denom = y0 - 2.0 * y1 + y2
+            if denom < -1e-9:
+                L += max(-0.5, min(0.5, 0.5 * (y0 - y2) / denom))
+        ps[i] = L * h
+    return centers + t0, ps
+
+
+def _khali_cycle_score(
+    bayan_z: np.ndarray, fps: float, sams_t: list[float], taal: str, matras: int
+) -> float:
+    """Mean cosine correlation of predicted cycles' matra-level bayan with TAAL_BAYAN_PROFILE."""
+    prof = TAAL_BAYAN_PROFILE.get(taal.lower())
+    if not prof or len(prof) != matras or len(sams_t) < 2:
+        return 0.0
+    w = np.asarray(prof, dtype=np.float64)
+    w = w - w.mean()
+    wn = w / (np.linalg.norm(w) + 1e-9)
+    n_tot = len(bayan_z)
+    cs: list[float] = []
+    for a, b in zip(sams_t, sams_t[1:]):
+        if b - a < 0.5:
+            continue
+        vals = np.empty(matras, dtype=np.float64)
+        for k in range(matras):
+            tk0 = a + (b - a) * (k / matras)
+            tk1 = a + (b - a) * ((k + 0.65) / matras)
+            i0 = int(np.clip(round(tk0 * fps), 0, n_tot - 1))
+            i1 = int(np.clip(round(tk1 * fps), i0 + 1, n_tot))
+            vals[k] = float(bayan_z[i0:i1].max())
+        vals -= vals.mean()
+        nm = float(np.linalg.norm(vals))
+        if nm > 1e-6:
+            cs.append(float(np.dot(vals / nm, wn)))
+    return float(np.mean(cs)) if cs else 0.0
+
+
+def _fast_khali_rescue(
+    feats: dict,
+    section: dict,
+    sec_taps: list[float],
+    cand_a: list[dict],
+) -> list[dict] | None:
+    """Rescue fast-laya sections where cycle-level Viterbi suffered a harmonic lock or missed a
+    large tempo acceleration, using the beat-grid + empirical Khali-phase Viterbi from propagate_taps.
+
+    Only activates when Candidate A's cycle durations diverge by >= 8% from the independent
+    harmonic-comb matra period curve AND the beat-grid Khali tracker achieves clearly stronger
+    Khali/Bhari phase alignment. Leaves all well-tracked sections untouched.
+    """
+    taal = str(section.get("taal", "teentaal"))
+    matras = int(section.get("matras", 16))
+    approx = section.get("cycle_s_approx") or [6.0, 4.0]
+    if taal.lower() not in TAAL_BAYAN_PROFILE or len(TAAL_BAYAN_PROFILE[taal.lower()]) != matras:
+        return None
+    if len(cand_a) < 4:
+        return None
+    wav_str = feats.get("wav_path")
+    if not wav_str or not Path(wav_str).is_file():
+        return None
+
+    fps = float(feats["fps"])
+    start = float(section.get("start", 0.0))
+    end = float(section.get("end") or feats["dur"])
+    lo = max(0.10, 0.80 * min(approx) / matras)
+    hi = min(0.95, 1.25 * max(approx) / matras)
+    c_ts, c_ps = _comb_matra_curve_feats(
+        feats["comb"], fps, max(0.0, start - 6.0), min(float(feats["dur"]), end + 6.0), lo, hi
+    )
+    ts_a = [float(s["t"]) for s in cand_a]
+    dts_a = np.diff(ts_a)
+    mids_a = 0.5 * (np.asarray(ts_a[:-1]) + np.asarray(ts_a[1:]))
+    exp_a = np.interp(mids_a, c_ts, c_ps) * matras
+    perr_a = float(np.mean(np.abs(dts_a - exp_a) / np.maximum(1.0, exp_a)))
+    if perr_a < 0.08:
+        return None
+
+    from .propagate_taps import _FastGrid
+
+    fg = _FastGrid(Path(wav_str), start, end, section)
+    raw_b = fg.solve(sec_taps)
+    raw_b = [t for t in raw_b if start - 0.5 <= t <= end + 0.5]
+    if len(raw_b) < 3:
+        return None
+    min_keep = max(sec_taps) if sec_taps else start
+    raw_b = _trim_trailing_silence(feats, sorted(raw_b), start, end, min_keep)
+    if len(raw_b) < 3:
+        return None
+
+    hw = min(0.14, 0.35 * (min(approx) / matras))
+    out: list[dict] = []
+    for t in raw_b:
+        if sec_taps and min(abs(t - a) for a in sec_taps) < 0.4:
+            a = min(sec_taps, key=lambda x: abs(x - t))
+            out.append({"t": round(a, 3), "taal": taal, "source": "tap", "corr": 1.0})
+        else:
+            sn, _ = _snap_to_onset(feats, t, half_win=hw)
+            out.append({"t": round(sn, 3), "taal": taal, "source": "seeded" if sec_taps else "auto", "corr": 0.5})
+    out.sort(key=lambda x: x["t"])
+    dedup: list[dict] = []
+    min_gap = 0.4 * min(approx)
+    for s in out:
+        if dedup and s["t"] - dedup[-1]["t"] < min_gap:
+            if s["source"] == "tap":
+                dedup[-1] = s
+            continue
+        dedup.append(s)
+    for i, s in enumerate(dedup):
+        s["cycle_s"] = round(
+            (dedup[i + 1]["t"] - s["t"]) if i + 1 < len(dedup) else (s["t"] - dedup[i - 1]["t"]) if i else 0.0,
+            2,
+        )
+
+    ts_b = [float(s["t"]) for s in dedup]
+    kb_a = _khali_cycle_score(feats["bayan_z"], fps, ts_a, taal, matras)
+    kb_b = _khali_cycle_score(feats["bayan_z"], fps, ts_b, taal, matras)
+    if kb_b >= 0.25 and kb_b >= kb_a + 0.05:
+        return dedup
+    return None
 
 
 def track_section(
@@ -1023,6 +1207,12 @@ def track_section(
                 dedup[-1] = s
             continue
         dedup.append(s)
+
+    if not is_slow:
+        rescued = _fast_khali_rescue(feats, section, sec_taps, dedup)
+        if rescued is not None:
+            dedup = rescued
+
     if return_anchor_audit:
         return dedup, sec_taps, rejected_taps
     return dedup

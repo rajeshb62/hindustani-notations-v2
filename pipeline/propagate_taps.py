@@ -56,7 +56,8 @@ from .track_sam import TAAL_BAYAN_PROFILE
 SR = 22050
 HOP = 220  # ~10 ms
 SLOW_MATRA_S = 0.78  # as track_sam: slower matras are tracked cycle by cycle, not beat by beat
-SKIP_PENALTY = 10.0  # phase Viterbi: cost of a dropped or doubled beat
+SKIP_PENALTY = 6.5  # phase Viterbi: cost of a dropped/doubled beat between anchors
+TAIL_SKIP_PENALTY = 10.0  # higher cost on unanchored tails (no downstream anchor to pull back)
 ANCHOR_BONUS = 80.0
 SLOW_BINS = 96
 SLOW_GRID_S = 0.25
@@ -177,18 +178,36 @@ def _beat_bass(F: dict, bt: np.ndarray) -> np.ndarray:
     return z
 
 
-def _phase_viterbi(z: np.ndarray, w: np.ndarray, anchors_idx: list[int]) -> np.ndarray:
-    """Matra index (0 = Sam) of every beat: +1 per beat, a dropped/doubled beat costs SKIP_PENALTY."""
-    n, Q = len(z), len(w)
-    em = np.outer(z, w)
+def _phase_viterbi(
+    z: np.ndarray,
+    w: np.ndarray,
+    anchors_idx: list[int],
+    skip_penalty: float = SKIP_PENALTY,
+    tail_skip_penalty: float = TAIL_SKIP_PENALTY,
+) -> np.ndarray:
+    """Matra index (0 = Sam) of every beat: +1 per beat, a dropped/doubled beat costs skip_penalty.
+
+    `w` may be a 1-D profile of length Q or a 2-D per-beat profile matrix of shape (len(z), Q).
+    Outside the outermost anchors (unanchored leading/trailing tails), `tail_skip_penalty` is used
+    so a single excursion cannot drift unchecked without a downstream anchor.
+    """
+    n = len(z)
+    if w.ndim == 2:
+        Q = w.shape[1]
+        em = z[:, None] * w
+    else:
+        Q = len(w)
+        em = np.outer(z, w)
     for i in anchors_idx:
         em[i] -= ANCHOR_BONUS
         em[i, 0] += ANCHOR_BONUS
+    i_lo, i_hi = (min(anchors_idx), max(anchors_idx)) if len(anchors_idx) >= 2 else (-1, -1)
     D = em[0].copy()
     back = np.zeros((n, Q), dtype=int)
     q = np.arange(Q)
     for i in range(1, n):
-        c = np.stack([D[(q - 1) % Q], D[(q - 2) % Q] - SKIP_PENALTY, D - SKIP_PENALTY])
+        sp = skip_penalty if (i_lo <= i <= i_hi) else tail_skip_penalty
+        c = np.stack([D[(q - 1) % Q], D[(q - 2) % Q] - sp, D - sp])
         k = np.argmax(c, axis=0)
         D = c[k, q] + em[i]
         back[i] = np.where(k == 0, (q - 1) % Q, np.where(k == 1, (q - 2) % Q, q))
@@ -229,7 +248,8 @@ class _FastGrid:
         lo = 0.85 * min(approx) / self.matras
         hi = 1.2 * max(approx) / self.matras
         self.F = _features(wav, a - 8.0, b + 8.0)
-        self.bt = _beats(self.F, _matra_curve(self.F, max(0.1, lo), max(lo + 0.05, hi)))
+        self.curve = _matra_curve(self.F, max(0.1, lo), max(lo + 0.05, hi))
+        self.bt = _beats(self.F, self.curve)
         self.z = _beat_bass(self.F, self.bt)
         self.w = _profile(self.taal, self.matras)
 
@@ -252,15 +272,75 @@ class _FastGrid:
         return {"verdict": verdict, "best_offset_matras": int(best), "gain": round(gain, 2),
                 "tabla_sam": round(float(self.bt[i] + best * ibi), 3)}
 
-    def solve(self, anchors: list[float]) -> list[float]:
+    def empirical_profiles(self, anchors: list[float], blend: float = 0.75) -> np.ndarray:
+        """Learn tempo-local matra-level bayan profiles (shape (len(bt), matras)) from confirmed
+        cycles, safely blended with the canonical taal profile.
+
+        Weighting reference cycles by local matra-period similarity lets a section that changes
+        laya (and tabla theka phrasing) adapt cleanly to each laya regime without hard splits.
+        """
+        n, Q = len(self.z), self.matras
+        w_can = self.w
+        if n == 0:
+            return np.zeros((0, Q), dtype=float)
+        wn = (w_can - w_can.mean()) / (np.linalg.norm(w_can - w_can.mean()) + 1e-9)
+        beat_ps = np.interp(self.bt, self.curve[0], self.curve[1])
+        vecs: list[np.ndarray] = []
+        vec_ps: list[float] = []
+        for a in anchors:
+            if not (self.bt[0] - 0.5 <= a <= self.bt[-1] + 0.5):
+                continue
+            bi = self.nearest(a)
+            if bi + Q <= n:
+                v = self.z[bi: bi + Q]
+                vn = (v - v.mean()) / (np.linalg.norm(v - v.mean()) + 1e-9)
+                if float(np.dot(vn, wn)) > 0.20:
+                    vecs.append(v)
+                    vec_ps.append(float(beat_ps[bi]))
+        if len(vecs) < 6 and n >= 4 * Q:
+            idx = [self.nearest(a) for a in anchors if self.bt[0] - 0.5 <= a <= self.bt[-1] + 0.5]
+            p1 = _phase_viterbi(self.z, w_can, idx, skip_penalty=max(SKIP_PENALTY, 8.0))
+            for i in range(len(p1) - Q):
+                if p1[i] == 0 and (i == 0 or p1[i - 1] != 0) and p1[i + Q - 1] == Q - 1:
+                    v = self.z[i: i + Q]
+                    vn = (v - v.mean()) / (np.linalg.norm(v - v.mean()) + 1e-9)
+                    if float(np.dot(vn, wn)) > 0.45:
+                        vecs.append(v)
+                        vec_ps.append(float(beat_ps[i]))
+        if len(vecs) < 3:
+            return np.broadcast_to(w_can, (n, Q)).copy()
+
+        V = np.asarray(vecs, dtype=float)
+        P = np.asarray(vec_ps, dtype=float)
+        W = np.empty((n, Q), dtype=float)
+        for i in range(n):
+            pi = max(1e-6, float(beat_ps[i]))
+            wts = np.exp(-0.5 * ((P - pi) / (0.15 * pi)) ** 2)
+            eff = float(wts.sum())
+            if eff >= 2.0:
+                emp = (wts[:, None] * V).sum(axis=0) / eff
+                emp = emp - emp.mean()
+                emp = emp / (np.abs(emp).max() + 1e-9)
+                corr = float(np.dot(emp, w_can) / (np.linalg.norm(emp) * np.linalg.norm(w_can) + 1e-9))
+                if corr >= 0.35:
+                    alpha = min(blend, blend * eff / 6.0)
+                    wi = alpha * emp + (1.0 - alpha) * w_can
+                    wi = wi - wi.mean()
+                    W[i] = wi / (np.abs(wi).max() + 1e-9)
+                    continue
+            W[i] = w_can
+        return W
+
+    def solve(self, anchors: list[float], *, skip_penalty: float = SKIP_PENALTY) -> list[float]:
         bt = self.bt.copy()
         idx = []
         for a in anchors:
             i = int(np.argmin(np.abs(bt - a)))
             bt[i] = a  # the anchor is the beat
             idx.append(i)
-        path = _phase_viterbi(self.z, self.w, idx)
-        sams = _sams_from_path(bt, path, len(self.w))
+        W_use = self.empirical_profiles(anchors)
+        path = _phase_viterbi(self.z, W_use, idx, skip_penalty=skip_penalty)
+        sams = _sams_from_path(bt, path, self.matras)
         for a in anchors:  # exact anchor times
             if sams:
                 k = int(np.argmin([abs(s - a) for s in sams]))
@@ -464,9 +544,18 @@ def _diagnose(old: list[float], new: list[float], matra: float) -> dict:
     oc = np.diff(old) if len(old) > 1 else np.array([])
     nc = np.diff(new) if len(new) > 1 else np.array([])
     ratio = float(np.median(oc) / np.median(nc)) if len(oc) and len(nc) else 1.0
+    # Detect localized phase-drifted runs (e.g. 3+ consecutive Sams off by >= 0.85 matra)
+    # even when the stretch as a whole has a small median offset.
+    phase_run = max_phase_run = 0
+    for d in off:
+        if abs(d) >= 0.85 * matra:
+            phase_run += 1
+            max_phase_run = max(max_phase_run, phase_run)
+        else:
+            phase_run = 0
     if abs(len(new) - len(old)) >= max(2, 0.1 * len(new)) or abs(ratio - 1) > 0.1:
         cause = "cycle"
-    elif med_off > 1.5 * matra:
+    elif med_off > 1.5 * matra or max_phase_run >= 3:
         cause = "phase"
     elif med_off > 0.05:
         cause = "timing"
