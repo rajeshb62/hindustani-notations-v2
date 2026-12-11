@@ -529,6 +529,17 @@
   "resolution": "Added [1180.3, 1181.78] to corrections.json no_voice (vocals -11 to -42 dB below accompaniment) and retranscribed to remove all 6 stray notes before vocal return at 1181.83s."
  },
  {
+  "id": "mxj04gfs-eikn",
+  "start": 1200.95,
+  "end": 1202.8,
+  "text": "correct sam perhaps. taal still in original. may have spurious sam before this if you assume taal has changed",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:08:12.472Z",
+  "applied_at": "2026-12-11T15:30:00Z",
+  "resolution": "Agreed: 20:01.74 is the ektaal Sam (your earlier tap), and it stays in the original vilambit ektaal, which now runs to 27:34; the jhaptaal Sams around it were removed."
+ },
+ {
   "start": 1269.21,
   "end": 1270.93,
   "text": "this P* P* imo is bg instrument.. there is no vice at this time (probably the G too)",
@@ -790,6 +801,17 @@
   "created": "2026-12-08T07:43:18.758Z",
   "applied_at": "2026-12-08T18:26:44Z",
   "resolution": "Confirmed by ear that Drut Teentaal ('Badariyaa gheri aayi / Kaari badariyaa gheri aayi') begins at 1655s right after Madhya Jhaptaal ends at 1654s; updated taal.json, sam.json (dropped bogus 1657.89s Jhaptaal Sam, added Drut Sams at 1659.15s and 1664.42s), bandish.json, and removed the false 1660-1668s Alap label from expression.json."
+ },
+ {
+  "id": "mxj1fbkc-6tfs",
+  "start": 1654.46,
+  "end": 1656.54,
+  "text": "'badariya' starts from here after 'saavan geri aai' ends",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:44:38.988Z",
+  "applied_at": "2026-12-11T15:30:00Z",
+  "resolution": "Matches: the vilambit ektaal ('saavan gheri aai') now ends at 27:34 (last Sam 27:29.63, your tap) and drut teentaal ('badariya') starts at 27:35."
  },
  {
   "start": 1726.41,

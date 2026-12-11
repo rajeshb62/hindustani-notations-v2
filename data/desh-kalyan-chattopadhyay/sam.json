@@ -1,6 +1,6 @@
 {
  "slug": "desh-kalyan-chattopadhyay",
- "taps_used": 20,
+ "taps_used": 21,
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
  "anchors": [
@@ -20,6 +20,7 @@
   1255.655,
   1360.584,
   1411.273,
+  1649.625,
   1669.605,
   1674.854,
   1685.19,
@@ -36,7 +37,7 @@
     47.09,
     63.56
    ],
-   "median_corr": 0.345,
+   "median_corr": 0.38,
    "mode": "tap",
    "rejected_anchors": []
   },
@@ -313,12 +314,13 @@
    "t_tracked": 1603.01
   },
   {
-   "t": 1650.2,
-   "cycle_s": 47.11,
-   "corr": 0.3,
+   "t": 1649.625,
+   "cycle_s": 46.54,
+   "corr": 1.0,
    "taal": "ektaal",
-   "source": "seeded",
-   "refine": "theka-cycle",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1649.944,
    "t_tracked": 1650.2
   },
   {
