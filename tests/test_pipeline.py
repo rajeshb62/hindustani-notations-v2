@@ -1314,5 +1314,155 @@ class PhaseNotes(unittest.TestCase):
         self.assertEqual(masked["longest_gaps"], [])
 
 
+class TapPropagation(unittest.TestCase):
+    """A verified Sam tap re-solves its neighbours when it exposes a phase or cycle error."""
+
+    MATRA = 0.3
+    SAMS = [2.0 + 16 * 0.3 * k for k in range(14)]  # 4.8 s teentaal cycles
+
+    def _recording(self, tmp):
+        import json
+        from pathlib import Path
+
+        import numpy as np
+        import soundfile as sf
+
+        sr = 22050
+        rng = np.random.default_rng(1)
+        y = 0.002 * rng.standard_normal(int(72.0 * sr))
+        for k in range(16 * 14):
+            t = 2.0 + k * self.MATRA
+            i = int(t * sr)
+            n = int(0.015 * sr)
+            y[i:i + n] += 0.5 * rng.standard_normal(n) * np.exp(-np.arange(n) / (0.003 * sr))
+            if k % 16 not in (9, 10, 11, 12):  # khali: no bayan
+                n = int(0.25 * sr)
+                amp = 0.7 if k % 16 == 0 else 0.45
+                y[i:i + n] += amp * np.sin(2 * np.pi * 100 * np.arange(n) / sr) * np.exp(-np.arange(n) / (0.08 * sr))
+        d = Path(tmp) / "x"
+        (d / "work").mkdir(parents=True)
+        sf.write(str(d / "work" / "no_vocals.wav"), y.astype(np.float32), sr)
+        (d / "taal.json").write_text(json.dumps({"sections": [
+            {"start": 0, "end": 70, "taal": "teentaal", "matras": 16, "cycle_s_approx": [4.8, 4.8]}]}))
+        return d
+
+    def _run(self, d, sams, new):
+        import json
+        from unittest import mock
+
+        import pipeline.propagate_taps as pt
+        (d / "sam.json").write_text(json.dumps({"sams": sams, "sections": []}))
+        with mock.patch.object(pt, "DATA", d.parent):
+            rep = pt.propagate("x", new_taps=new)
+        return rep, [s["t"] for s in json.loads((d / "sam.json").read_text())["sams"]]
+
+    def test_drifted_grid_is_resolved_from_two_taps(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self._recording(tmp)
+            true = self.SAMS
+            # The tracker drifted: 5 matras late in the middle (a phase error).
+            sams = [{"t": t, "source": "seeded", "taal": "teentaal"} for t in true]
+            for s in sams[3:11]:
+                s["t"] = round(s["t"] + 5 * self.MATRA, 3)
+            for i in (2, 11):
+                sams[i] = {"t": true[i], "source": "tap", "taal": "teentaal"}
+            rep, got = self._run(d, sams, [true[2], true[11]])
+        self.assertEqual(rep["reviews"][0]["cause"], "phase")
+        self.assertTrue(all(v["verdict"] == "confirmed" for v in rep["reviews"][0]["taps"].values()))
+        mid = [t for t in got if true[2] < t < true[11]]
+        self.assertEqual(len(mid), 8)
+        self.assertLess(max(abs(a - b) for a, b in zip(mid, true[3:11])), 0.05)
+        self.assertEqual(rep["needs_review"], [])
+
+    def test_timing_only_difference_keeps_the_neighbours(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self._recording(tmp)
+            true = self.SAMS
+            sams = [{"t": round(t + 0.03, 3), "source": "seeded", "taal": "teentaal"} for t in true]
+            sams[6] = {"t": true[6], "source": "tap", "taal": "teentaal"}
+            before = [s["t"] for s in sams]
+            rep, got = self._run(d, sams, [true[6]])
+        self.assertIn(rep["reviews"][0]["cause"], ("timing", "none"))
+        self.assertEqual(got, before)
+
+    def test_wrong_cycle_length_is_resolved_and_named(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self._recording(tmp)
+            true = self.SAMS
+            # The tracker locked onto 24 matras (7.2 s) between two taps 9 cycles apart.
+            sams = [{"t": true[1], "source": "tap", "taal": "teentaal"}]
+            sams += [{"t": round(true[1] + 7.2 * k, 3), "source": "seeded", "taal": "teentaal"} for k in range(1, 6)]
+            sams += [{"t": true[10], "source": "tap", "taal": "teentaal"}]
+            rep, got = self._run(d, sams, [true[10]])
+        r = rep["reviews"][0]
+        self.assertEqual(r["cause"], "cycle")
+        mid = [t for t in got if true[1] < t < true[10]]
+        self.assertEqual(len(mid), 8)
+        self.assertLess(max(abs(a - b) for a, b in zip(mid, true[2:10])), 0.05)
+
+    def test_slow_laya_tap_resolves_drifted_cycles(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        import numpy as np
+        import soundfile as sf
+
+        import pipeline.propagate_taps as pt
+        sr = 22050
+        cyc = 24.0  # 12 matras of 2 s
+        true = [4.0 + cyc * k for k in range(8)]
+        rng = np.random.default_rng(2)
+        y = 0.002 * rng.standard_normal(int(200 * sr))
+        for k in range(12 * 8):
+            t = 4.0 + 2.0 * k
+            if k % 12 in (4, 5, 6, 7):  # khali: no bayan
+                continue
+            i = int(t * sr)
+            n = int(1.2 * sr)
+            amp = 0.8 if k % 12 == 0 else 0.4
+            y[i:i + n] += amp * np.sin(2 * np.pi * 90 * np.arange(n) / sr) * np.exp(-np.arange(n) / (0.4 * sr))
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "x"
+            (d / "work").mkdir(parents=True)
+            sf.write(str(d / "work" / "no_vocals.wav"), y.astype(np.float32), sr)
+            (d / "taal.json").write_text(json.dumps({"sections": [
+                {"start": 0, "end": 196, "taal": "ektaal", "matras": 12, "cycle_s_approx": [24.0, 24.0]}]}))
+            sams = [{"t": t, "source": "tap" if i in (0, 1, 2, 6) else "seeded", "taal": "ektaal"}
+                    for i, t in enumerate(true)]
+            for s in sams[3:6]:
+                s["t"] += 8.0  # four matras late
+            (d / "sam.json").write_text(json.dumps({"sams": sams, "sections": []}))
+            with mock.patch.object(pt, "DATA", d.parent):
+                rep = pt.propagate("x", new_taps=[true[6]])
+            got = [s["t"] for s in json.loads((d / "sam.json").read_text())["sams"]]
+        r = rep["reviews"][0]
+        self.assertEqual(r["laya"], "slow")
+        self.assertEqual(r["cause"], "phase")
+        mid = [t for t in got if true[2] < t < true[6]]
+        self.assertEqual(len(mid), 3)
+        self.assertLess(max(abs(a - b) for a, b in zip(mid, true[3:6])), 0.5)
+
+    def test_tap_the_tabla_contradicts_is_flagged_not_propagated(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self._recording(tmp)
+            true = self.SAMS
+            wrong = round(true[6] + 5 * self.MATRA, 3)  # on matra 6
+            sams = [{"t": t, "source": "seeded", "taal": "teentaal"} for t in true]
+            sams[6] = {"t": wrong, "source": "tap", "taal": "teentaal"}
+            rep, got = self._run(d, sams, [wrong])
+        v = rep["reviews"][0]["taps"][f"{wrong:.3f}"]
+        self.assertEqual(v["verdict"], "disputed")
+        self.assertAlmostEqual(v["tabla_sam"], true[6], delta=0.05)
+        self.assertEqual(len(rep["needs_review"]), 1)
+        # The other Sams stay where the tabla has them.
+        self.assertTrue(all(any(abs(g - t) < 0.05 for g in got) for i, t in enumerate(true) if i != 6))
+
+
 if __name__ == "__main__":
     unittest.main()

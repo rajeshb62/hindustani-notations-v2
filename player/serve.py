@@ -10,10 +10,13 @@ Also handles live feedback & Sam loop:
   can process the feedback automatically.
 - POST /api/sam_taps/<slug> writes data/<slug>/sam_taps.json and automatically
   (debounced 15s) applies the taps when taal.json + no_vocals.wav exist: with
-  an existing sam.json only the tapped Sams change (pipeline.refine_sam
-  --apply-taps, so hand-corrected Sams are never re-tracked); without one,
-  pipeline.track_sam tracks the recording. Fires the webhook if taal.json
-  does not exist yet.
+  an existing sam.json, pipeline.propagate_taps puts each tap on its Dha,
+  verifies it against the tabla, and re-solves the Sams between it and the
+  neighbouring taps when it exposes a phase or cycle-length error (a
+  timing-only difference leaves them be); without one, pipeline.track_sam
+  tracks the recording. Fires the webhook if taal.json does not exist yet, or
+  when propagate_taps reports something needing review (a tap the tabla puts
+  elsewhere, or another taal fitting better).
 - POST /api/wah/<slug> writes data/<slug>/wah.json: the local app's Wah!s
   ({t, mode, created}), each an appreciation of what the singer is doing at t,
   replayed whenever the recording plays here. Not feedback: nothing is
@@ -123,7 +126,7 @@ def _run_sam_retrack(slug: str) -> None:
             _sam_running.add(slug)
         py = str(VENV_PY if VENV_PY.is_file() else sys.executable)
         has_sams = (REPO_ROOT / "data" / slug / "sam.json").is_file()
-        cmd = ([py, "-m", "pipeline.refine_sam", "--apply-taps", slug] if has_sams
+        cmd = ([py, "-m", "pipeline.propagate_taps", slug] if has_sams
                else [py, "-m", "pipeline.track_sam", slug])
         print(f"[auto-sam] {'Applying taps to' if has_sams else 'Tracking'} {slug}...", flush=True)
         try:
@@ -137,6 +140,10 @@ def _run_sam_retrack(slug: str) -> None:
             if res.returncode == 0:
                 first_line = (res.stdout.strip().splitlines() or ["done"])[0]
                 print(f"[auto-sam] {first_line}", flush=True)
+                review = re.search(r"^needs_review: (\d+)", res.stdout, re.M)
+                if review and int(review.group(1)) > 0:
+                    print(f"[auto-sam] {review.group(1)} stretch(es) need a wider look", flush=True)
+                    schedule_webhook(slug, "sam_taps", int(review.group(1)))
             else:
                 err = (res.stderr or res.stdout or "").strip().splitlines()[-1:]
                 print(f"[auto-sam] Failed for {slug} (exit {res.returncode}): {err}", flush=True)
