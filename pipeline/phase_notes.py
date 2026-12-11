@@ -16,6 +16,8 @@ Todi after the listener compared both by ear and preferred this version.
   (sargam taans). Same cleanup as taans. In Desh 31:36.6-31:44.0 (41 swaras the
   listener heard sung): 84 names shown before, about 50 after, 37 of 41 right; all
   8 out-of-raga names there were slide flickers.
+- The notes a cleaned run replaces go to `hear_notes`: Hearing: Notes plays the voice
+  as transcribed; these names are for reading (hear_notes.py).
 - Everywhere else: nothing is removed. Notes shorter than ORN_MAX_S are marked
   `orn` (kan swaras, glide ends, passing touches); the player shows them small.
   Against the listener's by-ear sargam (Ghulam Ali's Todi, Jasraj; 89 sung
@@ -137,6 +139,9 @@ def phase_notes(slug: str, types: tuple[str, ...] = ("taan",)) -> tuple[dict, di
     cleaned = lambda n: not n.get("raga_only") and any(a <= n["t"] < b for a, b in spans)
 
     notes, out, before = perf["notes"], [], {"n": 0, "oor": 0.0, "time": 0.0}
+    # The notes a cleaned run replaces are kept for Hearing: Notes, which plays the voice as
+    # transcribed; the phase-aware names are for reading (see hear_notes.py).
+    hear = list(perf.get("hear_notes") or [])
     after = 0
     i = 0
     while i < len(notes):
@@ -150,6 +155,7 @@ def phase_notes(slug: str, types: tuple[str, ...] = ("taan",)) -> tuple[dict, di
             before["time"] += sum(n["dur"] for n in run)
             before["oor"] += sum(n["dur"] for n in run if n["swara"] not in allowed)
             res = _taan(run, sa, allowed, pos)
+            hear += run
             after += len(res)
             out += res
             i = j
@@ -170,7 +176,7 @@ def phase_notes(slug: str, types: tuple[str, ...] = ("taan",)) -> tuple[dict, di
     }
     meta = {**(prev or {}), "swaras_at": swaras_at, "taan_min_s": TAAN_MIN_S, "orn_max_s": ORN_MAX_S,
             **stats, "types": sorted(done | set(todo))}
-    new = {**perf, "notes": out, "phase_notes": meta}
+    new = {**perf, "notes": out, "phase_notes": meta, "hear_notes": sorted(hear, key=lambda n: n["t"])}
     new["stats"] = {**perf["stats"], "note_count": len(out),
                     "mean_abs_cents": round(statistics.mean(abs(n["cents_off"]) for n in out), 2)}
     return new, stats

@@ -534,10 +534,17 @@ function remap(){
     start: s.start, end: s.end, mask: swaraMask(s.swaras)
   })) : null;
   const defaultMask = swaraMask(pn.swaras || (pn.swaras_at && pn.swaras_at.length ? pn.swaras_at[pn.swaras_at.length - 1].swaras : null));
+  const packed = perf.notes_p && Array.isArray(perf.notes_p.dt) ? perf.notes_p : null;
+  allNotes = mapNotes(packed, packed ? null : (perf.notes || []), swarasAt, defaultMask);
+  hearMapped = null;
+  applyView();
+}
+
+// Decode (packed or plain) notes and name each from the swara table; raga_only notes are
+// named from the raga's swaras only (swarasAt / defaultMask).
+function mapNotes(packed, srcNotes, swarasAt, defaultMask){
   const curve = perf.sa_curve && perf.sa_curve.length ? perf.sa_curve : null;
   const curveLen = curve ? curve.length : 0;
-  const packed = perf.notes_p && Array.isArray(perf.notes_p.dt) ? perf.notes_p : null;
-  const srcNotes = packed ? null : (perf.notes || []);
   const N = packed ? packed.dt.length : srcNotes.length;
   const out = new Array(N);
   const nPos = posKeys.length;
@@ -617,13 +624,56 @@ function remap(){
       color: posColors[bestIdx], komal: posKomal[bestIdx] === 1, name: posNames[bestIdx],
     };
   }
-  allNotes = out;
-  applyView();
+  return out;
+}
+
+// Hearing: Notes plays the voice as transcribed. Phase-aware notes (raga_only: taan and
+// Sargam passages named from the raga, fast neighbours merged) are for reading; each one is
+// played as the transcribed notes it replaced (perf.hear_notes, pipeline/hear_notes.py),
+// so gamaks and fast runs keep their movement. A phase-aware note with none is played as itself.
+let playNotes = [];
+let hearMapped = null, hearFor = null;
+const HEAR_TOL = 0.002;
+function hearNotes(){
+  if(hearFor !== perf){ hearMapped = null; hearFor = perf; }
+  if(hearMapped) return hearMapped;
+  const hp = perf && perf.hear_notes_p && Array.isArray(perf.hear_notes_p.dt) ? perf.hear_notes_p : null;
+  const hl = perf && Array.isArray(perf.hear_notes) ? perf.hear_notes : null;
+  if(!hp && !(hl && hl.length)) return null;
+  hearMapped = mapNotes(hp, hp ? null : hl, null, -1);
+  return hearMapped;
+}
+function buildPlayNotes(){
+  const hear = hearNotes();
+  if(!hear || !hear.length){ playNotes = notes; return; }
+  const out = [];
+  let h = 0;
+  for(const n of notes){
+    if(!n.raga_only){ out.push(n); continue; }
+    const a = n.t - HEAR_TOL, b = n.t + n.dur - HEAR_TOL / 2;
+    while(h < hear.length && hear[h].t < a) h++;
+    let k = h;
+    while(k < hear.length && hear[k].t < b) out.push(hear[k++]);
+    if(k === h) out.push(n);
+    h = k;
+  }
+  playNotes = out;
+}
+// Hear notes arrive with the lazily loaded detail: switch the synth over without a gap.
+function refreshPlayNotes(){
+  buildPlayNotes();
+  if(sched){
+    const from = sched.lastEnd ?? tnow();
+    let lo = 0, hi = playNotes.length;
+    while(lo < hi){ const mid = (lo + hi) >> 1; if(playNotes[mid].t < from - 1e-6) lo = mid + 1; else hi = mid; }
+    sched.i = lo;
+  }
 }
 
 function applyView(){
   schedStop();
   notes = allNotes;
+  buildPlayNotes();
   idx = -1;
 }
 
@@ -854,9 +904,9 @@ function schedStop(){
 }
 
 function schedStart(t){
-  initFlute(notes.length ? notes[0].ideal : currentSa());
-  let lo=0, hi=notes.length;
-  while(lo<hi){ const mid=(lo+hi)>>1; if(notes[mid].t + notes[mid].dur <= t) lo=mid+1; else hi=mid; }
+  initFlute(playNotes.length ? playNotes[0].ideal : currentSa());
+  let lo=0, hi=playNotes.length;
+  while(lo<hi){ const mid=(lo+hi)>>1; if(playNotes[mid].t + playNotes[mid].dur <= t) lo=mid+1; else hi=mid; }
   sched = {i: lo, lastFreq: null, lastEnd: null, lastGainAt: 0, minAt: ctx.currentTime + 0.025};
 }
 
@@ -864,8 +914,8 @@ function pump(t){
   const now = ctx.currentTime;
   const lvl = synthLevel();
   const f1 = flute.osc.frequency, gain = fluteGain.gain;
-  while(sched.i < notes.length && notes[sched.i].t < t + lookahead() * rate){
-    const n = notes[sched.i];
+  while(sched.i < playNotes.length && playNotes[sched.i].t < t + lookahead() * rate){
+    const n = playNotes[sched.i];
     const at = Math.max(sched.minAt, now + (n.t - t) / rate);
     const end = n.t + n.dur;
     const endAt = Math.max(at + 0.03, now + (end - t) / rate);
@@ -893,7 +943,7 @@ function pump(t){
       gain.setValueAtTime(0.0001, at); gain.linearRampToValueAtTime(lvl, attackEnd);
       sched.lastGainAt = attackEnd;
     }
-    const next = notes[sched.i + 1];
+    const next = playNotes[sched.i + 1];
     if(!next || next.t - end > LEGATO_GAP){
       const relStart = Math.max(endAt, sched.lastGainAt + 0.002);
       gain.setValueAtTime(lvl, relStart); gain.linearRampToValueAtTime(0.0001, relStart + 0.06);
@@ -3880,6 +3930,7 @@ function ensureDetailLoaded(){
         if(det.contour_p) targetPerf.contour = unpackContour(det.contour_p);
         else if(det.contour) targetPerf.contour = det.contour;
         if(det.envelope) targetPerf.envelope = det.envelope;
+        if(det.hear_notes_p) targetPerf.hear_notes_p = det.hear_notes_p;
         targetPerf._detailLoaded = true;
       }
       return det;
@@ -3889,6 +3940,7 @@ function ensureDetailLoaded(){
   return p.then(() => {
     if(targetSeq !== perfLoadSeq || perf !== targetPerf) return;
     if(targetPerf.envelope && !envData && !envRaw) decodeEnvelope(targetPerf.envelope);
+    if(targetPerf.hear_notes_p && !(hearFor === perf && hearMapped)) refreshPlayNotes();
     if(rollOpen) drawRoll(tnow());
     ambDirty = true;
   });
