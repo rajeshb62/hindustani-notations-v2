@@ -31,8 +31,9 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from pipeline.fetch_audio import SOURCES
+from pipeline.fetch_audio import SOURCES, audio_urls, canonical_audio_url
 
 LOCAL_PATH_RE = re.compile(r"(^|[\s\"'])(/Users/|/home/|[A-Za-z]:\\)")
 
@@ -186,6 +187,31 @@ DEFAULT_OUT = Path.home() / "hn_deploy" / "yaman"
 PROJECT = "hindustani-notations"
 SITE = "https://hindustani-notations.vercel.app"
 
+# All NCPA recordings are 128 kbps 48 kHz CBR MP3s (exact 384-byte, 24 ms frames).
+# Cache the opening ~16.4s (683 frames = 262,272 bytes) at Vercel Edge via /api/head/<slug>.
+CBR_FRAME_BYTES = 384
+CBR_FRAME_DUR = 0.024
+HEAD_FRAMES = 683
+HEAD_BYTES = HEAD_FRAMES * CBR_FRAME_BYTES
+
+
+def audio_head_meta(slug: str) -> dict:
+    """Return fast-start metadata for a published track (CBR frame alignment + edge head URL)."""
+    size = SOURCES[slug][3]
+    urls = audio_urls(slug)
+    cbr = size > HEAD_BYTES and (size % CBR_FRAME_BYTES == 0)
+    head_bytes = min(HEAD_BYTES, size)
+    meta: dict = {
+        "urls": urls,
+        "bytes": size,
+        "headBytes": head_bytes,
+        "frameBytes": CBR_FRAME_BYTES if cbr else 0,
+        "frameDur": CBR_FRAME_DUR if cbr else 0.0,
+        "duration": round((size // CBR_FRAME_BYTES) * CBR_FRAME_DUR, 3) if cbr else 0.0,
+        "headUrl": f"/api/head/{slug}?v={size}" if cbr else None,
+    }
+    return meta
+
 # Files the player and /basics load, copied from player/.
 PLAYER_FILES = ["index.html", "basics.html", "ragas.json"]
 # Per-recording files the player loads. feedback.json (private listening notes),
@@ -277,8 +303,18 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
                     ignore=shutil.ignore_patterns(".*"))
     shutil.copy2(root / "deploy" / "vercel.json", dest / "vercel.json")
     shutil.copytree(root / "deploy" / "api", dest / "api",
-                    ignore=shutil.ignore_patterns(".*", "_tracks.json"))
+                    ignore=shutil.ignore_patterns(".*", "_tracks.json", "_audio.json"))
     (dest / "api" / "_tracks.json").write_text(json.dumps(slugs) + "\n")
+    audio_meta = {s: audio_head_meta(s) for s in slugs}
+    (dest / "api" / "_audio.json").write_text(json.dumps({
+        s: {
+            "urls": m["urls"],
+            "bytes": m["bytes"],
+            "headBytes": m["headBytes"],
+            "frameBytes": m["frameBytes"],
+        }
+        for s, m in audio_meta.items()
+    }, separators=(",", ":")) + "\n")
     (dest / "config.json").write_text(json.dumps({"readonly": True}))
     (dest / ".gitignore").write_text(".vercel\n")
 
@@ -286,14 +322,22 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     for slug in slugs:
         out = dest / "data" / slug
         out.mkdir(parents=True)
+        am = audio_meta[slug]
         for name in TRACK_FILES:
             src = data / slug / name
             if not src.is_file():
                 continue
             if name == "performance.json":
                 perf, detail = build_listener_track(json.loads(src.read_text()), data / slug)
-                ident, file, _, _ = SOURCES[slug]
-                perf["audio"] = f"https://archive.org/download/{ident}/{file}"
+                perf["audio"] = canonical_audio_url(slug)
+                perf["audio_sources"] = am["urls"]
+                perf["audio_bytes"] = am["bytes"]
+                if am["headUrl"]:
+                    perf["head_url"] = am["headUrl"]
+                    perf["audio_head_bytes"] = am["headBytes"]
+                    perf["audio_frame_bytes"] = am["frameBytes"]
+                    perf["audio_frame_dur"] = am["frameDur"]
+                    perf["duration"] = am["duration"]
                 if detail is not None:
                     det_bytes = json.dumps(detail, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                     (out / "detail.json").write_bytes(det_bytes)
@@ -307,11 +351,20 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     pub_catalog = []
     for s in slugs:
         entry = dict(catalog[s])
+        am = audio_meta[s]
         base_path = entry.get("path") or f"./data/{s}/performance.json"
         h = perf_hashes.get(s)
         if h and "path" in entry:
             entry["path"] = f"{base_path.split('?')[0]}?v={h}"
         entry["bundled"] = True
+        entry["audio_sources"] = am["urls"]
+        entry["audio_bytes"] = am["bytes"]
+        if am["headUrl"]:
+            entry["head_url"] = am["headUrl"]
+            entry["audio_head_bytes"] = am["headBytes"]
+            entry["audio_frame_bytes"] = am["frameBytes"]
+            entry["audio_frame_dur"] = am["frameDur"]
+            entry["duration"] = am["duration"]
         pub_catalog.append(entry)
     (dest / "catalog.json").write_text(
         json.dumps(pub_catalog, indent=2, ensure_ascii=False) + "\n")
@@ -323,20 +376,36 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     if "</head>" in idx_html.lower():
         ragas_obj = json.loads((player / "ragas.json").read_text()) if (player / "ragas.json").is_file() else {}
         boot_json = _safe_inline_json({"readonly": True, "catalog": pub_catalog, "ragas": ragas_obj})
+        first_origin = ""
+        if pub_catalog and pub_catalog[0].get("audio_sources"):
+            sp = urlsplit(pub_catalog[0]["audio_sources"][0])
+            if sp.scheme and sp.netloc:
+                first_origin = f"{sp.scheme}://{sp.netloc}"
+        preconnect_tag = f'<link rel="preconnect" href="{first_origin}" crossorigin/>' if first_origin else ""
         prefetch_js = (
             "(function(){try{"
             "var b=JSON.parse(document.getElementById('hn-boot').textContent);"
             "window.__hnBoot=b;"
             "var c=b.catalog||[];"
             "if(!c.length)return;"
-            "var ls=null;try{ls=localStorage.getItem('hn.lastSlug');}catch(e){}"
+            "var ls=null,pos=0;try{ls=localStorage.getItem('hn.lastSlug');}catch(e){}"
             "var init=c.find(function(x){return x.id===ls;})||c[0];"
+            "try{pos=parseFloat(localStorage.getItem('hn.pos.'+init.id)||'0')||0;}catch(e){}"
+            "if(init&&init.audio_sources&&init.audio_sources.length){"
+            "try{var u=new URL(init.audio_sources[0]);"
+            f"if(u.origin&&u.origin!=={json.dumps(first_origin)}){{"
+            "var l=document.createElement('link');l.rel='preconnect';l.href=u.origin;l.crossOrigin='anonymous';document.head.appendChild(l);"
+            "}}catch(e){}"
+            "}"
+            "if(init&&init.head_url&&pos<10&&typeof MediaSource!=='undefined'&&MediaSource.isTypeSupported&&MediaSource.isTypeSupported('audio/mpeg')){"
+            "window.__hnHeadPrefetch={url:init.head_url,p:fetch(init.head_url).catch(function(){return null;})};"
+            "}"
             "if(init&&init.path){"
             "window.__hnPrefetch={url:init.path,p:fetch(init.path).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})};"
             "}"
             "}catch(e){}})();"
         )
-        snippet = f'<script id="hn-boot" type="application/json">{boot_json}</script><script>{prefetch_js}</script>'
+        snippet = f'{preconnect_tag}<script id="hn-boot" type="application/json">{boot_json}</script><script>{prefetch_js}</script>'
         idx_html = _inject_early_head(minify_html(idx_html), snippet)
         idx_path.write_text(idx_html)
 
@@ -492,6 +561,13 @@ def verify_live(built: Path, extra_paths: list[str] | None = None) -> list[str]:
                 bad.append("api/wah: unexpected reply")
     except (OSError, ValueError) as exc:
         bad.append(f"api/wah/{slug}: {exc}")
+    if (built / "api" / "_audio.json").is_file():
+        try:
+            with urllib.request.urlopen(f"{SITE}/api/head/{slug}", timeout=30) as r:
+                if r.status != 200 or not r.read(16):
+                    bad.append(f"api/head/{slug}: empty reply")
+        except OSError as exc:
+            bad.append(f"api/head/{slug}: {exc}")
     for rel in live_verify_paths(extra_paths):
         url = f"{SITE}/{rel}"
         try:

@@ -7,9 +7,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2308070f' stroke='%23d4c09e' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23d4c09e'%3ES%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preconnect" href="https://archive.org" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"/>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
 <style>
 :root{
@@ -95,6 +92,20 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #bandish-line.active .sam-w{color:rgba(255,222,158,.96)}
 #bandish-line.sam-hit .sam-w{color:#ffe09c;text-shadow:0 0 18px rgba(255,214,132,.55);transition:color .12s ease,text-shadow .12s ease}
 #bandish-line .dev{display:inline-block;margin-left:10px;font-style:normal;font-size:.72em;letter-spacing:.02em;opacity:.46}
+
+/* ---- Collapsible Canvas pitch roll (hidden by default; expandable on demand) ---- */
+#roll-wrap{height:0;overflow:hidden;border-top:0 solid var(--line);background:rgba(0,0,0,.44);position:relative;cursor:crosshair;user-select:none;transition:height .2s ease}
+#roll-wrap.on{height:192px;border-top-width:1px}
+#roll{width:100%;height:192px;display:block}
+#roll-tip{position:absolute;pointer-events:none;display:none;background:rgba(16,14,26,.94);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:4px 8px;font-size:.68rem;color:var(--text);white-space:nowrap;z-index:4;transform:translate(-50%,-100%);margin-top:-8px}
+#roll-loop{position:absolute;top:8px;right:10px;display:none;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-radius:999px;background:rgba(16,14,26,.9);border:1px solid rgba(255,210,122,.45);font-size:.66rem;color:var(--amber);z-index:5}
+#roll-loop.on{display:inline-flex}
+#roll-loop button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 7px;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text)}
+#roll-loop button:hover{background:rgba(255,255,255,.16)}
+#roll-loop button.on{background:rgba(82,183,136,.22);border-color:rgba(82,183,136,.5);color:var(--green)}
+#roll-loop .x{padding:2px 6px;border-color:transparent;background:transparent;color:var(--dim);font-size:.78rem}
+#roll-loop .x:hover{color:#fff;background:rgba(255,255,255,.1)}
+#roll-hint{position:absolute;right:10px;bottom:5px;font-size:.6rem;color:rgba(255,255,255,.24);pointer-events:none}
 
 /* ---- Dedicated transport bar ---- */
 #bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.46);flex-wrap:wrap}
@@ -198,7 +209,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .fbi.sel{background:rgba(255,210,122,.08)}
 
 #foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px;border-top:1px solid var(--line);font-size:.66rem;color:var(--dim);background:rgba(0,0,0,.28)}
-#foot-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#foot-left,#foot-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 /* ---- Modals (Feedback & Shortcuts) ---- */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.58);display:none;align-items:center;justify-content:center;z-index:20}
@@ -320,6 +331,17 @@ body.menu-open #menu-sheet{display:block}
     <button class="pill" id="wah" disabled title="W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest" aria-label="Wah!"><svg aria-hidden="true"><use href="#i-wah"/></svg><span class="lbl">Wah!</span></button>
   </div>
 
+  <div id="roll-wrap" class="admin-only">
+    <canvas id="roll"></canvas>
+    <div id="roll-tip"></div>
+    <div id="roll-loop">
+      <span id="roll-loop-txt"></span>
+      <button id="roll-loop-ab" title="Alternate Recording / Notes each pass">A/B</button>
+      <button id="roll-loop-x" class="x" title="Unloop (Esc)">✕</button>
+    </div>
+    <div id="roll-hint">Click to seek · Drag to loop</div>
+  </div>
+
   <div id="raga-panel"></div>
   <div id="sahitya-panel"></div>
   <div id="fb-panel"></div>
@@ -350,6 +372,9 @@ body.menu-open #menu-sheet{display:block}
       <button class="pill ghost" id="fb" title="F: mark start, F again: mark end and write feedback">✎ Feedback</button>
       <a href="#" id="fb-list" style="color:var(--accent);text-decoration:none">Feedback (0)</a>
     </div>
+    <div id="foot-right">
+      <button class="pill ghost admin-only" id="roll-toggle" title="P: show / hide pitch roll">Pitch roll ▾</button>
+    </div>
   </div>
 
   <div id="menu-scrim"></div>
@@ -359,6 +384,7 @@ body.menu-open #menu-sheet{display:block}
     <button id="mn-sahitya"><span class="ic">❝</span>Sahitya</button>
     <a id="mn-basics" href="/basics"><span class="ic">☰</span>Basics guide</a>
     <button id="mn-fb"><span class="ic">✎</span>Feedback<em id="mn-fb-n"></em></button>
+    <button id="mn-roll" class="admin-only"><span class="ic">▤</span><span id="mn-roll-t">Show pitch roll</span></button>
   </div>
 
   <div id="fb-dialog" class="modal"><div class="card">
@@ -376,9 +402,11 @@ body.menu-open #menu-sheet{display:block}
       <div class="help-row"><span class="kbd">←</span> / <span class="kbd">→</span><span class="help-desc">Seek ±5 seconds</span></div>
       <div class="help-row"><span class="kbd">L</span><span class="help-desc">Loop → Loop A/B → Off</span></div>
       <div class="help-row"><span class="kbd">[</span> / <span class="kbd">]</span><span class="help-desc">Set loop start / end</span></div>
+      <div class="help-row admin-only"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
       <div class="help-row"><span class="kbd">W</span> / <span class="kbd">⇧W</span><span class="help-desc">Wah! / remove the nearest Wah!</span></div>
       <div class="help-row admin-only"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
       <div class="help-row admin-only"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
+      <div class="help-row admin-only"><span class="kbd">P</span><span class="help-desc">Show / hide pitch roll</span></div>
       <div class="help-row"><span class="kbd">A</span><span class="help-desc">Toggle Aaroh / Avaroh</span></div>
       <div class="help-row"><span class="kbd">B</span><span class="help-desc">Toggle full Sahitya (Sthayi / Antara)</span></div>
       <div class="help-row"><span class="kbd">?</span><span class="help-desc">Show / hide shortcuts</span></div>
@@ -386,7 +414,7 @@ body.menu-open #menu-sheet{display:block}
   </div></div>
 </div>
 <div id="wah-toast" role="status"><span class="t"></span><button type="button">Undo</button></div>
-<audio id="audio" preload="auto"></audio>
+<audio id="audio" preload="none"></audio>
 <script>
 const JUST = {S:1,r:256/243,R:9/8,g:32/27,G:5/4,M:4/3,'M+':45/32,P:3/2,d:128/81,D:5/3,n:16/9,N:15/8};
 const TABLE_POS = Object.fromEntries(Object.entries(JUST).map(([k, r]) => [k, 1200 * Math.log2(r)]));
@@ -424,24 +452,32 @@ function currentSa(t){
 }
 
 let envRaw = null;
+const OCT_SCALE = [0.125, 0.25, 0.5, 1, 2, 4, 8];
 function setPos(nextPos){
   POS = nextPos || TABLE_POS;
   posKeys = Object.keys(POS);
-  posCents = new Float64Array(posKeys.length);
-  posColors = new Array(posKeys.length);
-  posKomal = new Uint8Array(posKeys.length);
-  posNames = new Array(posKeys.length);
+  const n = posKeys.length;
+  posCents = new Float64Array(n);
+  posRatio = new Float64Array(n);
+  posColors = new Array(n);
+  posKomal = new Uint8Array(n);
+  posNames = new Array(n);
+  posLabels = new Array(n * 7);
   posIndex = Object.create(null);
-  for(let i = 0; i < posKeys.length; i++){
+  for(let i = 0; i < n; i++){
     const k = posKeys[i];
     posIndex[k] = i;
     posCents[i] = POS[k];
+    posRatio[i] = Math.pow(2, POS[k] / 1200);
     posColors[i] = COLORS[k] || '#fff';
     posKomal[i] = KOMAL.has(k) ? 1 : 0;
     posNames[i] = NAMES[k] || k;
+    for(let o = -3; o <= 3; o++){
+      posLabels[i * 7 + (o + 3)] = labelFor(k, o);
+    }
   }
 }
-let posKeys = [], posCents = new Float64Array(0), posColors = [], posKomal = new Uint8Array(0), posNames = [], posIndex = Object.create(null);
+let posKeys = [], posCents = new Float64Array(0), posRatio = new Float64Array(0), posColors = [], posKomal = new Uint8Array(0), posNames = [], posLabels = [], posIndex = Object.create(null);
 setPos(TABLE_POS);
 
 function swaraMask(list){
@@ -570,12 +606,14 @@ function remap(){
     }
     const best = posKeys[bestIdx];
     const idealCents = posCents[bestIdx] + 1200 * bo;
-    const ideal = sa * Math.pow(2, idealCents / 1200);
+    const octIdx = bo + 3;
+    const ideal = sa * posRatio[bestIdx] * (octIdx >= 0 && octIdx < 7 ? OCT_SCALE[octIdx] : Math.pow(2, bo));
+    const lbl = (octIdx >= 0 && octIdx < 7) ? posLabels[bestIdx * 7 + octIdx] : labelFor(best, bo);
     out[i] = {
       t: nt, dur: ndur, hz: nhz, conf: nconf,
       glide: nglide, onset: nonset, orn: norn, raga_only: nragaOnly,
       swara: best, octave: bo, cents_off: err, idealCents,
-      label: labelFor(best, bo), ideal,
+      label: lbl, ideal,
       color: posColors[bestIdx], komal: posKomal[bestIdx] === 1, name: posNames[bestIdx],
     };
   }
@@ -721,7 +759,11 @@ function updateDroneSa(t){
   droneGain.oscs.forEach((o, i) => o.frequency.setTargetAtTime(sa * mults[i], now, 0.4));
 }
 
-function syncDrone(){ setDrone(playing && mode === 'notes'); }
+function syncDrone(){
+  const want = playing && mode === 'notes';
+  if(!want && !droneGain) return;
+  setDrone(want);
+}
 
 function findNote(t){
   let lo=0,hi=notes.length-1,found=-1;
@@ -894,15 +936,20 @@ function drive(t){
 // A Worker keeps ticking while the tab is in the background; if it can't start (e.g. a
 // Content-Security-Policy without worker-src blob:), fall back to a main-thread timer --
 // otherwise Notes mode schedules one lookahead and then holds the first note.
+// Started lazily on first play/Notes switch so page boot never pays Worker startup overhead.
 function audioTick(){ checkLoop(); drive(tnow()); driveTicks(tnow()); }
+let audioTicker = null;
 let tickFallback = null;
 function startTickFallback(){ if(!tickFallback) tickFallback = setInterval(audioTick, 50); }
-try{
-  const audioTicker = new Worker(URL.createObjectURL(new Blob(
-    ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
-  audioTicker.onmessage = audioTick;
-  audioTicker.onerror = startTickFallback;
-}catch(e){ startTickFallback(); }
+function ensureAudioTicker(){
+  if(audioTicker || tickFallback) return;
+  try{
+    audioTicker = new Worker(URL.createObjectURL(new Blob(
+      ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
+    audioTicker.onmessage = audioTick;
+    audioTicker.onerror = startTickFallback;
+  }catch(e){ startTickFallback(); }
+}
 
 function savePos(){
   if(!slug || !isFinite(audio.currentTime)) return;
@@ -924,6 +971,10 @@ function bufferedCovers(t){
 }
 function reprime(t){
   if(reprimeBusy) return;
+  if(mse && !mse.closed){
+    fallbackMseToNative(t);
+    return;
+  }
   reprimeBusy = true;
   const resume = playing;
   const base = (audio.currentSrc || audio.src).replace(/([?&])rp=\d+&?/, '$1').replace(/[?&]$/, '');
@@ -958,7 +1009,9 @@ function guardSeek(target, allowRetry = true){
 }
 
 function seek(t){
-  audio.currentTime = Math.max(0, Math.min(audio.duration || 1e9, t));
+  const clamped = Math.max(0, Math.min(audio.duration || 1e9, t));
+  audio.currentTime = clamped;
+  if(mse && !mse.closed) mseOnSeek(clamped);
   tickUntil = -1;
   schedStop();
   drive(audio.currentTime);
@@ -966,7 +1019,224 @@ function seek(t){
   if(playing) guardSeek(audio.currentTime);
 }
 
-// ---- Calm full-viewport sunlit river ambient canvas (seeded by live pitch contour, phases & avartan) ----
+// ---- Collapsible Canvas pitch roll (±3.5 s window, swara labels, hover, drag-to-loop) ----
+const ROLL_HALF = 3.5;
+let rollOpen = false;
+let rollCenterC = 600;
+let rollDrag = null;   // {x0, t0, t1, moved}
+
+function toggleRoll(){
+  if(READONLY) return;   // the pitch roll is a local-app tool; the public listener site has none
+  rollOpen = !rollOpen;
+  $('roll-wrap').classList.toggle('on', rollOpen);
+  $('roll-toggle').classList.toggle('on', rollOpen);
+  $('roll-toggle').textContent = rollOpen ? 'Pitch roll ▴' : 'Pitch roll ▾';
+  if(rollOpen){
+    ensureDetailLoaded();
+    drawRoll(tnow());
+  }
+}
+
+function drawRoll(t){
+  if(!rollOpen) return;
+  const cv = $('roll');
+  if(!cv || !perf) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if(!w || !h) return;
+  if(cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const t0 = t - ROLL_HALF, t1 = t + ROLL_HALF;
+  const xOf = tt => (tt - t0) / (2 * ROLL_HALF) * w;
+
+  // Binary search visible notes
+  let lo = 0, hi = notes.length;
+  while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur < t0) lo = mid + 1; else hi = mid; }
+  const vis = [];
+  let cMin = 1e9, cMax = -1e9;
+  for(let i = lo; i < notes.length && notes[i].t <= t1; i++){
+    const n = notes[i];
+    vis.push(n);
+    if(n.idealCents < cMin) cMin = n.idealCents;
+    if(n.idealCents > cMax) cMax = n.idealCents;
+  }
+  if(vis.length){
+    const targetC = (cMin + cMax) * 0.5;
+    rollCenterC += (targetC - rollCenterC) * 0.10;
+  }
+  const span = Math.max(1550, (vis.length ? (cMax - cMin + 500) : 1550));
+  const loC = rollCenterC - span * 0.5, hiC = rollCenterC + span * 0.5;
+  const yOf = c => h - ((c - loC) / (hiC - loC)) * (h - 22) - 11;
+
+  // Active loop / drag selection band
+  const selSpan = rollDrag && rollDrag.moved
+    ? {start: Math.min(rollDrag.t0, rollDrag.t1), end: Math.max(rollDrag.t0, rollDrag.t1)}
+    : (loopMode !== 'off' && selected ? selected : null);
+  if(selSpan && selSpan.end >= t0 && selSpan.start <= t1){
+    const sx0 = Math.max(0, xOf(selSpan.start)), sx1 = Math.min(w, xOf(selSpan.end));
+    g.fillStyle = 'rgba(255,210,122,0.10)';
+    g.fillRect(sx0, 0, sx1 - sx0, h);
+    g.strokeStyle = 'rgba(255,210,122,0.55)'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(sx0, 0); g.lineTo(sx0, h); g.moveTo(sx1, 0); g.lineTo(sx1, h); g.stroke();
+  }
+
+  // Calibrated swara grid lines
+  const rk = activeRagaKey(t);
+  const ragaSw = (rk && RAGAS && RAGAS[rk]?.swaras) ? new Set(RAGAS[rk].swaras) : new Set(['S','R','G','M','P','D','N']);
+  g.font = '600 10px "Space Grotesk", sans-serif';
+  g.textBaseline = 'middle';
+  for(let oct = -2; oct <= 2; oct++){
+    for(let j = 0; j < posKeys.length; j++){
+      const sw = posKeys[j], sc = posCents[j];
+      if(!ragaSw.has(sw)) continue;
+      const c = oct * 1200 + sc;
+      if(c < loC || c > hiC) continue;
+      const y = yOf(c);
+      const anchor = sw === 'S' || sw === 'P';
+      g.strokeStyle = anchor ? 'rgba(212,192,158,0.22)' : 'rgba(255,255,255,0.065)';
+      g.lineWidth = anchor ? 1 : 0.75;
+      g.beginPath(); g.moveTo(30, y); g.lineTo(w, y); g.stroke();
+      g.fillStyle = anchor ? 'rgba(212,192,158,0.82)' : 'rgba(255,255,255,0.34)';
+      const lbl = oct > 0 ? sw + "'".repeat(oct) : oct < 0 ? sw + '.'.repeat(-oct) : sw;
+      g.fillText(lbl, 5, y);
+    }
+  }
+
+  // Sam vertical lines
+  g.strokeStyle = 'rgba(157,224,184,0.5)'; g.lineWidth = 1.2;
+  g.fillStyle = 'rgba(157,224,184,0.85)';
+  g.font = '700 10px "Space Grotesk", sans-serif';
+  for(const s of samTimes()){
+    if(s >= t0 && s <= t1){
+      const x = xOf(s);
+      g.beginPath(); g.moveTo(x, 12); g.lineTo(x, h); g.stroke();
+      g.fillText('×', x - 3, 6);
+    }
+  }
+
+  // Quantized note blocks (with inline swara labels on blocks >= 24 px)
+  const bh = 16;
+  for(const n of vis){
+    const x = xOf(n.t);
+    const nw = Math.max(2.5, xOf(n.t + n.dur) - x);
+    const y = yOf(n.idealCents);
+    const isCur = (t >= n.t && t <= n.t + n.dur);
+    g.globalAlpha = (isCur ? 0.78 : Math.max(0.20, Math.min(0.56, 0.22 + n.conf * 0.40))) * (n.orn ? 0.55 : 1);
+    g.fillStyle = n.color;
+    g.beginPath();
+    if(g.roundRect) g.roundRect(x, y - bh * 0.5, nw, bh, 3);
+    else g.rect(x, y - bh * 0.5, nw, bh);
+    g.fill();
+
+    if(nw >= 22){
+      g.globalAlpha = isCur ? 1.0 : 0.85;
+      g.fillStyle = '#0a0812';
+      g.font = n.orn ? '600 9px "EB Garamond", serif' : '700 11px "EB Garamond", serif';
+      const lx = Math.max(x + 4, 32);
+      if(lx < x + nw - 8){
+        g.fillText(n.label, lx, y + 0.5);
+        if(n.komal){
+          const tw = g.measureText(n.swara).width;
+          g.fillRect(lx, y + 5, tw, 1.2);
+        }
+      }
+    }
+  }
+  g.globalAlpha = 1;
+
+  // Measured continuous pitch curve (contour) overlaid on top
+  const c = perf.contour;
+  if(c && c.runs && c.runs.length){
+    const runs = c.runs, step = c.step || 0.01;
+    let rlo = 0, rhi = runs.length;
+    while(rlo < rhi){ const mid = (rlo + rhi) >> 1; const r = runs[mid]; if(r[0] + r[1].length * step < t0) rlo = mid + 1; else rhi = mid; }
+    g.strokeStyle = 'rgba(236,228,220,0.92)';
+    g.lineWidth = 1.75;
+    g.lineJoin = 'round';
+    for(let ri = rlo; ri < runs.length && runs[ri][0] <= t1; ri++){
+      const [rt0, arr] = runs[ri];
+      let started = false;
+      g.beginPath();
+      for(let k = 0; k < arr.length; k++){
+        const tt = rt0 + k * step;
+        if(tt < t0 - step) continue;
+        if(tt > t1 + step) break;
+        const x = xOf(tt), y = yOf(arr[k]);
+        if(!started){ g.moveTo(x, y); started = true; } else g.lineTo(x, y);
+      }
+      if(started) g.stroke();
+    }
+  }
+
+  // Center playhead line
+  g.strokeStyle = 'rgba(255,210,122,0.85)'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(w * 0.5, 0); g.lineTo(w * 0.5, h); g.stroke();
+}
+
+function rollTimeFromEvent(e){
+  const rect = $('roll').getBoundingClientRect();
+  const frac = (e.clientX - rect.left) / rect.width - 0.5;
+  return Math.max(0, Math.min(audio.duration || 1e9, tnow() + frac * 2 * ROLL_HALF));
+}
+
+function initRollPointer(){
+  const cv = $('roll'), tip = $('roll-tip');
+  cv.addEventListener('pointerdown', e => {
+    if(!audio.duration) return;
+    cv.setPointerCapture(e.pointerId);
+    const t = rollTimeFromEvent(e);
+    rollDrag = {x0: e.clientX, t0: t, t1: t, moved: false};
+  });
+  cv.addEventListener('pointermove', e => {
+    const rect = cv.getBoundingClientRect();
+    const tt = rollTimeFromEvent(e);
+    if(rollDrag){
+      rollDrag.t1 = tt;
+      if(Math.abs(e.clientX - rollDrag.x0) >= 6) rollDrag.moved = true;
+    }
+    if(perf && audio.duration){
+      const ni = findNote(tt);
+      const n = ni >= 0 ? notes[ni] : null;
+      tip.style.display = 'block';
+      tip.style.left = Math.max(46, Math.min(rect.width - 46, e.clientX - rect.left)) + 'px';
+      tip.style.top = Math.max(26, e.clientY - rect.top) + 'px';
+      if(rollDrag && rollDrag.moved){
+        const a = Math.min(rollDrag.t0, rollDrag.t1), b = Math.max(rollDrag.t0, rollDrag.t1);
+        tip.textContent = `Loop ${fmtPrecise(a)} – ${fmtPrecise(b)} (${(b - a).toFixed(1)}s)`;
+      } else {
+        tip.textContent = n
+          ? `${fmtPrecise(tt)} · ${n.label} (${n.name}) ${n.cents_off>=0?'+':''}${n.cents_off.toFixed(0)}¢`
+          : `${fmtPrecise(tt)} · Silence`;
+      }
+    }
+  });
+  cv.addEventListener('pointerup', e => {
+    if(!rollDrag) return;
+    const d = rollDrag; rollDrag = null;
+    if(d.moved){
+      const a = Math.min(d.t0, d.t1), b = Math.max(d.t0, d.t1);
+      if(b - a >= 0.25){
+        selected = {start: +a.toFixed(2), end: +b.toFixed(2)};
+        if(loopMode === 'off') setLoopMode('loop'); else renderLoopUI();
+        seek(selected.start);
+        renderFeedback();
+      }
+    } else {
+      // Clicking outside an active loop naturally unloops and jumps there.
+      if(loopMode !== 'off' && selected && (d.t0 < selected.start - 0.1 || d.t0 > selected.end + 0.1)){
+        clearLoop();
+      }
+      seek(d.t0);
+    }
+  });
+  cv.addEventListener('pointerleave', () => { if(!rollDrag) tip.style.display = 'none'; });
+}
+
+// ---- Calm full-viewport sunlit river ambient canvas (seeded by live pitch roll, phases & avartan) ----
 const AMBIENT_THEMES = {
   dawn: {
     sky: ['#263a52', '#7a6872', '#e4b386'],
@@ -1941,6 +2211,7 @@ function tick(){
   const i = findNote(t);
   showNote(i);
   drawAmbientBg(t);
+  drawRoll(t);
   drawAvartan(t);
   drawBandish(t);
   drawExpressionPhase(t);
@@ -1951,7 +2222,7 @@ function tick(){
     wahBtn.setAttribute('aria-label', playing ? 'Wah!' : 'Wah! (while the track plays)');
   }
   renderRaga(t, false);
-  const dur = audio.duration || 0;
+  const dur = audio.duration || perf?.duration || 0;
   const pct = dur ? Math.round((t / dur) * 10000) / 100 : 0;
   if(pct !== lastScrubVal){ lastScrubVal = pct; $('scrub').value = pct; }
   const tLabel = `${fmt(t)} / ${fmt(dur)}`;
@@ -1963,22 +2234,496 @@ function tick(){
   requestAnimationFrame(tick);
 }
 
+let pendingPlay = false;
+let pendingAudioAttach = null;
+let audioSources = [];
+let audioSourceIdx = 0;
+let fontsLoaded = false;
+let mse = null;
+
+function mseSupported(){
+  return typeof MediaSource !== 'undefined'
+    && typeof MediaSource.isTypeSupported === 'function'
+    && MediaSource.isTypeSupported('audio/mpeg');
+}
+
+function mseOptsFor(meta, sources, seq, savedPos){
+  if(!READONLY || !mseSupported() || savedPos >= 8) return null;
+  if(!meta || !meta.head_url || !sources || !sources.length) return null;
+  const totalBytes = Number(meta.audio_bytes) || 0;
+  const frameBytes = Number(meta.audio_frame_bytes) || 0;
+  const frameDur = Number(meta.audio_frame_dur) || 0;
+  const headBytes = Number(meta.audio_head_bytes) || 0;
+  const duration = Number(meta.duration) || (frameBytes > 0 ? (totalBytes / frameBytes) * frameDur : 0);
+  if(totalBytes <= headBytes || frameBytes <= 0 || frameDur <= 0 || headBytes <= 0 || duration <= 0) return null;
+  return { seq, headUrl: meta.head_url, headBytes, totalBytes, frameBytes, frameDur, duration, sources };
+}
+
+function destroyMse(){
+  const st = mse;
+  if(!st) return;
+  mse = null;
+  st.closed = true;
+  if(st.timer){ clearTimeout(st.timer); st.timer = 0; }
+  if(st.ac){ try{ st.ac.abort(); }catch(e){} st.ac = null; }
+  if(st.objUrl){ try{ URL.revokeObjectURL(st.objUrl); }catch(e){} st.objUrl = ''; }
+}
+
+function fallbackMseToNative(resumeAt){
+  const st = mse;
+  const srcs = (st && st.sources && st.sources.length) ? st.sources : audioSources;
+  const wasPlaying = playing || pendingPlay;
+  const targetT = isFinite(resumeAt) ? resumeAt : (audio.currentTime || 0);
+  destroyMse();
+  if(!srcs || !srcs.length) return;
+  audioSources = srcs;
+  audioSourceIdx = 0;
+  audio.preload = 'auto';
+  audio.src = audioSources[0];
+  audio.playbackRate = rate;
+  audio.load();
+  if(targetT > 0.5){
+    audio.addEventListener('loadedmetadata', () => {
+      if(targetT < (audio.duration || 0) - 1) audio.currentTime = targetT;
+    }, {once: true});
+  }
+  if(wasPlaying) audio.play().catch(() => {});
+}
+
+function mseWaitIdle(st){
+  if(!st.sb || !st.sb.updating) return Promise.resolve();
+  return new Promise(res => st.sb.addEventListener('updateend', res, {once: true}));
+}
+
+async function mseEvictOld(st){
+  if(st.closed || !st.sb || st.ms.readyState !== 'open') return;
+  const ct = audio.currentTime || 0;
+  if(ct < 90) return;
+  const cutTo = ct - 60;
+  for(let i = 0; i < audio.buffered.length; i++){
+    const bStart = audio.buffered.start(i);
+    const bEnd = audio.buffered.end(i);
+    if(bStart < cutTo - 5){
+      await mseWaitIdle(st);
+      if(st.closed || st.ms.readyState !== 'open') return;
+      try{
+        st.sb.remove(bStart, Math.min(bEnd, cutTo));
+        await mseWaitIdle(st);
+      }catch(e){}
+      break;
+    }
+  }
+}
+
+async function mseAppend(st, u8){
+  if(st.closed || !st.sb || st.ms.readyState !== 'open' || !u8.byteLength) return false;
+  await mseWaitIdle(st);
+  if(st.closed || !st.sb || st.ms.readyState !== 'open') return false;
+  try{
+    st.sb.appendBuffer(u8);
+    await mseWaitIdle(st);
+    return !st.closed;
+  }catch(err){
+    if(err && err.name === 'QuotaExceededError'){
+      await mseEvictOld(st);
+      if(st.closed || !st.sb || st.ms.readyState !== 'open') return false;
+      try{
+        st.sb.appendBuffer(u8);
+        await mseWaitIdle(st);
+        return !st.closed;
+      }catch(e2){}
+    }
+    return false;
+  }
+}
+
+function mseBufferedAhead(t){
+  for(let i = 0; i < audio.buffered.length; i++){
+    const s = audio.buffered.start(i), e = audio.buffered.end(i);
+    if(t >= s - 0.25 && t <= e + 0.05) return Math.max(0, e - t);
+  }
+  return 0;
+}
+
+function mseBufferedContains(t){
+  for(let i = 0; i < audio.buffered.length; i++){
+    if(t >= audio.buffered.start(i) - 0.1 && t <= audio.buffered.end(i) - 0.15) return true;
+  }
+  return false;
+}
+
+async function mseStreamResponse(st, resp, seekGen, firstMinFrames, chunkMinFrames){
+  const fb = st.frameBytes;
+  const reader = resp.body && resp.body.getReader ? resp.body.getReader() : null;
+  if(!reader){
+    const ab = await resp.arrayBuffer();
+    if(st.closed || seekGen !== st.seekGen) return 0;
+    const usable = Math.floor(ab.byteLength / fb) * fb;
+    if(usable <= 0) return 0;
+    const ok = await mseAppend(st, new Uint8Array(ab, 0, usable));
+    if(!ok) return -1;
+    st.nextByte += usable;
+    return usable;
+  }
+  let carry = new Uint8Array(0);
+  let totalAppended = 0;
+  let appendedOnce = false;
+  while(true){
+    const {done, value} = await reader.read();
+    if(st.closed || seekGen !== st.seekGen){
+      try{ reader.cancel(); }catch(e){}
+      return totalAppended;
+    }
+    if(value && value.byteLength){
+      let merged;
+      if(carry.byteLength){
+        merged = new Uint8Array(carry.byteLength + value.byteLength);
+        merged.set(carry, 0);
+        merged.set(value, carry.byteLength);
+      } else {
+        merged = value;
+      }
+      const minBytes = (appendedOnce ? chunkMinFrames : firstMinFrames) * fb;
+      const usable = Math.floor(merged.byteLength / fb) * fb;
+      if(usable >= minBytes){
+        const slice = merged.subarray(0, usable);
+        carry = merged.slice(usable);
+        const ok = await mseAppend(st, slice);
+        if(!ok) return -1;
+        if(st.closed || seekGen !== st.seekGen) return totalAppended;
+        st.nextByte += usable;
+        totalAppended += usable;
+        appendedOnce = true;
+      } else {
+        carry = merged;
+      }
+    }
+    if(done){
+      const usable = Math.floor(carry.byteLength / fb) * fb;
+      if(usable > 0){
+        const ok = await mseAppend(st, carry.subarray(0, usable));
+        if(!ok) return -1;
+        if(st.closed || seekGen !== st.seekGen) return totalAppended;
+        st.nextByte += usable;
+        totalAppended += usable;
+      }
+      break;
+    }
+  }
+  return totalAppended;
+}
+
+function mseSchedulePump(st, delayMs = 0){
+  if(!st || st.closed || st.eof || !st.headDone) return;
+  if(st.timer){ clearTimeout(st.timer); st.timer = 0; }
+  st.timer = setTimeout(() => {
+    st.timer = 0;
+    if(!st.closed) msePump(st);
+  }, delayMs);
+}
+
+async function mseStreamHead(st){
+  const seekGen = st.seekGen;
+  let resp = null;
+  if(st.prefetchedHead){
+    const p = st.prefetchedHead;
+    st.prefetchedHead = null;
+    try{ resp = await p; }catch(e){ resp = null; }
+  }
+  if(st.closed || seekGen !== st.seekGen) return;
+  if(!resp){
+    const ac = new AbortController();
+    st.ac = ac;
+    try{ resp = await fetch(st.headUrl, {signal: ac.signal}); }catch(e){ resp = null; }
+    if(st.ac === ac) st.ac = null;
+  }
+  if(st.closed || seekGen !== st.seekGen) return;
+  if(!resp || !resp.ok){
+    fallbackMseToNative(audio.currentTime || 0);
+    return;
+  }
+  const got = await mseStreamResponse(st, resp, seekGen, 32, 96);
+  if(st.closed || seekGen !== st.seekGen) return;
+  if(got <= 0){
+    fallbackMseToNative(audio.currentTime || 0);
+    return;
+  }
+  st.headDone = true;
+  if(st.nextByte >= st.totalBytes){
+    st.eof = true;
+    await mseWaitIdle(st);
+    if(!st.closed && st.ms.readyState === 'open'){ try{ st.ms.endOfStream(); }catch(e){} }
+    return;
+  }
+  if(playing || pendingPlay) mseSchedulePump(st, 0);
+}
+
+async function msePump(st){
+  if(!st || st.closed || st.pumping || st.eof || !st.headDone) return;
+  if(st.ms.readyState !== 'open' || !st.sb) return;
+  const ct = audio.currentTime || 0;
+  const ahead = mseBufferedAhead(ct);
+  const targetAhead = (playing || pendingPlay) ? 45 : 0;
+  if(ahead >= targetAhead){
+    if(playing || pendingPlay) mseSchedulePump(st, 2000);
+    return;
+  }
+  st.pumping = true;
+  const seekGen = st.seekGen;
+  try{
+    await mseEvictOld(st);
+    if(st.closed || seekGen !== st.seekGen) return;
+    const chunkFrames = 1365; // ~524 KB = 32.76s per Range fetch
+    const startByte = st.nextByte;
+    if(startByte >= st.totalBytes){
+      st.eof = true;
+      await mseWaitIdle(st);
+      if(!st.closed && st.ms.readyState === 'open'){ try{ st.ms.endOfStream(); }catch(e){} }
+      return;
+    }
+    const endByte = Math.min(st.totalBytes - 1, startByte + chunkFrames * st.frameBytes - 1);
+    let resp = null;
+    while(st.srcIdx < st.sources.length){
+      const ac = new AbortController();
+      st.ac = ac;
+      try{
+        const r = await fetch(st.sources[st.srcIdx], {
+          headers: { Range: `bytes=${startByte}-${endByte}` },
+          signal: ac.signal,
+        });
+        if(r.status === 206 || r.status === 200){ resp = r; break; }
+      }catch(e){
+        if(st.closed || seekGen !== st.seekGen) return;
+      } finally {
+        if(st.ac === ac) st.ac = null;
+      }
+      st.srcIdx += 1;
+    }
+    if(st.closed || seekGen !== st.seekGen) return;
+    if(!resp){
+      fallbackMseToNative(audio.currentTime || 0);
+      return;
+    }
+    const got = await mseStreamResponse(st, resp, seekGen, 64, 256);
+    if(st.closed || seekGen !== st.seekGen) return;
+    if(got < 0){
+      fallbackMseToNative(audio.currentTime || 0);
+      return;
+    }
+    if(st.nextByte >= st.totalBytes){
+      st.eof = true;
+      await mseWaitIdle(st);
+      if(!st.closed && st.ms.readyState === 'open'){ try{ st.ms.endOfStream(); }catch(e){} }
+    }
+  } finally {
+    st.pumping = false;
+  }
+  if(!st.closed && !st.eof && seekGen === st.seekGen){
+    const nextAhead = mseBufferedAhead(audio.currentTime || 0);
+    if(playing || pendingPlay){
+      mseSchedulePump(st, nextAhead < 30 ? 0 : 1500);
+    }
+  }
+}
+
+async function mseOnSeek(t){
+  const st = mse;
+  if(!st || st.closed || !st.sb || st.ms.readyState !== 'open') return;
+  if(mseBufferedContains(t)){
+    if(playing || pendingPlay) mseSchedulePump(st, 0);
+    return;
+  }
+  const seekGen = ++st.seekGen;
+  st.headDone = true;
+  st.eof = false;
+  if(st.timer){ clearTimeout(st.timer); st.timer = 0; }
+  if(st.ac){ try{ st.ac.abort(); }catch(e){} st.ac = null; }
+  await mseWaitIdle(st);
+  if(st.closed || seekGen !== st.seekGen || st.ms.readyState !== 'open') return;
+  try{ st.sb.abort(); }catch(e){}
+  const frameIdx = Math.max(0, Math.floor(t / st.frameDur));
+  const byteStart = Math.min(st.totalBytes, frameIdx * st.frameBytes);
+  const exactT = frameIdx * st.frameDur;
+  try{
+    st.sb.timestampOffset = exactT;
+  }catch(e){
+    fallbackMseToNative(t);
+    return;
+  }
+  st.nextByte = byteStart;
+  msePump(st);
+}
+
+function startMse(opts){
+  destroyMse();
+  const ms = new MediaSource();
+  const objUrl = URL.createObjectURL(ms);
+  let prefetchedHead = null;
+  if(window.__hnHeadPrefetch && window.__hnHeadPrefetch.url === opts.headUrl){
+    prefetchedHead = window.__hnHeadPrefetch.p;
+    window.__hnHeadPrefetch = null;
+  }
+  const st = {
+    seq: opts.seq,
+    ms,
+    sb: null,
+    objUrl,
+    headUrl: opts.headUrl,
+    headBytes: opts.headBytes,
+    totalBytes: opts.totalBytes,
+    frameBytes: opts.frameBytes,
+    frameDur: opts.frameDur,
+    duration: opts.duration,
+    sources: opts.sources,
+    srcIdx: 0,
+    nextByte: 0,
+    eof: false,
+    closed: false,
+    pumping: false,
+    seekGen: 0,
+    ac: null,
+    timer: 0,
+    headDone: false,
+    prefetchedHead,
+  };
+  mse = st;
+  audioSources = opts.sources;
+  audioSourceIdx = 0;
+  audio.preload = 'auto';
+  audio.src = objUrl;
+  audio.playbackRate = rate;
+  applyMix();
+  ms.addEventListener('sourceopen', () => {
+    if(st.closed || st.seq !== perfLoadSeq) return;
+    try{ ms.duration = st.duration; }catch(e){}
+    try{
+      st.sb = ms.addSourceBuffer('audio/mpeg');
+    }catch(e){
+      fallbackMseToNative(audio.currentTime || 0);
+      return;
+    }
+    st.sb.addEventListener('error', () => {
+      if(!st.closed) fallbackMseToNative(audio.currentTime || 0);
+    });
+    mseStreamHead(st);
+  }, {once: true});
+}
+
+function resolveAudioSources(perfObj, dir, catEntry){
+  if(perfObj && Array.isArray(perfObj.audio_sources) && perfObj.audio_sources.length){
+    return perfObj.audio_sources.slice();
+  }
+  if(catEntry && Array.isArray(catEntry.audio_sources) && catEntry.audio_sources.length){
+    return catEntry.audio_sources.slice();
+  }
+  if(perfObj && perfObj.audio){
+    return [/^https?:/.test(perfObj.audio) ? perfObj.audio : dir + perfObj.audio];
+  }
+  return [];
+}
+
+function tryNextAudioSource(resumeAt){
+  if(mse && !mse.closed){
+    fallbackMseToNative(resumeAt);
+    return true;
+  }
+  if(audioSourceIdx + 1 >= audioSources.length) return false;
+  audioSourceIdx += 1;
+  const nextSrc = audioSources[audioSourceIdx];
+  const wasPlaying = playing || pendingPlay;
+  const targetT = isFinite(resumeAt) ? resumeAt : (audio.currentTime || 0);
+  audio.preload = 'auto';
+  audio.src = nextSrc;
+  audio.playbackRate = rate;
+  audio.load();
+  if(targetT > 0.5){
+    audio.addEventListener('loadedmetadata', () => {
+      if(targetT < (audio.duration || 0) - 1) audio.currentTime = targetT;
+    }, {once: true});
+  }
+  if(wasPlaying) audio.play().catch(() => {});
+  return true;
+}
+
+function whenPageLoaded(fn){
+  if(document.readyState === 'complete') fn();
+  else window.addEventListener('load', () => setTimeout(fn, 0), {once: true});
+}
+
+function loadFontsDeferred(){
+  if(fontsLoaded) return;
+  fontsLoaded = true;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+  document.head.appendChild(link);
+}
+whenPageLoaded(loadFontsDeferred);
+
+function attachPendingAudio(){
+  const task = pendingAudioAttach;
+  if(!task || task.attached || task.seq !== perfLoadSeq) return;
+  task.attached = true;
+  pendingAudioAttach = null;
+  if(task.mseOpts){
+    startMse(task.mseOpts);
+    return;
+  }
+  destroyMse();
+  audioSources = task.sources || (task.src ? [task.src] : []);
+  audioSourceIdx = 0;
+  if(!audioSources.length) return;
+  audio.preload = 'auto';
+  audio.src = audioSources[0];
+  audio.playbackRate = rate;
+  applyMix();
+}
+
 async function toggle(){
-  if(!perf) return;
-  await resumeAudio();
   if(scaleRun && !playing) stopScale(false);
-  if(playing){
+  if(playing || pendingPlay){
+    pendingPlay = false;
     audio.pause(); schedStop(); stopFlute(); playing=false; $('play').textContent='▶';
     savePos();
-  } else {
+    syncDrone();
+    return;
+  }
+  if(!perf){
+    pendingPlay = true;
+    $('play').textContent = '❚❚';
+    attachPendingAudio();
+    if(audio.src){
+      applyMix();
+      audio.play().catch(() => {});
+    }
+    return;
+  }
+  if(mode !== 'audio') await resumeAudio();
+  attachPendingAudio();
+  applyMix();
+  if(mode !== 'audio'){
+    ensureAudioTicker();
     ensureDetailLoaded();
-    applyMix();
-    try{ await audio.play(); }catch(e){}
-    playing=true; $('play').textContent='❚❚';
-    drive(tnow());
+  } else {
+    setTimeout(ensureAudioTicker, 0);
+  }
+  playing = true; $('play').textContent = '❚❚';
+  const playP = audio.play();
+  if(mse && !mse.closed) mseSchedulePump(mse, 0);
+  drive(tnow());
+  syncDrone();
+  if(playP && typeof playP.then === 'function'){
+    playP.then(() => {
+      if(playing) guardSeek(tnow());
+    }).catch(() => {
+      if(audio.paused && playing){
+        playing = false; $('play').textContent = '▶';
+        syncDrone();
+      }
+    });
+  } else {
     guardSeek(tnow());
   }
-  syncDrone();
 }
 
 function nextMode(){ return mode === 'audio' ? 'notes' : 'audio'; }
@@ -2034,6 +2779,8 @@ async function setMode(next){
   if(mode==='audio'){
     stopFlute();
   } else {
+    ensureAudioTicker();
+    ensureDetailLoaded();
     await resumeAudio();
     if(playing){
       try{ await audio.play(); }catch(e){}
@@ -2983,7 +3730,7 @@ function renderLoopUI(){
   $('loop').textContent = {off: 'Loop: off', loop: 'Loop', ab: 'Loop A/B'}[loopMode];
   $('loop').classList.toggle('on', loopMode !== 'off');
   updateABBadge();
-  const bar = $('loop-bar'), sp = $('loop-span');
+  const bar = $('loop-bar'), sp = $('loop-span'), rl = $('roll-loop');
   const dur = audio.duration || notes.at(-1)?.t || 0;
   if(loopMode !== 'off' && selected && dur > 0){
     const label = `${fmtPrecise(selected.start)}–${fmtPrecise(selected.end)}`;
@@ -2992,9 +3739,15 @@ function renderLoopUI(){
     bar.style.width = Math.max(0.4, 100 * (selected.end - selected.start) / dur) + '%';
     $('loop-txt').textContent = 'Loop ' + label;
     sp.classList.add('on');
+    $('roll-loop-txt').textContent = 'Loop ' + label;
+    $('roll-loop-ab').classList.toggle('on', loopMode === 'ab');
+    rl.classList.add('on');
+    $('roll-hint').textContent = 'Drag to adjust · Click outside or Esc to unloop';
   } else {
     bar.style.display = 'none';
     sp.classList.remove('on');
+    rl.classList.remove('on');
+    $('roll-hint').textContent = 'Click to seek · Drag to loop';
   }
 }
 function clearLoop(){
@@ -3090,6 +3843,7 @@ let perfLoadSeq = 0;
 let perfDir = '';
 const catalogByPath = new Map();
 const perfCache = new Map();
+const notesCache = new Map();
 const detailPromises = new Map();
 let detailIdleTimer = 0;
 
@@ -3132,6 +3886,7 @@ function ensureDetailLoaded(){
   return p.then(() => {
     if(targetSeq !== perfLoadSeq || perf !== targetPerf) return;
     if(targetPerf.envelope && !envData && !envRaw) decodeEnvelope(targetPerf.envelope);
+    if(rollOpen) drawRoll(tnow());
     ambDirty = true;
   });
 }
@@ -3142,6 +3897,11 @@ function scheduleDetailIdle(seq){
   detailIdleTimer = setTimeout(() => {
     detailIdleTimer = 0;
     if(seq !== perfLoadSeq) return;
+    // Never steal bandwidth from audio startup while the recording is still buffering.
+    if(audio.readyState < 3 && !playing){
+      scheduleDetailIdle(seq);
+      return;
+    }
     if(typeof requestIdleCallback === 'function'){
       requestIdleCallback(() => { if(seq === perfLoadSeq) ensureDetailLoaded(); }, {timeout: 3000});
     } else {
@@ -3151,9 +3911,11 @@ function scheduleDetailIdle(seq){
 }
 
 async function loadPerf(url, fromStart = false){
-  if(playing) await toggle();
+  if(playing || pendingPlay) await toggle();
   const seq = ++perfLoadSeq;
   lastStatus = null;
+  pendingAudioAttach = null;
+  destroyMse();
   if(detailIdleTimer){ clearTimeout(detailIdleTimer); detailIdleTimer = 0; }
   const dir = url.split('?')[0].replace(/[^/]*$/, '');  // the recording's folder (performance.json or a trial file in it)
   perfDir = dir;
@@ -3195,8 +3957,26 @@ async function loadPerf(url, fromStart = false){
     fetchJsonOptional(`./data/${nextSlug}/bandish.json`),
     fetchJsonOptional(`./data/${nextSlug}/expression.json`),
   ];
-  // Wah!s are non-critical appreciation markers: load in background without blocking track readiness.
-  loadWahs();
+  // Wah!s are non-critical appreciation markers: defer until after page load so they never
+  // compete with initial HTML, performance.json, or audio startup.
+  whenPageLoaded(() => { if(seq === perfLoadSeq) loadWahs(); });
+
+  const savedEarly = fromStart ? 0 : (parseFloat(localStorage.getItem('hn.pos.' + nextSlug) || '0') || 0);
+  // If catalog bootstrap already knows this track's direct audio URLs / fast-start head,
+  // schedule attachment right away (after window.load, or immediately on an early Play click)
+  // without waiting on performance.json.
+  const earlySources = resolveAudioSources(null, dir, catEntry);
+  const earlyMse = mseOptsFor(catEntry, earlySources, seq, savedEarly);
+  let audioScheduled = false;
+  if(earlySources.length){
+    audioScheduled = true;
+    pendingAudioAttach = { sources: earlySources, mseOpts: earlyMse, seq, attached: false };
+    if(pendingPlay || document.readyState === 'complete'){
+      attachPendingAudio();
+    } else {
+      whenPageLoaded(() => attachPendingAudio());
+    }
+  }
 
   const nextPerf = await perfP;
   if(seq !== perfLoadSeq) return;
@@ -3205,10 +3985,30 @@ async function loadPerf(url, fromStart = false){
   decodeEnvelope(perf.envelope);
   baseSa = perf.sa_hz;
   setPos(perf.swara_positions);
-  audio.preload = READONLY ? 'metadata' : 'auto';
-  audio.src = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
+  const resolvedSources = resolveAudioSources(perf, dir, catEntry);
+  if(!audioScheduled || !resolvedSources.length || resolvedSources[0] !== earlySources[0]){
+    const resolvedMse = mseOptsFor(perf, resolvedSources, seq, savedEarly);
+    pendingAudioAttach = { sources: resolvedSources, mseOpts: resolvedMse, seq, attached: false };
+    // Attaching audio.src before window.load delays the document load event in Chromium until
+    // loadedmetadata or a ~3s stall timeout. Attach right after window.load, or immediately if
+    // the listener already pressed Play.
+    if(pendingPlay || document.readyState === 'complete'){
+      attachPendingAudio();
+    } else {
+      whenPageLoaded(() => attachPendingAudio());
+    }
+  } else {
+    audioSources = resolvedSources;
+  }
   applyMix();
-  remap();
+  const cachedNotes = READONLY ? notesCache.get(url) : null;
+  if(cachedNotes){
+    allNotes = cachedNotes;
+    applyView();
+  } else {
+    remap();
+    if(READONLY) notesCache.set(url, allNotes);
+  }
   initAmbientRange();
   if(droneGain) syncDrone();
   $('meta').textContent = perf.title + ' · press play';
@@ -3241,7 +4041,13 @@ async function loadPerf(url, fromStart = false){
   if(audio.readyState >= 1) restore();
   else audio.addEventListener('loadedmetadata', restore, {once: true});
 
-  scheduleDetailIdle(seq);
+  if(pendingPlay){
+    pendingPlay = false;
+    toggle();
+  }
+
+  if(rollOpen) ensureDetailLoaded();
+  else scheduleDetailIdle(seq);
 }
 
 let READONLY = false;
@@ -3251,9 +4057,29 @@ function wireControls(){
   // page's own controls (keyboard media keys, headphones, the browser/OS media controls).
   audio.addEventListener('play', () => {
     if(playing || reprimeBusy) return;
-    ensureDetailLoaded();
     playing = true; $('play').textContent = '❚❚';
+    if(mode !== 'audio'){ ensureAudioTicker(); ensureDetailLoaded(); }
+    else setTimeout(ensureAudioTicker, 0);
     applyMix(); drive(tnow()); guardSeek(tnow()); syncDrone();
+  });
+  audio.addEventListener('playing', () => {
+    if(mse && !mse.closed) mseSchedulePump(mse, 0);
+    // Load heavy contour/envelope detail only once audio frames are actually flowing.
+    if(perf && perf.detail && !perf._detailLoaded){
+      setTimeout(() => ensureDetailLoaded(), 150);
+    }
+  });
+  audio.addEventListener('timeupdate', () => {
+    if(mse && !mse.closed && playing && !mse.pumping && !mse.eof){
+      if(mseBufferedAhead(audio.currentTime || 0) < 30) mseSchedulePump(mse, 0);
+    }
+  });
+  audio.addEventListener('seeking', () => {
+    if(mse && !mse.closed) mseOnSeek(audio.currentTime || 0);
+  });
+  audio.addEventListener('error', () => {
+    if(reprimeBusy) return;
+    tryNextAudioSource(audio.currentTime || 0);
   });
   audio.addEventListener('pause', () => {
     if(!playing || reprimeBusy || audio.ended) return;
@@ -3281,7 +4107,10 @@ function wireControls(){
   $('wah').onclick=()=>wahKey(false);
   $('loop').onclick=cycleLoop;
   $('loop-clear').onclick=clearLoop;
+  $('roll-loop-x').onclick=clearLoop;
+  $('roll-loop-ab').onclick=()=>setLoopMode(loopMode === 'ab' ? 'loop' : 'ab');
   $('speed').onclick=cycleSpeed;
+  $('roll-toggle').onclick=toggleRoll;
   $('raga').onclick=()=>$('raga-panel').classList.toggle('on');
   $('sahitya').onclick=toggleSahitya;
   $('bandish-line').onclick=()=>{ if($('bandish-line').classList.contains('present')) toggleSahitya(); };
@@ -3295,6 +4124,7 @@ function wireControls(){
     $('mn-sahitya').style.display = shown('sahitya') ? '' : 'none';
     $('mn-fb').style.display = READONLY ? 'none' : '';
     $('mn-fb-n').textContent = feedback.length ? `(${feedback.length})` : '';
+    $('mn-roll-t').textContent = rollOpen ? 'Hide pitch roll' : 'Show pitch roll';
     document.body.classList.add('menu-open');
   };
   $('menu-scrim').onclick = closeMenu;
@@ -3302,6 +4132,7 @@ function wireControls(){
   $('mn-raga').onclick = () => { closeMenu(); $('raga').click(); };
   $('mn-sahitya').onclick = () => { closeMenu(); $('sahitya').click(); };
   $('mn-fb').onclick = () => { closeMenu(); $('fb-list').click(); };
+  $('mn-roll').onclick = () => { closeMenu(); $('roll-toggle').click(); };
   $('help-close').onclick=()=>$('help-dialog').classList.remove('on');
   $('help-dialog').onclick=e=>{ if(e.target===$('help-dialog')) $('help-dialog').classList.remove('on'); };
   $('fb-cancel').onclick=closeDialog;
@@ -3326,6 +4157,7 @@ function wireControls(){
     if(loopMode !== 'off' && selected && (tt < selected.start - 0.1 || tt > selected.end + 0.1)) clearLoop();
     seek(tt);
   };
+  initRollPointer();
   window.addEventListener('beforeunload', savePos);
 
   document.addEventListener('keydown', e=>{
@@ -3359,6 +4191,7 @@ function wireControls(){
     if(e.key===']') setLoopEdge('end');
     if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
     if((e.key==='w'||e.key==='W') && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); wahKey(e.shiftKey); }
+    if(e.key==='p'||e.key==='P'){ e.preventDefault(); toggleRoll(); }
     if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');
     if((e.key==='b'||e.key==='B') && $('sahitya').style.display !== 'none') toggleSahitya();
   });

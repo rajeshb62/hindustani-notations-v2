@@ -23,6 +23,8 @@ def make_repo(root: Path) -> None:
     (root / "deploy" / "vercel.json").write_text("{}")
     (root / "deploy" / "api" / "wah").mkdir(parents=True)
     (root / "deploy" / "api" / "wah" / "[slug].js").write_text("module.exports = () => {};")
+    (root / "deploy" / "api" / "head").mkdir(parents=True)
+    (root / "deploy" / "api" / "head" / "[slug].js").write_text("module.exports = () => {};")
     for slug in ("todi-ashwini-bhide", "marwa-maya-motagaonkar", "desh-kalyan-chattopadhyay"):
         d = root / "data" / slug
         d.mkdir(parents=True)
@@ -65,8 +67,14 @@ class Publish(unittest.TestCase):
             self.assertFalse((out / "serve.py").exists())
             # the Wah! endpoint, told which recordings it may accept
             self.assertTrue((out / "api" / "wah" / "[slug].js").is_file())
+            self.assertTrue((out / "api" / "head" / "[slug].js").is_file())
             self.assertEqual(json.loads((out / "api" / "_tracks.json").read_text()),
                              ["marwa-maya-motagaonkar", "todi-ashwini-bhide"])
+            audio_manifest = json.loads((out / "api" / "_audio.json").read_text())
+            self.assertEqual(sorted(audio_manifest.keys()),
+                             ["marwa-maya-motagaonkar", "todi-ashwini-bhide"])
+            self.assertEqual(audio_manifest["todi-ashwini-bhide"]["frameBytes"], 384)
+            self.assertEqual(audio_manifest["todi-ashwini-bhide"]["headBytes"] % 384, 0)
 
     def test_unknown_recording_stops_the_publish(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
@@ -179,6 +187,7 @@ class Publish(unittest.TestCase):
             idx = (out / "index.html").read_text()
             self.assertIn('id="hn-boot"', idx)
             self.assertIn("window.__hnPrefetch", idx)
+            self.assertIn("window.__hnHeadPrefetch", idx)
             self.assertIn("https://archive.org/x", idx)
             self.assertNotIn("html comment", idx)
             self.assertNotIn("/* css */", idx)
@@ -189,6 +198,15 @@ class Publish(unittest.TestCase):
 
             cat = json.loads((out / "catalog.json").read_text())
             self.assertRegex(cat[0]["path"], r"^\./data/todi-ashwini-bhide/performance\.json\?v=[0-9a-f]{8}$")
+            self.assertTrue(cat[0]["audio_sources"][0].startswith("https://ia601806.us.archive.org/"))
+            self.assertEqual(cat[0]["audio_sources"][-1],
+                             "https://archive.org/download/dni.ncaa.SKSS-T208-AC/SKSS-T208-AC_SIDE_A.mp3")
+            self.assertEqual(cat[0]["audio_bytes"], 29272320)
+            self.assertEqual(cat[0]["head_url"], "/api/head/todi-ashwini-bhide?v=29272320")
+            self.assertEqual(cat[0]["audio_frame_bytes"], 384)
+            self.assertAlmostEqual(cat[0]["audio_frame_dur"], 0.024)
+            self.assertGreater(cat[0]["duration"], 1800)
+            self.assertIn('<link rel="preconnect" href="https://ia601806.us.archive.org" crossorigin/>', idx)
 
     def test_stale_upstream_detects_commits_behind_remote(self):
         import subprocess
@@ -229,7 +247,9 @@ class Publish(unittest.TestCase):
         paths = live_verify_paths([
             "index.html",
             "api/_tracks.json",
+            "api/_audio.json",
             "api/wah/[slug].js",
+            "api/head/[slug].js",
             "vercel.json",
             ".gitignore",
             "data/yaman-madhav-umdekar/expression.json",
@@ -238,7 +258,9 @@ class Publish(unittest.TestCase):
         self.assertIn("data/yaman-madhav-umdekar/expression.json", paths)
         self.assertIn("data/yaman-madhav-umdekar/performance.json", paths)
         self.assertNotIn("api/_tracks.json", paths)
+        self.assertNotIn("api/_audio.json", paths)
         self.assertNotIn("api/wah/[slug].js", paths)
+        self.assertNotIn("api/head/[slug].js", paths)
         self.assertNotIn("vercel.json", paths)
         self.assertNotIn(".gitignore", paths)
         self.assertEqual(len(paths), len(set(paths)))
