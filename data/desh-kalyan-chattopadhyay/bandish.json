@@ -3,9 +3,9 @@
  "sections": [
   {
    "laya": "vilambit",
-   "taal": "teentaal",
+   "taal": "ektaal",
    "start": 120,
-   "end": 1015,
+   "end": 1654,
    "mukhda": "Saawan gheri aayi",
    "sam_word": "aayi",
    "devanagari": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908",
@@ -13,12 +13,127 @@
    "pre_sam_s": 5.0,
    "post_sam_s": 3.2,
    "min_score": 0.23,
-   "occurrences": [],
+   "occurrences": [
+    {
+     "sam": 129.928,
+     "start": 124.928,
+     "end": 133.128,
+     "score": 0.43
+    },
+    {
+     "sam": 191.967,
+     "start": 186.967,
+     "end": 195.167,
+     "score": 0.56
+    },
+    {
+     "sam": 254.497,
+     "start": 249.497,
+     "end": 257.697,
+     "score": 0.51
+    },
+    {
+     "sam": 318.053,
+     "start": 313.053,
+     "end": 321.253,
+     "score": 0.41
+    },
+    {
+     "sam": 380.978,
+     "start": 375.978,
+     "end": 384.178,
+     "score": 0.52
+    },
+    {
+     "sam": 443.621,
+     "start": 438.621,
+     "end": 446.821,
+     "score": 0.54
+    },
+    {
+     "sam": 505.685,
+     "start": 500.685,
+     "end": 508.885,
+     "score": 0.51
+    },
+    {
+     "sam": 566.565,
+     "start": 561.565,
+     "end": 569.765,
+     "score": 0.52
+    },
+    {
+     "sam": 627.086,
+     "start": 622.086,
+     "end": 630.286,
+     "score": 0.52
+    },
+    {
+     "sam": 1034.919,
+     "start": 1029.919,
+     "end": 1038.119,
+     "score": 0.54
+    },
+    {
+     "sam": 1091.923,
+     "start": 1086.923,
+     "end": 1095.123,
+     "score": 0.5
+    },
+    {
+     "sam": 1146.893,
+     "start": 1141.893,
+     "end": 1150.093,
+     "score": 0.44
+    },
+    {
+     "sam": 1201.735,
+     "start": 1196.735,
+     "end": 1204.935,
+     "score": 0.5
+    },
+    {
+     "sam": 1255.655,
+     "start": 1250.655,
+     "end": 1258.855,
+     "score": 0.47
+    },
+    {
+     "sam": 1360.584,
+     "start": 1355.584,
+     "end": 1363.784,
+     "score": 0.48
+    },
+    {
+     "sam": 1507.24,
+     "start": 1502.24,
+     "end": 1510.44,
+     "score": 0.43
+    },
+    {
+     "sam": 1555.23,
+     "start": 1550.23,
+     "end": 1558.43,
+     "score": 0.41
+    },
+    {
+     "sam": 1603.09,
+     "start": 1598.09,
+     "end": 1606.29,
+     "score": 0.46
+    },
+    {
+     "sam": 1650.2,
+     "start": 1645.2,
+     "end": 1653.4,
+     "score": 0.42
+    }
+   ],
    "stats": {
-    "sams_checked": 15,
-    "detected": 0,
-    "median_detected_score": 0.0,
-    "median_all_score": 0.09
+    "sams_checked": 28,
+    "detected": 19,
+    "median_detected_score": 0.5,
+    "method": "pitch contour of the mukhda (leave-one-out match to the listener-tapped Sams; MMS_FA finds no words at this laya)"
    },
    "composer": "Traditional",
    "sthayi": [
@@ -29,175 +144,6 @@
    ],
    "antara": [],
    "meaning": "The monsoon clouds of Saawan have gathered all around, awakening longing in the heart.",
-   "antara_start": null
-  },
-  {
-   "laya": "madhya",
-   "taal": "jhaptaal",
-   "start": 1020,
-   "end": 1654,
-   "mukhda": "Saawan gheri aayi",
-   "sam_word": "aayi",
-   "devanagari": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908",
-   "spot_bol": "savan geri ai",
-   "pre_sam_s": 4.5,
-   "post_sam_s": 2.2,
-   "min_score": 0.24,
-   "occurrences": [
-    {
-     "sam": 1128.029,
-     "start": 1123.466,
-     "end": 1129.029,
-     "score": 0.272
-    },
-    {
-     "sam": 1139.371,
-     "start": 1138.211,
-     "end": 1140.898,
-     "score": 0.528
-    },
-    {
-     "sam": 1178.311,
-     "start": 1177.042,
-     "end": 1179.342,
-     "score": 0.289
-    },
-    {
-     "sam": 1184.027,
-     "start": 1182.448,
-     "end": 1185.029,
-     "score": 0.406
-    },
-    {
-     "sam": 1218.71,
-     "start": 1217.37,
-     "end": 1219.71,
-     "score": 0.256
-    },
-    {
-     "sam": 1241.459,
-     "start": 1238.013,
-     "end": 1242.459,
-     "score": 0.244
-    },
-    {
-     "sam": 1275.96,
-     "start": 1275.503,
-     "end": 1276.96,
-     "score": 0.436
-    },
-    {
-     "sam": 1281.527,
-     "start": 1279.746,
-     "end": 1282.527,
-     "score": 0.42
-    },
-    {
-     "sam": 1286.656,
-     "start": 1284.915,
-     "end": 1287.656,
-     "score": 0.272
-    },
-    {
-     "sam": 1297.731,
-     "start": 1298.858,
-     "end": 1300.06,
-     "score": 0.34
-    },
-    {
-     "sam": 1303.198,
-     "start": 1302.821,
-     "end": 1304.544,
-     "score": 0.269
-    },
-    {
-     "sam": 1335.285,
-     "start": 1333.564,
-     "end": 1336.285,
-     "score": 0.424
-    },
-    {
-     "sam": 1340.893,
-     "start": 1339.573,
-     "end": 1341.893,
-     "score": 0.269
-    },
-    {
-     "sam": 1389.722,
-     "start": 1388.402,
-     "end": 1390.722,
-     "score": 0.276
-    },
-    {
-     "sam": 1405.785,
-     "start": 1403.723,
-     "end": 1406.785,
-     "score": 0.281
-    },
-    {
-     "sam": 1432.464,
-     "start": 1432.608,
-     "end": 1434.894,
-     "score": 0.398
-    },
-    {
-     "sam": 1484.067,
-     "start": 1484.111,
-     "end": 1485.634,
-     "score": 0.254
-    },
-    {
-     "sam": 1493.925,
-     "start": 1489.696,
-     "end": 1494.925,
-     "score": 0.284
-    },
-    {
-     "sam": 1503.683,
-     "start": 1502.062,
-     "end": 1504.683,
-     "score": 0.302
-    },
-    {
-     "sam": 1612.216,
-     "start": 1613.303,
-     "end": 1614.726,
-     "score": 0.284
-    },
-    {
-     "sam": 1625.865,
-     "start": 1625.006,
-     "end": 1626.865,
-     "score": 0.509
-    },
-    {
-     "sam": 1634.645,
-     "start": 1634.228,
-     "end": 1635.645,
-     "score": 0.389
-    },
-    {
-     "sam": 1644.103,
-     "start": 1640.897,
-     "end": 1645.103,
-     "score": 0.311
-    }
-   ],
-   "stats": {
-    "sams_checked": 120,
-    "detected": 23,
-    "median_detected_score": 0.295,
-    "median_all_score": 0.151
-   },
-   "composer": "Traditional",
-   "sthayi": [
-    {
-     "text": "Saawan gheri aayi badariyaa",
-     "dev": "\u0938\u093e\u0935\u0928 \u0918\u0947\u0930\u0940 \u0906\u0908 \u092c\u0926\u0930\u093f\u092f\u093e"
-    }
-   ],
-   "antara": [],
-   "meaning": "The monsoon clouds of Saawan gather overhead in Madhya Jhaptaal.",
    "antara_start": null
   },
   {
