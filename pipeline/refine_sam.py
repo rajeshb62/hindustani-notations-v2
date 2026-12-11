@@ -36,8 +36,8 @@ on every Sam that changed) and moves matching `sam` times in bandish.json.
 Listener taps (data/<slug>/sam_taps.json, the S key in the player) are applied
 with --apply-taps: each tap goes on the Dha just before it (within 0.45 s; a tap
 lags the stroke) and replaces the Sam within half a cycle of it or fills a gap.
-No other Sam moves, so corrected Sams are never re-tracked. serve.py runs this
-after a tap whenever the recording already has a sam.json.
+No other Sam moves here. serve.py runs pipeline.propagate_taps after a tap, which
+calls this first and then re-solves the Sams around each verified tap.
 
     .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --apply-taps
 """
