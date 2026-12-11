@@ -335,6 +335,28 @@
   "resolution": "Confirmed vocals.wav drops 8-162 dB below accompaniment across [725.0, 727.66] before the vocal onset at 727.65s, added it to corrections.json no_voice, and retranscribed to remove all 4 stray notes."
  },
  {
+  "id": "mxizo8it-jhve",
+  "start": 747.97,
+  "end": 751.22,
+  "text": "is the sam in this region?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T12:55:35.717Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Yes. Sam moved from 12:31.97 to 12:27.82, on the Dha at the start of this stretch (whole-cycle tabla match plus the singer's tar Sa landing ~0.2 s after it)."
+ },
+ {
+  "id": "mxizp4f9-6m2r",
+  "start": 805.1,
+  "end": 806.91,
+  "text": "is the sam in this region?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T12:56:17.061Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Yes. Sam moved from 13:27.80 to 13:26.08, inside this stretch (tabla cycle match; the singer lands on tar Sa just after)."
+ },
+ {
   "id": "mx6cac1s-tdjk",
   "start": 830.91,
   "end": 832.32,
@@ -346,6 +368,17 @@
   "resolution": "Confirmed vocals.wav drops 6-156 dB below accompaniment across [830.91, 832.45] before the vocal entry at 832.45s, added it to corrections.json no_voice, and retranscribed to remove all 8 stray notes."
  },
  {
+  "id": "mxizpy8a-5knv",
+  "start": 855.97,
+  "end": 858.9,
+  "text": "is sam in this period?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T12:56:55.690Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Yes, this is the Sam: placed at 14:16.73. The tabla cycles either side match the confirmed ektaal cycle far better with the Sam here (0.65) than at 14:26.5 (0.38) or at the old 14:25.09 Sam (0.25), and the singer lands on tar Sa at 14:17.7 as at the neighbouring Sams."
+ },
+ {
   "id": "mx6cb9w5-x9f7",
   "start": 860.94,
   "end": 863.19,
@@ -355,6 +388,17 @@
   "created": "2026-12-02T16:28:25.685Z",
   "applied_at": "2026-12-02T16:47:24.689Z",
   "resolution": "Confirmed vocals.wav drops 7-161 dB below accompaniment across [860.94, 863.19], added it to corrections.json no_voice, and retranscribed to remove all 7 stray notes."
+ },
+ {
+  "id": "mxizql7j-rgpg",
+  "start": 865.69,
+  "end": 867.94,
+  "text": "is the sam in this period?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T12:57:25.471Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Probably not a Sam: of your two marks 10 s apart this is the one the tabla does not support (see the 14:16-14:19 mark). The old 14:25.09 Sam was removed; 14:16.73 is the Sam."
  },
  {
   "id": "mx6cbqct-06f6",
@@ -379,6 +423,28 @@
   "resolution": "Confirmed vocals.wav drops 16-159 dB below accompaniment across [877.35, 878.15], added it to corrections.json no_voice, and retranscribed to remove the stray N note."
  },
  {
+  "id": "mxizsgq2-so90",
+  "start": 974.75,
+  "end": 977.96,
+  "text": "this sam is probably in the right neighbourhood",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T12:58:52.970Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Agreed: kept at 16:16.25 (its cycle matches the confirmed ektaal cycle at 0.50)."
+ },
+ {
+  "id": "mxizuxf5-y2wu",
+  "start": 1034.48,
+  "end": 1035.68,
+  "text": "this sam seems to be right. can hear the singer sing mukda here after some time. the period before this and this sam too seems to be still in teh first taal (ektaal?) and not switched to the shorter duration/ faster (jhaptaal?) here. so a few sam before this, if calculated in the faster taal (not the original taal that started at the beginning of this performance) they may be spurious",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:00:47.921Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Confirmed, Sam kept at 17:14.92 as ektaal. Whole 17:00-27:34 stretch was re-read as vilambit ektaal: the singer's mukhda ('saavan gheri aai') lands on Sam every 47-58 s from 17:14 right up to 27:30, and the tabla's whole-cycle pattern matches the confirmed early ektaal cycles. The 'Madhya Jhaptaal' section (118 Sams, ~5.6 s apart) was the vilambit theka's subdivisions misread; taal.json now has ektaal 2:00-27:34, then drut teentaal."
+ },
+ {
   "id": "mxedm8j3-1v38",
   "start": 1058.72,
   "end": 1059.73,
@@ -388,6 +454,39 @@
   "created": "2026-12-08T07:27:06.159Z",
   "applied_at": "2026-12-08T18:26:44Z",
   "resolution": "Added [1058.72, 1059.73] to corrections.json no_voice and retranscribed to remove all 4 stray harmonium notes before vocal return at 1059.86s."
+ },
+ {
+  "id": "mxizy5br-tsrs",
+  "start": 1091.18,
+  "end": 1092.98,
+  "text": "there is probably a sam here. singer singing mukda 'aai' is in this period. so the taal at this point still has to be the slower taal that the performance started in (may or may not have fastened a bit but taal has not changed yet in the performance). same khayal / sahitya still as at the beginning of this recording",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:03:18.135Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Confirmed: your tap at 18:11.92 is the ektaal Sam. Whole 17:00-27:34 stretch was re-read as vilambit ektaal: the singer's mukhda ('saavan gheri aai') lands on Sam every 47-58 s from 17:14 right up to 27:30, and the tabla's whole-cycle pattern matches the confirmed early ektaal cycles. The 'Madhya Jhaptaal' section (118 Sams, ~5.6 s apart) was the vilambit theka's subdivisions misread; taal.json now has ektaal 2:00-27:34, then drut teentaal."
+ },
+ {
+  "id": "mxizydwk-abct",
+  "start": 1098.52,
+  "end": 1100.76,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:03:29.252Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "vocals.wav is silent here except a -52 dB blip at 18:20.0; added [1098.52, 1100.76] to corrections.json no_voice and removed the two 20 ms stray notes (G' and n at 18:19.99-18:20.05) and their pitch-curve frames."
+ },
+ {
+  "id": "mxj00cdl-u28a",
+  "start": 1145.88,
+  "end": 1147.85,
+  "text": "there is a sam here. singer singing mukda 'saavan geri aai' and aai appears in this period. taal same as beginning. if you assume taal has changed to faster one, then may have spurious sam shown before this",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:05:00.585Z",
+  "applied_at": "2026-12-11T14:30:00Z",
+  "resolution": "Confirmed: 19:06.89 is the ektaal Sam, and the same taal continues past it to 27:34 (the 19:27-19:38 'jhaptaal taps' were synthetic seeds from the first automatic pass, now removed). Whole 17:00-27:34 stretch was re-read as vilambit ektaal: the singer's mukhda ('saavan gheri aai') lands on Sam every 47-58 s from 17:14 right up to 27:30, and the tabla's whole-cycle pattern matches the confirmed early ektaal cycles. The 'Madhya Jhaptaal' section (118 Sams, ~5.6 s apart) was the vilambit theka's subdivisions misread; taal.json now has ektaal 2:00-27:34, then drut teentaal."
  },
  {
   "start": 1155.39,
@@ -428,6 +527,17 @@
   "created": "2026-12-08T07:29:53.894Z",
   "applied_at": "2026-12-08T18:26:44Z",
   "resolution": "Added [1180.3, 1181.78] to corrections.json no_voice (vocals -11 to -42 dB below accompaniment) and retranscribed to remove all 6 stray notes before vocal return at 1181.83s."
+ },
+ {
+  "id": "mxj04gfs-eikn",
+  "start": 1200.95,
+  "end": 1202.8,
+  "text": "correct sam perhaps. taal still in original. may have spurious sam before this if you assume taal has changed",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:08:12.472Z",
+  "applied_at": "2026-12-11T15:30:00Z",
+  "resolution": "Agreed: 20:01.74 is the ektaal Sam (your earlier tap), and it stays in the original vilambit ektaal, which now runs to 27:34; the jhaptaal Sams around it were removed."
  },
  {
   "start": 1269.21,
@@ -691,6 +801,17 @@
   "created": "2026-12-08T07:43:18.758Z",
   "applied_at": "2026-12-08T18:26:44Z",
   "resolution": "Confirmed by ear that Drut Teentaal ('Badariyaa gheri aayi / Kaari badariyaa gheri aayi') begins at 1655s right after Madhya Jhaptaal ends at 1654s; updated taal.json, sam.json (dropped bogus 1657.89s Jhaptaal Sam, added Drut Sams at 1659.15s and 1664.42s), bandish.json, and removed the false 1660-1668s Alap label from expression.json."
+ },
+ {
+  "id": "mxj1fbkc-6tfs",
+  "start": 1654.46,
+  "end": 1656.54,
+  "text": "'badariya' starts from here after 'saavan geri aai' ends",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T13:44:38.988Z",
+  "applied_at": "2026-12-11T15:30:00Z",
+  "resolution": "Matches: the vilambit ektaal ('saavan gheri aai') now ends at 27:34 (last Sam 27:29.63, your tap) and drut teentaal ('badariya') starts at 27:35."
  },
  {
   "start": 1726.41,
