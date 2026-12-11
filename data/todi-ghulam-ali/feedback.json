@@ -123,6 +123,39 @@
   "resolution": "Verified TorchFCPE transcription captures 93% of pitched frames across [582.91, 597.41] (143 notes, 0 octave jumps, gaps matching silent pauses in vocals.wav), so no corrections.json change was needed."
  },
  {
+  "id": "mxgiavi0-f7if",
+  "start": 621.79,
+  "end": 624,
+  "text": "no singing maybe clearing of throat at N note towards the middle of this section (when N note is transcribed)",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-09T19:13:46.488Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Confirmed throat-clear/sarangi bleed across [621.77, 624.05] between vocal exit at 621.53s and re-entry at 624.17s, added it to corrections.json no_voice, and retranscribed to remove all 26 stray notes."
+ },
+ {
+  "id": "mxgi8sxs-hv8b",
+  "start": 625.84,
+  "end": 626.92,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-09T19:12:09.856Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Confirmed upper-octave sarangi bleed across [625.84, 627.15] (including trailing 538 Hz sustain -14 dB below accompaniment before vocal re-entry at 627.17s), added it to corrections.json no_voice, and retranscribed to remove all 11 stray notes."
+ },
+ {
+  "id": "mxgib9zv-63r0",
+  "start": 628.81,
+  "end": 629.65,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-09T19:14:05.275Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Confirmed sarangi bleed across [628.72, 629.68] between vocal S ending at 628.68s and re-entry at 629.84s, added it to corrections.json no_voice, and retranscribed to remove all 6 stray notes."
+ },
+ {
   "start": 699.04,
   "end": 704.24,
   "text": "sargam sung here\nga ma ga ri ga ma da ni sa(da?) ri(ni?).. ga(sa?) ri ni da..",

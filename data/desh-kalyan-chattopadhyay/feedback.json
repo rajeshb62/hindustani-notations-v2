@@ -763,6 +763,17 @@
   "resolution": "Confirmed harmonium bleed across [1619.68, 1623.57] (vocals.wav drops up to 150 dB below accompaniment at 1619.68-1620.25s and harmonium M' peaks in no_vocals.wav through 1623.55s before vocal R re-entry at 1623.62s), added it to corrections.json no_voice, and retranscribed to remove all 24 stray notes."
  },
  {
+  "id": "mxjae2m4-0g03",
+  "start": 1623.39,
+  "end": 1630.16,
+  "text": "singer is singing these swars in this stretch, he may or may not be hitting all of the notes he is singing but this is roughly what he is singing\n'Re ma pa ni ma pa ni sa pa ni sa ri ni sa ri pa ma ga ri sa (ni?) (sa?) ri ni sa ni da ni da pa ni da pa ma ga re pa ma ga re sa ni sa ri ni sa ni ma (pa?not sure maybe not) ni sa pa ni sa ri ni sa ri pa ma ga re sa ni sa  '",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-11T17:55:37.277Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Checked against performance.json inside the 1624-1637s Sargam phase: 60 transcribed notes at 8.9/s (85.4% voiced coverage, 0 octave errors) match 52/65 (80.0% LCS) of the listener's swara sequence, with the remaining differences on fast passing touches where pitch sits midway between adjacent swaras; no file change needed."
+ },
+ {
   "start": 1627.36,
   "end": 1636.86,
   "text": "fast sargam by singer here. maybe like 1 second breath break between at like 27:10 or something",
@@ -781,6 +792,17 @@
   "resolution": "Verified by ear as harmonium and tabla only before vocal return at 1632.07s, added [1630.35, 1632.04] to corrections.json no_voice, and retranscribed to remove all 6 stray notes."
  },
  {
+  "id": "mxjanvfr-v2qx",
+  "start": 1632.14,
+  "end": 1637.89,
+  "text": "singing is singing these swars (probably correct may be wrong by a swar or two or three):\nNi sa ri ma sa ri ma pa re ma pa ni ma pa ni sa pa ni sa ri ni  sa re pa ma ga re sa ni sa re ni sa ni da ni da pa ni (ni?) da pa ma ga ri pa ma ga re sa ni sa re ma pa ni sa",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-11T18:03:14.535Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Checked against performance.json inside the 1624-1637s Sargam phase: 56 transcribed notes at 9.7/s (91.5% voiced coverage, 0 octave errors) match 50/56 (89.3% LCS) of the listener's swara sequence (including 16/16 exact opening groups N.SRM SRMP RMPN MPNS'); no file change needed."
+ },
+ {
   "id": "mxc8jexd-fnw2",
   "start": 1638.2,
   "end": 1640.05,
@@ -790,6 +812,17 @@
   "created": "2026-12-06T19:29:24.049Z",
   "applied_at": "2026-12-06T19:35:05.000Z",
   "resolution": "Confirmed vocals.wav drops 4-23 dB below accompaniment across [1638.2, 1640.05] (harmonium bleed) between vocal exit at 1638.12s and return at 1640.11s, added it to corrections.json no_voice, and retranscribed (plus rebuilt performance.phase.json) to remove all 16 stray notes."
+ },
+ {
+  "id": "mxjatkd5-6cgd",
+  "start": 1647.12,
+  "end": 1647.62,
+  "text": "no singing in this stretch",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T18:07:40.121Z",
+  "applied_at": "2026-12-11T18:18:27Z",
+  "resolution": "Confirmed harmonium bleed (M'/r', vocals dropping to -75.4 dB / -49.7 dB below accompaniment) across [1647.1, 1647.57] between vocal M ending at 1647.08s and re-entry at 1647.58s, added it to corrections.json no_voice, and retranscribed to remove both stray notes."
  },
  {
   "id": "mxee72zq-ht1f",

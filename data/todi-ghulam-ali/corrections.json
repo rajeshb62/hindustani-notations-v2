@@ -12,6 +12,21 @@
    "feedback": "no singing here only bg instruments"
   },
   {
+   "start": 621.77,
+   "end": 624.05,
+   "feedback": "no singing maybe clearing of throat at N note towards the middle of this section (when N note is transcribed)"
+  },
+  {
+   "start": 625.84,
+   "end": 627.15,
+   "feedback": "no singing (sarangi bleed through 627.15s before vocal re-entry at 627.17s)"
+  },
+  {
+   "start": 628.72,
+   "end": 629.68,
+   "feedback": "no singing (sarangi bleed after 628.68s S ending before vocal re-entry at 629.84s)"
+  },
+  {
    "start": 1100.53,
    "end": 1116.8,
    "feedback": "only background instrument no voice (except last about a second)"

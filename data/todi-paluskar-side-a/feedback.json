@@ -7,6 +7,17 @@
   "created": "2026-10-09T21:08:03.851Z"
  },
  {
+  "id": "mxglyuug-e0jz",
+  "start": 12.69,
+  "end": 14.06,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-09T20:56:24.232Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Extended existing corrections.json no_voice [13.82, 16.5] back to [12.79, 16.5] right after the singer's held S ends at 12.78s (superseding the partial 12.9-13.3s S' drop_notes entry) and retranscribed to remove all 7 stray sarangi notes."
+ },
+ {
   "start": 13.82,
   "end": 18.53,
   "text": "here the note transcription is transcribing the background instrument (sarangi?) instead of the voice maybe the voice is fading in teh background but the transcription is busy and is tracking the instrument (last second or two voice starts over again)",
@@ -491,8 +502,10 @@
   "end": 1261.21,
   "text": "no singing only bg instruments can hear sarangi clearly",
   "mode": "audio",
-  "status": "new",
-  "created": "2026-12-09T14:40:03.348Z"
+  "status": "applied",
+  "created": "2026-12-09T14:40:03.348Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Confirmed upper-octave sarangi solo across [1258.99, 1261.21] following the -63.9 dB silence after the singer's d at 1258.96s, added it to corrections.json no_voice, and retranscribed to remove all 33 stray notes."
  },
  {
   "id": "mx61bzab-w59b",

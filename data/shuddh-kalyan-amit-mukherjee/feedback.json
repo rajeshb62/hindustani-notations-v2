@@ -20,5 +20,27 @@
   "created": "2026-12-08T19:20:51.027Z",
   "applied_at": "2026-12-08T19:23:53Z",
   "resolution": "Added [1405.3, 1406.78] to corrections.json no_voice (faint spoken/non-singing vocal burst at 1406.14-1406.42s during inter-phrase silence) and retranscribed to remove the 7 spurious micro-notes (M+., P., d., M+., G., g., r.)."
+ },
+ {
+  "id": "mxgjcssl-i8bw",
+  "start": 1532.26,
+  "end": 1841.24,
+  "text": "singer is singing stars in this entire stretch, except when he gets close to sam he sings the mukda gets back to singing swars. likely sangam as the transitions in and out of swars are not fast towards the beginning. may or may not be sangam taans towards the end",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-09T19:43:15.909Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Verified performance.json cleanly tracks 1,775 notes across [1532.26, 1841.24] (5.74/s, 77.7% voiced coverage, 95.6% in-raga time, 0 octave flips) with all 5 mukhda returns spotted in bandish.json; expression.json labels 51s as Sargam and 203s as Vistar because slow vilambit sargam sits below detect_phases's fast-sargam note-rate threshold, so no file change was made."
+ },
+ {
+  "id": "mxgjee9c-d42q",
+  "start": 1841.88,
+  "end": 2011.58,
+  "text": "singer singing swars in this entire stretch. when he approaches sam he sings mukda then gets back to singing swars. likely sargam taans",
+  "mode": "audio",
+  "status": "reviewed",
+  "created": "2026-12-09T19:44:30.384Z",
+  "applied_at": "2026-12-11T18:15:47Z",
+  "resolution": "Verified performance.json cleanly tracks 1,007 notes across [1841.88, 2011.58] (5.93/s after phase_notes cleanup, 98.5% in-raga time, 0 octave flips) with mukhda returns spotted in bandish.json and expression.json already labeling 129s of the non-mukhda singing as Sargam (93s) and Taan (36s); no file change needed."
  }
 ]

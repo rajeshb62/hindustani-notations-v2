@@ -2,9 +2,9 @@
   "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
   "no_voice": [
     {
-      "start": 13.82,
+      "start": 12.79,
       "end": 16.5,
-      "feedback": "transcribing the background instrument (sarangi?) instead of the voice (last second or two voice starts over again)"
+      "feedback": "no singing (extended start from 13.82 to 12.79 to cover sarangi bleed R-M-S'-N-d-P immediately after 12.78s S ending)"
     },
     {
       "start": 85.89,
@@ -127,6 +127,11 @@
       "feedback": "no singing at all in this stretch, only bg instruments (sarangi solo P-d'-g'-r'-g'-M+'-g'-r'-S'-N-S' between 1125.73s S ending and 1127.26s vocal re-entry)"
     },
     {
+      "start": 1258.99,
+      "end": 1261.21,
+      "feedback": "no singing only bg instruments can hear sarangi clearly (upper-octave sarangi solo P'-...-S' between 1258.96s d ending and 1261.52s re-entry)"
+    },
+    {
       "start": 1277.14,
       "end": 1277.47,
       "feedback": "breath-gap sarangi bleed (d'/M+') after |mamama da da re.. sa sa| before next phrase"
@@ -158,14 +163,6 @@
     }
   ],
   "drop_notes": [
-    {
-      "start": 12.9,
-      "end": 13.3,
-      "labels": [
-        "S'"
-      ],
-      "feedback": "S* towards the end is from bg; singer is not singing that high"
-    },
     {
       "start": 85.4,
       "end": 85.95,
