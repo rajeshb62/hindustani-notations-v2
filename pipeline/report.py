@@ -81,11 +81,24 @@ def coverage(perf: dict, vocals: Path, corr: dict | None = None) -> dict | None:
 
 def out_of_raga(perf: dict, min_dur: float = 0.3) -> list[dict] | None:
     raga = perf.get("raga")
-    if not raga:
+    sections = perf.get("ragas")
+    if not raga and not sections:
         return None
-    allowed = RAGAS[raga]
-    return [{"t": n["t"], "dur": n["dur"], "label": n["label"]}
-            for n in perf["notes"] if n["dur"] >= min_dur and n["swara"] not in allowed]
+    out = []
+    for n in perf["notes"]:
+        if n["dur"] < min_dur:
+            continue
+        rk = raga
+        if sections:
+            for sec in sections:
+                s0 = float(sec.get("start") or 0.0)
+                s1 = float(sec["end"]) if sec.get("end") is not None else float("inf")
+                if s0 <= n["t"] < s1:
+                    rk = sec.get("raga") or rk
+                    break
+        if rk and rk in RAGAS and n["swara"] not in RAGAS[rk]:
+            out.append({"t": n["t"], "dur": n["dur"], "label": n["label"]})
+    return out
 
 
 def _covered(notes: list[dict], a: float, b: float) -> float:

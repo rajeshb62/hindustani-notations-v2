@@ -1529,6 +1529,43 @@ class TapPropagation(unittest.TestCase):
         matched = sum(1 for g in true_sams[2:] if min(abs(p - g) for p in pred_ts) <= 0.12)
         self.assertGreaterEqual(matched, len(true_sams[2:]) - 2)
 
+    def test_fit_sa_curve_steps_cleanly_across_raga_sections(self):
+        from pipeline.calibrate import fit_sa_curve
+        from pipeline.transcribe import Note, sa_at
+
+        sa = 150.0
+        # Section 1 (0..400s): held S/P right at Sa=150 Hz; Section 2 (400..470s): retuned -34 cents (~147.08 Hz)
+        notes = []
+        for k in range(20):
+            notes.append(Note(t=10.0 + k * 18.0, dur=0.3, swara="S", octave=0, label="S", hz=sa, cents_off=0.0, conf=0.9, snap_quality=1.0))
+        for k in range(12):
+            notes.append(Note(t=405.0 + k * 5.0, dur=0.3, swara="P", octave=0, label="P", hz=sa * 1.5 * 2 ** (-34 / 1200), cents_off=-34.0, conf=0.9, snap_quality=1.0))
+        secs = [{"start": 0.0, "end": 400.0, "raga": "shuddh-kalyan"}, {"start": 400.0, "end": 470.0, "raga": "suha"}]
+        curve, info = fit_sa_curve(notes, sa, raga_sections=secs)
+        self.assertTrue(info["applied"])
+        self.assertIsNotNone(curve)
+        self.assertAlmostEqual(sa_at(399.0, sa, curve), 150.0, delta=0.15)
+        self.assertAlmostEqual(sa_at(400.0, sa, curve), sa * 2 ** (-34 / 1200), delta=0.15)
+
+    def test_report_out_of_raga_respects_raga_sections(self):
+        from pipeline.report import out_of_raga
+
+        perf = {
+            "raga": "shuddh-kalyan",
+            "ragas": [
+                {"start": 0.0, "end": 100.0, "raga": "shuddh-kalyan"},
+                {"start": 100.0, "end": 200.0, "raga": "suha"},
+            ],
+            "notes": [
+                {"t": 10.0, "dur": 0.5, "swara": "M", "label": "M"},   # outside Shuddh Kalyan
+                {"t": 110.0, "dur": 0.5, "swara": "M", "label": "M"},  # valid in Suha
+                {"t": 120.0, "dur": 0.5, "swara": "g", "label": "g"},  # valid in Suha
+                {"t": 130.0, "dur": 0.5, "swara": "G", "label": "G"},  # outside Suha
+            ],
+        }
+        oor = out_of_raga(perf)
+        self.assertEqual([x["t"] for x in oor], [10.0, 130.0])
+
 
 if __name__ == "__main__":
     unittest.main()

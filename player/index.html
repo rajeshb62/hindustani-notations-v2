@@ -3644,15 +3644,17 @@ function activeRagaKey(t){
 function formatRagaName(key){
   return (key || '').split(/[-_\s]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 }
-function scaleTokens(str){
+function scaleTokens(str, t){
+  const sa = currentSa(t);
   return str.split(/\s+/).filter(Boolean).map(tok => {
     const sw = tok.replace(/[.']/g, '');
     const oct = (tok.match(/'/g) || []).length - (tok.match(/\./g) || []).length;
-    return {tok, sw, oct, hz: currentSa() * Math.pow(2, ((POS[sw] ?? TABLE_POS[sw]) + 1200 * oct) / 1200)};
+    return {tok, sw, oct, hz: sa * Math.pow(2, ((POS[sw] ?? TABLE_POS[sw]) + 1200 * oct) / 1200)};
   });
 }
 function renderRaga(t, force = true){
-  const rk = activeRagaKey(t);
+  const tt = (typeof t === 'number' && isFinite(t)) ? t : tnow();
+  const rk = activeRagaKey(tt);
   if(!force && rk === renderedRagaKey) return;
   renderedRagaKey = rk;
   const r = rk && RAGAS && RAGAS[rk];
@@ -3662,11 +3664,12 @@ function renderRaga(t, force = true){
   if(!r){ panel.classList.remove('on'); panel.innerHTML = ''; return; }
   const name = formatRagaName(rk);
   btn.textContent = `Raga ${name}`;
+  const sa = currentSa(tt);
   const row = (key, label) => `<div class="row"><span class="lbl">${label}</span><button class="pill" data-play="${key}">▶</button>`
-    + scaleTokens(r[key]).map((x, i) => `<span class="sw${KOMAL.has(x.sw) ? ' komal' : ''}" data-k="${key}${i}" style="color:${COLORS[x.sw]}">${x.tok}</span>`).join('') + '</div>';
+    + scaleTokens(r[key], tt).map((x, i) => `<span class="sw${KOMAL.has(x.sw) ? ' komal' : ''}" data-k="${key}${i}" style="color:${COLORS[x.sw]}">${x.tok}</span>`).join('') + '</div>';
   panel.innerHTML = `<div class="row"><span class="lbl">Raga</span><b>${name}</b><button class="pill" data-play="both">▶ both</button></div>`
     + row('aaroh', 'Aaroh') + row('avaroh', 'Avaroh')
-    + `<div class="hint">${r.note} · as commonly taught; singers vary · played at this recording's Sa ${currentSa().toFixed(1)} Hz</div>`;
+    + `<div class="hint">${r.note} · as commonly taught; singers vary · played at this recording's Sa ${sa.toFixed(1)} Hz</div>`;
   panel.querySelectorAll('[data-play]').forEach(b => b.onclick = () => {
     const k = b.dataset.play;
     playScale(k === 'both' ? [['aaroh', r.aaroh], ['avaroh', r.avaroh]] : [[k, r[k]]]);
@@ -3691,7 +3694,7 @@ async function playScale(parts){
   fund.connect(g); h2.connect(h2g); h2g.connect(g); g.connect(master);
   const timers = []; let at = t0;
   parts.forEach(([key, str], pi) => {
-    const toks = scaleTokens(str);
+    const toks = scaleTokens(str, tnow());
     toks.forEach((x, i) => {
       const len = i === toks.length - 1 ? LAST : NOTE;
       if(i === 0){

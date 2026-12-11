@@ -1,5 +1,5 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Amit Mukherjee, Raga Shuddh Kalyan, ICCR-1634-AC Side A)",
+ "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Amit Mukherjee, Raga Shuddh Kalyan & Raga Suha, ICCR-1634-AC Side A)",
  "sections": [
   {
    "laya": "vilambit",
@@ -246,6 +246,18 @@
      "score": 0.29
     },
     {
+     "sam": 2370.579,
+     "start": 2370.282,
+     "end": 2371.627,
+     "score": 0.408
+    },
+    {
+     "sam": 2375.687,
+     "start": 2374.082,
+     "end": 2376.687,
+     "score": 0.433
+    },
+    {
      "sam": 2386.076,
      "start": 2384.954,
      "end": 2387.164,
@@ -374,9 +386,73 @@
    ],
    "stats": {
     "sams_checked": 111,
-    "detected": 26,
-    "median_detected_score": 0.365,
+    "detected": 28,
+    "median_detected_score": 0.366,
     "median_all_score": 0.184
+   }
+  },
+  {
+   "laya": "drut",
+   "taal": "teentaal",
+   "start": 2776,
+   "end": 2824,
+   "mukhda": "Dere na deem tanom, tadiyana re tadani",
+   "sam_word": "tanom",
+   "devanagari": "देरे ना दीम तनोम, तदियाना रे तदानी",
+   "composer": "Trad. (Indore Gharana / Ustad Amir Khan)",
+   "spot_bol": "dere na dim tanom",
+   "pre_sam_s": 2.6,
+   "post_sam_s": 0.8,
+   "min_score": 0.16,
+   "sthayi": [
+    {
+     "text": "Dere na deem tanom, tadiyana re tadani",
+     "dev": "देरे ना दीम तनोम, तदियाना रे तदानी"
+    },
+    {
+     "text": "Tadiyana re tadani, dere na deem tanom",
+     "dev": "तदियाना रे तदानी, देरे ना दीम तनोम"
+    }
+   ],
+   "antara": [],
+   "meaning": "Drut Teentaal tarana in Raga Suha (Suha Kanada) following a brief opening alap, from the Indore Gharana / Ustad Amir Khan repertoire. Set to rhythmic tarana syllables (bols) that showcase the raga's Kanada phrasing.",
+   "occurrences": [
+    {
+     "sam": 2782.955,
+     "start": 2780.708,
+     "end": 2783.955,
+     "score": 0.241
+    },
+    {
+     "sam": 2787.203,
+     "start": 2784.956,
+     "end": 2788.203,
+     "score": 0.605
+    },
+    {
+     "sam": 2791.541,
+     "start": 2789.415,
+     "end": 2792.541,
+     "score": 0.518
+    },
+    {
+     "sam": 2795.872,
+     "start": 2793.605,
+     "end": 2796.872,
+     "score": 0.488
+    },
+    {
+     "sam": 2800.236,
+     "start": 2798.17,
+     "end": 2801.236,
+     "score": 0.406
+    }
+   ],
+   "stats": {
+    "sams_checked": 11,
+    "detected": 5,
+    "median_detected_score": 0.488,
+    "median_all_score": 0.236
    }
   }
  ]

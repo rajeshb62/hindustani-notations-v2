@@ -141,7 +141,7 @@ def run(
         vad_meta = {**vad_meta, "bleed_filter": bleed_meta}
     frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(raw_frames, corr, work / "no_vocals.wav"), sa_hz), corr)
     if calibrate:
-        notes, sa_hz, calibration = calibrated_notes(frames, sa_hz)
+        notes, sa_hz, calibration = calibrated_notes(frames, sa_hz, raga_sections=raga_sections)
     else:
         notes, calibration = frames_to_notes(frames, sa_hz, prepared=True), None
     notes = absorb_passing(

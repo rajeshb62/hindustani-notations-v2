@@ -57,12 +57,12 @@ def retranscribe(
     if bleed_filter and vocals.exists():
         raw_frames, _ = filter_bleed_frames(raw_frames, vocals, no_vocals if no_vocals.exists() else None)
     frames = corrections.drop_no_voice(prepare_frames(corrections.recover_voice(raw_frames, corr, no_vocals), base_sa), corr)
-    if calibrate:
-        notes, sa_hz, calibration = calibrated_notes(frames, base_sa)
-    else:
-        notes, sa_hz, calibration = frames_to_notes(frames, base_sa, prepared=True), base_sa, None
     raga = raga or perf.get("raga")
     raga_sections = None if raga and raga != perf.get("raga") else perf.get("ragas")
+    if calibrate:
+        notes, sa_hz, calibration = calibrated_notes(frames, base_sa, raga_sections=raga_sections)
+    else:
+        notes, sa_hz, calibration = frames_to_notes(frames, base_sa, prepared=True), base_sa, None
     notes = absorb_passing(
         absorb_wavers(corrections.flag_listener_notes(notes, corr), raga, raga_sections=raga_sections),
         raga,

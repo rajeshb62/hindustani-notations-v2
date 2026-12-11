@@ -1,36 +1,73 @@
 {
  "slug": "shuddh-kalyan-amit-mukherjee",
- "title": "Shuddh Kalyan — Amit Mukherjee",
- "notes": 14587,
+ "title": "Shuddh Kalyan & Suha — Amit Mukherjee",
+ "notes": 15629,
  "removed": {
   "range": 2,
-  "octave": 9,
+  "octave": 11,
   "listener": 0,
-  "passing": 2788,
-  "waver": 1746
+  "passing": 2894,
+  "waver": 1789
  },
  "coverage": {
-  "voice_seconds": 2236.1,
-  "covered": 0.936,
-  "notes_outside_voice_seconds": 5.7,
-  "gaps_total_seconds": 0,
-  "longest_gaps": []
+  "voice_seconds": 2296.9,
+  "covered": 0.927,
+  "notes_outside_voice_seconds": 5.8,
+  "gaps_total_seconds": 18.6,
+  "longest_gaps": [
+   {
+    "start": 1417.59,
+    "end": 1422.67
+   },
+   {
+    "start": 2086.45,
+    "end": 2090.27
+   },
+   {
+    "start": 2198.89,
+    "end": 2201.83
+   },
+   {
+    "start": 1.97,
+    "end": 4.53
+   },
+   {
+    "start": 215.32,
+    "end": 216.41
+   },
+   {
+    "start": 274.14,
+    "end": 275.12
+   },
+   {
+    "start": 2759.65,
+    "end": 2760.63
+   },
+   {
+    "start": 2759.05,
+    "end": 2759.64
+   },
+   {
+    "start": 272.95,
+    "end": 273.49
+   }
+  ]
  },
  "fidelity": {
-  "frames": 207724,
-  "med_abs_cents": 23.3,
-  "within_25c": 0.522,
-  "within_50c": 0.731,
+  "frames": 211281,
+  "med_abs_cents": 23.7,
+  "within_25c": 0.519,
+  "within_50c": 0.732,
   "worst_2s_windows": [
    {
     "start": 2050.0,
     "end": 2052.0,
-    "mean_abs_cents": 255.0
+    "mean_abs_cents": 258.6
    },
    {
     "start": 2048.0,
     "end": 2050.0,
-    "mean_abs_cents": 227.0
+    "mean_abs_cents": 228.8
    },
    {
     "start": 2316.0,
@@ -40,29 +77,24 @@
    {
     "start": 2152.0,
     "end": 2154.0,
-    "mean_abs_cents": 218.2
+    "mean_abs_cents": 218.1
    },
    {
-    "start": 2524.0,
-    "end": 2526.0,
-    "mean_abs_cents": 203.6
+    "start": 2026.0,
+    "end": 2028.0,
+    "mean_abs_cents": 206.4
    }
   ]
  },
  "sa_drift": {
-  "residual_span_cents": 13.4,
+  "residual_span_cents": 13.1,
   "tracked": true,
-  "raw_span_cents": 15.1
+  "raw_span_cents": 35.8
  },
  "out_of_raga": [
   {
-   "t": 412.3,
-   "dur": 0.33,
-   "label": "g"
-  },
-  {
-   "t": 924.84,
-   "dur": 0.31,
+   "t": 924.85,
+   "dur": 0.3,
    "label": "M"
   },
   {
@@ -238,6 +270,22 @@
    "pass": true,
    "measured": "0% covered",
    "text": "these are some words spoken faintly by artist/s (among themselves? or faint cough?) and not singing"
+  },
+  {
+   "start": 1532.26,
+   "end": 1841.24,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "95% of pitched frames",
+   "text": "singer is singing stars in this entire stretch, except when he gets close to sam he sings the mukda gets back to singing swars. likely sangam as the transitions in and out of swars are not fast towards the beginning. may or may not be sangam taans towards the end"
+  },
+  {
+   "start": 1841.88,
+   "end": 2011.58,
+   "check": "pitched singing → notes",
+   "pass": true,
+   "measured": "86% of pitched frames",
+   "text": "singer singing swars in this entire stretch. when he approaches sam he sings mukda then gets back to singing swars. likely sargam taans"
   }
  ]
 }

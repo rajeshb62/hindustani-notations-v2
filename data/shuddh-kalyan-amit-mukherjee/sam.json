@@ -1,6 +1,6 @@
 {
  "slug": "shuddh-kalyan-amit-mukherjee",
- "taps_used": 58,
+ "taps_used": 62,
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
  "anchors": [
@@ -61,7 +61,11 @@
   2695.17,
   2703.27,
   2711.42,
-  2738.973
+  2738.973,
+  2778.655,
+  2787.203,
+  2795.872,
+  2813.168
  ],
  "sections": [
   {
@@ -104,6 +108,20 @@
    ],
    "median_corr": 0.585,
    "mode": "seeded",
+   "rejected_anchors": []
+  },
+  {
+   "taal": "teentaal",
+   "laya": "drut",
+   "start": 2777,
+   "end": 2824,
+   "count": 11,
+   "cycle_s_range": [
+    3.99,
+    4.43
+   ],
+   "median_corr": 0.742,
+   "mode": "tap",
    "rejected_anchors": []
   }
  ],
@@ -1389,6 +1407,103 @@
    "taal": "teentaal",
    "source": "seeded",
    "t_tracked": 2750.489,
+   "refine": "onset"
+  },
+  {
+   "t": 2778.655,
+   "cycle_s": 4.28,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2778.645,
+   "refine": "onset"
+  },
+  {
+   "t": 2782.955,
+   "cycle_s": 4.31,
+   "corr": 0.742,
+   "taal": "teentaal",
+   "source": "seeded"
+  },
+  {
+   "t": 2787.203,
+   "cycle_s": 4.33,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2787.205,
+   "refine": "onset"
+  },
+  {
+   "t": 2791.541,
+   "cycle_s": 4.33,
+   "corr": 0.777,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2791.536,
+   "refine": "onset"
+  },
+  {
+   "t": 2795.872,
+   "cycle_s": 4.3,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2795.866,
+   "refine": "onset"
+  },
+  {
+   "t": 2800.236,
+   "cycle_s": 4.39,
+   "corr": 0.726,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2800.256,
+   "refine": "onset"
+  },
+  {
+   "t": 2804.528,
+   "cycle_s": 4.27,
+   "corr": 0.488,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2804.526,
+   "refine": "onset"
+  },
+  {
+   "t": 2808.754,
+   "cycle_s": 4.23,
+   "corr": 0.652,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2808.756,
+   "refine": "onset"
+  },
+  {
+   "t": 2813.168,
+   "cycle_s": 3.99,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2813.146,
+   "refine": "onset"
+  },
+  {
+   "t": 2817.573,
+   "cycle_s": 4.43,
+   "corr": 1.769,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2817.576,
+   "refine": "onset"
+  },
+  {
+   "t": 2821.825,
+   "cycle_s": 4.25,
+   "corr": 1.887,
+   "taal": "teentaal",
+   "source": "seeded",
+   "t_tracked": 2821.827,
    "refine": "onset"
   }
  ],

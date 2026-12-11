@@ -1,5 +1,5 @@
 {
- "source": "Ear-verified against vocal mukhda and tabla stem (no_vocals.wav): short alap 0:00-0:47 (no tabla); vilambit jhoomra (14 matras, 3+4+3+4) 0:47-37:26 (cycle 68 s -> 56 s, Sam on 'ka-RO' of 'E karam karo'); drut teentaal tarana 37:26-41:00 (cycle ~5.2 s, Sam on 'DE' of 'dim ta-na-na dere'); laya step at ~41:00 to ~4.2 s cycles through 45:51 where Shuddh Kalyan concludes (45:52-47:03 is an incomplete spliced recording in another raga, masked in corrections.json)",
+ "source": "Ear-verified against vocal mukhda and tabla stem (no_vocals.wav): Raga Shuddh Kalyan — short alap 0:00-0:47 (no tabla); vilambit jhoomra (14 matras, 3+4+3+4) 0:47-37:26 (cycle 68 s -> 56 s, Sam on 'ka-RO' of 'E karam karo'); drut teentaal tarana 37:26-41:00 (cycle ~5.2 s, Sam on 'DE' of 'dim ta-na-na dere'); laya step at ~41:00 to ~4.2 s cycles through 45:51 where Shuddh Kalyan concludes. Second performance on cassette Side A (45:52-47:03): Raga Suha (Suha Kanada, tanpura retuned to Ma with Sa ~146 Hz) — opening alap 45:52-46:18 (no tabla), followed by drut teentaal tarana ('Dere na deem tanom, tadiyana re tadani', cycle ~4.33 s, Sam on 'ta-NOM') 46:18-47:03 (tape ends mid-tarana).",
  "sections": [
   {
    "start": 46,
@@ -32,6 +32,17 @@
    "cycle_s_approx": [
     4.4,
     3.9
+   ]
+  },
+  {
+   "start": 2777,
+   "end": 2824,
+   "taal": "teentaal",
+   "matras": 16,
+   "laya": "drut",
+   "cycle_s_approx": [
+    4.5,
+    4.1
    ]
   }
  ]

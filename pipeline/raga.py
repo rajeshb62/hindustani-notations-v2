@@ -37,6 +37,7 @@ RAGAS: dict[str, set[str]] = {
     "desh": {"S", "R", "G", "M", "P", "D", "n", "N"},
     "chhayanat": {"S", "R", "G", "M", "M+", "P", "D", "N"},  # tivra Ma as an accidental
     "shuddh-kalyan": {"S", "R", "G", "M+", "P", "D", "N"},  # M+ and N sparing
+    "suha": {"S", "R", "g", "M", "P", "n", "N"},  # Suha Kanada: no Dhaivat; shuddh Ni sparing in ascent
     "bihag": {"S", "R", "G", "M", "M+", "P", "D", "N"},
     "abhogi": {"S", "R", "g", "M", "D"},  # Abhogi Kanada: no Pa, no Ni  # tivra Ma as an accent; R, D weak in aroh
 }
@@ -71,6 +72,8 @@ AAROH_AVAROH: dict[str, dict[str, str]] = {
               "note": "no Pa; komal Re and shuddh Dha are the resting pillars, Sa is avoided or lightly touched"},
     "shuddh-kalyan": {"aaroh": "S R G P D S'", "avaroh": "S' N D P M+ G R S",
                       "note": "Bhupali's shape going up; N and tivra Ma only coming down; G R S N. D. P. S is the signature turn"},
+    "suha": {"aaroh": "n. S R M P n S'", "avaroh": "S' n P M g M R S",
+             "note": "Kanada-family raga with no Dhaivat; komal Ga is taken from Ma in the signature (M)g M R S turn; shuddh Ni appears sparingly in ascent"},
     "malkauns": {"aaroh": "n. S g M d n S'", "avaroh": "S' n d M g S",
                  "note": "pentatonic Bhairavi-thaat raga (no Re, no Pa); komal Ga and shuddh Ma are the pillars"},
     "khamaj": {"aaroh": "S G M P D N S'", "avaroh": "S' n D P M G R S",
@@ -91,6 +94,7 @@ PAKADS: dict[str, list[tuple[str, ...]]] = {
     "marwa": [("D", "M+", "G", "r", "G"), ("N", "r", "G", "M+", "D"), ("G", "M+", "D", "M+", "G", "r"), ("r", "G", "M+", "G", "r", "S")],
     "bihag": [("N", "S", "G", "M", "P"), ("P", "M+", "G", "M", "G"), ("M", "G", "R", "S"), ("G", "M", "P", "N", "S")],
     "shuddh-kalyan": [("G", "R", "S", "N", "D", "P"), ("P", "R", "S"), ("G", "P", "D", "P"), ("P", "M+", "G", "R", "S")],
+    "suha": [("P", "M", "g", "M", "R", "S"), ("R", "M", "g", "M", "P"), ("M", "P", "n", "P"), ("n", "S", "R", "g", "M", "P")],
     "bhairavi": [("g", "M", "d", "P", "g", "M", "r", "S"), ("S", "r", "g", "M", "P"), ("d", "P", "M", "g", "r", "S")],
     "malkauns": [("M", "g", "M", "d", "n", "d", "M"), ("g", "M", "g", "S"), ("n", "S", "g", "M", "g", "S"), ("d", "n", "S", "g", "M")],
     "khamaj": [("n", "D", "M", "P", "D", "M", "G"), ("G", "M", "P", "D", "N", "S"), ("P", "D", "M", "G", "R", "S"), ("G", "M", "n", "D", "P")],
@@ -111,6 +115,7 @@ ANDOLIT: dict[str, set[str]] = {
     "bihag": {"G", "N"},
     "bhairavi": {"g", "d", "r"},
     "shuddh-kalyan": {"G", "R"},
+    "suha": {"g", "n"},
     "malkauns": {"g", "d"},
     "khamaj": {"G", "n"},
 }

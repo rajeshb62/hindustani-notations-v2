@@ -68,7 +68,8 @@ SOURCES: dict[str, tuple[str, str, str, int]] = {
         "SKSS-F65-AC_SIDE_A.mp3", "SKSS-F65-AC_SIDE_A.mp3", 45077760,
     ),
     "shuddh-kalyan-amit-mukherjee": (
-        # Vocal Recital by Shri Amit Mukherjee (ICCR) — Raga Shuddh Kalyan
+        # Vocal Recital by Shri Amit Mukherjee (ICCR) — Raga Shuddh Kalyan (0:00-45:51)
+        # & Raga Suha opening alap + drut Teentaal tarana (45:52-47:03).
         # (tanpura + tabla; cleanest tape of the shortlist, voice 55 dB over hiss).
         "dni.ncaa.ICCR-1634-AC",
         "ICCR-1634-AC_SIDE_A.mp3", "ICCR-1634-AC_SIDE_A.mp3", 45177984,

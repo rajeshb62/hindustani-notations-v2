@@ -62,6 +62,16 @@ def measure_positions(
     return positions, meta
 
 
+def _smooth_bins(offs: list[float]) -> list[float]:
+    smooth = []
+    for i in range(len(offs)):
+        if i == 0 or i == len(offs) - 1:
+            smooth.append(offs[i])
+        else:
+            smooth.append(0.2 * offs[i - 1] + 0.6 * offs[i] + 0.2 * offs[i + 1])
+    return smooth
+
+
 def fit_sa_curve(
     notes: list[Note],
     sa_hz: float,
@@ -69,17 +79,69 @@ def fit_sa_curve(
     min_bin_notes: int = 8,
     min_span_cents: float = 5.0,
     clamp: float = 35.0,
+    raga_sections: list[dict] | None = None,
 ) -> tuple[list[list[float]] | None, dict]:
     """Track slow Sa / tape-speed drift across long recordings from held S and P.
 
     Archival cassette transfers and 30-45 min live recordings often drift 10-23
     cents over the tape. Only activates when smoothed bin medians span at least
-    `min_span_cents`.
+    `min_span_cents`. When `raga_sections` has multiple sections (e.g. two
+    performances on one cassette side), each section is binned and smoothed
+    independently with sharp boundary knots so a retuned tanpura or spliced
+    performance does not smear across the boundary.
     """
     held = [n for n in _held(notes, 0.15) if n.swara in FIXED]
     if len(held) < min_bin_notes * 2:
         return None, {"applied": False, "span_cents": 0.0, "bins": 0}
     dur = max(n.t for n in held)
+
+    if raga_sections and len(raga_sections) >= 2:
+        sec_clamp = max(clamp, 50.0)
+        ordered = sorted(raga_sections, key=lambda s: float(s.get("start") or 0.0))
+        curve: list[list[float]] = []
+        all_offs: list[float] = []
+        total_bins = 0
+        for idx, sec in enumerate(ordered):
+            s0 = float(sec.get("start") or 0.0)
+            s1 = float(sec["end"]) if sec.get("end") is not None else dur + 1.0
+            sub_held = [n for n in held if s0 <= n.t < s1]
+            if len(sub_held) < min_bin_notes:
+                continue
+            n_bins = max(1, int((min(s1, max(n.t for n in sub_held) + 1e-6) - s0) // bin_sec) + 1)
+            sec_bins: list[tuple[float, float]] = []
+            for k in range(n_bins):
+                b0 = s0 + k * bin_sec
+                b1 = min(s1, b0 + bin_sec)
+                sub = [n for n in sub_held if b0 <= n.t < b1]
+                if len(sub) >= min_bin_notes:
+                    t_mid = statistics.median(n.t for n in sub)
+                    off = max(-sec_clamp, min(sec_clamp, statistics.median(n.cents_off for n in sub)))
+                    sec_bins.append((t_mid, off))
+            if not sec_bins:
+                t_mid = statistics.median(n.t for n in sub_held)
+                off = max(-sec_clamp, min(sec_clamp, statistics.median(n.cents_off for n in sub_held)))
+                sec_bins.append((t_mid, off))
+            smooth = _smooth_bins([o for _, o in sec_bins])
+            all_offs.extend(smooth)
+            total_bins += len(sec_bins)
+            hzs = [round(sa_hz * 2.0 ** (o / 1200.0), 3) for o in smooth]
+            # Anchor start boundary of non-first sections and end boundary before next section
+            # so sa_at() steps cleanly right at the performance cut.
+            if idx > 0 and s0 < sec_bins[0][0] - 0.1:
+                curve.append([round(s0, 1), hzs[0]])
+            for (t_mid, _), h in zip(sec_bins, hzs):
+                curve.append([round(t_mid, 1), h])
+            if idx < len(ordered) - 1:
+                boundary = round(s1 - 0.1, 1)
+                if boundary > curve[-1][0]:
+                    curve.append([boundary, hzs[-1]])
+        if len(all_offs) < 2:
+            return None, {"applied": False, "span_cents": 0.0, "bins": total_bins}
+        span = max(all_offs) - min(all_offs)
+        if span < min_span_cents:
+            return None, {"applied": False, "span_cents": round(span, 1), "bins": total_bins}
+        return curve, {"applied": True, "span_cents": round(span, 1), "bins": total_bins}
+
     n_bins = max(1, int(dur // bin_sec) + 1)
     raw_bins: list[tuple[float, float]] = []
     for k in range(n_bins):
@@ -90,14 +152,7 @@ def fit_sa_curve(
             raw_bins.append((t_mid, off))
     if len(raw_bins) < 2:
         return None, {"applied": False, "span_cents": 0.0, "bins": len(raw_bins)}
-    # Lightly smooth interior bins [0.2, 0.6, 0.2] while preserving endpoint levels.
-    offs = [o for _, o in raw_bins]
-    smooth = []
-    for i in range(len(offs)):
-        if i == 0 or i == len(offs) - 1:
-            smooth.append(offs[i])
-        else:
-            smooth.append(0.2 * offs[i - 1] + 0.6 * offs[i] + 0.2 * offs[i + 1])
+    smooth = _smooth_bins([o for _, o in raw_bins])
     span = max(smooth) - min(smooth)
     if span < min_span_cents:
         return None, {"applied": False, "span_cents": round(span, 1), "bins": len(raw_bins)}
@@ -106,13 +161,13 @@ def fit_sa_curve(
 
 
 def calibrated_notes(
-    frames: list[Frame], sa_pin: float
+    frames: list[Frame], sa_pin: float, raga_sections: list[dict] | None = None
 ) -> tuple[list[Note], float, dict]:
     """frames must already be prepare_frames()'d. Returns notes, Sa, calibration."""
     first = frames_to_notes(frames, sa_pin, prepared=True)
     sa_hz, sa_info = refine_sa(first, sa_pin)
     table_notes = frames_to_notes(frames, sa_hz, prepared=True)
-    sa_curve, drift_info = fit_sa_curve(table_notes, sa_hz)
+    sa_curve, drift_info = fit_sa_curve(table_notes, sa_hz, raga_sections=raga_sections)
     if sa_curve:
         table_notes = frames_to_notes(frames, sa_hz, prepared=True, sa_curve=sa_curve)
     positions, pos_meta = measure_positions(table_notes)
