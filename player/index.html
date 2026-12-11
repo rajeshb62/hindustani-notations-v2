@@ -8,8 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preconnect" href="https://archive.org" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"/>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
 <style>
 :root{
@@ -386,7 +384,7 @@ body.menu-open #menu-sheet{display:block}
   </div></div>
 </div>
 <div id="wah-toast" role="status"><span class="t"></span><button type="button">Undo</button></div>
-<audio id="audio" preload="auto"></audio>
+<audio id="audio" preload="none"></audio>
 <script>
 const JUST = {S:1,r:256/243,R:9/8,g:32/27,G:5/4,M:4/3,'M+':45/32,P:3/2,d:128/81,D:5/3,n:16/9,N:15/8};
 const TABLE_POS = Object.fromEntries(Object.entries(JUST).map(([k, r]) => [k, 1200 * Math.log2(r)]));
@@ -721,7 +719,11 @@ function updateDroneSa(t){
   droneGain.oscs.forEach((o, i) => o.frequency.setTargetAtTime(sa * mults[i], now, 0.4));
 }
 
-function syncDrone(){ setDrone(playing && mode === 'notes'); }
+function syncDrone(){
+  const want = playing && mode === 'notes';
+  if(!want && !droneGain) return;
+  setDrone(want);
+}
 
 function findNote(t){
   let lo=0,hi=notes.length-1,found=-1;
@@ -894,15 +896,20 @@ function drive(t){
 // A Worker keeps ticking while the tab is in the background; if it can't start (e.g. a
 // Content-Security-Policy without worker-src blob:), fall back to a main-thread timer --
 // otherwise Notes mode schedules one lookahead and then holds the first note.
+// Started lazily on first play/Notes switch so page boot never pays Worker startup overhead.
 function audioTick(){ checkLoop(); drive(tnow()); driveTicks(tnow()); }
+let audioTicker = null;
 let tickFallback = null;
 function startTickFallback(){ if(!tickFallback) tickFallback = setInterval(audioTick, 50); }
-try{
-  const audioTicker = new Worker(URL.createObjectURL(new Blob(
-    ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
-  audioTicker.onmessage = audioTick;
-  audioTicker.onerror = startTickFallback;
-}catch(e){ startTickFallback(); }
+function ensureAudioTicker(){
+  if(audioTicker || tickFallback) return;
+  try{
+    audioTicker = new Worker(URL.createObjectURL(new Blob(
+      ['setInterval(() => postMessage(0), 50);'], {type: 'text/javascript'})));
+    audioTicker.onmessage = audioTick;
+    audioTicker.onerror = startTickFallback;
+  }catch(e){ startTickFallback(); }
+}
 
 function savePos(){
   if(!slug || !isFinite(audio.currentTime)) return;
@@ -1963,22 +1970,80 @@ function tick(){
   requestAnimationFrame(tick);
 }
 
+let pendingPlay = false;
+let pendingAudioAttach = null;
+let fontsLoaded = false;
+
+function whenPageLoaded(fn){
+  if(document.readyState === 'complete') fn();
+  else window.addEventListener('load', () => setTimeout(fn, 0), {once: true});
+}
+
+function loadFontsDeferred(){
+  if(fontsLoaded) return;
+  fontsLoaded = true;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+  document.head.appendChild(link);
+}
+whenPageLoaded(loadFontsDeferred);
+
+function attachPendingAudio(){
+  const task = pendingAudioAttach;
+  if(!task || task.attached || task.seq !== perfLoadSeq) return;
+  task.attached = true;
+  pendingAudioAttach = null;
+  audio.preload = 'auto';
+  audio.src = task.src;
+  audio.playbackRate = rate;
+  applyMix();
+}
+
 async function toggle(){
-  if(!perf) return;
-  await resumeAudio();
   if(scaleRun && !playing) stopScale(false);
-  if(playing){
+  if(playing || pendingPlay){
+    pendingPlay = false;
     audio.pause(); schedStop(); stopFlute(); playing=false; $('play').textContent='▶';
     savePos();
-  } else {
+    syncDrone();
+    return;
+  }
+  if(!perf){
+    pendingPlay = true;
+    $('play').textContent = '❚❚';
+    attachPendingAudio();
+    if(audio.src){
+      applyMix();
+      audio.play().catch(() => {});
+    }
+    return;
+  }
+  if(mode !== 'audio') await resumeAudio();
+  attachPendingAudio();
+  applyMix();
+  if(mode !== 'audio'){
+    ensureAudioTicker();
     ensureDetailLoaded();
-    applyMix();
-    try{ await audio.play(); }catch(e){}
-    playing=true; $('play').textContent='❚❚';
-    drive(tnow());
+  } else {
+    setTimeout(ensureAudioTicker, 0);
+  }
+  playing = true; $('play').textContent = '❚❚';
+  const playP = audio.play();
+  drive(tnow());
+  syncDrone();
+  if(playP && typeof playP.then === 'function'){
+    playP.then(() => {
+      if(playing) guardSeek(tnow());
+    }).catch(() => {
+      if(audio.paused && playing){
+        playing = false; $('play').textContent = '▶';
+        syncDrone();
+      }
+    });
+  } else {
     guardSeek(tnow());
   }
-  syncDrone();
 }
 
 function nextMode(){ return mode === 'audio' ? 'notes' : 'audio'; }
@@ -2034,6 +2099,8 @@ async function setMode(next){
   if(mode==='audio'){
     stopFlute();
   } else {
+    ensureAudioTicker();
+    ensureDetailLoaded();
     await resumeAudio();
     if(playing){
       try{ await audio.play(); }catch(e){}
@@ -3142,6 +3209,11 @@ function scheduleDetailIdle(seq){
   detailIdleTimer = setTimeout(() => {
     detailIdleTimer = 0;
     if(seq !== perfLoadSeq) return;
+    // Never steal bandwidth from audio startup while the recording is still buffering.
+    if(audio.readyState < 3 && !playing){
+      scheduleDetailIdle(seq);
+      return;
+    }
     if(typeof requestIdleCallback === 'function'){
       requestIdleCallback(() => { if(seq === perfLoadSeq) ensureDetailLoaded(); }, {timeout: 3000});
     } else {
@@ -3151,9 +3223,10 @@ function scheduleDetailIdle(seq){
 }
 
 async function loadPerf(url, fromStart = false){
-  if(playing) await toggle();
+  if(playing || pendingPlay) await toggle();
   const seq = ++perfLoadSeq;
   lastStatus = null;
+  pendingAudioAttach = null;
   if(detailIdleTimer){ clearTimeout(detailIdleTimer); detailIdleTimer = 0; }
   const dir = url.split('?')[0].replace(/[^/]*$/, '');  // the recording's folder (performance.json or a trial file in it)
   perfDir = dir;
@@ -3195,8 +3268,9 @@ async function loadPerf(url, fromStart = false){
     fetchJsonOptional(`./data/${nextSlug}/bandish.json`),
     fetchJsonOptional(`./data/${nextSlug}/expression.json`),
   ];
-  // Wah!s are non-critical appreciation markers: load in background without blocking track readiness.
-  loadWahs();
+  // Wah!s are non-critical appreciation markers: defer until after page load so they never
+  // compete with initial HTML, performance.json, or audio startup.
+  whenPageLoaded(() => { if(seq === perfLoadSeq) loadWahs(); });
 
   const nextPerf = await perfP;
   if(seq !== perfLoadSeq) return;
@@ -3205,8 +3279,16 @@ async function loadPerf(url, fromStart = false){
   decodeEnvelope(perf.envelope);
   baseSa = perf.sa_hz;
   setPos(perf.swara_positions);
-  audio.preload = READONLY ? 'metadata' : 'auto';
-  audio.src = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
+  const resolvedAudioSrc = /^https?:/.test(perf.audio) ? perf.audio : dir + perf.audio;
+  pendingAudioAttach = { src: resolvedAudioSrc, seq, attached: false };
+  // Attaching audio.src before window.load delays the document load event in Chromium until
+  // loadedmetadata or a ~3s stall timeout. Attach right after window.load, or immediately if
+  // the listener already pressed Play.
+  if(pendingPlay || document.readyState === 'complete'){
+    attachPendingAudio();
+  } else {
+    whenPageLoaded(() => attachPendingAudio());
+  }
   applyMix();
   remap();
   initAmbientRange();
@@ -3241,6 +3323,11 @@ async function loadPerf(url, fromStart = false){
   if(audio.readyState >= 1) restore();
   else audio.addEventListener('loadedmetadata', restore, {once: true});
 
+  if(pendingPlay){
+    pendingPlay = false;
+    toggle();
+  }
+
   scheduleDetailIdle(seq);
 }
 
@@ -3251,9 +3338,16 @@ function wireControls(){
   // page's own controls (keyboard media keys, headphones, the browser/OS media controls).
   audio.addEventListener('play', () => {
     if(playing || reprimeBusy) return;
-    ensureDetailLoaded();
     playing = true; $('play').textContent = '❚❚';
+    if(mode !== 'audio'){ ensureAudioTicker(); ensureDetailLoaded(); }
+    else setTimeout(ensureAudioTicker, 0);
     applyMix(); drive(tnow()); guardSeek(tnow()); syncDrone();
+  });
+  audio.addEventListener('playing', () => {
+    // Load heavy contour/envelope detail only once audio frames are actually flowing.
+    if(perf && perf.detail && !perf._detailLoaded){
+      setTimeout(() => ensureDetailLoaded(), 150);
+    }
   });
   audio.addEventListener('pause', () => {
     if(!playing || reprimeBusy || audio.ended) return;
