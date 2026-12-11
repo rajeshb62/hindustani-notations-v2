@@ -93,6 +93,20 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #bandish-line.sam-hit .sam-w{color:#ffe09c;text-shadow:0 0 18px rgba(255,214,132,.55);transition:color .12s ease,text-shadow .12s ease}
 #bandish-line .dev{display:inline-block;margin-left:10px;font-style:normal;font-size:.72em;letter-spacing:.02em;opacity:.46}
 
+/* ---- Collapsible Canvas pitch roll (hidden by default; expandable on demand) ---- */
+#roll-wrap{height:0;overflow:hidden;border-top:0 solid var(--line);background:rgba(0,0,0,.44);position:relative;cursor:crosshair;user-select:none;transition:height .2s ease}
+#roll-wrap.on{height:192px;border-top-width:1px}
+#roll{width:100%;height:192px;display:block}
+#roll-tip{position:absolute;pointer-events:none;display:none;background:rgba(16,14,26,.94);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:4px 8px;font-size:.68rem;color:var(--text);white-space:nowrap;z-index:4;transform:translate(-50%,-100%);margin-top:-8px}
+#roll-loop{position:absolute;top:8px;right:10px;display:none;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-radius:999px;background:rgba(16,14,26,.9);border:1px solid rgba(255,210,122,.45);font-size:.66rem;color:var(--amber);z-index:5}
+#roll-loop.on{display:inline-flex}
+#roll-loop button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 7px;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text)}
+#roll-loop button:hover{background:rgba(255,255,255,.16)}
+#roll-loop button.on{background:rgba(82,183,136,.22);border-color:rgba(82,183,136,.5);color:var(--green)}
+#roll-loop .x{padding:2px 6px;border-color:transparent;background:transparent;color:var(--dim);font-size:.78rem}
+#roll-loop .x:hover{color:#fff;background:rgba(255,255,255,.1)}
+#roll-hint{position:absolute;right:10px;bottom:5px;font-size:.6rem;color:rgba(255,255,255,.24);pointer-events:none}
+
 /* ---- Dedicated transport bar ---- */
 #bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.46);flex-wrap:wrap}
 #play{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;font-size:.95rem;flex-shrink:0}
@@ -195,7 +209,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .fbi.sel{background:rgba(255,210,122,.08)}
 
 #foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px;border-top:1px solid var(--line);font-size:.66rem;color:var(--dim);background:rgba(0,0,0,.28)}
-#foot-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#foot-left,#foot-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 /* ---- Modals (Feedback & Shortcuts) ---- */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.58);display:none;align-items:center;justify-content:center;z-index:20}
@@ -317,6 +331,17 @@ body.menu-open #menu-sheet{display:block}
     <button class="pill" id="wah" disabled title="W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest" aria-label="Wah!"><svg aria-hidden="true"><use href="#i-wah"/></svg><span class="lbl">Wah!</span></button>
   </div>
 
+  <div id="roll-wrap" class="admin-only">
+    <canvas id="roll"></canvas>
+    <div id="roll-tip"></div>
+    <div id="roll-loop">
+      <span id="roll-loop-txt"></span>
+      <button id="roll-loop-ab" title="Alternate Recording / Notes each pass">A/B</button>
+      <button id="roll-loop-x" class="x" title="Unloop (Esc)">✕</button>
+    </div>
+    <div id="roll-hint">Click to seek · Drag to loop</div>
+  </div>
+
   <div id="raga-panel"></div>
   <div id="sahitya-panel"></div>
   <div id="fb-panel"></div>
@@ -347,6 +372,9 @@ body.menu-open #menu-sheet{display:block}
       <button class="pill ghost" id="fb" title="F: mark start, F again: mark end and write feedback">✎ Feedback</button>
       <a href="#" id="fb-list" style="color:var(--accent);text-decoration:none">Feedback (0)</a>
     </div>
+    <div id="foot-right">
+      <button class="pill ghost admin-only" id="roll-toggle" title="P: show / hide pitch roll">Pitch roll ▾</button>
+    </div>
   </div>
 
   <div id="menu-scrim"></div>
@@ -356,6 +384,7 @@ body.menu-open #menu-sheet{display:block}
     <button id="mn-sahitya"><span class="ic">❝</span>Sahitya</button>
     <a id="mn-basics" href="/basics"><span class="ic">☰</span>Basics guide</a>
     <button id="mn-fb"><span class="ic">✎</span>Feedback<em id="mn-fb-n"></em></button>
+    <button id="mn-roll" class="admin-only"><span class="ic">▤</span><span id="mn-roll-t">Show pitch roll</span></button>
   </div>
 
   <div id="fb-dialog" class="modal"><div class="card">
@@ -373,9 +402,11 @@ body.menu-open #menu-sheet{display:block}
       <div class="help-row"><span class="kbd">←</span> / <span class="kbd">→</span><span class="help-desc">Seek ±5 seconds</span></div>
       <div class="help-row"><span class="kbd">L</span><span class="help-desc">Loop → Loop A/B → Off</span></div>
       <div class="help-row"><span class="kbd">[</span> / <span class="kbd">]</span><span class="help-desc">Set loop start / end</span></div>
+      <div class="help-row admin-only"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
       <div class="help-row"><span class="kbd">W</span> / <span class="kbd">⇧W</span><span class="help-desc">Wah! / remove the nearest Wah!</span></div>
       <div class="help-row admin-only"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
       <div class="help-row admin-only"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
+      <div class="help-row admin-only"><span class="kbd">P</span><span class="help-desc">Show / hide pitch roll</span></div>
       <div class="help-row"><span class="kbd">A</span><span class="help-desc">Toggle Aaroh / Avaroh</span></div>
       <div class="help-row"><span class="kbd">B</span><span class="help-desc">Toggle full Sahitya (Sthayi / Antara)</span></div>
       <div class="help-row"><span class="kbd">?</span><span class="help-desc">Show / hide shortcuts</span></div>
@@ -988,7 +1019,224 @@ function seek(t){
   if(playing) guardSeek(audio.currentTime);
 }
 
-// ---- Calm full-viewport sunlit river ambient canvas (seeded by live pitch contour, phases & avartan) ----
+// ---- Collapsible Canvas pitch roll (±3.5 s window, swara labels, hover, drag-to-loop) ----
+const ROLL_HALF = 3.5;
+let rollOpen = false;
+let rollCenterC = 600;
+let rollDrag = null;   // {x0, t0, t1, moved}
+
+function toggleRoll(){
+  if(READONLY) return;   // the pitch roll is a local-app tool; the public listener site has none
+  rollOpen = !rollOpen;
+  $('roll-wrap').classList.toggle('on', rollOpen);
+  $('roll-toggle').classList.toggle('on', rollOpen);
+  $('roll-toggle').textContent = rollOpen ? 'Pitch roll ▴' : 'Pitch roll ▾';
+  if(rollOpen){
+    ensureDetailLoaded();
+    drawRoll(tnow());
+  }
+}
+
+function drawRoll(t){
+  if(!rollOpen) return;
+  const cv = $('roll');
+  if(!cv || !perf) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if(!w || !h) return;
+  if(cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const t0 = t - ROLL_HALF, t1 = t + ROLL_HALF;
+  const xOf = tt => (tt - t0) / (2 * ROLL_HALF) * w;
+
+  // Binary search visible notes
+  let lo = 0, hi = notes.length;
+  while(lo < hi){ const mid = (lo + hi) >> 1; if(notes[mid].t + notes[mid].dur < t0) lo = mid + 1; else hi = mid; }
+  const vis = [];
+  let cMin = 1e9, cMax = -1e9;
+  for(let i = lo; i < notes.length && notes[i].t <= t1; i++){
+    const n = notes[i];
+    vis.push(n);
+    if(n.idealCents < cMin) cMin = n.idealCents;
+    if(n.idealCents > cMax) cMax = n.idealCents;
+  }
+  if(vis.length){
+    const targetC = (cMin + cMax) * 0.5;
+    rollCenterC += (targetC - rollCenterC) * 0.10;
+  }
+  const span = Math.max(1550, (vis.length ? (cMax - cMin + 500) : 1550));
+  const loC = rollCenterC - span * 0.5, hiC = rollCenterC + span * 0.5;
+  const yOf = c => h - ((c - loC) / (hiC - loC)) * (h - 22) - 11;
+
+  // Active loop / drag selection band
+  const selSpan = rollDrag && rollDrag.moved
+    ? {start: Math.min(rollDrag.t0, rollDrag.t1), end: Math.max(rollDrag.t0, rollDrag.t1)}
+    : (loopMode !== 'off' && selected ? selected : null);
+  if(selSpan && selSpan.end >= t0 && selSpan.start <= t1){
+    const sx0 = Math.max(0, xOf(selSpan.start)), sx1 = Math.min(w, xOf(selSpan.end));
+    g.fillStyle = 'rgba(255,210,122,0.10)';
+    g.fillRect(sx0, 0, sx1 - sx0, h);
+    g.strokeStyle = 'rgba(255,210,122,0.55)'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(sx0, 0); g.lineTo(sx0, h); g.moveTo(sx1, 0); g.lineTo(sx1, h); g.stroke();
+  }
+
+  // Calibrated swara grid lines
+  const rk = activeRagaKey(t);
+  const ragaSw = (rk && RAGAS && RAGAS[rk]?.swaras) ? new Set(RAGAS[rk].swaras) : new Set(['S','R','G','M','P','D','N']);
+  g.font = '600 10px "Space Grotesk", sans-serif';
+  g.textBaseline = 'middle';
+  for(let oct = -2; oct <= 2; oct++){
+    for(let j = 0; j < posKeys.length; j++){
+      const sw = posKeys[j], sc = posCents[j];
+      if(!ragaSw.has(sw)) continue;
+      const c = oct * 1200 + sc;
+      if(c < loC || c > hiC) continue;
+      const y = yOf(c);
+      const anchor = sw === 'S' || sw === 'P';
+      g.strokeStyle = anchor ? 'rgba(212,192,158,0.22)' : 'rgba(255,255,255,0.065)';
+      g.lineWidth = anchor ? 1 : 0.75;
+      g.beginPath(); g.moveTo(30, y); g.lineTo(w, y); g.stroke();
+      g.fillStyle = anchor ? 'rgba(212,192,158,0.82)' : 'rgba(255,255,255,0.34)';
+      const lbl = oct > 0 ? sw + "'".repeat(oct) : oct < 0 ? sw + '.'.repeat(-oct) : sw;
+      g.fillText(lbl, 5, y);
+    }
+  }
+
+  // Sam vertical lines
+  g.strokeStyle = 'rgba(157,224,184,0.5)'; g.lineWidth = 1.2;
+  g.fillStyle = 'rgba(157,224,184,0.85)';
+  g.font = '700 10px "Space Grotesk", sans-serif';
+  for(const s of samTimes()){
+    if(s >= t0 && s <= t1){
+      const x = xOf(s);
+      g.beginPath(); g.moveTo(x, 12); g.lineTo(x, h); g.stroke();
+      g.fillText('×', x - 3, 6);
+    }
+  }
+
+  // Quantized note blocks (with inline swara labels on blocks >= 24 px)
+  const bh = 16;
+  for(const n of vis){
+    const x = xOf(n.t);
+    const nw = Math.max(2.5, xOf(n.t + n.dur) - x);
+    const y = yOf(n.idealCents);
+    const isCur = (t >= n.t && t <= n.t + n.dur);
+    g.globalAlpha = (isCur ? 0.78 : Math.max(0.20, Math.min(0.56, 0.22 + n.conf * 0.40))) * (n.orn ? 0.55 : 1);
+    g.fillStyle = n.color;
+    g.beginPath();
+    if(g.roundRect) g.roundRect(x, y - bh * 0.5, nw, bh, 3);
+    else g.rect(x, y - bh * 0.5, nw, bh);
+    g.fill();
+
+    if(nw >= 22){
+      g.globalAlpha = isCur ? 1.0 : 0.85;
+      g.fillStyle = '#0a0812';
+      g.font = n.orn ? '600 9px "EB Garamond", serif' : '700 11px "EB Garamond", serif';
+      const lx = Math.max(x + 4, 32);
+      if(lx < x + nw - 8){
+        g.fillText(n.label, lx, y + 0.5);
+        if(n.komal){
+          const tw = g.measureText(n.swara).width;
+          g.fillRect(lx, y + 5, tw, 1.2);
+        }
+      }
+    }
+  }
+  g.globalAlpha = 1;
+
+  // Measured continuous pitch curve (contour) overlaid on top
+  const c = perf.contour;
+  if(c && c.runs && c.runs.length){
+    const runs = c.runs, step = c.step || 0.01;
+    let rlo = 0, rhi = runs.length;
+    while(rlo < rhi){ const mid = (rlo + rhi) >> 1; const r = runs[mid]; if(r[0] + r[1].length * step < t0) rlo = mid + 1; else rhi = mid; }
+    g.strokeStyle = 'rgba(236,228,220,0.92)';
+    g.lineWidth = 1.75;
+    g.lineJoin = 'round';
+    for(let ri = rlo; ri < runs.length && runs[ri][0] <= t1; ri++){
+      const [rt0, arr] = runs[ri];
+      let started = false;
+      g.beginPath();
+      for(let k = 0; k < arr.length; k++){
+        const tt = rt0 + k * step;
+        if(tt < t0 - step) continue;
+        if(tt > t1 + step) break;
+        const x = xOf(tt), y = yOf(arr[k]);
+        if(!started){ g.moveTo(x, y); started = true; } else g.lineTo(x, y);
+      }
+      if(started) g.stroke();
+    }
+  }
+
+  // Center playhead line
+  g.strokeStyle = 'rgba(255,210,122,0.85)'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(w * 0.5, 0); g.lineTo(w * 0.5, h); g.stroke();
+}
+
+function rollTimeFromEvent(e){
+  const rect = $('roll').getBoundingClientRect();
+  const frac = (e.clientX - rect.left) / rect.width - 0.5;
+  return Math.max(0, Math.min(audio.duration || 1e9, tnow() + frac * 2 * ROLL_HALF));
+}
+
+function initRollPointer(){
+  const cv = $('roll'), tip = $('roll-tip');
+  cv.addEventListener('pointerdown', e => {
+    if(!audio.duration) return;
+    cv.setPointerCapture(e.pointerId);
+    const t = rollTimeFromEvent(e);
+    rollDrag = {x0: e.clientX, t0: t, t1: t, moved: false};
+  });
+  cv.addEventListener('pointermove', e => {
+    const rect = cv.getBoundingClientRect();
+    const tt = rollTimeFromEvent(e);
+    if(rollDrag){
+      rollDrag.t1 = tt;
+      if(Math.abs(e.clientX - rollDrag.x0) >= 6) rollDrag.moved = true;
+    }
+    if(perf && audio.duration){
+      const ni = findNote(tt);
+      const n = ni >= 0 ? notes[ni] : null;
+      tip.style.display = 'block';
+      tip.style.left = Math.max(46, Math.min(rect.width - 46, e.clientX - rect.left)) + 'px';
+      tip.style.top = Math.max(26, e.clientY - rect.top) + 'px';
+      if(rollDrag && rollDrag.moved){
+        const a = Math.min(rollDrag.t0, rollDrag.t1), b = Math.max(rollDrag.t0, rollDrag.t1);
+        tip.textContent = `Loop ${fmtPrecise(a)} – ${fmtPrecise(b)} (${(b - a).toFixed(1)}s)`;
+      } else {
+        tip.textContent = n
+          ? `${fmtPrecise(tt)} · ${n.label} (${n.name}) ${n.cents_off>=0?'+':''}${n.cents_off.toFixed(0)}¢`
+          : `${fmtPrecise(tt)} · Silence`;
+      }
+    }
+  });
+  cv.addEventListener('pointerup', e => {
+    if(!rollDrag) return;
+    const d = rollDrag; rollDrag = null;
+    if(d.moved){
+      const a = Math.min(d.t0, d.t1), b = Math.max(d.t0, d.t1);
+      if(b - a >= 0.25){
+        selected = {start: +a.toFixed(2), end: +b.toFixed(2)};
+        if(loopMode === 'off') setLoopMode('loop'); else renderLoopUI();
+        seek(selected.start);
+        renderFeedback();
+      }
+    } else {
+      // Clicking outside an active loop naturally unloops and jumps there.
+      if(loopMode !== 'off' && selected && (d.t0 < selected.start - 0.1 || d.t0 > selected.end + 0.1)){
+        clearLoop();
+      }
+      seek(d.t0);
+    }
+  });
+  cv.addEventListener('pointerleave', () => { if(!rollDrag) tip.style.display = 'none'; });
+}
+
+// ---- Calm full-viewport sunlit river ambient canvas (seeded by live pitch roll, phases & avartan) ----
 const AMBIENT_THEMES = {
   dawn: {
     sky: ['#263a52', '#7a6872', '#e4b386'],
@@ -1963,6 +2211,7 @@ function tick(){
   const i = findNote(t);
   showNote(i);
   drawAmbientBg(t);
+  drawRoll(t);
   drawAvartan(t);
   drawBandish(t);
   drawExpressionPhase(t);
@@ -3481,7 +3730,7 @@ function renderLoopUI(){
   $('loop').textContent = {off: 'Loop: off', loop: 'Loop', ab: 'Loop A/B'}[loopMode];
   $('loop').classList.toggle('on', loopMode !== 'off');
   updateABBadge();
-  const bar = $('loop-bar'), sp = $('loop-span');
+  const bar = $('loop-bar'), sp = $('loop-span'), rl = $('roll-loop');
   const dur = audio.duration || notes.at(-1)?.t || 0;
   if(loopMode !== 'off' && selected && dur > 0){
     const label = `${fmtPrecise(selected.start)}–${fmtPrecise(selected.end)}`;
@@ -3490,9 +3739,15 @@ function renderLoopUI(){
     bar.style.width = Math.max(0.4, 100 * (selected.end - selected.start) / dur) + '%';
     $('loop-txt').textContent = 'Loop ' + label;
     sp.classList.add('on');
+    $('roll-loop-txt').textContent = 'Loop ' + label;
+    $('roll-loop-ab').classList.toggle('on', loopMode === 'ab');
+    rl.classList.add('on');
+    $('roll-hint').textContent = 'Drag to adjust · Click outside or Esc to unloop';
   } else {
     bar.style.display = 'none';
     sp.classList.remove('on');
+    rl.classList.remove('on');
+    $('roll-hint').textContent = 'Click to seek · Drag to loop';
   }
 }
 function clearLoop(){
@@ -3631,6 +3886,7 @@ function ensureDetailLoaded(){
   return p.then(() => {
     if(targetSeq !== perfLoadSeq || perf !== targetPerf) return;
     if(targetPerf.envelope && !envData && !envRaw) decodeEnvelope(targetPerf.envelope);
+    if(rollOpen) drawRoll(tnow());
     ambDirty = true;
   });
 }
@@ -3790,7 +4046,8 @@ async function loadPerf(url, fromStart = false){
     toggle();
   }
 
-  scheduleDetailIdle(seq);
+  if(rollOpen) ensureDetailLoaded();
+  else scheduleDetailIdle(seq);
 }
 
 let READONLY = false;
@@ -3850,7 +4107,10 @@ function wireControls(){
   $('wah').onclick=()=>wahKey(false);
   $('loop').onclick=cycleLoop;
   $('loop-clear').onclick=clearLoop;
+  $('roll-loop-x').onclick=clearLoop;
+  $('roll-loop-ab').onclick=()=>setLoopMode(loopMode === 'ab' ? 'loop' : 'ab');
   $('speed').onclick=cycleSpeed;
+  $('roll-toggle').onclick=toggleRoll;
   $('raga').onclick=()=>$('raga-panel').classList.toggle('on');
   $('sahitya').onclick=toggleSahitya;
   $('bandish-line').onclick=()=>{ if($('bandish-line').classList.contains('present')) toggleSahitya(); };
@@ -3864,6 +4124,7 @@ function wireControls(){
     $('mn-sahitya').style.display = shown('sahitya') ? '' : 'none';
     $('mn-fb').style.display = READONLY ? 'none' : '';
     $('mn-fb-n').textContent = feedback.length ? `(${feedback.length})` : '';
+    $('mn-roll-t').textContent = rollOpen ? 'Hide pitch roll' : 'Show pitch roll';
     document.body.classList.add('menu-open');
   };
   $('menu-scrim').onclick = closeMenu;
@@ -3871,6 +4132,7 @@ function wireControls(){
   $('mn-raga').onclick = () => { closeMenu(); $('raga').click(); };
   $('mn-sahitya').onclick = () => { closeMenu(); $('sahitya').click(); };
   $('mn-fb').onclick = () => { closeMenu(); $('fb-list').click(); };
+  $('mn-roll').onclick = () => { closeMenu(); $('roll-toggle').click(); };
   $('help-close').onclick=()=>$('help-dialog').classList.remove('on');
   $('help-dialog').onclick=e=>{ if(e.target===$('help-dialog')) $('help-dialog').classList.remove('on'); };
   $('fb-cancel').onclick=closeDialog;
@@ -3895,6 +4157,7 @@ function wireControls(){
     if(loopMode !== 'off' && selected && (tt < selected.start - 0.1 || tt > selected.end + 0.1)) clearLoop();
     seek(tt);
   };
+  initRollPointer();
   window.addEventListener('beforeunload', savePos);
 
   document.addEventListener('keydown', e=>{
@@ -3928,6 +4191,7 @@ function wireControls(){
     if(e.key===']') setLoopEdge('end');
     if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
     if((e.key==='w'||e.key==='W') && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); wahKey(e.shiftKey); }
+    if(e.key==='p'||e.key==='P'){ e.preventDefault(); toggleRoll(); }
     if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');
     if((e.key==='b'||e.key==='B') && $('sahitya').style.display !== 'none') toggleSahitya();
   });
