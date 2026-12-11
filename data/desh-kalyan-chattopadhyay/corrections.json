@@ -272,6 +272,26 @@
       "feedback": "no singing in this stretch, stray harmonium overtone bleed at 2119.73-2119.83s"
     },
     {
+      "start": 2188.17,
+      "end": 2189.25,
+      "feedback": "no singing in this stretch, harmonium bleed before 2189.28s vocal entry"
+    },
+    {
+      "start": 2201.29,
+      "end": 2203.13,
+      "feedback": "no singing in this stretch, stray harmonium bleed before 2203.38s vocal entry"
+    },
+    {
+      "start": 2209.45,
+      "end": 2210.46,
+      "feedback": "no singing in this stretch, harmonium solo fill between 2209.25s vocal end and 2210.47s vocal re-entry"
+    },
+    {
+      "start": 2283.92,
+      "end": 2288.2,
+      "feedback": "no singing in this stretch, harmonium bleed between 2283.92s vocal resolution and 2288.22s vocal re-entry"
+    },
+    {
       "start": 2395.2,
       "end": 2398.52,
       "feedback": "this part only has bg instruments- first second or so, then applause only"
