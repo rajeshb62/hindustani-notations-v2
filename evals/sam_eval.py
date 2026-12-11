@@ -49,6 +49,7 @@ def _load_or_extract_feats(slug: str, wav: Path, use_cache: bool = True) -> dict
                     "dha": z["dha"],
                     "perc_e": z["perc_e"],
                     "comb": z["comb"],
+                    "wav_path": str(wav),
                 }
         except Exception:
             pass
