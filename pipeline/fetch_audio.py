@@ -83,6 +83,49 @@ SOURCES: dict[str, tuple[str, str, str, int]] = {
 }
 
 
+# Direct Internet Archive storage nodes (d1, d2, dir) from archive.org/metadata/<ident>.
+# Streaming directly from d1/d2 bypasses the archive.org/download/ 302 redirect (often 1-2s)
+# and avoids slow overloaded regional mirrors while keeping archive.org/download/ as fallback.
+DIRECT_MIRRORS: dict[str, tuple[str, str | None, str]] = {
+    "iccr-1854-side-b": ("ia903103.us.archive.org", "ia803103.us.archive.org", "/19/items/dni.ncaa.ICCR-1854-AC"),
+    "pt-jasraj-side-a": ("ia601803.us.archive.org", "ia801803.us.archive.org", "/10/items/dni.ncaa.SF-SFC000755-AC"),
+    "pt-jasraj-side-b": ("ia601803.us.archive.org", "ia801803.us.archive.org", "/10/items/dni.ncaa.SF-SFC000755-AC"),
+    "todi-paluskar-side-a": ("ia601801.us.archive.org", "ia801801.us.archive.org", "/34/items/dni.ncaa.SKSS-T206-AC"),
+    "todi-ghulam-ali": ("ia601801.us.archive.org", "ia801801.us.archive.org", "/34/items/dni.ncaa.SKSS-T206-AC"),
+    "todi-ashwini-bhide": ("ia601806.us.archive.org", "ia801806.us.archive.org", "/3/items/dni.ncaa.SKSS-T208-AC"),
+    "desh-kalyan-chattopadhyay": ("ia903109.us.archive.org", "ia803109.us.archive.org", "/29/items/dni.ncaa.ICCR-923-AC"),
+    "bihag-khadim-hussain-khan": ("ia601608.us.archive.org", "ia801608.us.archive.org", "/5/items/dni.ncaa.SF-SFC001103-AC"),
+    "yaman-madhav-umdekar": ("ia601008.us.archive.org", "ia801008.us.archive.org", "/28/items/dni.ncaa.SF-SFC000980-AC"),
+    "abhogi-ajoy-chakraborty": ("dn801307.us.archive.org", None, "/0/items/dni.ncaa.SPK-89-AC"),
+    "marwa-maya-motagaonkar": ("dn801705.us.archive.org", None, "/0/items/dni.ncaa.SKSS-F65-AC"),
+    "shuddh-kalyan-amit-mukherjee": ("ia903108.us.archive.org", "ia803108.us.archive.org", "/8/items/dni.ncaa.ICCR-1634-AC"),
+    "malkauns-prabha-atre": ("ia600101.us.archive.org", "ia800101.us.archive.org", "/22/items/dni.ncaa.SKSS-O153-AC"),
+}
+
+
+def canonical_audio_url(slug: str) -> str:
+    ident, name, _, _ = SOURCES[slug]
+    return f"https://archive.org/download/{ident}/{name}"
+
+
+def audio_urls(slug: str) -> list[str]:
+    """Return ordered streaming URLs: direct IA storage hosts first, canonical redirect last."""
+    _, name, _, _ = SOURCES[slug]
+    urls: list[str] = []
+    mirror = DIRECT_MIRRORS.get(slug)
+    if mirror:
+        d1, d2, item_dir = mirror
+        for host in (d1, d2):
+            if host:
+                u = f"https://{host}{item_dir}/{name}"
+                if u not in urls:
+                    urls.append(u)
+    canon = canonical_audio_url(slug)
+    if canon not in urls:
+        urls.append(canon)
+    return urls
+
+
 def fetch(slug: str) -> str:
     ident, name, local, size = SOURCES[slug]
     dest = DATA / slug / local

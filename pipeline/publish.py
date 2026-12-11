@@ -31,8 +31,9 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from pipeline.fetch_audio import SOURCES
+from pipeline.fetch_audio import SOURCES, audio_urls, canonical_audio_url
 
 LOCAL_PATH_RE = re.compile(r"(^|[\s\"'])(/Users/|/home/|[A-Za-z]:\\)")
 
@@ -292,8 +293,10 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
                 continue
             if name == "performance.json":
                 perf, detail = build_listener_track(json.loads(src.read_text()), data / slug)
-                ident, file, _, _ = SOURCES[slug]
-                perf["audio"] = f"https://archive.org/download/{ident}/{file}"
+                _, _, _, size = SOURCES[slug]
+                perf["audio"] = canonical_audio_url(slug)
+                perf["audio_sources"] = audio_urls(slug)
+                perf["audio_bytes"] = size
                 if detail is not None:
                     det_bytes = json.dumps(detail, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                     (out / "detail.json").write_bytes(det_bytes)
@@ -312,6 +315,8 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
         if h and "path" in entry:
             entry["path"] = f"{base_path.split('?')[0]}?v={h}"
         entry["bundled"] = True
+        entry["audio_sources"] = audio_urls(s)
+        entry["audio_bytes"] = SOURCES[s][3]
         pub_catalog.append(entry)
     (dest / "catalog.json").write_text(
         json.dumps(pub_catalog, indent=2, ensure_ascii=False) + "\n")
@@ -323,6 +328,12 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
     if "</head>" in idx_html.lower():
         ragas_obj = json.loads((player / "ragas.json").read_text()) if (player / "ragas.json").is_file() else {}
         boot_json = _safe_inline_json({"readonly": True, "catalog": pub_catalog, "ragas": ragas_obj})
+        first_origin = ""
+        if pub_catalog and pub_catalog[0].get("audio_sources"):
+            sp = urlsplit(pub_catalog[0]["audio_sources"][0])
+            if sp.scheme and sp.netloc:
+                first_origin = f"{sp.scheme}://{sp.netloc}"
+        preconnect_tag = f'<link rel="preconnect" href="{first_origin}" crossorigin/>' if first_origin else ""
         prefetch_js = (
             "(function(){try{"
             "var b=JSON.parse(document.getElementById('hn-boot').textContent);"
@@ -331,12 +342,18 @@ def build(root: Path, dest: Path, slugs: list[str]) -> None:
             "if(!c.length)return;"
             "var ls=null;try{ls=localStorage.getItem('hn.lastSlug');}catch(e){}"
             "var init=c.find(function(x){return x.id===ls;})||c[0];"
+            "if(init&&init.audio_sources&&init.audio_sources.length){"
+            "try{var u=new URL(init.audio_sources[0]);"
+            f"if(u.origin&&u.origin!=={json.dumps(first_origin)}){{"
+            "var l=document.createElement('link');l.rel='preconnect';l.href=u.origin;l.crossOrigin='anonymous';document.head.appendChild(l);"
+            "}}catch(e){}"
+            "}"
             "if(init&&init.path){"
             "window.__hnPrefetch={url:init.path,p:fetch(init.path).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})};"
             "}"
             "}catch(e){}})();"
         )
-        snippet = f'<script id="hn-boot" type="application/json">{boot_json}</script><script>{prefetch_js}</script>'
+        snippet = f'{preconnect_tag}<script id="hn-boot" type="application/json">{boot_json}</script><script>{prefetch_js}</script>'
         idx_html = _inject_early_head(minify_html(idx_html), snippet)
         idx_path.write_text(idx_html)
 
