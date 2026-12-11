@@ -930,6 +930,10 @@ function bufferedCovers(t){
 }
 function reprime(t){
   if(reprimeBusy) return;
+  if(mse && !mse.closed){
+    fallbackMseToNative(t);
+    return;
+  }
   reprimeBusy = true;
   const resume = playing;
   const base = (audio.currentSrc || audio.src).replace(/([?&])rp=\d+&?/, '$1').replace(/[?&]$/, '');
@@ -964,7 +968,9 @@ function guardSeek(target, allowRetry = true){
 }
 
 function seek(t){
-  audio.currentTime = Math.max(0, Math.min(audio.duration || 1e9, t));
+  const clamped = Math.max(0, Math.min(audio.duration || 1e9, t));
+  audio.currentTime = clamped;
+  if(mse && !mse.closed) mseOnSeek(clamped);
   tickUntil = -1;
   schedStop();
   drive(audio.currentTime);
@@ -1974,6 +1980,375 @@ let pendingAudioAttach = null;
 let audioSources = [];
 let audioSourceIdx = 0;
 let fontsLoaded = false;
+let mse = null;
+
+function mseSupported(){
+  return typeof MediaSource !== 'undefined'
+    && typeof MediaSource.isTypeSupported === 'function'
+    && MediaSource.isTypeSupported('audio/mpeg');
+}
+
+function mseOptsFor(meta, sources, seq, savedPos){
+  if(!READONLY || !mseSupported() || savedPos >= 8) return null;
+  if(!meta || !meta.head_url || !sources || !sources.length) return null;
+  const totalBytes = Number(meta.audio_bytes) || 0;
+  const frameBytes = Number(meta.audio_frame_bytes) || 0;
+  const frameDur = Number(meta.audio_frame_dur) || 0;
+  const headBytes = Number(meta.audio_head_bytes) || 0;
+  const duration = Number(meta.duration) || (frameBytes > 0 ? (totalBytes / frameBytes) * frameDur : 0);
+  if(totalBytes <= headBytes || frameBytes <= 0 || frameDur <= 0 || headBytes <= 0 || duration <= 0) return null;
+  return { seq, headUrl: meta.head_url, headBytes, totalBytes, frameBytes, frameDur, duration, sources };
+}
+
+function destroyMse(){
+  const st = mse;
+  if(!st) return;
+  mse = null;
+  st.closed = true;
+  if(st.timer){ clearTimeout(st.timer); st.timer = 0; }
+  if(st.ac){ try{ st.ac.abort(); }catch(e){} st.ac = null; }
+  if(st.objUrl){ try{ URL.revokeObjectURL(st.objUrl); }catch(e){} st.objUrl = ''; }
+}
+
+function fallbackMseToNative(resumeAt){
+  const st = mse;
+  const srcs = (st && st.sources && st.sources.length) ? st.sources : audioSources;
+  const wasPlaying = playing || pendingPlay;
+  const targetT = isFinite(resumeAt) ? resumeAt : (audio.currentTime || 0);
+  destroyMse();
+  if(!srcs || !srcs.length) return;
+  audioSources = srcs;
+  audioSourceIdx = 0;
+  audio.preload = 'auto';
+  audio.src = audioSources[0];
+  audio.playbackRate = rate;
+  audio.load();
+  if(targetT > 0.5){
+    audio.addEventListener('loadedmetadata', () => {
+      if(targetT < (audio.duration || 0) - 1) audio.currentTime = targetT;
+    }, {once: true});
+  }
+  if(wasPlaying) audio.play().catch(() => {});
+}
+
+function mseWaitIdle(st){
+  if(!st.sb || !st.sb.updating) return Promise.resolve();
+  return new Promise(res => st.sb.addEventListener('updateend', res, {once: true}));
+}
+
+async function mseEvictOld(st){
+  if(st.closed || !st.sb || st.ms.readyState !== 'open') return;
+  const ct = audio.currentTime || 0;
+  if(ct < 90) return;
+  const cutTo = ct - 60;
+  for(let i = 0; i < audio.buffered.length; i++){
+    const bStart = audio.buffered.start(i);
+    const bEnd = audio.buffered.end(i);
+    if(bStart < cutTo - 5){
+      await mseWaitIdle(st);
+      if(st.closed || st.ms.readyState !== 'open') return;
+      try{
+        st.sb.remove(bStart, Math.min(bEnd, cutTo));
+        await mseWaitIdle(st);
+      }catch(e){}
+      break;
+    }
+  }
+}
+
+async function mseAppend(st, u8){
+  if(st.closed || !st.sb || st.ms.readyState !== 'open' || !u8.byteLength) return false;
+  await mseWaitIdle(st);
+  if(st.closed || !st.sb || st.ms.readyState !== 'open') return false;
+  try{
+    st.sb.appendBuffer(u8);
+    await mseWaitIdle(st);
+    return !st.closed;
+  }catch(err){
+    if(err && err.name === 'QuotaExceededError'){
+      await mseEvictOld(st);
+      if(st.closed || !st.sb || st.ms.readyState !== 'open') return false;
+      try{
+        st.sb.appendBuffer(u8);
+        await mseWaitIdle(st);
+        return !st.closed;
+      }catch(e2){}
+    }
+    return false;
+  }
+}
+
+function mseBufferedAhead(t){
+  for(let i = 0; i < audio.buffered.length; i++){
+    const s = audio.buffered.start(i), e = audio.buffered.end(i);
+    if(t >= s - 0.25 && t <= e + 0.05) return Math.max(0, e - t);
+  }
+  return 0;
+}
+
+function mseBufferedContains(t){
+  for(let i = 0; i < audio.buffered.length; i++){
+    if(t >= audio.buffered.start(i) - 0.1 && t <= audio.buffered.end(i) - 0.15) return true;
+  }
+  return false;
+}
+
+async function mseStreamResponse(st, resp, seekGen, firstMinFrames, chunkMinFrames){
+  const fb = st.frameBytes;
+  const reader = resp.body && resp.body.getReader ? resp.body.getReader() : null;
+  if(!reader){
+    const ab = await resp.arrayBuffer();
+    if(st.closed || seekGen !== st.seekGen) return 0;
+    const usable = Math.floor(ab.byteLength / fb) * fb;
+    if(usable <= 0) return 0;
+    const ok = await mseAppend(st, new Uint8Array(ab, 0, usable));
+    if(!ok) return -1;
+    st.nextByte += usable;
+    return usable;
+  }
+  let carry = new Uint8Array(0);
+  let totalAppended = 0;
+  let appendedOnce = false;
+  while(true){
+    const {done, value} = await reader.read();
+    if(st.closed || seekGen !== st.seekGen){
+      try{ reader.cancel(); }catch(e){}
+      return totalAppended;
+    }
+    if(value && value.byteLength){
+      let merged;
+      if(carry.byteLength){
+        merged = new Uint8Array(carry.byteLength + value.byteLength);
+        merged.set(carry, 0);
+        merged.set(value, carry.byteLength);
+      } else {
+        merged = value;
+      }
+      const minBytes = (appendedOnce ? chunkMinFrames : firstMinFrames) * fb;
+      const usable = Math.floor(merged.byteLength / fb) * fb;
+      if(usable >= minBytes){
+        const slice = merged.subarray(0, usable);
+        carry = merged.slice(usable);
+        const ok = await mseAppend(st, slice);
+        if(!ok) return -1;
+        if(st.closed || seekGen !== st.seekGen) return totalAppended;
+        st.nextByte += usable;
+        totalAppended += usable;
+        appendedOnce = true;
+      } else {
+        carry = merged;
+      }
+    }
+    if(done){
+      const usable = Math.floor(carry.byteLength / fb) * fb;
+      if(usable > 0){
+        const ok = await mseAppend(st, carry.subarray(0, usable));
+        if(!ok) return -1;
+        if(st.closed || seekGen !== st.seekGen) return totalAppended;
+        st.nextByte += usable;
+        totalAppended += usable;
+      }
+      break;
+    }
+  }
+  return totalAppended;
+}
+
+function mseSchedulePump(st, delayMs = 0){
+  if(!st || st.closed || st.eof || !st.headDone) return;
+  if(st.timer){ clearTimeout(st.timer); st.timer = 0; }
+  st.timer = setTimeout(() => {
+    st.timer = 0;
+    if(!st.closed) msePump(st);
+  }, delayMs);
+}
+
+async function mseStreamHead(st){
+  const seekGen = st.seekGen;
+  let resp = null;
+  if(st.prefetchedHead){
+    const p = st.prefetchedHead;
+    st.prefetchedHead = null;
+    try{ resp = await p; }catch(e){ resp = null; }
+  }
+  if(st.closed || seekGen !== st.seekGen) return;
+  if(!resp){
+    const ac = new AbortController();
+    st.ac = ac;
+    try{ resp = await fetch(st.headUrl, {signal: ac.signal}); }catch(e){ resp = null; }
+    if(st.ac === ac) st.ac = null;
+  }
+  if(st.closed || seekGen !== st.seekGen) return;
+  if(!resp || !resp.ok){
+    fallbackMseToNative(audio.currentTime || 0);
+    return;
+  }
+  const got = await mseStreamResponse(st, resp, seekGen, 32, 96);
+  if(st.closed || seekGen !== st.seekGen) return;
+  if(got <= 0){
+    fallbackMseToNative(audio.currentTime || 0);
+    return;
+  }
+  st.headDone = true;
+  if(st.nextByte >= st.totalBytes){
+    st.eof = true;
+    await mseWaitIdle(st);
+    if(!st.closed && st.ms.readyState === 'open'){ try{ st.ms.endOfStream(); }catch(e){} }
+    return;
+  }
+  if(playing || pendingPlay) mseSchedulePump(st, 0);
+}
+
+async function msePump(st){
+  if(!st || st.closed || st.pumping || st.eof || !st.headDone) return;
+  if(st.ms.readyState !== 'open' || !st.sb) return;
+  const ct = audio.currentTime || 0;
+  const ahead = mseBufferedAhead(ct);
+  const targetAhead = (playing || pendingPlay) ? 45 : 0;
+  if(ahead >= targetAhead){
+    if(playing || pendingPlay) mseSchedulePump(st, 2000);
+    return;
+  }
+  st.pumping = true;
+  const seekGen = st.seekGen;
+  try{
+    await mseEvictOld(st);
+    if(st.closed || seekGen !== st.seekGen) return;
+    const chunkFrames = 1365; // ~524 KB = 32.76s per Range fetch
+    const startByte = st.nextByte;
+    if(startByte >= st.totalBytes){
+      st.eof = true;
+      await mseWaitIdle(st);
+      if(!st.closed && st.ms.readyState === 'open'){ try{ st.ms.endOfStream(); }catch(e){} }
+      return;
+    }
+    const endByte = Math.min(st.totalBytes - 1, startByte + chunkFrames * st.frameBytes - 1);
+    let resp = null;
+    while(st.srcIdx < st.sources.length){
+      const ac = new AbortController();
+      st.ac = ac;
+      try{
+        const r = await fetch(st.sources[st.srcIdx], {
+          headers: { Range: `bytes=${startByte}-${endByte}` },
+          signal: ac.signal,
+        });
+        if(r.status === 206 || r.status === 200){ resp = r; break; }
+      }catch(e){
+        if(st.closed || seekGen !== st.seekGen) return;
+      } finally {
+        if(st.ac === ac) st.ac = null;
+      }
+      st.srcIdx += 1;
+    }
+    if(st.closed || seekGen !== st.seekGen) return;
+    if(!resp){
+      fallbackMseToNative(audio.currentTime || 0);
+      return;
+    }
+    const got = await mseStreamResponse(st, resp, seekGen, 64, 256);
+    if(st.closed || seekGen !== st.seekGen) return;
+    if(got < 0){
+      fallbackMseToNative(audio.currentTime || 0);
+      return;
+    }
+    if(st.nextByte >= st.totalBytes){
+      st.eof = true;
+      await mseWaitIdle(st);
+      if(!st.closed && st.ms.readyState === 'open'){ try{ st.ms.endOfStream(); }catch(e){} }
+    }
+  } finally {
+    st.pumping = false;
+  }
+  if(!st.closed && !st.eof && seekGen === st.seekGen){
+    const nextAhead = mseBufferedAhead(audio.currentTime || 0);
+    if(playing || pendingPlay){
+      mseSchedulePump(st, nextAhead < 30 ? 0 : 1500);
+    }
+  }
+}
+
+async function mseOnSeek(t){
+  const st = mse;
+  if(!st || st.closed || !st.sb || st.ms.readyState !== 'open') return;
+  if(mseBufferedContains(t)){
+    if(playing || pendingPlay) mseSchedulePump(st, 0);
+    return;
+  }
+  const seekGen = ++st.seekGen;
+  st.headDone = true;
+  st.eof = false;
+  if(st.timer){ clearTimeout(st.timer); st.timer = 0; }
+  if(st.ac){ try{ st.ac.abort(); }catch(e){} st.ac = null; }
+  await mseWaitIdle(st);
+  if(st.closed || seekGen !== st.seekGen || st.ms.readyState !== 'open') return;
+  try{ st.sb.abort(); }catch(e){}
+  const frameIdx = Math.max(0, Math.floor(t / st.frameDur));
+  const byteStart = Math.min(st.totalBytes, frameIdx * st.frameBytes);
+  const exactT = frameIdx * st.frameDur;
+  try{
+    st.sb.timestampOffset = exactT;
+  }catch(e){
+    fallbackMseToNative(t);
+    return;
+  }
+  st.nextByte = byteStart;
+  msePump(st);
+}
+
+function startMse(opts){
+  destroyMse();
+  const ms = new MediaSource();
+  const objUrl = URL.createObjectURL(ms);
+  let prefetchedHead = null;
+  if(window.__hnHeadPrefetch && window.__hnHeadPrefetch.url === opts.headUrl){
+    prefetchedHead = window.__hnHeadPrefetch.p;
+    window.__hnHeadPrefetch = null;
+  }
+  const st = {
+    seq: opts.seq,
+    ms,
+    sb: null,
+    objUrl,
+    headUrl: opts.headUrl,
+    headBytes: opts.headBytes,
+    totalBytes: opts.totalBytes,
+    frameBytes: opts.frameBytes,
+    frameDur: opts.frameDur,
+    duration: opts.duration,
+    sources: opts.sources,
+    srcIdx: 0,
+    nextByte: 0,
+    eof: false,
+    closed: false,
+    pumping: false,
+    seekGen: 0,
+    ac: null,
+    timer: 0,
+    headDone: false,
+    prefetchedHead,
+  };
+  mse = st;
+  audioSources = opts.sources;
+  audioSourceIdx = 0;
+  audio.preload = 'auto';
+  audio.src = objUrl;
+  audio.playbackRate = rate;
+  applyMix();
+  ms.addEventListener('sourceopen', () => {
+    if(st.closed || st.seq !== perfLoadSeq) return;
+    try{ ms.duration = st.duration; }catch(e){}
+    try{
+      st.sb = ms.addSourceBuffer('audio/mpeg');
+    }catch(e){
+      fallbackMseToNative(audio.currentTime || 0);
+      return;
+    }
+    st.sb.addEventListener('error', () => {
+      if(!st.closed) fallbackMseToNative(audio.currentTime || 0);
+    });
+    mseStreamHead(st);
+  }, {once: true});
+}
 
 function resolveAudioSources(perfObj, dir, catEntry){
   if(perfObj && Array.isArray(perfObj.audio_sources) && perfObj.audio_sources.length){
@@ -1989,6 +2364,10 @@ function resolveAudioSources(perfObj, dir, catEntry){
 }
 
 function tryNextAudioSource(resumeAt){
+  if(mse && !mse.closed){
+    fallbackMseToNative(resumeAt);
+    return true;
+  }
   if(audioSourceIdx + 1 >= audioSources.length) return false;
   audioSourceIdx += 1;
   const nextSrc = audioSources[audioSourceIdx];
@@ -2027,6 +2406,11 @@ function attachPendingAudio(){
   if(!task || task.attached || task.seq !== perfLoadSeq) return;
   task.attached = true;
   pendingAudioAttach = null;
+  if(task.mseOpts){
+    startMse(task.mseOpts);
+    return;
+  }
+  destroyMse();
   audioSources = task.sources || (task.src ? [task.src] : []);
   audioSourceIdx = 0;
   if(!audioSources.length) return;
@@ -2066,6 +2450,7 @@ async function toggle(){
   }
   playing = true; $('play').textContent = '❚❚';
   const playP = audio.play();
+  if(mse && !mse.closed) mseSchedulePump(mse, 0);
   drive(tnow());
   syncDrone();
   if(playP && typeof playP.then === 'function'){
@@ -3263,6 +3648,7 @@ async function loadPerf(url, fromStart = false){
   const seq = ++perfLoadSeq;
   lastStatus = null;
   pendingAudioAttach = null;
+  destroyMse();
   if(detailIdleTimer){ clearTimeout(detailIdleTimer); detailIdleTimer = 0; }
   const dir = url.split('?')[0].replace(/[^/]*$/, '');  // the recording's folder (performance.json or a trial file in it)
   perfDir = dir;
@@ -3308,13 +3694,16 @@ async function loadPerf(url, fromStart = false){
   // compete with initial HTML, performance.json, or audio startup.
   whenPageLoaded(() => { if(seq === perfLoadSeq) loadWahs(); });
 
-  // If catalog bootstrap already knows this track's direct audio URLs, schedule attachment right
-  // away (after window.load, or immediately on an early Play click) without waiting on perfP.
+  const savedEarly = fromStart ? 0 : (parseFloat(localStorage.getItem('hn.pos.' + nextSlug) || '0') || 0);
+  // If catalog bootstrap already knows this track's direct audio URLs / fast-start head,
+  // schedule attachment right away (after window.load, or immediately on an early Play click)
+  // without waiting on performance.json.
   const earlySources = resolveAudioSources(null, dir, catEntry);
+  const earlyMse = mseOptsFor(catEntry, earlySources, seq, savedEarly);
   let audioScheduled = false;
   if(earlySources.length){
     audioScheduled = true;
-    pendingAudioAttach = { sources: earlySources, seq, attached: false };
+    pendingAudioAttach = { sources: earlySources, mseOpts: earlyMse, seq, attached: false };
     if(pendingPlay || document.readyState === 'complete'){
       attachPendingAudio();
     } else {
@@ -3331,7 +3720,8 @@ async function loadPerf(url, fromStart = false){
   setPos(perf.swara_positions);
   const resolvedSources = resolveAudioSources(perf, dir, catEntry);
   if(!audioScheduled || !resolvedSources.length || resolvedSources[0] !== earlySources[0]){
-    pendingAudioAttach = { sources: resolvedSources, seq, attached: false };
+    const resolvedMse = mseOptsFor(perf, resolvedSources, seq, savedEarly);
+    pendingAudioAttach = { sources: resolvedSources, mseOpts: resolvedMse, seq, attached: false };
     // Attaching audio.src before window.load delays the document load event in Chromium until
     // loadedmetadata or a ~3s stall timeout. Attach right after window.load, or immediately if
     // the listener already pressed Play.
@@ -3398,10 +3788,19 @@ function wireControls(){
     applyMix(); drive(tnow()); guardSeek(tnow()); syncDrone();
   });
   audio.addEventListener('playing', () => {
+    if(mse && !mse.closed) mseSchedulePump(mse, 0);
     // Load heavy contour/envelope detail only once audio frames are actually flowing.
     if(perf && perf.detail && !perf._detailLoaded){
       setTimeout(() => ensureDetailLoaded(), 150);
     }
+  });
+  audio.addEventListener('timeupdate', () => {
+    if(mse && !mse.closed && playing && !mse.pumping && !mse.eof){
+      if(mseBufferedAhead(audio.currentTime || 0) < 30) mseSchedulePump(mse, 0);
+    }
+  });
+  audio.addEventListener('seeking', () => {
+    if(mse && !mse.closed) mseOnSeek(audio.currentTime || 0);
   });
   audio.addEventListener('error', () => {
     if(reprimeBusy) return;
