@@ -189,6 +189,11 @@ class Publish(unittest.TestCase):
 
             cat = json.loads((out / "catalog.json").read_text())
             self.assertRegex(cat[0]["path"], r"^\./data/todi-ashwini-bhide/performance\.json\?v=[0-9a-f]{8}$")
+            self.assertTrue(cat[0]["audio_sources"][0].startswith("https://ia601806.us.archive.org/"))
+            self.assertEqual(cat[0]["audio_sources"][-1],
+                             "https://archive.org/download/dni.ncaa.SKSS-T208-AC/SKSS-T208-AC_SIDE_A.mp3")
+            self.assertEqual(cat[0]["audio_bytes"], 29272320)
+            self.assertIn('<link rel="preconnect" href="https://ia601806.us.archive.org" crossorigin/>', idx)
 
     def test_stale_upstream_detects_commits_behind_remote(self):
         import subprocess
