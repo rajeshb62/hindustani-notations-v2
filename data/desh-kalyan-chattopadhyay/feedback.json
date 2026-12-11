@@ -335,6 +335,17 @@
   "resolution": "Confirmed vocals.wav drops 8-162 dB below accompaniment across [725.0, 727.66] before the vocal onset at 727.65s, added it to corrections.json no_voice, and retranscribed to remove all 4 stray notes."
  },
  {
+  "id": "mxjbw1o8-3zvp",
+  "start": 745.32,
+  "end": 745.82,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T18:37:35.480Z",
+  "applied_at": "2026-12-11T19:10:27Z",
+  "resolution": "Verified by ear that harmonium bleed ends before the 745.70s vocal entry; added [745.26, 745.69] to corrections.json no_voice and retranscribed to drop the 2 stray bleed notes while preserving the vocal onset."
+ },
+ {
   "id": "mxizo8it-jhve",
   "start": 747.97,
   "end": 751.22,
@@ -938,6 +949,28 @@
   "resolution": "Confirmed by ear this stretch is Sargam (fast sargam taan: 'Re Ma Re Pa Ma Ga Re, Re Ma Pa Ni Da Pa Ma Ga Re...' resolving into the mukhda at the end), already labeled Sargam (1961-1967s) in expression.json."
  },
  {
+  "id": "mxjckk12-szjm",
+  "start": 1970.28,
+  "end": 1972.41,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T18:56:39.014Z",
+  "applied_at": "2026-12-11T19:10:27Z",
+  "resolution": "Verified by ear as harmonium-only between vocal exit (~1970.10s) and re-entry (1972.44s); added [1970.15, 1972.43] to corrections.json no_voice and retranscribed to remove all 13 stray bleed notes."
+ },
+ {
+  "id": "mxjcjsus-ar6l",
+  "start": 1970.46,
+  "end": 1970.96,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T18:56:03.796Z",
+  "applied_at": "2026-12-11T19:10:27Z",
+  "resolution": "Covered by the same [1970.15, 1972.43] no_voice correction in corrections.json; retranscribed to remove all harmonium bleed notes in this stretch."
+ },
+ {
   "start": 2021.91,
   "end": 2024.77,
   "text": "this section is just bg instruments, no voice",
@@ -974,6 +1007,17 @@
   "resolution": "Verified by ear that vocal entry ('Ma Pa Ni...') begins at 2046.20s, added [2045.88, 2046.19] to corrections.json no_voice, and retranscribed while preserving the vocal onset from 2046.20s onward."
  },
  {
+  "id": "mxjcnsvy-f55m",
+  "start": 2046.26,
+  "end": 2046.86,
+  "text": "'ma pa ni ni sa'- swars sung by singer extends in this entire stretch no silences",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T18:59:10.462Z",
+  "applied_at": "2026-12-11T19:10:27Z",
+  "resolution": "Verified by ear that the singer's 'Ma Pa Ni Ni Sa' phrase continues cleanly through 2047.00s; moved the no_voice start from 2046.60s to 2047.02s ([2047.02, 2049.24]) and retranscribed to restore the full M-P-N-N-S' phrase."
+ },
+ {
   "id": "mxeejjcy-776p",
   "start": 2047.87,
   "end": 2049.24,
@@ -994,6 +1038,28 @@
   "created": "2026-12-08T07:53:40.809Z",
   "applied_at": "2026-12-08T18:26:44Z",
   "resolution": "Verified by ear as harmonium-only between vocal exit at 2053.45s and return at 2054.41s, added [2053.55, 2054.37] to corrections.json no_voice, and retranscribed to remove all stray harmonium notes."
+ },
+ {
+  "id": "mxjcq3k3-gscu",
+  "start": 2076.68,
+  "end": 2078.89,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:00:57.603Z",
+  "applied_at": "2026-12-11T19:10:27Z",
+  "resolution": "Verified by ear as harmonium-only after the singer's 2076.10s phrase end; added [2076.12, 2078.89] to corrections.json no_voice and retranscribed to remove all 12 stray bleed notes."
+ },
+ {
+  "id": "mxjcvy8y-26yf",
+  "start": 2118.09,
+  "end": 2120.38,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:05:30.658Z",
+  "applied_at": "2026-12-11T19:10:27Z",
+  "resolution": "Verified as digital silence with a -47 dB harmonium overtone blip at 2119.73-2119.83s; added [2118.09, 2120.38] to corrections.json no_voice and retranscribed to remove all 3 stray bleed notes."
  },
  {
   "id": "mx82tt9f-zg7b",

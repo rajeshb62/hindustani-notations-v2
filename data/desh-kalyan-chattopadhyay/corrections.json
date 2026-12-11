@@ -97,6 +97,11 @@
       "feedback": "no singing in this stretch except vocal onset at end"
     },
     {
+      "start": 745.26,
+      "end": 745.69,
+      "feedback": "no singing in this stretch, harmonium bleed (trimmed before 745.70s vocal entry)"
+    },
+    {
       "start": 830.91,
       "end": 832.45,
       "feedback": "no singing / vocals, only bg instruments"
@@ -227,6 +232,11 @@
       "feedback": "no singing in this stretch, only bg instruments / harmonium bleed"
     },
     {
+      "start": 1970.15,
+      "end": 1972.43,
+      "feedback": "no singing in this stretch, harmonium bleed (trimmed before 1972.44s vocal entry)"
+    },
+    {
       "start": 2021.91,
       "end": 2024.77,
       "why": "listener: just background instruments, no voice"
@@ -242,14 +252,24 @@
       "feedback": "no singing before 2046.20s vocal onset"
     },
     {
-      "start": 2046.6,
+      "start": 2047.02,
       "end": 2049.24,
-      "feedback": "harmonium and tabla only after brief vocal burst at 2046.20-2046.60s"
+      "feedback": "harmonium and tabla only after 'ma pa ni ni sa' vocal phrase at 2046.20-2047.00s"
     },
     {
       "start": 2053.55,
       "end": 2054.37,
       "feedback": "no singing in this stretch at all, harmonium prominent"
+    },
+    {
+      "start": 2076.12,
+      "end": 2078.89,
+      "feedback": "no singing in this stretch, harmonium bleed after 2076.10s vocal end"
+    },
+    {
+      "start": 2118.09,
+      "end": 2120.38,
+      "feedback": "no singing in this stretch, stray harmonium overtone bleed at 2119.73-2119.83s"
     },
     {
       "start": 2395.2,
