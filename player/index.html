@@ -421,24 +421,32 @@ function currentSa(t){
 }
 
 let envRaw = null;
+const OCT_SCALE = [0.125, 0.25, 0.5, 1, 2, 4, 8];
 function setPos(nextPos){
   POS = nextPos || TABLE_POS;
   posKeys = Object.keys(POS);
-  posCents = new Float64Array(posKeys.length);
-  posColors = new Array(posKeys.length);
-  posKomal = new Uint8Array(posKeys.length);
-  posNames = new Array(posKeys.length);
+  const n = posKeys.length;
+  posCents = new Float64Array(n);
+  posRatio = new Float64Array(n);
+  posColors = new Array(n);
+  posKomal = new Uint8Array(n);
+  posNames = new Array(n);
+  posLabels = new Array(n * 7);
   posIndex = Object.create(null);
-  for(let i = 0; i < posKeys.length; i++){
+  for(let i = 0; i < n; i++){
     const k = posKeys[i];
     posIndex[k] = i;
     posCents[i] = POS[k];
+    posRatio[i] = Math.pow(2, POS[k] / 1200);
     posColors[i] = COLORS[k] || '#fff';
     posKomal[i] = KOMAL.has(k) ? 1 : 0;
     posNames[i] = NAMES[k] || k;
+    for(let o = -3; o <= 3; o++){
+      posLabels[i * 7 + (o + 3)] = labelFor(k, o);
+    }
   }
 }
-let posKeys = [], posCents = new Float64Array(0), posColors = [], posKomal = new Uint8Array(0), posNames = [], posIndex = Object.create(null);
+let posKeys = [], posCents = new Float64Array(0), posRatio = new Float64Array(0), posColors = [], posKomal = new Uint8Array(0), posNames = [], posLabels = [], posIndex = Object.create(null);
 setPos(TABLE_POS);
 
 function swaraMask(list){
@@ -567,12 +575,14 @@ function remap(){
     }
     const best = posKeys[bestIdx];
     const idealCents = posCents[bestIdx] + 1200 * bo;
-    const ideal = sa * Math.pow(2, idealCents / 1200);
+    const octIdx = bo + 3;
+    const ideal = sa * posRatio[bestIdx] * (octIdx >= 0 && octIdx < 7 ? OCT_SCALE[octIdx] : Math.pow(2, bo));
+    const lbl = (octIdx >= 0 && octIdx < 7) ? posLabels[bestIdx * 7 + octIdx] : labelFor(best, bo);
     out[i] = {
       t: nt, dur: ndur, hz: nhz, conf: nconf,
       glide: nglide, onset: nonset, orn: norn, raga_only: nragaOnly,
       swara: best, octave: bo, cents_off: err, idealCents,
-      label: labelFor(best, bo), ideal,
+      label: lbl, ideal,
       color: posColors[bestIdx], komal: posKomal[bestIdx] === 1, name: posNames[bestIdx],
     };
   }
@@ -1963,7 +1973,7 @@ function tick(){
     wahBtn.setAttribute('aria-label', playing ? 'Wah!' : 'Wah! (while the track plays)');
   }
   renderRaga(t, false);
-  const dur = audio.duration || 0;
+  const dur = audio.duration || perf?.duration || 0;
   const pct = dur ? Math.round((t / dur) * 10000) / 100 : 0;
   if(pct !== lastScrubVal){ lastScrubVal = pct; $('scrub').value = pct; }
   const tLabel = `${fmt(t)} / ${fmt(dur)}`;
@@ -3578,6 +3588,7 @@ let perfLoadSeq = 0;
 let perfDir = '';
 const catalogByPath = new Map();
 const perfCache = new Map();
+const notesCache = new Map();
 const detailPromises = new Map();
 let detailIdleTimer = 0;
 
@@ -3734,7 +3745,14 @@ async function loadPerf(url, fromStart = false){
     audioSources = resolvedSources;
   }
   applyMix();
-  remap();
+  const cachedNotes = READONLY ? notesCache.get(url) : null;
+  if(cachedNotes){
+    allNotes = cachedNotes;
+    applyView();
+  } else {
+    remap();
+    if(READONLY) notesCache.set(url, allNotes);
+  }
   initAmbientRange();
   if(droneGain) syncDrone();
   $('meta').textContent = perf.title + ' · press play';
