@@ -1062,6 +1062,61 @@
   "resolution": "Verified as digital silence with a -47 dB harmonium overtone blip at 2119.73-2119.83s; added [2118.09, 2120.38] to corrections.json no_voice and retranscribed to remove all 3 stray bleed notes."
  },
  {
+  "id": "mxjd504q-4jfv",
+  "start": 2188.17,
+  "end": 2189.05,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:12:33.002Z",
+  "applied_at": "2026-12-11T19:21:56Z",
+  "resolution": "Verified by ear and RMS that only faint harmonium bleed precedes the 2189.28s vocal entry; added [2188.17, 2189.25] to corrections.json no_voice and retranscribed to remove all 3 stray bleed notes."
+ },
+ {
+  "id": "mxjd5d87-6oif",
+  "start": 2201.29,
+  "end": 2203.13,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:12:49.975Z",
+  "applied_at": "2026-12-11T19:21:56Z",
+  "resolution": "Verified by ear and RMS as digital silence with faint harmonium bleed before the 2203.38s vocal entry; added [2201.29, 2203.13] to corrections.json no_voice and retranscribed to remove all 4 stray bleed notes."
+ },
+ {
+  "id": "mxjd5ujh-8bt1",
+  "start": 2209.58,
+  "end": 2210.42,
+  "text": "no singing",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:13:12.413Z",
+  "applied_at": "2026-12-11T19:21:56Z",
+  "resolution": "Verified by ear as a harmonium solo fill between the 2209.25s vocal end and 2210.47s vocal re-entry; added [2209.45, 2210.46] to corrections.json no_voice and retranscribed to remove all 4 stray bleed notes."
+ },
+ {
+  "id": "mxjdaevk-nz6p",
+  "start": 2283.89,
+  "end": 2288.27,
+  "text": "no singing except probably the last note right at the end of this period",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:16:45.392Z",
+  "applied_at": "2026-12-11T19:21:56Z",
+  "resolution": "Verified by ear as harmonium bleed between the singer's 2283.92s S' resolution and 2288.22s vocal re-entry; added [2283.92, 2288.20] to corrections.json no_voice, trimmed the 2281-2288s Vistar phase to 2281-2284s, and retranscribed to remove all 11 stray bleed notes."
+ },
+ {
+  "id": "mxjdcf4a-mwjk",
+  "start": 2288.23,
+  "end": 2303.15,
+  "text": "singer is singing swars. is it sargam? is it taan?",
+  "mode": "audio",
+  "status": "applied",
+  "created": "2026-12-11T19:18:19.018Z",
+  "applied_at": "2026-12-11T19:21:56Z",
+  "resolution": "Confirmed by ear this entire stretch is Sargam (fast sargam taan singing explicit swara names: 'Re Re Re Re Ma Ma Ma Ma Re Re Pa Pa...' resolving into the mukhda at 2303.15s), and added the missing 2288-2303s Sargam phase to expression.json."
+ },
+ {
   "id": "mx82tt9f-zg7b",
   "start": 2395.22,
   "end": 2398.52,
