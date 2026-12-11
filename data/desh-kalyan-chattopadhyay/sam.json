@@ -1,6 +1,6 @@
 {
  "slug": "desh-kalyan-chattopadhyay",
- "taps_used": 37,
+ "taps_used": 40,
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
  "anchors": [
@@ -22,6 +22,7 @@
   1411.273,
   1649.625,
   1658.006,
+  1663.964,
   1669.605,
   1674.854,
   1685.19,
@@ -38,6 +39,8 @@
   2183.559,
   2208.633,
   2222.382,
+  2226.092,
+  2229.672,
   2247.184,
   2335.865,
   2384.752
@@ -65,7 +68,7 @@
    "count": 168,
    "cycle_s_range": [
     3.32,
-    5.85
+    5.96
    ],
    "median_corr": 0.5,
    "mode": "tap",
@@ -346,7 +349,7 @@
   },
   {
    "t": 1658.006,
-   "cycle_s": 5.5,
+   "cycle_s": 5.96,
    "corr": 1.0,
    "taal": "teentaal",
    "source": "tap",
@@ -355,16 +358,18 @@
    "t_tapped": 1658.2
   },
   {
-   "t": 1663.72,
+   "t": 1663.964,
    "taal": "teentaal",
-   "source": "seeded",
-   "refine": "audit-stroke",
-   "corr": 0.5,
-   "cycle_s": 5.71
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 5.96,
+   "t_tapped": 1664.113,
+   "t_tracked": 1663.72
   },
   {
    "t": 1669.571,
-   "cycle_s": 5.85,
+   "cycle_s": 5.61,
    "corr": 1.0,
    "taal": "teentaal",
    "source": "tap",
@@ -1350,20 +1355,24 @@
    "t_tracked": 2222.17
   },
   {
-   "t": 2225.879,
+   "t": 2226.092,
    "taal": "teentaal",
-   "source": "seeded",
-   "refine": "tap-propagation",
-   "corr": 0.5,
-   "cycle_s": 3.48
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 3.7,
+   "t_tapped": 2226.24,
+   "t_tracked": 2225.879
   },
   {
-   "t": 2229.536,
+   "t": 2229.672,
    "taal": "teentaal",
-   "source": "seeded",
-   "refine": "tap-propagation",
-   "corr": 0.5,
-   "cycle_s": 3.66
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 3.58,
+   "t_tapped": 2229.849,
+   "t_tracked": 2229.536
   },
   {
    "t": 2233.118,
@@ -1371,7 +1380,7 @@
    "source": "seeded",
    "refine": "tap-propagation",
    "corr": 0.5,
-   "cycle_s": 3.58
+   "cycle_s": 3.45
   },
   {
    "t": 2236.637,
@@ -1868,6 +1877,62 @@
     "own": 0.167,
     "best_other": "keherwa",
     "other": 0.107,
+    "flag": false
+   }
+  },
+  {
+   "span": [
+    1658.006,
+    1669.571
+   ],
+   "section": 1,
+   "taal": "teentaal",
+   "laya": "fast",
+   "taps": {
+    "1663.964": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 1663.805
+    }
+   },
+   "cause": "none",
+   "old_count": 1,
+   "new_count": 1,
+   "median_shift_s": 0.0,
+   "old_new_cycle_ratio": 1.0
+  },
+  {
+   "span": [
+    2222.396,
+    2247.184
+   ],
+   "section": 1,
+   "taal": "teentaal",
+   "laya": "fast",
+   "taps": {
+    "2226.092": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 2226.129
+    },
+    "2229.672": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 2229.532
+    }
+   },
+   "cause": "none",
+   "old_count": 6,
+   "new_count": 6,
+   "median_shift_s": 0.009,
+   "old_new_cycle_ratio": 0.996,
+   "taal_check": {
+    "own": 0.304,
+    "best_other": "keherwa",
+    "other": 0.174,
     "flag": false
    }
   }
