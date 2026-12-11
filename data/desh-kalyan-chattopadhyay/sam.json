@@ -49,10 +49,10 @@
    "end": 1654,
    "count": 28,
    "cycle_s_range": [
-    47.09,
+    46.54,
     63.56
    ],
-   "median_corr": 0.38,
+   "median_corr": 1.0,
    "mode": "tap",
    "rejected_anchors": []
   },
@@ -61,12 +61,12 @@
    "laya": "drut",
    "start": 1655,
    "end": 2395,
-   "count": 150,
+   "count": 168,
    "cycle_s_range": [
-    3.21,
-    5.93
+    3.32,
+    6.12
    ],
-   "median_corr": 0.311,
+   "median_corr": 0.5,
    "mode": "tap",
    "rejected_anchors": []
   }
@@ -1714,22 +1714,16 @@
    "refine": "khali-phase+onset",
    "corr": 0.5,
    "cycle_s": 3.53
-  },
+  }
+ ],
+ "dropped_sams": [
   {
    "t": 2388.286,
-   "taal": "teentaal",
-   "source": "seeded",
-   "refine": "khali-phase+onset",
-   "corr": 0.5,
-   "cycle_s": 3.45
+   "why": "tabla stops at 2384.76 (last Dha on Sam); the singer's closing cadence after it has no theka"
   },
   {
    "t": 2391.735,
-   "taal": "teentaal",
-   "source": "seeded",
-   "refine": "khali-phase+onset",
-   "corr": 0.5,
-   "cycle_s": 3.45
+   "why": "tabla stops at 2384.76 (last Dha on Sam); the singer's closing cadence after it has no theka"
   }
  ]
 }
