@@ -1566,6 +1566,56 @@ class TapPropagation(unittest.TestCase):
         oor = out_of_raga(perf)
         self.assertEqual([x["t"] for x in oor], [10.0, 130.0])
 
+    def test_detect_phases_curated_sargam_preserves_taan_and_excludes_sahitya(self):
+        import numpy as np
+        from pipeline.analyze_performance import detect_phases
+
+        dur = 90.0
+        n_sec = int(dur)
+        notes = []
+        # 0-30s: slow sargam (4 notes/s, below auto-sargam speed threshold)
+        # 30-33s: mukhda words (sahitya) — 3s long, must NOT be bridged over by sargam
+        # 33-55s: slow sargam (4 notes/s)
+        # 55-65s: fast aakaar taan (12 notes/s, wide span > 480c) — must remain Taan
+        # 65-80s: slow sargam (4 notes/s)
+        swaras = ["S", "R", "G", "P", "D", "S"]
+        pos = {"S": 0.0, "R": 204.0, "G": 386.0, "P": 702.0, "D": 906.0}
+        for s in range(80):
+            if 55 <= s < 65:
+                for k in range(12):
+                    sw = swaras[k % len(swaras)]
+                    notes.append({"t": s + k * 0.08, "dur": 0.075, "swara": sw, "octave": 0})
+            else:
+                for k in range(4):
+                    sw = swaras[(s + k) % 3]
+                    notes.append({"t": s + k * 0.24, "dur": 0.22, "swara": sw, "octave": 0})
+        perf = {"notes": notes, "swara_positions": pos}
+        phonetic = {
+            "sargam_pulses": np.zeros(n_sec, dtype=np.float32),
+            "other_pulses": np.zeros(n_sec, dtype=np.float32),
+            "match_pulses": np.zeros(n_sec, dtype=np.float32),
+        }
+        taal_sections = [{"start": 0.0, "end": dur}]
+        phases = detect_phases(
+            perf,
+            sams=[31.0],
+            taal_sections=taal_sections,
+            phonetic=phonetic,
+            duration=dur,
+            sahitya=[(30.0, 33.0)],
+            sargam=[(5.0, 78.0)],
+        )
+        # Slow curated sargam sections are labeled Sargam, not Vistar
+        sargam_spans = [(p["start"], p["end"]) for p in phases if p["type"] == "sargam"]
+        taan_spans = [(p["start"], p["end"]) for p in phases if p["type"] == "taan"]
+        self.assertTrue(any(a <= 10 and b >= 28 for a, b in sargam_spans), phases)
+        self.assertTrue(any(a <= 36 and b >= 52 for a, b in sargam_spans), phases)
+        self.assertTrue(any(a <= 68 and b >= 76 for a, b in sargam_spans), phases)
+        # Fast Taan run inside the curated range stays Taan
+        self.assertTrue(any(a <= 57 and b >= 63 for a, b in taan_spans), phases)
+        # Mukhda (sahitya) at 30-33s is NOT labeled Sargam and NOT bridged over
+        self.assertFalse(any(a < 32.5 and b > 30.5 for a, b in sargam_spans), phases)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -545,6 +545,7 @@ def detect_phases(
     phonetic: dict[str, np.ndarray],
     duration: float,
     sahitya: list[tuple[float, float]] | None = None,
+    sargam: list[tuple[float, float]] | None = None,
 ) -> list[dict]:
     """Build smooth, non-flickering macro phases: alap, sargam, taar, taan, vistar.
 
@@ -604,6 +605,10 @@ def detect_phases(
     for a, b in sahitya or []:
         words[max(0, int(math.floor(a))) : min(n_sec, int(math.ceil(b)))] = True
 
+    curated_sargam = np.zeros(n_sec, dtype=bool)
+    for a, b in sargam or []:
+        curated_sargam[max(0, int(math.floor(a))) : min(n_sec, int(math.ceil(b)))] = True
+
     # Classify each second using a 5-second centered rolling context
     def classify(t: int, allow_sargam: bool) -> str | None:
         lo = max(0, t - 2)
@@ -644,6 +649,11 @@ def detect_phases(
         if n_rate >= 10.0 and span_c >= 480.0 and (sp_rate + op_w / w) < 0.85:
             return "taan"
 
+        # 3b. Listener-confirmed sargam (e.g. slow vilambit sargam below fast note-rate thresholds),
+        #     still respecting sahitya/mukhda words and preserving faster Taan / Taar runs above.
+        if allow_sargam and curated_sargam[t]:
+            return "sargam"
+
         # 4. Vistar: calm, unhurried elaboration
         if n_rate <= 8.0:
             return "vistar"
@@ -651,7 +661,8 @@ def detect_phases(
 
     raw_lbl: list[str | None] = [classify(t, not words[t]) for t in range(n_sec)]
     if words.any():
-        # A Sargam run (gaps <= 3.5 s) within 2 s of sung words is the words, not sargam.
+        # A Sargam run (gaps <= 3.5 s) within 2 s of sung words is the words, not sargam,
+        # unless the listener explicitly confirmed sargam in that span.
         t = 0
         while t < n_sec:
             if raw_lbl[t] != "sargam":
@@ -661,7 +672,7 @@ def detect_phases(
             # Same reach as the later bridging of Sargam runs (gaps up to ~3.5 s, any label).
             while b + 1 < n_sec and any(x == "sargam" for x in raw_lbl[b + 1 : b + 5]):
                 b += 1
-            if words[max(0, a - 2) : min(n_sec, b + 3)].any():
+            if not curated_sargam[a : b + 1].any() and words[max(0, a - 2) : min(n_sec, b + 3)].any():
                 for u in range(a, b + 1):
                     raw_lbl[u] = classify(u, False)
             t = b + 1
@@ -680,7 +691,12 @@ def detect_phases(
     for t, lbl in enumerate(raw_lbl):
         if lbl is None:
             continue
-        if runs and runs[-1]["type"] == lbl and t <= runs[-1]["end"] + 2.0:
+        if (
+            runs
+            and runs[-1]["type"] == lbl
+            and t <= runs[-1]["end"] + 2.0
+            and not (lbl == "sargam" and words[int(runs[-1]["end"]) : t].any())
+        ):
             runs[-1]["end"] = float(t + 1)
         else:
             runs.append({"start": float(t), "end": float(t + 1), "type": lbl, "label": LABEL_TEXT[lbl]})
@@ -691,7 +707,12 @@ def detect_phases(
         if r["end"] - r["start"] < MIN_DUR[r["type"]]:
             continue
         bridge = 3.5 if r["type"] == "sargam" else 2.5
-        if cleaned and cleaned[-1]["type"] == r["type"] and r["start"] - cleaned[-1]["end"] <= bridge:
+        if (
+            cleaned
+            and cleaned[-1]["type"] == r["type"]
+            and r["start"] - cleaned[-1]["end"] <= bridge
+            and not (r["type"] == "sargam" and words[int(cleaned[-1]["end"]) : int(r["start"])].any())
+        ):
             cleaned[-1]["end"] = r["end"]
         else:
             cleaned.append(r)
@@ -712,6 +733,15 @@ def sahitya_ranges(d: Path) -> list[tuple[float, float]]:
     if cp.exists():
         out.extend((float(c["start"]), float(c["end"])) for c in json.loads(cp.read_text()).get("sahitya", []))
     return out
+
+
+def sargam_ranges(d: Path) -> list[tuple[float, float]]:
+    """Listener-marked ranges where swara names (sargam / sargam taans) are sung,
+    from corrections.json "sargam"."""
+    cp = d / "corrections.json"
+    if not cp.exists():
+        return []
+    return [(float(c["start"]), float(c["end"])) for c in json.loads(cp.read_text()).get("sargam", [])]
 
 
 def merge_curated_tihais(detected: list[dict], d: Path) -> list[dict]:
@@ -803,7 +833,15 @@ def analyze_recording(
             aligner_bundle=aligner_bundle,
             cache_path=d / "work" / "phonetic_grid.npz",
         )
-        phases = detect_phases(perf, sams, taal_sections, phonetic, duration, sahitya=sahitya_ranges(d))
+        phases = detect_phases(
+            perf,
+            sams,
+            taal_sections,
+            phonetic,
+            duration,
+            sahitya=sahitya_ranges(d),
+            sargam=sargam_ranges(d),
+        )
     meends = detect_meends(contour)
     andolans = detect_andolans(contour, notes, perf)
     gamaks = detect_gamaks(contour, env_arr, env_step)

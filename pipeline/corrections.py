@@ -13,6 +13,10 @@ feedback.json (only entries that clearly say what is there):
   transcription and audited in removed_notes with reason "listener".
 - sahitya: ranges where the listener hears words (bandish text), not sargam.
   Used by analyze_performance so no Sargam phase is formed there.
+- sargam: ranges where the listener hears swara names (sargam / sargam taans),
+  including slow vilambit sargam below detect_phases's fast-sargam note-rate
+  threshold. Used by analyze_performance to label non-sahitya voiced stretches
+  as Sargam while preserving faster Taan / Taar Saptak runs.
 - tihai: listener-confirmed tihais missed by detect_tihais (e.g. a bol tihai
   that lands on the mukhda pickup before Sam rather than squarely on Sam).
   Merged into expression.json by analyze_performance.

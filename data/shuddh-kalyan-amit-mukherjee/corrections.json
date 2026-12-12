@@ -22,5 +22,17 @@
    "why": "artist pauses singing to explain Hazrat Amir Khusrau's Persian rubaiyat in Hindi to the audience"
   }
  ],
- "drop_notes": []
+ "drop_notes": [],
+ "sargam": [
+  {
+   "start": 1532.26,
+   "end": 1841.24,
+   "why": "listener: vilambit sargam throughout (except mukhda returns near Sam)"
+  },
+  {
+   "start": 1841.88,
+   "end": 2011.58,
+   "why": "listener: faster sargam / sargam taans throughout (except mukhda returns near Sam)"
+  }
+ ]
 }
