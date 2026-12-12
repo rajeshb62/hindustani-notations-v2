@@ -1,37 +1,30 @@
 {
- "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
- "no_voice": [
-  {
-   "start": 380.4,
-   "end": 388.03,
-   "feedback": "background music only here- tanpura tabla notes"
-  },
-  {
-   "start": 1204.32,
-   "end": 1208.16,
-   "feedback": "no singing at all in this stretch, just bg instruments"
-  },
-  {
-   "start": 1208.2,
-   "end": 1217.02,
-   "feedback": "spoken words in this stretch only. there is no singing"
-  }
- ],
- "drop_notes": [
-  {
-   "start": 144.5,
-   "end": 145.1,
-   "labels": [
-    "M+"
-   ],
-   "feedback": "there is a stray M+ note in 2:24 around that i dont think is coming from voice"
-  }
- ],
- "sahitya": [
-  {
-   "start": 13.0,
-   "end": 17.0,
-   "feedback": "0:13-0:16 no sargam in this section sung by singer"
-  }
- ]
+  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+  "no_voice": [
+    {
+      "start": 380.4,
+      "end": 388.03,
+      "feedback": "background music only here- tanpura tabla notes"
+    },
+    {
+      "start": 1204.32,
+      "end": 1208.16,
+      "feedback": "no singing at all in this stretch, just bg instruments"
+    },
+    {
+      "start": 1208.2,
+      "end": 1217.02,
+      "feedback": "spoken words in this stretch only. there is no singing"
+    }
+  ],
+  "drop_notes": [
+    {
+      "start": 144.5,
+      "end": 145.1,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "there is a stray M+ note in 2:24 around that i dont think is coming from voice"
+    }
+  ]
 }

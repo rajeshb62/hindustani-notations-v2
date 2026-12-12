@@ -46,36 +46,5 @@
       ],
       "feedback": "this G* something G* towards the end are not sung notes, may be bg instruments"
     }
-  ],
-  "sahitya": [
-    {
-      "start": 1311.11,
-      "end": 1313.08,
-      "feedback": "there is no sargam sung by singer here"
-    },
-    {
-      "start": 1469.83,
-      "end": 1475.77,
-      "feedback": "there is no sargam sung by singer in this stretch / no sargam sung here by singer"
-    },
-    {
-      "start": 1708.87,
-      "end": 1712.27,
-      "feedback": "it is 'begun gun ga' sahitya sung by singer till here this point"
-    }
-  ],
-  "tihai": [
-    {
-      "start": 1705.84,
-      "end": 1710.65,
-      "sam": 1710.48,
-      "period_s": 1.79,
-      "pulses": [
-        1705.94,
-        1707.72,
-        1709.52
-      ],
-      "why": "3-fold 'begun gun ga' closing tihai (8-matra half-cycle period) ending drut Teentaal chhota khayal onto Sam at 28:30.48 before Tarana"
-    }
   ]
 }

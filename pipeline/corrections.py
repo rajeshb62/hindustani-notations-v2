@@ -11,16 +11,13 @@ feedback.json (only entries that clearly say what is there):
 - drop_notes: specific notes the listener heard as not the singer's (e.g. a
   Sa' between Pa's that coincides with a tabla stroke). Removed after
   transcription and audited in removed_notes with reason "listener".
-- sahitya: ranges where the listener hears words (bandish text), not sargam.
-  Used by analyze_performance so no Sargam phase is formed there.
-- sargam: ranges where the listener hears swara names (sargam / sargam taans),
-  including slow vilambit sargam below detect_phases's fast-sargam note-rate
-  threshold. Used by analyze_performance to label non-sahitya voiced stretches
-  as Sargam while preserving faster Taan / Taar Saptak runs.
-- tihai: listener-confirmed tihais missed by detect_tihais (e.g. a bol tihai
-  that lands on the mukhda pickup before Sam rather than squarely on Sam).
-  Merged into expression.json by analyze_performance.
 - voice_in_accompaniment: ranges where the listener hears the singer right
+
+Note: macro phase (`alap`/`vistar`/`sargam`/`taan`/`taar`) and `tihai`
+detection in `pipeline.analyze_performance` are now 100% automated from the
+three acoustic rolls (pitch contour + phonetic roll + rhythm roll) and never
+read manual phase/tihai overrides (`sahitya`/`sargam`/`tihai`) from
+`corrections.json`.
   through, but the vocal stem has gaps because the separator put the voice in
   no_vocals.wav (a very low voice sitting on the tanpura's mandra Sa: Yaman
   5:56-6:00 is digital silence in vocals.wav). Inside these ranges only, gaps in
