@@ -1,526 +1,483 @@
 {
  "slug": "marwa-maya-motagaonkar",
- "taps_used": 37,
+ "taps_used": 0,
  "pruned_manual_taps": 0,
  "rejected_anchors": [],
- "anchors": [
-  170.925,
-  242.037,
-  362.515,
-  434.762,
-  506.572,
-  580.479,
-  653.856,
-  726.789,
-  873.221,
-  946.281,
-  1018.743,
-  1165.898,
-  1238.269,
-  1385.499,
-  1460.499,
-  2034.721,
-  2105.848,
-  2167.611,
-  2228.328,
-  2350.44,
-  2409.763,
-  2469.121,
-  2528.329,
-  2585.323,
-  2640.892,
-  2694.753,
-  2748.644,
-  2757.486,
-  2763.554,
-  2769.757,
-  2775.84,
-  2782.03,
-  2788.21,
-  2794.31,
-  2800.44,
-  2806.31,
-  2812.43
- ],
+ "anchors": [],
  "sections": [
   {
    "taal": "ektaal",
    "laya": "ati-vilambit",
-   "start": 168,
-   "end": 306,
+   "start": 168.0,
+   "end": 306.0,
    "count": 2,
    "cycle_s_range": [
-    71.0,
-    71.1
+    71.11,
+    71.11
    ],
-   "median_corr": null,
-   "mode": "tap",
+   "mode": "zero-tap-3mod",
    "rejected_anchors": []
   },
   {
    "taal": "ektaal",
    "laya": "ati-vilambit",
-   "start": 312,
-   "end": 2751,
+   "start": 312.0,
+   "end": 2751.0,
    "count": 36,
    "cycle_s_range": [
-    51.81,
-    73.83
+    53.86,
+    75.0
    ],
-   "median_corr": 0.476,
-   "mode": "tap",
+   "mode": "zero-tap-3mod",
    "rejected_anchors": []
   },
   {
    "taal": "teentaal",
    "laya": "drut",
-   "start": 2754,
-   "end": 2818,
+   "start": 2754.0,
+   "end": 2818.0,
    "count": 10,
    "cycle_s_range": [
-    5.87,
-    6.2
+    5.86,
+    6.18
    ],
-   "median_corr": null,
-   "mode": "tap",
+   "mode": "zero-tap-3mod",
    "rejected_anchors": []
   }
  ],
  "sams": [
   {
-   "t": 170.925,
-   "cycle_s": 71.1,
-   "corr": 1.0,
+   "t": 170.92,
+   "cycle_s": 71.11,
+   "corr": 3.122,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 170.912,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 242.037,
-   "cycle_s": 71.0,
-   "corr": 1.0,
+   "t": 242.031,
+   "cycle_s": 71.11,
+   "corr": 3.556,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 242.01,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 362.515,
-   "cycle_s": 72.26,
-   "corr": 1.0,
+   "t": 362.51,
+   "cycle_s": 72.25,
+   "corr": 5.161,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 362.496,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 434.762,
-   "cycle_s": 67.22,
-   "corr": 1.0,
+   "t": 434.755,
+   "cycle_s": 71.81,
+   "corr": 5.342,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 434.752,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 506.572,
-   "cycle_s": 68.18,
-   "corr": 1.0,
+   "t": 506.566,
+   "cycle_s": 73.91,
+   "corr": 5.251,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 506.549,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 580.479,
-   "cycle_s": 69.2,
-   "corr": 1.0,
+   "t": 580.473,
+   "cycle_s": 73.38,
+   "corr": 5.049,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 580.461,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 653.856,
-   "cycle_s": 70.09,
-   "corr": 1.0,
+   "t": 653.85,
+   "cycle_s": 72.98,
+   "corr": 5.146,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 653.834,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 726.789,
-   "cycle_s": 70.88,
-   "corr": 1.0,
+   "t": 726.832,
+   "cycle_s": 72.32,
+   "corr": 5.039,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 726.808,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 799.159,
-   "cycle_s": 72.34,
-   "corr": 0.444,
-   "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 799.144,
-   "refine": "onset"
-  },
-  {
-   "t": 873.221,
+   "t": 799.152,
    "cycle_s": 74.06,
-   "corr": 1.0,
+   "corr": 3.801,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 871.539,
-   "refine": "theka+raaja",
-   "ear_confirmed": true
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 946.281,
+   "t": 873.216,
    "cycle_s": 73.06,
-   "corr": 1.0,
+   "corr": 3.207,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 946.249,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1018.743,
-   "cycle_s": 72.92,
-   "corr": 1.0,
+   "t": 946.275,
+   "cycle_s": 72.46,
+   "corr": 3.76,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1018.725,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1091.64,
-   "cycle_s": 72.89,
-   "corr": 0.476,
+   "t": 1018.737,
+   "cycle_s": 72.9,
+   "corr": 4.525,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1091.619,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1165.898,
-   "cycle_s": 73.28,
-   "corr": 1.0,
+   "t": 1091.634,
+   "cycle_s": 74.26,
+   "corr": 2.147,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1165.87,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1238.269,
-   "cycle_s": 73.3,
-   "corr": 1.0,
+   "t": 1165.892,
+   "cycle_s": 72.37,
+   "corr": 3.898,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1238.246,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1312.107,
-   "cycle_s": 73.83,
-   "corr": 0.512,
+   "t": 1238.263,
+   "cycle_s": 73.84,
+   "corr": 5.536,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1312.078,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1385.499,
+   "t": 1312.102,
    "cycle_s": 73.39,
-   "corr": 1.0,
+   "corr": 3.385,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1384.573,
-   "refine": "theka+raaja",
-   "ear_confirmed": true
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1460.499,
+   "t": 1385.493,
    "cycle_s": 75.0,
-   "corr": 1.0,
+   "corr": 3.023,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1460.481,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1532.922,
+   "t": 1460.493,
    "cycle_s": 72.42,
-   "corr": 0.574,
+   "corr": 3.371,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1532.896,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1605.192,
-   "cycle_s": 72.28,
-   "corr": 0.46,
+   "t": 1532.916,
+   "cycle_s": 72.27,
+   "corr": 3.686,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1605.172,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1676.657,
-   "cycle_s": 71.46,
-   "corr": 0.436,
+   "t": 1605.186,
+   "cycle_s": 71.47,
+   "corr": 4.338,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1676.629,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1748.734,
+   "t": 1676.651,
    "cycle_s": 72.08,
-   "corr": 0.581,
+   "corr": 3.145,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1748.706,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1820.79,
+   "t": 1748.727,
    "cycle_s": 72.06,
-   "corr": 0.512,
+   "corr": 3.635,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1820.762,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1892.867,
+   "t": 1820.784,
    "cycle_s": 72.08,
-   "corr": 0.642,
+   "corr": 3.594,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1892.838,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1963.672,
-   "cycle_s": 70.82,
-   "corr": 0.647,
+   "t": 1892.86,
+   "cycle_s": 70.81,
+   "corr": 2.958,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1963.657,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2034.721,
-   "cycle_s": 71.05,
-   "corr": 0.406,
+   "t": 1963.666,
+   "cycle_s": 71.03,
+   "corr": 3.273,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 2030.904,
-   "refine": "theka+raaja"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2105.848,
+   "t": 2034.697,
    "cycle_s": 71.13,
-   "corr": 1.0,
+   "corr": 3.206,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2098.89,
-   "refine": "listener"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2167.611,
-   "cycle_s": 61.76,
-   "corr": 1.0,
+   "t": 2105.826,
+   "cycle_s": 61.78,
+   "corr": 4.71,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2164.86,
-   "refine": "listener"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2228.328,
+   "t": 2167.605,
    "cycle_s": 60.72,
-   "corr": 1.0,
+   "corr": 3.766,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2228.296,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2289.162,
-   "cycle_s": 60.84,
-   "corr": 0.492,
+   "t": 2228.322,
+   "cycle_s": 60.83,
+   "corr": 3.728,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 2289.137,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2350.44,
-   "cycle_s": 59.99,
-   "corr": 1.0,
+   "t": 2289.156,
+   "cycle_s": 61.28,
+   "corr": 2.95,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2350.418,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2409.763,
-   "cycle_s": 59.33,
-   "corr": 1.0,
+   "t": 2350.433,
+   "cycle_s": 59.32,
+   "corr": 5.066,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2409.743,
-   "refine": "onset",
-   "ear_confirmed": true
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2469.121,
-   "cycle_s": 57.05,
-   "corr": 1.0,
+   "t": 2409.757,
+   "cycle_s": 59.36,
+   "corr": 4.68,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2469.09,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2528.329,
-   "cycle_s": 55.49,
-   "corr": 1.0,
+   "t": 2469.115,
+   "cycle_s": 59.21,
+   "corr": 4.428,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2528.314,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2585.323,
-   "cycle_s": 53.9,
-   "corr": 1.0,
+   "t": 2528.32,
+   "cycle_s": 57.0,
+   "corr": 4.323,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2585.304,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2640.892,
-   "cycle_s": 52.31,
-   "corr": 1.0,
+   "t": 2585.317,
+   "cycle_s": 55.57,
+   "corr": 4.044,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2640.878,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2694.753,
-   "cycle_s": 51.81,
-   "corr": 1.0,
+   "t": 2640.886,
+   "cycle_s": 53.86,
+   "corr": 3.052,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2694.74,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2748.644,
-   "cycle_s": 51.81,
-   "corr": 1.0,
+   "t": 2694.747,
+   "cycle_s": 53.89,
+   "corr": 4.233,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 2748.633,
-   "refine": "onset"
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2757.486,
-   "cycle_s": 6.07,
-   "corr": 1.0,
+   "t": 2748.638,
+   "cycle_s": 53.89,
+   "corr": 3.868,
+   "taal": "ektaal",
+   "laya": "ati-vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2757.493,
+   "cycle_s": 6.14,
+   "corr": 1.385,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 2757.51,
-   "refine": "onset",
-   "basis": "vocal landing (Ni Sa Re Ga Ma Dha) on the even 6.1 s grid; tabla soft"
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 2763.554,
-   "cycle_s": 6.07,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 2763.58,
-   "refine": "onset",
-   "t_tapped": 2763.641
-  },
-  {
-   "t": 2769.757,
-   "cycle_s": 6.2,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 2769.8,
-   "refine": "onset",
-   "t_tapped": 2769.757
-  },
-  {
-   "t": 2775.84,
-   "cycle_s": 6.08,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tapped": 2775.785
-  },
-  {
-   "t": 2782.03,
-   "cycle_s": 6.19,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tapped": 2781.963
-  },
-  {
-   "t": 2788.21,
-   "cycle_s": 6.18,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tapped": 2788.125
-  },
-  {
-   "t": 2794.31,
-   "cycle_s": 6.1,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tapped": 2794.267
-  },
-  {
-   "t": 2800.44,
-   "cycle_s": 6.13,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "seeded",
-   "basis": "tabla pattern, evenly between 46:34.3 and 46:52.4 (listener tap 46:39.93 was 0.5 s early)"
-  },
-  {
-   "t": 2806.31,
-   "cycle_s": 5.87,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "seeded",
-   "basis": "strong Dha + tabla pattern (listener taps 46:45.88/46:46.18)"
-  },
-  {
-   "t": 2812.43,
+   "t": 2763.635,
    "cycle_s": 6.12,
-   "corr": 1.0,
+   "corr": 2.006,
    "taal": "teentaal",
-   "source": "seeded",
-   "basis": "tabla pattern + vocal landing (Ni Sa Re Ga Ma Dha)"
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2769.752,
+   "cycle_s": 6.03,
+   "corr": 1.894,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2775.779,
+   "cycle_s": 6.18,
+   "corr": 3.139,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2781.957,
+   "cycle_s": 6.16,
+   "corr": 4.182,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2788.119,
+   "cycle_s": 6.13,
+   "corr": 3.862,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2794.247,
+   "cycle_s": 6.07,
+   "corr": 4.251,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2800.313,
+   "cycle_s": 5.86,
+   "corr": 2.679,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2806.172,
+   "cycle_s": 6.11,
+   "corr": 2.879,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 2812.282,
+   "cycle_s": 6.11,
+   "corr": 2.94,
+   "taal": "teentaal",
+   "laya": "drut",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   }
  ],
- "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)",
- "rejected_taps": [
-  2705.34
- ]
+ "refined": "pipeline.audit_sam: zero-tap 3-modality (rhythm + pitch roll + phonetic roll, 1 ms)"
 }
