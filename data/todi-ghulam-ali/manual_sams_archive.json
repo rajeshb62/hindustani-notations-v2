@@ -1,0 +1,1298 @@
+{
+ "slug": "todi-ghulam-ali",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 35.918,
+   "cycle_s": 8.64,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 44.559,
+   "cycle_s": 8.55,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 52.96,
+   "cycle_s": 8.3,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 61.301,
+   "cycle_s": 8.21,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 69.402,
+   "cycle_s": 7.98,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 385.163,
+   "cycle_s": 6.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 385.367,
+   "t_tracked": 386.641
+  },
+  {
+   "t": 409.071,
+   "cycle_s": 7.96,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 409.093,
+   "t_tracked": 410.607
+  },
+  {
+   "t": 417.131,
+   "cycle_s": 8.06,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 417.252,
+   "t_tracked": 418.629
+  },
+  {
+   "t": 441.535,
+   "cycle_s": 8.09,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 441.706,
+   "t_tracked": 443.093
+  },
+  {
+   "t": 465.217,
+   "cycle_s": 7.65,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 465.529,
+   "t_tracked": 467.238
+  },
+  {
+   "t": 473.23,
+   "cycle_s": 8.01,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 473.243,
+   "t_tracked": 475.22
+  },
+  {
+   "t": 481.15,
+   "cycle_s": 7.92,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 481.166,
+   "t_tracked": 483.202
+  },
+  {
+   "t": 496.721,
+   "cycle_s": 8.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 496.886,
+   "t_tracked": 498.687
+  },
+  {
+   "t": 613.28,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 613.508,
+   "cycle_s": 7.76
+  },
+  {
+   "t": 620.513,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 620.823,
+   "cycle_s": 7.23
+  },
+  {
+   "t": 643.823,
+   "cycle_s": 7.71,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 644.237,
+   "t_tracked": 640.424
+  },
+  {
+   "t": 659.514,
+   "cycle_s": 7.94,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 659.633,
+   "t_tracked": 656.648
+  },
+  {
+   "t": 666.836,
+   "cycle_s": 7.32,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 667.212,
+   "t_tracked": 664.969
+  },
+  {
+   "t": 690.246,
+   "cycle_s": 8.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 690.327,
+   "t_tracked": 689.772
+  },
+  {
+   "t": 697.854,
+   "cycle_s": 7.61,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 721.161,
+   "cycle_s": 7.66,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 728.883,
+   "cycle_s": 7.66,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 775.777,
+   "cycle_s": 7.93,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 783.519,
+   "cycle_s": 7.69,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 791.401,
+   "cycle_s": 7.66,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 975.773,
+   "cycle_s": 5.8,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 975.928,
+   "t_tracked": 977.698
+  },
+  {
+   "t": 983.112,
+   "cycle_s": 7.34,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 983.149,
+   "t_tracked": 985.181
+  },
+  {
+   "t": 990.4,
+   "cycle_s": 7.29,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 990.495,
+   "t_tracked": 992.325
+  },
+  {
+   "t": 997.395,
+   "cycle_s": 7.0,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 997.647,
+   "t_tracked": 999.688
+  },
+  {
+   "t": 1004.758,
+   "cycle_s": 7.36,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1004.821,
+   "t_tracked": 1007.051
+  },
+  {
+   "t": 1012.14,
+   "cycle_s": 7.38,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1012.173,
+   "t_tracked": 1014.055
+  },
+  {
+   "t": 1020.129,
+   "cycle_s": 7.99,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1020.199,
+   "t_tracked": 1021.578
+  },
+  {
+   "t": 1027.731,
+   "cycle_s": 7.6,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1027.717,
+   "t_tracked": 1029.141
+  },
+  {
+   "t": 1034.762,
+   "cycle_s": 7.03,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1034.828,
+   "t_tracked": 1036.624
+  },
+  {
+   "t": 1042.338,
+   "cycle_s": 7.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1042.379,
+   "t_tracked": 1044.067
+  },
+  {
+   "t": 1049.735,
+   "cycle_s": 7.4,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1049.696,
+   "t_tracked": 1051.151
+  },
+  {
+   "t": 1056.779,
+   "cycle_s": 7.04,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1056.779,
+   "t_tracked": 1058.175
+  },
+  {
+   "t": 1063.361,
+   "cycle_s": 6.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1063.693,
+   "t_tracked": 1064.76
+  },
+  {
+   "t": 1070.532,
+   "cycle_s": 7.17,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1070.565,
+   "t_tracked": 1071.884
+  },
+  {
+   "t": 1077.827,
+   "cycle_s": 7.3,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1077.843,
+   "t_tracked": 1078.748
+  },
+  {
+   "t": 1085.245,
+   "cycle_s": 7.42,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1085.208,
+   "t_tracked": 1085.693
+  },
+  {
+   "t": 1092.737,
+   "cycle_s": 7.49,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1100.16,
+   "cycle_s": 7.34,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1107.423,
+   "cycle_s": 7.34,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1114.667,
+   "cycle_s": 7.34,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1122.389,
+   "cycle_s": 7.48,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1137.176,
+   "cycle_s": 7.66,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1144.738,
+   "cycle_s": 7.43,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1152.241,
+   "cycle_s": 7.34,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1159.704,
+   "cycle_s": 7.34,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1166.868,
+   "cycle_s": 7.19,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1208.477,
+   "cycle_s": 7.23,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1208.504,
+   "t_tracked": 1208.274
+  },
+  {
+   "t": 1216.198,
+   "cycle_s": 7.72,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1216.192,
+   "t_tracked": 1215.218
+  },
+  {
+   "t": 1228.747,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1235.811,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1250.757,
+   "cycle_s": 7.62,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1257.102,
+   "cycle_s": 6.35,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1257.184,
+   "t_tracked": 1258.42
+  },
+  {
+   "t": 1304.74,
+   "cycle_s": 9.94,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1305.233,
+   "t_tracked": 1302.001,
+   "note": "listener tap 21:45.2 was just after the Sam; on the Dha before it"
+  },
+  {
+   "t": 1321.225,
+   "cycle_s": 4.32,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1321.344,
+   "t_tracked": 1321.896
+  },
+  {
+   "t": 1331.508,
+   "cycle_s": 4.32,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1331.705,
+   "t_tracked": 1332.172
+  },
+  {
+   "t": 1341.941,
+   "cycle_s": 4.44,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1341.955,
+   "t_tracked": 1342.549
+  },
+  {
+   "t": 1346.853,
+   "cycle_s": 4.91,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1346.86,
+   "t_tracked": 1347.358
+  },
+  {
+   "t": 1357.195,
+   "cycle_s": 4.93,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1362.124,
+   "cycle_s": 4.79,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1366.638,
+   "cycle_s": 4.51,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1366.723,
+   "t_tracked": 1366.953
+  },
+  {
+   "t": 1371.463,
+   "cycle_s": 4.83,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1376.232,
+   "cycle_s": 4.79,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1404.063,
+   "cycle_s": 4.94,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1404.17,
+   "t_tracked": 1403.77
+  },
+  {
+   "t": 1408.69,
+   "cycle_s": 4.63,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1408.796,
+   "t_tracked": 1408.559
+  },
+  {
+   "t": 1417.678,
+   "cycle_s": 4.17,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1417.857,
+   "t_tracked": 1418.257
+  },
+  {
+   "t": 1422.418,
+   "cycle_s": 4.74,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1422.517,
+   "t_tracked": 1423.006
+  },
+  {
+   "t": 1426.906,
+   "cycle_s": 4.49,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1427.016,
+   "t_tracked": 1427.476
+  },
+  {
+   "t": 1431.436,
+   "cycle_s": 4.53,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1431.793,
+   "t_tracked": 1432.005
+  },
+  {
+   "t": 1435.705,
+   "cycle_s": 4.27,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1436.01,
+   "t_tracked": 1436.555
+  },
+  {
+   "t": 1440.6,
+   "cycle_s": 4.89,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1440.85,
+   "t_tracked": 1441.205
+  },
+  {
+   "t": 1445.006,
+   "cycle_s": 4.41,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1445.282,
+   "t_tracked": 1445.854
+  },
+  {
+   "t": 1449.868,
+   "cycle_s": 4.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1449.916,
+   "t_tracked": 1450.164
+  },
+  {
+   "t": 1454.179,
+   "cycle_s": 4.31,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1454.522,
+   "t_tracked": 1454.754
+  },
+  {
+   "t": 1458.934,
+   "cycle_s": 4.75,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1459.027,
+   "t_tracked": 1459.224
+  },
+  {
+   "t": 1463.16,
+   "cycle_s": 4.23,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1463.447,
+   "t_tracked": 1463.773
+  },
+  {
+   "t": 1467.73,
+   "cycle_s": 4.57,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1467.951,
+   "t_tracked": 1468.323
+  },
+  {
+   "t": 1472.306,
+   "cycle_s": 4.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1472.567,
+   "t_tracked": 1472.873
+  },
+  {
+   "t": 1476.828,
+   "cycle_s": 4.52,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1477.143,
+   "t_tracked": 1477.402
+  },
+  {
+   "t": 1481.342,
+   "cycle_s": 4.51,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1481.602,
+   "t_tracked": 1481.932
+  },
+  {
+   "t": 1485.878,
+   "cycle_s": 4.54,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1486.102,
+   "t_tracked": 1486.462
+  },
+  {
+   "t": 1490.354,
+   "cycle_s": 4.48,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1490.679,
+   "t_tracked": 1490.932
+  },
+  {
+   "t": 1494.859,
+   "cycle_s": 4.5,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1495.054,
+   "t_tracked": 1495.441
+  },
+  {
+   "t": 1499.34,
+   "cycle_s": 4.48,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1499.59,
+   "t_tracked": 1499.931
+  },
+  {
+   "t": 1504.201,
+   "cycle_s": 4.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1504.257,
+   "t_tracked": 1504.521
+  },
+  {
+   "t": 1508.62,
+   "cycle_s": 4.42,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1508.668,
+   "t_tracked": 1509.09
+  },
+  {
+   "t": 1513.016,
+   "cycle_s": 4.4,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1513.244,
+   "t_tracked": 1513.6
+  },
+  {
+   "t": 1517.799,
+   "cycle_s": 4.78,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1518.061,
+   "t_tracked": 1518.409
+  },
+  {
+   "t": 1522.609,
+   "cycle_s": 4.81,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1522.919,
+   "t_tracked": 1523.198
+  },
+  {
+   "t": 1527.272,
+   "cycle_s": 4.66,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1527.558,
+   "t_tracked": 1527.888
+  },
+  {
+   "t": 1531.908,
+   "cycle_s": 4.64,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1532.196,
+   "t_tracked": 1532.178
+  },
+  {
+   "t": 1536.537,
+   "cycle_s": 4.63,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1536.796,
+   "t_tracked": 1536.807
+  },
+  {
+   "t": 1541.397,
+   "cycle_s": 4.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1545.849,
+   "cycle_s": 4.45,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1546.025,
+   "t_tracked": 1545.847
+  },
+  {
+   "t": 1550.014,
+   "cycle_s": 4.16,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1550.321,
+   "t_tracked": 1550.157
+  },
+  {
+   "t": 1554.705,
+   "cycle_s": 4.69,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1554.739,
+   "t_tracked": 1554.687
+  },
+  {
+   "t": 1559.133,
+   "cycle_s": 4.43,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1559.234,
+   "t_tracked": 1559.117
+  },
+  {
+   "t": 1563.564,
+   "cycle_s": 4.43,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1563.655,
+   "t_tracked": 1563.566
+  },
+  {
+   "t": 1567.919,
+   "cycle_s": 4.36,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1568.014,
+   "t_tracked": 1567.917
+  },
+  {
+   "t": 1572.071,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1572.398,
+   "t_tracked": 1572.207
+  },
+  {
+   "t": 1576.505,
+   "cycle_s": 4.43,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1576.777,
+   "t_tracked": 1576.756
+  },
+  {
+   "t": 1581.197,
+   "cycle_s": 4.69,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1581.234,
+   "t_tracked": 1581.186
+  },
+  {
+   "t": 1585.463,
+   "cycle_s": 4.27,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1585.78,
+   "t_tracked": 1585.716
+  },
+  {
+   "t": 1589.954,
+   "cycle_s": 4.49,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1590.241,
+   "t_tracked": 1589.946
+  },
+  {
+   "t": 1594.418,
+   "cycle_s": 4.46,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1594.699,
+   "t_tracked": 1594.676
+  },
+  {
+   "t": 1603.783,
+   "cycle_s": 4.5,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1603.819,
+   "t_tracked": 1603.775
+  },
+  {
+   "t": 1616.935,
+   "cycle_s": 4.36,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1617.039,
+   "t_tracked": 1616.925
+  },
+  {
+   "t": 1621.215,
+   "cycle_s": 4.28,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1625.785,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1629.576,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1634.146,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1638.057,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1646.225,
+   "cycle_s": 4.0,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1646.504,
+   "t_tracked": 1646.458
+  },
+  {
+   "t": 1654.88,
+   "cycle_s": 4.23,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1654.953,
+   "t_tracked": 1654.859
+  },
+  {
+   "t": 1658.806,
+   "cycle_s": 3.93,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1659.008,
+   "t_tracked": 1659.049
+  },
+  {
+   "t": 1740.884,
+   "cycle_s": 3.87,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1740.89,
+   "t_tracked": 1741.163
+  },
+  {
+   "t": 1753.315,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1761.636,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1765.747,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1769.838,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1794.353,
+   "cycle_s": 3.92,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1794.487,
+   "t_tracked": 1794.342
+  },
+  {
+   "t": 1798.295,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1798.223,
+   "cycle_s": 3.94
+  },
+  {
+   "t": 1802.3,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1802.478,
+   "cycle_s": 0.0
+  }
+ ],
+ "anchors": [
+  35.918,
+  44.559,
+  52.96,
+  61.301,
+  69.402,
+  385.163,
+  409.071,
+  417.131,
+  441.535,
+  465.217,
+  473.23,
+  481.15,
+  496.721,
+  613.28,
+  620.513,
+  643.823,
+  659.514,
+  666.836,
+  690.246,
+  697.854,
+  721.161,
+  728.883,
+  775.777,
+  783.519,
+  791.401,
+  975.773,
+  983.112,
+  990.4,
+  997.395,
+  1004.758,
+  1012.14,
+  1020.129,
+  1027.731,
+  1034.762,
+  1042.338,
+  1049.735,
+  1056.779,
+  1063.361,
+  1070.532,
+  1077.827,
+  1085.245,
+  1092.737,
+  1100.16,
+  1107.423,
+  1114.667,
+  1122.389,
+  1137.176,
+  1144.738,
+  1152.241,
+  1159.704,
+  1166.868,
+  1208.477,
+  1216.198,
+  1228.747,
+  1235.811,
+  1250.757,
+  1257.102,
+  1304.74,
+  1321.225,
+  1331.508,
+  1341.941,
+  1346.853,
+  1357.195,
+  1362.124,
+  1366.638,
+  1371.463,
+  1376.232,
+  1404.063,
+  1408.69,
+  1417.678,
+  1422.418,
+  1426.906,
+  1431.436,
+  1435.705,
+  1440.6,
+  1445.006,
+  1449.868,
+  1454.179,
+  1458.934,
+  1463.16,
+  1467.73,
+  1472.306,
+  1476.828,
+  1481.342,
+  1485.878,
+  1490.354,
+  1494.859,
+  1499.34,
+  1504.201,
+  1508.62,
+  1513.016,
+  1517.799,
+  1522.609,
+  1527.272,
+  1531.908,
+  1536.537,
+  1541.397,
+  1545.849,
+  1550.014,
+  1554.705,
+  1559.133,
+  1563.564,
+  1567.919,
+  1572.071,
+  1576.505,
+  1581.197,
+  1585.463,
+  1589.954,
+  1594.418,
+  1603.783,
+  1616.935,
+  1621.215,
+  1625.785,
+  1629.576,
+  1634.146,
+  1638.057,
+  1646.225,
+  1654.88,
+  1658.806,
+  1740.884,
+  1753.315,
+  1761.636,
+  1765.747,
+  1769.838,
+  1794.353,
+  1798.295,
+  1802.3
+ ],
+ "rejected_taps": [
+  617.564
+ ],
+ "rejected_anchors": [
+  1244.232,
+  1257.083
+ ]
+}

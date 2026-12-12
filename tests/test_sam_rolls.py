@@ -174,19 +174,6 @@ class TestAuditSam(unittest.TestCase):
         self.assertIsNotNone(picked)
         self.assertEqual(picked["start"], 3.0)
 
-    def test_serve_defaults_to_zero_tap_audit_sam_without_existing_sam(self):
-        from player.serve import _sam_retrack_cmd
-
-        with tempfile.TemporaryDirectory() as td:
-            d = Path(td)
-            cmd, has_sams = _sam_retrack_cmd("python", "demo-slug", d)
-            self.assertFalse(has_sams)
-            self.assertEqual(cmd, ["python", "-m", "pipeline.audit_sam", "demo-slug", "--apply"])
-            (d / "sam.json").write_text("{}")
-            cmd2, has_sams2 = _sam_retrack_cmd("python", "demo-slug", d)
-            self.assertTrue(has_sams2)
-            self.assertEqual(cmd2, ["python", "-m", "pipeline.propagate_taps", "demo-slug"])
-
     def test_run_maybe_track_sams_guards_and_dispatches(self):
         from unittest.mock import patch
         from pipeline.run import _maybe_track_sams
@@ -210,6 +197,40 @@ class TestAuditSam(unittest.TestCase):
                 self.assertEqual(out, d / "sam.json")
                 m_aud.assert_called_once_with("demo-slug")
                 m_app.assert_called_once_with("demo-slug", {"sections": []})
+
+    def test_manual_sams_archived_and_retired_from_ui_and_server(self):
+        import importlib.util
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parent.parent
+        html = (root / "player" / "index.html").read_text()
+        for forbidden in ("samKey", "saveSams", "/api/sam_taps/", "sam_taps.json", "Tap / remove nearest Sam"):
+            self.assertNotIn(forbidden, html, f"Retired manual Sam UI token still in player/index.html: {forbidden}")
+
+        serve_src = (root / "player" / "serve.py").read_text()
+        self.assertNotIn("sam_taps", serve_src)
+        spec = importlib.util.spec_from_file_location("player_serve_check", root / "player" / "serve.py")
+        serve_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(serve_mod)
+        st = serve_mod.status_payload(root / "data" / "todi-ashwini-bhide", "todi-ashwini-bhide")
+        self.assertNotIn("taps_mtime", st)
+        self.assertNotIn("sam_tracking", st)
+
+        sam_files = sorted((root / "data").glob("*/sam.json"))
+        self.assertGreaterEqual(len(sam_files), 12)
+        for sam_path in sam_files:
+            d = sam_path.parent
+            self.assertFalse((d / "sam_taps.json").exists(), f"Active sam_taps.json should be removed: {d.name}")
+            arch_path = d / "manual_sams_archive.json"
+            self.assertTrue(arch_path.is_file(), f"Missing historical archive: {arch_path}")
+            arch = json.loads(arch_path.read_text())
+            self.assertEqual(arch.get("status"), "archived")
+            self.assertIs(arch.get("used_for_estimation"), False)
+            self.assertGreater(len(arch.get("manual_sams", [])), 0, f"Empty archive for {d.name}")
+            sam_data = json.loads(sam_path.read_text())
+            tap_sams = [s for s in sam_data.get("sams", []) if isinstance(s, dict) and s.get("source") == "tap"]
+            self.assertEqual(tap_sams, [], f"Active sam.json still has manual tap sams in {d.name}")
 
 
 if __name__ == "__main__":

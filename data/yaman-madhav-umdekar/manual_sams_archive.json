@@ -1,0 +1,712 @@
+{
+ "slug": "yaman-madhav-umdekar",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 100.04,
+   "cycle_s": 57.37,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 100.033,
+   "refine": "onset"
+  },
+  {
+   "t": 157.414,
+   "cycle_s": 57.37,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 157.402,
+   "refine": "onset"
+  },
+  {
+   "t": 214.426,
+   "cycle_s": 57.01,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 214.393,
+   "refine": "onset"
+  },
+  {
+   "t": 271.423,
+   "cycle_s": 57.0,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 383.315,
+   "cycle_s": 55.67,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 383.309,
+   "refine": "onset"
+  },
+  {
+   "t": 490.926,
+   "cycle_s": 53.32,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 490.904,
+   "refine": "onset"
+  },
+  {
+   "t": 596.851,
+   "cycle_s": 53.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 596.844,
+   "refine": "onset"
+  },
+  {
+   "t": 648.69,
+   "cycle_s": 51.84,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 648.446,
+   "refine": "lead-in+listener"
+  },
+  {
+   "t": 803.706,
+   "cycle_s": 51.7,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 803.693,
+   "refine": "onset"
+  },
+  {
+   "t": 1052.54,
+   "cycle_s": 49.69,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 1052.548,
+   "refine": "onset"
+  },
+  {
+   "t": 1098.444,
+   "cycle_s": 45.9,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1190.612,
+   "cycle_s": 46.34,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1190.598,
+   "t_tracked": 1190.115
+  },
+  {
+   "t": 1236.368,
+   "cycle_s": 45.76,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 1236.35,
+   "refine": "onset"
+  },
+  {
+   "t": 1244.013,
+   "cycle_s": 6.85,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1264.566,
+   "cycle_s": 6.88,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1271.925,
+   "cycle_s": 7.36,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1271.909,
+   "refine": "onset"
+  },
+  {
+   "t": 1279.689,
+   "cycle_s": 7.76,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1279.672,
+   "refine": "onset"
+  },
+  {
+   "t": 1287.357,
+   "cycle_s": 7.67,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1287.334,
+   "refine": "onset"
+  },
+  {
+   "t": 1294.789,
+   "cycle_s": 7.43,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1294.777,
+   "refine": "onset"
+  },
+  {
+   "t": 1302.441,
+   "cycle_s": 7.65,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1302.42,
+   "refine": "onset"
+  },
+  {
+   "t": 1309.976,
+   "cycle_s": 7.54,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1309.963,
+   "refine": "onset"
+  },
+  {
+   "t": 1317.555,
+   "cycle_s": 7.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1317.546,
+   "refine": "onset"
+  },
+  {
+   "t": 1324.838,
+   "cycle_s": 7.28,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1324.829,
+   "refine": "onset"
+  },
+  {
+   "t": 1332.474,
+   "cycle_s": 7.64,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1332.452,
+   "refine": "onset"
+  },
+  {
+   "t": 1339.938,
+   "cycle_s": 7.46,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1339.915,
+   "refine": "onset"
+  },
+  {
+   "t": 1347.291,
+   "cycle_s": 7.35,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1347.278,
+   "refine": "onset"
+  },
+  {
+   "t": 1354.472,
+   "cycle_s": 7.18,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1354.462,
+   "refine": "onset"
+  },
+  {
+   "t": 1361.943,
+   "cycle_s": 7.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1361.925,
+   "refine": "onset"
+  },
+  {
+   "t": 1369.096,
+   "cycle_s": 7.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1369.088,
+   "refine": "onset"
+  },
+  {
+   "t": 1376.01,
+   "cycle_s": 6.91,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1375.993,
+   "refine": "onset"
+  },
+  {
+   "t": 1383.204,
+   "cycle_s": 7.19,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1383.196,
+   "refine": "onset"
+  },
+  {
+   "t": 1390.427,
+   "cycle_s": 7.22,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1390.4,
+   "refine": "onset"
+  },
+  {
+   "t": 1397.831,
+   "cycle_s": 7.4,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1397.803,
+   "refine": "onset"
+  },
+  {
+   "t": 1405.002,
+   "cycle_s": 7.17,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1404.987,
+   "refine": "onset"
+  },
+  {
+   "t": 1412.097,
+   "cycle_s": 7.1,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1412.091,
+   "refine": "onset"
+  },
+  {
+   "t": 1468.66,
+   "cycle_s": 6.81,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1468.642,
+   "refine": "onset"
+  },
+  {
+   "t": 1475.287,
+   "cycle_s": 6.63,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1482.407,
+   "cycle_s": 7.12,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1482.391,
+   "refine": "onset"
+  },
+  {
+   "t": 1489.269,
+   "cycle_s": 6.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1489.255,
+   "refine": "onset"
+  },
+  {
+   "t": 1496.04,
+   "cycle_s": 6.77,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1503.363,
+   "cycle_s": 7.32,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1510.074,
+   "cycle_s": 6.71,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1510.068,
+   "refine": "onset"
+  },
+  {
+   "t": 1516.942,
+   "cycle_s": 6.87,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1516.932,
+   "refine": "onset"
+  },
+  {
+   "t": 1523.605,
+   "cycle_s": 6.66,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1523.597,
+   "refine": "onset"
+  },
+  {
+   "t": 1530.06,
+   "cycle_s": 6.45,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1530.043,
+   "refine": "onset"
+  },
+  {
+   "t": 1536.328,
+   "cycle_s": 6.27,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1536.308,
+   "refine": "onset"
+  },
+  {
+   "t": 1563.217,
+   "cycle_s": 6.75,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1563.207,
+   "refine": "onset"
+  },
+  {
+   "t": 1570.162,
+   "cycle_s": 6.94,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1570.151,
+   "refine": "onset"
+  },
+  {
+   "t": 1576.859,
+   "cycle_s": 6.7,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1576.836,
+   "refine": "onset"
+  },
+  {
+   "t": 1583.8,
+   "cycle_s": 6.94,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1583.761,
+   "refine": "onset"
+  },
+  {
+   "t": 1590.188,
+   "cycle_s": 6.39,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1590.186,
+   "refine": "onset"
+  },
+  {
+   "t": 1596.902,
+   "cycle_s": 6.71,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1596.891,
+   "refine": "onset"
+  },
+  {
+   "t": 1603.907,
+   "cycle_s": 7.0,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1603.875,
+   "refine": "onset"
+  },
+  {
+   "t": 1610.587,
+   "cycle_s": 6.68,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1610.56,
+   "refine": "onset"
+  },
+  {
+   "t": 1617.261,
+   "cycle_s": 6.67,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1617.244,
+   "refine": "onset"
+  },
+  {
+   "t": 1623.988,
+   "cycle_s": 6.73,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1623.969,
+   "refine": "onset"
+  },
+  {
+   "t": 1630.763,
+   "cycle_s": 6.77,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1630.754,
+   "refine": "onset"
+  },
+  {
+   "t": 1637.754,
+   "cycle_s": 6.99,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1637.738,
+   "refine": "onset"
+  },
+  {
+   "t": 1644.738,
+   "cycle_s": 6.98,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1644.722,
+   "refine": "onset"
+  },
+  {
+   "t": 1651.437,
+   "cycle_s": 6.7,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1651.427,
+   "refine": "onset"
+  },
+  {
+   "t": 1664.894,
+   "cycle_s": 6.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1664.876,
+   "refine": "onset"
+  },
+  {
+   "t": 1671.703,
+   "cycle_s": 6.81,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1671.681,
+   "refine": "onset"
+  },
+  {
+   "t": 1678.317,
+   "cycle_s": 6.61,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1678.306,
+   "refine": "onset"
+  },
+  {
+   "t": 1720.195,
+   "cycle_s": 5.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1720.171,
+   "refine": "onset"
+  },
+  {
+   "t": 1725.917,
+   "cycle_s": 5.72,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1725.898,
+   "refine": "onset"
+  },
+  {
+   "t": 1788.533,
+   "cycle_s": 4.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1788.515,
+   "refine": "onset"
+  },
+  {
+   "t": 1793.745,
+   "cycle_s": 5.21,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1793.723,
+   "refine": "onset"
+  },
+  {
+   "t": 1798.858,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1798.852,
+   "refine": "onset"
+  },
+  {
+   "t": 1803.938,
+   "cycle_s": 5.08,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1803.94,
+   "refine": "onset"
+  },
+  {
+   "t": 1808.894,
+   "cycle_s": 4.96,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1808.889,
+   "refine": "onset"
+  },
+  {
+   "t": 1813.779,
+   "cycle_s": 4.88,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1813.798,
+   "refine": "onset"
+  }
+ ],
+ "anchors": [
+  100.04,
+  157.414,
+  214.426,
+  271.423,
+  383.315,
+  490.926,
+  596.851,
+  648.69,
+  803.706,
+  1052.54,
+  1098.444,
+  1190.612,
+  1236.368,
+  1244.013,
+  1264.566,
+  1271.925,
+  1279.689,
+  1287.357,
+  1294.789,
+  1302.441,
+  1309.976,
+  1317.555,
+  1324.838,
+  1332.474,
+  1339.938,
+  1347.291,
+  1354.472,
+  1361.943,
+  1369.096,
+  1376.01,
+  1383.204,
+  1390.427,
+  1397.831,
+  1405.002,
+  1412.097,
+  1468.66,
+  1475.287,
+  1482.407,
+  1489.269,
+  1496.04,
+  1503.363,
+  1510.074,
+  1516.942,
+  1523.605,
+  1530.06,
+  1536.328,
+  1563.217,
+  1570.162,
+  1576.859,
+  1583.8,
+  1590.188,
+  1596.902,
+  1603.907,
+  1610.587,
+  1617.261,
+  1623.988,
+  1630.763,
+  1637.754,
+  1644.738,
+  1651.437,
+  1664.894,
+  1671.703,
+  1678.317,
+  1720.195,
+  1725.917,
+  1788.533,
+  1793.745,
+  1798.858,
+  1803.938,
+  1808.894,
+  1813.779
+ ],
+ "rejected_anchors": [
+  1683.354,
+  1689.72
+ ]
+}

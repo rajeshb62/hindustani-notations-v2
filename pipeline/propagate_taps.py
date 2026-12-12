@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Take a listener's Sam taps into account across the whole Sam grid.
+"""Legacy helper for propagating listener Sam taps across a Sam grid.
 
-A tap is evidence, not a one-Sam patch. Once it is placed on its Dha
-(refine_sam.apply_taps), each new tap is:
+Note: Manual Sam marking in the UI has been retired and historical manual Sams
+are archived in `data/<slug>/manual_sams_archive.json`. Active Sam estimation
+now uses the automated zero-tap 3-modality solver (`pipeline.audit_sam`), and
+human Sam input is qualitative ("check again" via `feedback.json`). The beat-grid
+helper (`_FastGrid`) and propagation routines remain here as library utilities.
+
+Original design: once a tap is placed on its Dha (refine_sam.apply_taps), each tap is:
 
 1. verified against the tabla stem (work/no_vocals.wav):
    * fast laya (matra < 0.78 s): matra beats are tracked and the taal's

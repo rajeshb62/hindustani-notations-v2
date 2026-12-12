@@ -1,0 +1,353 @@
+{
+ "slug": "malkauns-prabha-atre",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 9.916,
+   "cycle_s": 3.23,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 22.83,
+   "cycle_s": 3.24,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 32.539,
+   "cycle_s": 3.26,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 45.913,
+   "cycle_s": 3.25,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 58.796,
+   "cycle_s": 3.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 71.6,
+   "cycle_s": 3.2,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 74.521,
+   "cycle_s": 3.2,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 74.522,
+   "refine": "onset"
+  },
+  {
+   "t": 77.918,
+   "cycle_s": 3.19,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 80.941,
+   "cycle_s": 3.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 87.255,
+   "cycle_s": 3.16,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 90.389,
+   "cycle_s": 3.16,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 93.45,
+   "cycle_s": 3.16,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 105.963,
+   "cycle_s": 3.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 109.15,
+   "cycle_s": 3.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 112.331,
+   "cycle_s": 3.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 137.681,
+   "cycle_s": 3.17,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 146.873,
+   "cycle_s": 3.16,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 150.018,
+   "cycle_s": 3.15,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 150.019,
+   "refine": "onset"
+  },
+  {
+   "t": 153.153,
+   "cycle_s": 3.13,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 156.272,
+   "cycle_s": 3.12,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 171.788,
+   "cycle_s": 3.09,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 171.788,
+   "refine": "onset"
+  },
+  {
+   "t": 251.404,
+   "cycle_s": 2.95,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 268.964,
+   "cycle_s": 2.93,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 286.451,
+   "cycle_s": 2.93,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 367.511,
+   "cycle_s": 2.86,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 376.165,
+   "cycle_s": 2.82,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 376.176,
+   "refine": "onset"
+  },
+  {
+   "t": 384.483,
+   "cycle_s": 2.81,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 398.864,
+   "cycle_s": 2.88,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 404.636,
+   "cycle_s": 2.89,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 427.796,
+   "cycle_s": 2.86,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 444.959,
+   "cycle_s": 2.85,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 459.247,
+   "cycle_s": 2.85,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 459.246,
+   "refine": "onset"
+  },
+  {
+   "t": 462.052,
+   "cycle_s": 2.85,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 464.682,
+   "cycle_s": 2.85,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 502.394,
+   "cycle_s": 2.69,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "t_tracked": 502.393,
+   "refine": "onset"
+  },
+  {
+   "t": 537.317,
+   "cycle_s": 2.68,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 587.369,
+   "cycle_s": 2.7,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 654.065,
+   "cycle_s": 2.65,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 667.51,
+   "cycle_s": 2.7,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 837.62,
+   "cycle_s": 2.71,
+   "corr": 1.0,
+   "taal": "keherwa",
+   "source": "tap"
+  },
+  {
+   "t": 840.327,
+   "cycle_s": 2.77,
+   "corr": 1.0,
+   "taal": "keherwa",
+   "source": "tap",
+   "t_tracked": 840.33,
+   "refine": "onset"
+  }
+ ],
+ "anchors": [
+  9.916,
+  22.83,
+  32.539,
+  45.913,
+  58.796,
+  71.6,
+  74.521,
+  77.918,
+  80.941,
+  87.255,
+  90.389,
+  93.45,
+  105.963,
+  109.15,
+  112.331,
+  137.681,
+  146.873,
+  150.018,
+  153.153,
+  156.272,
+  171.787,
+  251.404,
+  268.964,
+  286.451,
+  367.511,
+  376.165,
+  384.483,
+  398.864,
+  404.636,
+  427.796,
+  444.959,
+  459.247,
+  462.052,
+  464.682,
+  502.394,
+  537.317,
+  587.369,
+  654.065,
+  667.51,
+  837.62,
+  840.327
+ ]
+}

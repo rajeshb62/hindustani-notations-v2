@@ -1,0 +1,192 @@
+{
+ "slug": "abhogi-ajoy-chakraborty",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 184.94,
+   "cycle_s": 65.77,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 250.71,
+   "cycle_s": 57.87,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 316.361,
+   "cycle_s": 58.81,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 381.254,
+   "cycle_s": 59.65,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 447.204,
+   "cycle_s": 60.4,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 513.513,
+   "cycle_s": 61.06,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 579.283,
+   "cycle_s": 61.59,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 643.877,
+   "cycle_s": 62.0,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 707.452,
+   "cycle_s": 62.32,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 769.93,
+   "cycle_s": 62.55,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 832.967,
+   "cycle_s": 62.66,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 958.921,
+   "cycle_s": 62.61,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1783.367,
+   "cycle_s": 54.63,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1874.759,
+   "cycle_s": 13.21,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1887.969,
+   "cycle_s": 11.97,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 2359.398,
+   "cycle_s": 6.74,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  },
+  {
+   "t": 2366.142,
+   "cycle_s": 6.77,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  },
+  {
+   "t": 2372.767,
+   "cycle_s": 6.64,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  },
+  {
+   "t": 2600.789,
+   "cycle_s": 5.99,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  },
+  {
+   "t": 2810.014,
+   "cycle_s": 5.59,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  },
+  {
+   "t": 2815.741,
+   "cycle_s": 5.59,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  },
+  {
+   "t": 2821.108,
+   "cycle_s": 5.59,
+   "corr": 1.0,
+   "taal": "jhaptaal",
+   "source": "tap"
+  }
+ ],
+ "anchors": [
+  184.94,
+  250.71,
+  316.361,
+  381.254,
+  447.204,
+  513.513,
+  579.283,
+  643.877,
+  707.452,
+  769.93,
+  832.967,
+  958.921,
+  1783.367,
+  1874.759,
+  1887.969,
+  2359.398,
+  2366.142,
+  2372.767,
+  2600.789,
+  2810.014,
+  2815.741,
+  2821.108
+ ],
+ "rejected_anchors": [
+  118.471,
+  2261.081,
+  2271.937
+ ]
+}

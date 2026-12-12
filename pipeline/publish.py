@@ -215,10 +215,11 @@ def audio_head_meta(slug: str) -> dict:
 # Files the player and /basics load, copied from player/.
 PLAYER_FILES = ["index.html", "basics.html", "ragas.json"]
 # Per-recording files the player loads. feedback.json (private listening notes),
-# wah.json (the local app's Wah!s: the public site's Wah!s are its listeners' own)
+# wah.json (the local app's Wah!s: the public site's Wah!s are its listeners' own),
+# manual_sams_archive.json (historical record of retired manual Sam marks),
 # and everything pipeline-internal stay local.
 TRACK_FILES = ["performance.json", "bandish.json", "expression.json",
-               "sam.json", "sam_taps.json", "taal.json"]
+               "sam.json", "taal.json"]
 REQUIRED_TRACK_FILES = {"performance.json"}
 KEEP = {".vercel"}
 

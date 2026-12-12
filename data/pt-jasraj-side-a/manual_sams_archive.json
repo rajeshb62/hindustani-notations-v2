@@ -1,0 +1,200 @@
+{
+ "slug": "pt-jasraj-side-a",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 47.006,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 47.021,
+   "cycle_s": 0.0
+  },
+  {
+   "t": 109.591,
+   "cycle_s": 10.31,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 243.586,
+   "cycle_s": 9.9,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 321.39,
+   "cycle_s": 9.9,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 331.147,
+   "cycle_s": 9.9,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 340.746,
+   "cycle_s": 9.9,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1020.957,
+   "cycle_s": 6.06,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1021.041,
+   "t_tracked": 1022.696
+  },
+  {
+   "t": 1105.787,
+   "cycle_s": 15.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1137.515,
+   "cycle_s": 16.6,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1168.724,
+   "cycle_s": 16.13,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1292.542,
+   "cycle_s": 14.48,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1336.882,
+   "cycle_s": 14.06,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1350.391,
+   "cycle_s": 13.95,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1364.22,
+   "cycle_s": 13.84,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1457.587,
+   "cycle_s": 13.31,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2220.194,
+   "cycle_s": 5.12,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2230.431,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2240.568,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2245.616,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2250.824,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2271.617,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2281.794,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2286.763,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  }
+ ],
+ "anchors": [
+  47.006,
+  109.591,
+  243.586,
+  321.39,
+  331.147,
+  340.746,
+  1020.957,
+  1105.787,
+  1137.515,
+  1168.724,
+  1292.542,
+  1336.882,
+  1350.391,
+  1364.22,
+  1457.587,
+  2220.194,
+  2230.431,
+  2240.568,
+  2245.616,
+  2250.824,
+  2271.617,
+  2281.794,
+  2286.763
+ ]
+}

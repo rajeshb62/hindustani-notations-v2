@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Track Sam (cycle-1 downbeat) timestamps from the tabla in work/no_vocals.wav.
 
+Note: For active Sam estimation, prefer the zero-tap 3-modality solver
+`pipeline.audit_sam` (rhythm + pitch + phonetic rolls). Historical manually
+marked Sams are archived in `data/<slug>/manual_sams_archive.json` and are
+never read by Sam estimation.
+
 Supports two modes per section (defined in data/<slug>/taal.json):
-1. Seeded mode (best accuracy): uses listener taps from data/<slug>/sam_taps.json
-   as hard anchors, learns this tabla player's exact [bayan, dayan] theka template
-   from the tapped cycle(s), and propagates forward/backward across smooth tempo drift.
-2. Zero-tap prototype mode: estimates the smooth cycle-period curve T(t) via HPSS
-   percussive autocorrelation within taal.json's cycle_s_approx range, picks the
-   initial Sam phase via canonical Khali/Bhari bayan contrast, and tracks cycles
-   across the section.
+1. Zero-tap / mukhda-seeded mode (default): discovers vocal-mukhda anchors or
+   estimates the smooth cycle-period curve T(t) via HPSS percussive
+   autocorrelation within taal.json's cycle_s_approx range, picks the initial
+   Sam phase via canonical Khali/Bhari bayan contrast, and tracks cycles across
+   the section.
+2. Explicit seed mode (`--seed` / programmatic `extra_taps`): uses explicitly
+   supplied timestamps as anchors for diagnostics/evals.
 
 Writes data/<slug>/sam.json (read automatically by player/index.html).
 
@@ -1266,16 +1271,12 @@ def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol:
     if not taal_path.exists():
         raise FileNotFoundError(f"Missing {taal_path} (needs sections with start, end, taal, matras, cycle_s_approx)")
     taal_cfg = json.loads(taal_path.read_text())
-    taps_path = d / "sam_taps.json"
     sam_path = d / "sam.json"
 
-    manual_taps = json.loads(taps_path.read_text()) if taps_path.exists() else []
-    prev_anchors: list[float] = []
-    if sam_path.exists():
-        prev_data = json.loads(sam_path.read_text())
-        prev_anchors = list(prev_data.get("anchors") or [])
-    new_inputs = list(manual_taps) + list(extra_taps or [])
-    combined = _merge_anchors(prev_anchors, new_inputs, tol_s=merge_tol)
+    # Historical manual taps are archived in manual_sams_archive.json and are never
+    # read for active Sam estimation; only explicit programmatic/CLI seeds are used.
+    new_inputs = list(extra_taps or [])
+    combined = _merge_anchors([], new_inputs, tol_s=merge_tol)
 
     feats = extract_tabla_features(wav)
     # Snap newly added manual taps onto the exact nearby tabla stroke; keep already-snapped anchors as-is.
@@ -1328,34 +1329,11 @@ def track_recording(slug: str, extra_taps: list[float] | None = None, merge_tol:
     all_sams.sort(key=lambda x: x["t"])
     kept_anchors = sorted(set(round(a, 3) for a in kept_anchors))
     rejected_anchors = sorted(set(round(a, 3) for a in rejected_anchors))
-    # Prune manual taps that were processed in this run and are now either covered by a
-    # regenerated Sam or explicitly rejected as off-phase. Re-read taps_path first so any
-    # new taps added by the listener while track_sam was running are never overwritten.
-    if taps_path.exists():
-        current_disk_taps = json.loads(taps_path.read_text())
-        processed = set(round(float(x), 3) for x in manual_taps)
-        to_prune = {
-            round(float(t), 3)
-            for t in manual_taps
-            if (
-                any(abs(t - s["t"]) <= merge_tol for s in all_sams)
-                or any(abs(t - r) <= 0.6 for r in rejected_anchors)
-            )
-        }
-        remaining_taps = [
-            t for t in current_disk_taps
-            if not (round(float(t), 3) in processed and round(float(t), 3) in to_prune)
-        ]
-        pruned_count = len(current_disk_taps) - len(remaining_taps)
-        if pruned_count > 0:
-            taps_path.write_text(json.dumps(remaining_taps, indent=1) + "\n")
-    else:
-        pruned_count = 0
 
     payload = {
         "slug": slug,
         "taps_used": len(kept_anchors),
-        "pruned_manual_taps": pruned_count,
+        "pruned_manual_taps": 0,
         "rejected_anchors": rejected_anchors,
         "anchors": kept_anchors,
         "sections": sec_summaries,

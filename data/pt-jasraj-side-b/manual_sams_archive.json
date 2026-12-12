@@ -1,0 +1,131 @@
+{
+ "slug": "pt-jasraj-side-b",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 53.139,
+   "cycle_s": 6.9,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 60.044,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 67.247,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 95.842,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 102.926,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 110.01,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 117.234,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 124.118,
+   "cycle_s": 7.02,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 383.029,
+   "cycle_s": 2.51,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 385.544,
+   "cycle_s": 2.87,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 388.577,
+   "cycle_s": 2.87,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1028.762,
+   "cycle_s": 34.01,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1470.897,
+   "cycle_s": 35.1,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1506.835,
+   "cycle_s": 35.09,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1542.993,
+   "cycle_s": 35.06,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  }
+ ],
+ "anchors": [
+  53.139,
+  60.044,
+  67.247,
+  95.842,
+  102.926,
+  110.01,
+  117.234,
+  124.118,
+  383.029,
+  385.544,
+  388.577,
+  1028.762,
+  1470.897,
+  1506.835,
+  1542.993
+ ]
+}
