@@ -68,6 +68,19 @@ def write_catalog() -> None:
          for k, v in AAROH_AVAROH.items()}, indent=2))
 
 
+def _maybe_track_sams(slug: str, dest: Path) -> Path | None:
+    """Run zero-tap 3-modality Sam solving when taal.json and Demucs stems are present."""
+    if not (dest / "taal.json").is_file():
+        return None
+    work = dest / "work"
+    if not ((work / "no_vocals.wav").is_file() and (work / "vocals.wav").is_file()):
+        return None
+    from .audit_sam import apply_audit_to_sam_json, audit_recording
+
+    rep = audit_recording(slug)
+    return apply_audit_to_sam_json(slug, rep)
+
+
 def run(
     audio: Path,
     title: str,
@@ -79,6 +92,7 @@ def run(
     raga: str | None = None,
     slug: str | None = None,
     raga_sections: list[dict] | None = None,
+    track_sam: bool = True,
 ) -> Path:
     slug = slug or slugify(title)
     dest = DATA / slug
@@ -168,6 +182,8 @@ def run(
         raga_sections=raga_sections,
     )
     write_catalog()
+    if track_sam:
+        _maybe_track_sams(slug, dest)
     return dest / "performance.json"
 
 
@@ -185,10 +201,13 @@ def main() -> int:
                    help="data/ folder name (default: from the title)")
     p.add_argument("--raga", choices=sorted(RAGAS), default=None,
                    help="Use the raga's scale to choose Sa among tanpura peaks, and report fit")
+    p.add_argument("--skip-sam", action="store_true",
+                   help="Skip automatic zero-tap 3-modality Sam tracking even if taal.json exists")
     args = p.parse_args()
     title = args.title or args.audio.stem
     out = run(args.audio, title, args.sa, args.skip_demucs, args.f0_csv, args.skip_vad,
-              calibrate=not args.no_calibrate, raga=args.raga, slug=args.slug)
+              calibrate=not args.no_calibrate, raga=args.raga, slug=args.slug,
+              track_sam=not args.skip_sam)
     print(f"Wrote {out}")
     return 0
 

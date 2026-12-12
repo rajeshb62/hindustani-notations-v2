@@ -174,6 +174,43 @@ class TestAuditSam(unittest.TestCase):
         self.assertIsNotNone(picked)
         self.assertEqual(picked["start"], 3.0)
 
+    def test_serve_defaults_to_zero_tap_audit_sam_without_existing_sam(self):
+        from player.serve import _sam_retrack_cmd
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            cmd, has_sams = _sam_retrack_cmd("python", "demo-slug", d)
+            self.assertFalse(has_sams)
+            self.assertEqual(cmd, ["python", "-m", "pipeline.audit_sam", "demo-slug", "--apply"])
+            (d / "sam.json").write_text("{}")
+            cmd2, has_sams2 = _sam_retrack_cmd("python", "demo-slug", d)
+            self.assertTrue(has_sams2)
+            self.assertEqual(cmd2, ["python", "-m", "pipeline.propagate_taps", "demo-slug"])
+
+    def test_run_maybe_track_sams_guards_and_dispatches(self):
+        from unittest.mock import patch
+        from pipeline.run import _maybe_track_sams
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            # Without taal.json -> skips cleanly
+            self.assertIsNone(_maybe_track_sams("demo-slug", d))
+            (d / "taal.json").write_text("{}")
+            # Without stems -> skips cleanly
+            self.assertIsNone(_maybe_track_sams("demo-slug", d))
+            work = d / "work"
+            work.mkdir()
+            (work / "vocals.wav").write_bytes(b"")
+            (work / "no_vocals.wav").write_bytes(b"")
+            with (
+                patch("pipeline.audit_sam.audit_recording", return_value={"sections": []}) as m_aud,
+                patch("pipeline.audit_sam.apply_audit_to_sam_json", return_value=d / "sam.json") as m_app,
+            ):
+                out = _maybe_track_sams("demo-slug", d)
+                self.assertEqual(out, d / "sam.json")
+                m_aud.assert_called_once_with("demo-slug")
+                m_app.assert_called_once_with("demo-slug", {"sections": []})
+
 
 if __name__ == "__main__":
     unittest.main()

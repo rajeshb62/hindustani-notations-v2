@@ -13,10 +13,11 @@ Also handles live feedback & Sam loop:
   an existing sam.json, pipeline.propagate_taps puts each tap on its Dha,
   verifies it against the tabla, and re-solves the Sams between it and the
   neighbouring taps when it exposes a phase or cycle-length error (a
-  timing-only difference leaves them be); without one, pipeline.track_sam
-  tracks the recording. Fires the webhook if taal.json does not exist yet, or
-  when propagate_taps reports something needing review (a tap the tabla puts
-  elsewhere, or another taal fitting better).
+  timing-only difference leaves them be); without one, pipeline.audit_sam --apply
+  solves zero-tap 3-modality Sams (rhythm + pitch + phonetic rolls). Fires the
+  webhook if taal.json does not exist yet, or when propagate_taps reports
+  something needing review (a tap the tabla puts elsewhere, or another taal
+  fitting better).
 - POST /api/wah/<slug> writes data/<slug>/wah.json: the local app's Wah!s
   ({t, mode, created}), each an appreciation of what the singer is doing at t,
   replayed whenever the recording plays here. Not feedback: nothing is
@@ -110,11 +111,20 @@ def status_payload(perf_dir: Path, slug: str) -> dict:
     }
 
 
+def _sam_retrack_cmd(py: str, slug: str, perf_dir: Path) -> tuple[list[str], bool]:
+    """Choose the Sam command for `slug`: zero-tap 3-modality audit_sam when no sam.json exists."""
+    has_sams = (perf_dir / "sam.json").is_file()
+    if has_sams:
+        return [py, "-m", "pipeline.propagate_taps", slug], True
+    return [py, "-m", "pipeline.audit_sam", slug, "--apply"], False
+
+
 def _run_sam_retrack(slug: str) -> None:
     with _state_lock:
         lock = _sam_locks.setdefault(slug, threading.Lock())
     with lock:
-        taps_path = REPO_ROOT / "data" / slug / "sam_taps.json"
+        perf_dir = REPO_ROOT / "data" / slug
+        taps_path = perf_dir / "sam_taps.json"
         if not taps_path.is_file():
             return
         try:
@@ -125,17 +135,15 @@ def _run_sam_retrack(slug: str) -> None:
         with _state_lock:
             _sam_running.add(slug)
         py = str(VENV_PY if VENV_PY.is_file() else sys.executable)
-        has_sams = (REPO_ROOT / "data" / slug / "sam.json").is_file()
-        cmd = ([py, "-m", "pipeline.propagate_taps", slug] if has_sams
-               else [py, "-m", "pipeline.track_sam", slug])
-        print(f"[auto-sam] {'Applying taps to' if has_sams else 'Tracking'} {slug}...", flush=True)
+        cmd, has_sams = _sam_retrack_cmd(py, slug, perf_dir)
+        print(f"[auto-sam] {'Applying taps to' if has_sams else 'Zero-tap 3-modality tracking'} {slug}...", flush=True)
         try:
             res = subprocess.run(
                 cmd,
                 cwd=str(REPO_ROOT),
                 capture_output=True,
                 text=True,
-                timeout=180,
+                timeout=180 if has_sams else 600,
             )
             if res.returncode == 0:
                 first_line = (res.stdout.strip().splitlines() or ["done"])[0]
