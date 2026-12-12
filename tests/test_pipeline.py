@@ -1198,6 +1198,73 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertIn("phonetic", tihais[0]["modalities"])
         self.assertAlmostEqual(tihais[0]["period_s"], 1.5, delta=0.1)
 
+    def test_confidence_gated_phase_specialization(self) -> None:
+        import numpy as np
+        from pipeline.analyze_performance import specialize_phases
+
+        n_sec = 80
+        cf = {
+            "voiced_s": np.full(n_sec, 0.9, dtype=np.float32),
+            "vel_c": np.full(n_sec, 600.0, dtype=np.float32),
+            "trans_cnt": np.full(n_sec, 5.0, dtype=np.float32),
+            "min_c": np.full(n_sec, 0.0, dtype=np.float32),
+            "max_c": np.full(n_sec, 500.0, dtype=np.float32),
+        }
+        # 5-12s: slow sargam (must stay 'sargam')
+        # 15-22s: fast wide sargam (must promote to 'sargam_taan')
+        cf["vel_c"][15:22] = 2800.0
+        cf["trans_cnt"][15:22] = 9.0
+        cf["max_c"][15:22] = 1400.0
+        # 25-32s: gamak taan (heavy gamak overlap)
+        cf["vel_c"][25:32] = 2600.0
+        cf["max_c"][25:32] = 1200.0
+        # 35-42s: bol taan (high consonants + bandish o/u vowels)
+        cf["vel_c"][35:42] = 2600.0
+        cf["max_c"][35:42] = 1200.0
+        # 45-52s: pure aakaar taan (low consonants -> must stay 'taan')
+        cf["vel_c"][45:52] = 2800.0
+        cf["max_c"][45:52] = 1300.0
+
+        ph = {
+            "has_roll": np.array(1, dtype=np.int8),
+            "sargam_pulses": np.zeros(n_sec, dtype=np.float32),
+            "other_pulses": np.zeros(n_sec, dtype=np.float32),
+            "cons_rate": np.full(n_sec, 0.5, dtype=np.float32),
+            "ou_vowel_frac": np.zeros(n_sec, dtype=np.float32),
+            "hard_other_frac": np.zeros(n_sec, dtype=np.float32),
+            "mukhda_sim": np.zeros(n_sec, dtype=np.float32),
+        }
+        # Bol-taan phonetics on 35-42s
+        ph["sargam_pulses"][35:42] = 1.2
+        ph["other_pulses"][35:42] = 1.0
+        ph["cons_rate"][35:42] = 2.8
+        ph["ou_vowel_frac"][35:42] = 0.16
+        ph["hard_other_frac"][35:42] = 0.30
+        # Sustained Bandish statement on 60-66s inside a 55-75s Vistar
+        ph["cons_rate"][60:66] = 1.8
+
+        coarse = [
+            {"start": 5.0, "end": 12.0, "type": "sargam", "label": "Sargam", "conf": 0.9},
+            {"start": 15.0, "end": 22.0, "type": "sargam", "label": "Sargam", "conf": 0.92},
+            {"start": 25.0, "end": 32.0, "type": "taan", "label": "Taan", "conf": 0.88},
+            {"start": 35.0, "end": 42.0, "type": "taan", "label": "Taan", "conf": 0.86},
+            {"start": 45.0, "end": 52.0, "type": "taan", "label": "Taan", "conf": 0.90},
+            {"start": 55.0, "end": 75.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
+        ]
+        gamaks = [{"start": 26.0, "end": 29.5, "depth_c": 210}]
+        spec = specialize_phases(coarse, cf, ph, gamaks, bandish_words=[(60.0, 66.0, 0.52)])
+        by_start = {int(p["start"]): p for p in spec}
+
+        self.assertEqual(by_start[5]["type"], "sargam")
+        self.assertEqual(by_start[15]["type"], "sargam_taan")
+        self.assertEqual(by_start[15]["parent"], "sargam")
+        self.assertEqual(by_start[25]["type"], "gamak_taan")
+        self.assertEqual(by_start[25]["parent"], "taan")
+        self.assertEqual(by_start[35]["type"], "bol_taan")
+        self.assertEqual(by_start[35]["parent"], "taan")
+        self.assertEqual(by_start[45]["type"], "taan")
+        self.assertTrue(any(p["type"] == "bandish" and p["start"] == 60.0 and p["end"] == 66.0 for p in spec), spec)
+
     def test_analyze_recording_ignores_manual_phase_overrides_and_works_after_phase_notes(self) -> None:
         import json
         import tempfile

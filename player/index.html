@@ -75,12 +75,16 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #cents{margin-top:3px;font-size:.54rem;letter-spacing:.02em;color:var(--dim);opacity:.7;min-height:1em}
 #cents.bad{color:#e07a7a}
 
-/* Quiet macro performance phase whisper (Alap / Vistar / Sargam / Taan / Taar Saptak) */
+/* Quiet macro performance phase whisper (Alap / Vistar / Bandish / Sargam / Sargam Taan / Taan / Bol-Taan / Gamak Taan / Taar Saptak) */
 #phase-line{position:absolute;left:50%;top:14px;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:clamp(.92rem,1.5vw,1.08rem);letter-spacing:.08em;color:rgba(212,192,158,.54);text-shadow:0 2px 14px rgba(8,7,15,.82);opacity:0;transition:opacity .95s ease,color .95s ease;white-space:nowrap}
 #phase-line.on{opacity:1}
 #phase-line.t-vistar{color:rgba(212,192,158,.28)}
+#phase-line.t-bandish{color:rgba(236,226,206,.56)}
 #phase-line.t-sargam{color:rgba(196,232,210,.62)}
+#phase-line.t-sargam_taan{color:rgba(208,240,214,.74)}
 #phase-line.t-taan{color:rgba(244,212,172,.62)}
+#phase-line.t-bol_taan{color:rgba(246,204,162,.68)}
+#phase-line.t-gamak_taan{color:rgba(252,196,138,.74)}
 #phase-line.t-taar{color:rgba(255,224,158,.68)}
 
 /* Quiet poetic bandish mukhda line (only shown when bandish.json exists; click opens Sahitya drawer) */
@@ -1673,11 +1677,22 @@ function drawAmbientBg(t){
   // Sample macro phase (shapes river current, bubbles, flow filaments & surface brightness)
   const activePhase = (exprData && Array.isArray(exprData.phases)) ? findActiveInterval(exprData.phases, t) : null;
   const pType = activePhase ? activePhase.type : 'vistar';
-  const targetFlow = !playing ? 0.22 : (pType === 'alap' ? 0.34 : pType === 'taan' ? 2.15 : pType === 'sargam' ? 1.15 : pType === 'taar' ? 0.95 : 0.72);
+  const isTaanLike = pType === 'taan' || pType === 'bol_taan' || pType === 'gamak_taan' || pType === 'sargam_taan';
+  const isSargamLike = pType === 'sargam' || pType === 'sargam_taan';
+  const targetFlow = !playing ? 0.22 : (
+    pType === 'alap' ? 0.34 :
+    pType === 'gamak_taan' ? 2.25 :
+    pType === 'taan' ? 2.15 :
+    pType === 'bol_taan' ? 2.05 :
+    pType === 'sargam_taan' ? 1.95 :
+    pType === 'sargam' ? 1.15 :
+    pType === 'taar' ? 0.95 :
+    pType === 'bandish' ? 0.80 : 0.72
+  );
   const phaseRate = Math.min(1, dt * 1.1);
   amb.phaseFlow += (targetFlow - amb.phaseFlow) * phaseRate;
-  amb.sargamMix += (((playing && pType === 'sargam') ? 1 : 0) - amb.sargamMix) * phaseRate;
-  amb.taanMix += (((playing && pType === 'taan') ? 1 : 0) - amb.taanMix) * phaseRate;
+  amb.sargamMix += (((playing && isSargamLike) ? 1 : 0) - amb.sargamMix) * phaseRate;
+  amb.taanMix += (((playing && isTaanLike) ? 1 : 0) - amb.taanMix) * phaseRate;
   amb.taarMix += (((playing && pType === 'taar') ? 1 : 0) - amb.taarMix) * phaseRate;
   amb.flowPos += amb.phaseFlow * dt * 0.045;
 

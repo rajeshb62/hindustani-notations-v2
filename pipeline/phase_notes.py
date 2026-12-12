@@ -133,7 +133,12 @@ def phase_notes(slug: str, types: tuple[str, ...] = ("taan",)) -> tuple[dict, di
         return swaras_at[0]["swaras"] if t < swaras_at[0]["start"] else swaras_at[-1]["swaras"]
 
     sa, pos = float(perf["sa_hz"]), perf.get("swara_positions") or {}
-    spans = [(float(p["start"]), float(p["end"])) for p in expr.get("phases", []) if p.get("type") in todo]
+    parent_map = {"sargam_taan": "sargam", "bol_taan": "taan", "gamak_taan": "taan", "bandish": "vistar"}
+    spans = [
+        (float(p["start"]), float(p["end"]))
+        for p in expr.get("phases", [])
+        if p.get("type") in todo or p.get("parent") in todo or parent_map.get(p.get("type", "")) in todo
+    ]
     cleaned = lambda n: not n.get("raga_only") and any(a <= n["t"] < b for a, b in spans)
 
     notes, out, before = perf["notes"], [], {"n": 0, "oor": 0.0, "time": 0.0}
