@@ -1,1107 +1,1055 @@
 {
  "slug": "yaman-madhav-umdekar",
- "taps_used": 71,
+ "taps_used": 0,
  "pruned_manual_taps": 0,
- "rejected_anchors": [
-  1683.354,
-  1689.72
- ],
- "anchors": [
-  100.04,
-  157.414,
-  214.426,
-  271.423,
-  383.315,
-  490.926,
-  596.851,
-  648.69,
-  803.706,
-  1052.54,
-  1098.444,
-  1190.612,
-  1236.368,
-  1244.013,
-  1264.566,
-  1271.925,
-  1279.689,
-  1287.357,
-  1294.789,
-  1302.441,
-  1309.976,
-  1317.555,
-  1324.838,
-  1332.474,
-  1339.938,
-  1347.291,
-  1354.472,
-  1361.943,
-  1369.096,
-  1376.01,
-  1383.204,
-  1390.427,
-  1397.831,
-  1405.002,
-  1412.097,
-  1468.66,
-  1475.287,
-  1482.407,
-  1489.269,
-  1496.04,
-  1503.363,
-  1510.074,
-  1516.942,
-  1523.605,
-  1530.06,
-  1536.328,
-  1563.217,
-  1570.162,
-  1576.859,
-  1583.8,
-  1590.188,
-  1596.902,
-  1603.907,
-  1610.587,
-  1617.261,
-  1623.988,
-  1630.763,
-  1637.754,
-  1644.738,
-  1651.437,
-  1664.894,
-  1671.703,
-  1678.317,
-  1720.195,
-  1725.917,
-  1788.533,
-  1793.745,
-  1798.858,
-  1803.938,
-  1808.894,
-  1813.779
- ],
+ "rejected_anchors": [],
+ "anchors": [],
  "sections": [
   {
    "taal": "ektaal",
    "laya": "vilambit",
-   "start": 90,
-   "end": 1240,
+   "start": 90.0,
+   "end": 1240.0,
    "count": 23,
    "cycle_s_range": [
-    45.32,
+    45.75,
     57.37
    ],
-   "median_corr": 0.435,
-   "mode": "tap",
+   "mode": "zero-tap-3mod",
    "rejected_anchors": []
   },
   {
    "taal": "teentaal",
    "laya": "madhya",
-   "start": 1242,
-   "end": null,
-   "count": 89,
+   "start": 1242.0,
+   "end": 1831.1049886621315,
+   "count": 90,
    "cycle_s_range": [
-    4.79,
+    4.74,
     7.66
    ],
-   "median_corr": 0.547,
-   "mode": "tap",
-   "rejected_anchors": [
-    1683.354,
-    1689.72
-   ]
+   "mode": "zero-tap-3mod",
+   "rejected_anchors": []
   }
  ],
  "sams": [
   {
-   "t": 100.04,
+   "t": 100.035,
    "cycle_s": 57.37,
-   "corr": 1.0,
+   "corr": 2.564,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 100.033,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 157.414,
-   "cycle_s": 57.37,
-   "corr": 1.0,
-   "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 157.402,
-   "refine": "onset"
-  },
-  {
-   "t": 214.426,
+   "t": 157.408,
    "cycle_s": 57.01,
-   "corr": 1.0,
+   "corr": 3.027,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 214.393,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 271.423,
+   "t": 214.42,
    "cycle_s": 57.0,
-   "corr": 1.0,
+   "corr": 3.245,
    "taal": "ektaal",
-   "source": "tap"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 327.647,
-   "cycle_s": 56.22,
-   "corr": 0.439,
+   "t": 271.416,
+   "cycle_s": 56.33,
+   "corr": 2.995,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 327.416,
-   "refine": "lead-in"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 383.315,
-   "cycle_s": 55.67,
-   "corr": 1.0,
+   "t": 327.75,
+   "cycle_s": 55.56,
+   "corr": 1.789,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 383.309,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 437.601,
+   "t": 383.309,
    "cycle_s": 54.29,
-   "corr": 0.435,
+   "corr": 3.469,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 437.286,
-   "refine": "lead-in"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 490.926,
+   "t": 437.596,
    "cycle_s": 53.32,
-   "corr": 1.0,
+   "corr": 1.913,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 490.904,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 543.676,
-   "cycle_s": 52.75,
-   "corr": 0.392,
+   "t": 490.92,
+   "cycle_s": 52.73,
+   "corr": 3.057,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 543.166,
-   "refine": "lead-in"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 596.851,
-   "cycle_s": 53.17,
-   "corr": 1.0,
+   "t": 543.647,
+   "cycle_s": 53.2,
+   "corr": 1.922,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 596.844,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 648.69,
-   "cycle_s": 51.84,
-   "corr": 1.0,
+   "t": 596.845,
+   "cycle_s": 51.88,
+   "corr": 3.327,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 648.446,
-   "refine": "lead-in+listener"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 700.426,
-   "cycle_s": 51.74,
-   "corr": 0.436,
+   "t": 648.73,
+   "cycle_s": 51.69,
+   "corr": 3.269,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 700.408,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 752.006,
+   "t": 700.419,
    "cycle_s": 51.58,
-   "corr": 0.455,
+   "corr": 2.201,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 752.011,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 803.706,
+   "t": 752.001,
    "cycle_s": 51.7,
-   "corr": 1.0,
+   "corr": 1.892,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 803.693,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 853.488,
-   "cycle_s": 49.78,
-   "corr": 0.482,
+   "t": 803.7,
+   "cycle_s": 49.93,
+   "corr": 2.877,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 853.64,
-   "refine": "lead-in"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 902.952,
-   "cycle_s": 49.46,
-   "corr": 0.336,
+   "t": 853.633,
+   "cycle_s": 49.31,
+   "corr": 3.064,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 902.928,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 952.939,
+   "t": 902.945,
    "cycle_s": 49.99,
-   "corr": 0.41,
+   "corr": 1.932,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 952.934,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1002.851,
+   "t": 952.932,
    "cycle_s": 49.91,
-   "corr": 0.461,
+   "corr": 2.547,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1002.841,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1052.54,
-   "cycle_s": 49.69,
-   "corr": 1.0,
+   "t": 1002.845,
+   "cycle_s": 49.72,
+   "corr": 2.031,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1052.548,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1098.444,
-   "cycle_s": 45.9,
-   "corr": 1.0,
+   "t": 1052.562,
+   "cycle_s": 45.88,
+   "corr": 2.327,
    "taal": "ektaal",
-   "source": "tap"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1144.269,
-   "cycle_s": 45.83,
-   "corr": 0.394,
+   "t": 1098.438,
+   "cycle_s": 45.82,
+   "corr": 2.849,
    "taal": "ektaal",
-   "source": "seeded",
-   "t_tracked": 1143.761,
-   "refine": "lead-in"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1190.612,
-   "cycle_s": 46.34,
-   "corr": 1.0,
+   "t": 1144.262,
+   "cycle_s": 46.35,
+   "corr": 1.771,
    "taal": "ektaal",
-   "source": "tap",
-   "refine": "listener",
-   "t_tapped": 1190.598,
-   "t_tracked": 1190.115
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1236.368,
-   "cycle_s": 45.76,
-   "corr": 1.0,
+   "t": 1190.614,
+   "cycle_s": 45.75,
+   "corr": 3.49,
    "taal": "ektaal",
-   "source": "tap",
-   "t_tracked": 1236.35,
-   "refine": "onset"
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1244.013,
-   "cycle_s": 6.85,
-   "corr": 1.0,
+   "t": 1236.362,
+   "cycle_s": 45.75,
+   "corr": 2.626,
+   "taal": "ektaal",
+   "laya": "vilambit",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1249.903,
+   "cycle_s": 7.38,
+   "corr": 1.951,
    "taal": "teentaal",
-   "source": "tap"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1250.737,
-   "cycle_s": 6.72,
-   "corr": 0.242,
+   "t": 1257.282,
+   "cycle_s": 7.3,
+   "corr": 1.399,
    "taal": "teentaal",
-   "source": "seeded"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1257.682,
-   "cycle_s": 6.94,
-   "corr": 0.572,
-   "taal": "teentaal",
-   "source": "seeded"
-  },
-  {
-   "t": 1264.566,
-   "cycle_s": 6.88,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap"
-  },
-  {
-   "t": 1271.925,
-   "cycle_s": 7.36,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1271.909,
-   "refine": "onset"
-  },
-  {
-   "t": 1279.689,
-   "cycle_s": 7.76,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1279.672,
-   "refine": "onset"
-  },
-  {
-   "t": 1287.357,
-   "cycle_s": 7.67,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1287.334,
-   "refine": "onset"
-  },
-  {
-   "t": 1294.789,
-   "cycle_s": 7.43,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1294.777,
-   "refine": "onset"
-  },
-  {
-   "t": 1302.441,
-   "cycle_s": 7.65,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1302.42,
-   "refine": "onset"
-  },
-  {
-   "t": 1309.976,
-   "cycle_s": 7.54,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1309.963,
-   "refine": "onset"
-  },
-  {
-   "t": 1317.555,
+   "t": 1264.58,
    "cycle_s": 7.58,
-   "corr": 1.0,
+   "corr": 1.812,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1317.546,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-pitch+sah"
   },
   {
-   "t": 1324.838,
-   "cycle_s": 7.28,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1324.829,
-   "refine": "onset"
-  },
-  {
-   "t": 1332.474,
-   "cycle_s": 7.64,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1332.452,
-   "refine": "onset"
-  },
-  {
-   "t": 1339.938,
-   "cycle_s": 7.46,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1339.915,
-   "refine": "onset"
-  },
-  {
-   "t": 1347.291,
-   "cycle_s": 7.35,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1347.278,
-   "refine": "onset"
-  },
-  {
-   "t": 1354.472,
-   "cycle_s": 7.18,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1354.462,
-   "refine": "onset"
-  },
-  {
-   "t": 1361.943,
-   "cycle_s": 7.47,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1361.925,
-   "refine": "onset"
-  },
-  {
-   "t": 1369.096,
-   "cycle_s": 7.15,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1369.088,
-   "refine": "onset"
-  },
-  {
-   "t": 1376.01,
-   "cycle_s": 6.91,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1375.993,
-   "refine": "onset"
-  },
-  {
-   "t": 1383.204,
-   "cycle_s": 7.19,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1383.196,
-   "refine": "onset"
-  },
-  {
-   "t": 1390.427,
-   "cycle_s": 7.22,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1390.4,
-   "refine": "onset"
-  },
-  {
-   "t": 1397.831,
-   "cycle_s": 7.4,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1397.803,
-   "refine": "onset"
-  },
-  {
-   "t": 1405.002,
-   "cycle_s": 7.17,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1404.987,
-   "refine": "onset"
-  },
-  {
-   "t": 1412.097,
-   "cycle_s": 7.1,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1412.091,
-   "refine": "onset"
-  },
-  {
-   "t": 1419.496,
-   "cycle_s": 7.4,
-   "corr": 0.555,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1419.474,
-   "refine": "onset"
-  },
-  {
-   "t": 1426.627,
-   "cycle_s": 7.13,
-   "corr": 0.547,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1426.618,
-   "refine": "onset"
-  },
-  {
-   "t": 1434.154,
+   "t": 1272.158,
    "cycle_s": 7.53,
-   "corr": 0.383,
+   "corr": 1.968,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1434.141,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1441.198,
-   "cycle_s": 7.04,
-   "corr": 0.785,
+   "t": 1279.684,
+   "cycle_s": 7.44,
+   "corr": 2.41,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1441.185,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1448.028,
-   "cycle_s": 6.83,
-   "corr": 0.601,
+   "t": 1287.123,
+   "cycle_s": 7.66,
+   "corr": 1.758,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1448.009,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1454.67,
-   "cycle_s": 6.64,
-   "corr": 0.583,
+   "t": 1294.785,
+   "cycle_s": 7.65,
+   "corr": 2.308,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1454.674,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1461.85,
+   "t": 1302.437,
+   "cycle_s": 7.53,
+   "corr": 2.174,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1309.971,
+   "cycle_s": 7.58,
+   "corr": 2.242,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1317.55,
+   "cycle_s": 7.28,
+   "corr": 1.727,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1324.833,
+   "cycle_s": 7.64,
+   "corr": 2.039,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1332.469,
+   "cycle_s": 7.46,
+   "corr": 1.605,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1339.934,
+   "cycle_s": 7.35,
+   "corr": 1.837,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1347.286,
    "cycle_s": 7.18,
-   "corr": 0.445,
+   "corr": 1.976,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1461.858,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1468.66,
-   "cycle_s": 6.81,
-   "corr": 1.0,
+   "t": 1354.468,
+   "cycle_s": 7.47,
+   "corr": 1.85,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1468.642,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1475.287,
-   "cycle_s": 6.63,
-   "corr": 1.0,
+   "t": 1361.938,
+   "cycle_s": 7.15,
+   "corr": 1.546,
    "taal": "teentaal",
-   "source": "tap"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1482.407,
-   "cycle_s": 7.12,
-   "corr": 1.0,
+   "t": 1369.091,
+   "cycle_s": 6.93,
+   "corr": 2.122,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1482.391,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1489.269,
-   "cycle_s": 6.86,
-   "corr": 1.0,
+   "t": 1376.02,
+   "cycle_s": 7.18,
+   "corr": 2.146,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1489.255,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-pitch+sah"
   },
   {
-   "t": 1496.04,
-   "cycle_s": 6.77,
-   "corr": 1.0,
+   "t": 1383.199,
+   "cycle_s": 7.22,
+   "corr": 2.305,
    "taal": "teentaal",
-   "source": "tap"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1503.363,
+   "t": 1390.421,
+   "cycle_s": 7.4,
+   "corr": 2.418,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1397.826,
+   "cycle_s": 7.17,
+   "corr": 2.097,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1404.997,
+   "cycle_s": 7.1,
+   "corr": 2.432,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1412.093,
+   "cycle_s": 7.4,
+   "corr": 2.315,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1419.491,
+   "cycle_s": 7.34,
+   "corr": 2.011,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1426.833,
    "cycle_s": 7.32,
-   "corr": 1.0,
+   "corr": 2.441,
    "taal": "teentaal",
-   "source": "tap"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1510.074,
-   "cycle_s": 6.71,
-   "corr": 1.0,
+   "t": 1434.149,
+   "cycle_s": 7.04,
+   "corr": 2.357,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1510.068,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1516.942,
-   "cycle_s": 6.87,
-   "corr": 1.0,
+   "t": 1441.193,
+   "cycle_s": 6.83,
+   "corr": 2.225,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1516.932,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1523.605,
-   "cycle_s": 6.66,
-   "corr": 1.0,
+   "t": 1448.023,
+   "cycle_s": 6.78,
+   "corr": 1.349,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1523.597,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1530.06,
-   "cycle_s": 6.45,
-   "corr": 1.0,
+   "t": 1454.798,
+   "cycle_s": 7.05,
+   "corr": 2.152,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1530.043,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1536.328,
-   "cycle_s": 6.27,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1536.308,
-   "refine": "onset"
-  },
-  {
-   "t": 1543.188,
-   "cycle_s": 6.86,
-   "corr": 0.731,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1543.173,
-   "refine": "onset"
-  },
-  {
-   "t": 1549.885,
-   "cycle_s": 6.7,
-   "corr": 0.836,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1549.878,
-   "refine": "onset"
-  },
-  {
-   "t": 1556.467,
-   "cycle_s": 6.58,
-   "corr": 0.537,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1556.463,
-   "refine": "onset"
-  },
-  {
-   "t": 1563.217,
-   "cycle_s": 6.75,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1563.207,
-   "refine": "onset"
-  },
-  {
-   "t": 1570.162,
-   "cycle_s": 6.94,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1570.151,
-   "refine": "onset"
-  },
-  {
-   "t": 1576.859,
-   "cycle_s": 6.7,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1576.836,
-   "refine": "onset"
-  },
-  {
-   "t": 1583.8,
-   "cycle_s": 6.94,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1583.761,
-   "refine": "onset"
-  },
-  {
-   "t": 1590.188,
-   "cycle_s": 6.39,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1590.186,
-   "refine": "onset"
-  },
-  {
-   "t": 1596.902,
-   "cycle_s": 6.71,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1596.891,
-   "refine": "onset"
-  },
-  {
-   "t": 1603.907,
-   "cycle_s": 7.0,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1603.875,
-   "refine": "onset"
-  },
-  {
-   "t": 1610.587,
-   "cycle_s": 6.68,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1610.56,
-   "refine": "onset"
-  },
-  {
-   "t": 1617.261,
-   "cycle_s": 6.67,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1617.244,
-   "refine": "onset"
-  },
-  {
-   "t": 1623.988,
-   "cycle_s": 6.73,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1623.969,
-   "refine": "onset"
-  },
-  {
-   "t": 1630.763,
-   "cycle_s": 6.77,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1630.754,
-   "refine": "onset"
-  },
-  {
-   "t": 1637.754,
-   "cycle_s": 6.99,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1637.738,
-   "refine": "onset"
-  },
-  {
-   "t": 1644.738,
-   "cycle_s": 6.98,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1644.722,
-   "refine": "onset"
-  },
-  {
-   "t": 1651.437,
-   "cycle_s": 6.7,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1651.427,
-   "refine": "onset"
-  },
-  {
-   "t": 1658.311,
-   "cycle_s": 6.87,
-   "corr": 0.58,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1658.291,
-   "refine": "onset"
-  },
-  {
-   "t": 1664.894,
-   "cycle_s": 6.58,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1664.876,
-   "refine": "onset"
-  },
-  {
-   "t": 1671.703,
+   "t": 1461.846,
    "cycle_s": 6.81,
-   "corr": 1.0,
+   "corr": 2.287,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1671.681,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1678.317,
+   "t": 1468.655,
+   "cycle_s": 6.56,
+   "corr": 2.13,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1475.215,
+   "cycle_s": 7.19,
+   "corr": 1.891,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1482.402,
+   "cycle_s": 6.86,
+   "corr": 1.926,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1489.264,
+   "cycle_s": 6.8,
+   "corr": 2.355,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1496.06,
+   "cycle_s": 6.86,
+   "corr": 2.077,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-pitch+sah"
+  },
+  {
+   "t": 1502.923,
+   "cycle_s": 7.15,
+   "corr": 2.324,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1510.07,
+   "cycle_s": 6.87,
+   "corr": 1.994,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1516.937,
+   "cycle_s": 6.66,
+   "corr": 2.424,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1523.6,
+   "cycle_s": 6.46,
+   "corr": 2.206,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1530.056,
+   "cycle_s": 6.34,
+   "corr": 0.919,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1536.395,
+   "cycle_s": 6.79,
+   "corr": 1.419,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1543.183,
+   "cycle_s": 6.7,
+   "corr": 2.125,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1549.881,
+   "cycle_s": 6.58,
+   "corr": 2.35,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1556.463,
+   "cycle_s": 6.75,
+   "corr": 2.526,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1563.212,
+   "cycle_s": 6.94,
+   "corr": 2.48,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1570.157,
+   "cycle_s": 6.69,
+   "corr": 2.034,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1576.845,
+   "cycle_s": 6.6,
+   "corr": 2.474,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1583.444,
+   "cycle_s": 6.74,
+   "corr": 1.994,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1590.183,
+   "cycle_s": 6.71,
+   "corr": 2.447,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1596.897,
+   "cycle_s": 7.01,
+   "corr": 2.157,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1603.903,
+   "cycle_s": 6.68,
+   "corr": 2.166,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1610.582,
+   "cycle_s": 6.67,
+   "corr": 2.552,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1617.257,
+   "cycle_s": 6.73,
+   "corr": 2.499,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1623.984,
+   "cycle_s": 6.78,
+   "corr": 2.371,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1630.759,
+   "cycle_s": 6.99,
+   "corr": 2.456,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1637.75,
+   "cycle_s": 6.98,
+   "corr": 2.457,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1644.734,
+   "cycle_s": 6.7,
+   "corr": 2.175,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1651.433,
+   "cycle_s": 6.87,
+   "corr": 2.328,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1658.307,
+   "cycle_s": 6.58,
+   "corr": 2.059,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1664.889,
+   "cycle_s": 6.81,
+   "corr": 2.207,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1671.698,
    "cycle_s": 6.61,
-   "corr": 1.0,
+   "corr": 2.19,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1678.306,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1684.737,
-   "cycle_s": 6.42,
-   "corr": 0.655,
+   "t": 1678.312,
+   "cycle_s": 6.62,
+   "corr": 2.465,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1684.731,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1691.616,
-   "cycle_s": 6.88,
-   "corr": 0.648,
+   "t": 1684.929,
+   "cycle_s": 6.68,
+   "corr": 2.341,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1691.595,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1697.99,
-   "cycle_s": 6.37,
-   "corr": 0.589,
+   "t": 1691.611,
+   "cycle_s": 6.55,
+   "corr": 2.007,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1697.981,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1703.956,
-   "cycle_s": 5.97,
-   "corr": 0.38,
+   "t": 1698.165,
+   "cycle_s": 5.92,
+   "corr": 1.84,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1703.947,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1709.555,
-   "cycle_s": 5.6,
-   "corr": 0.333,
+   "t": 1704.089,
+   "cycle_s": 5.46,
+   "corr": 1.471,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1709.535,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1714.723,
-   "cycle_s": 5.17,
-   "corr": 0.613,
+   "t": 1709.55,
+   "cycle_s": 5.39,
+   "corr": 2.055,
    "taal": "teentaal",
-   "source": "seeded"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1720.195,
-   "cycle_s": 5.47,
-   "corr": 1.0,
+   "t": 1714.937,
+   "cycle_s": 5.25,
+   "corr": 1.031,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1720.171,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1725.917,
-   "cycle_s": 5.72,
-   "corr": 1.0,
+   "t": 1720.19,
+   "cycle_s": 5.53,
+   "corr": 1.761,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1725.898,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1731.328,
+   "t": 1725.723,
+   "cycle_s": 5.26,
+   "corr": 1.649,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1730.98,
+   "cycle_s": 5.4,
+   "corr": 1.904,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-pitch+sah"
+  },
+  {
+   "t": 1736.377,
    "cycle_s": 5.41,
-   "corr": 0.453,
+   "corr": 1.615,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1731.325,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1736.748,
-   "cycle_s": 5.42,
-   "corr": 0.275,
+   "t": 1741.785,
+   "cycle_s": 5.35,
+   "corr": 1.876,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1736.733,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1742.197,
-   "cycle_s": 5.45,
-   "corr": 0.184,
+   "t": 1747.138,
+   "cycle_s": 5.59,
+   "corr": 1.43,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1742.18,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1747.676,
-   "cycle_s": 5.48,
-   "corr": 0.423,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1747.688,
-   "refine": "onset"
-  },
-  {
-   "t": 1753.082,
-   "cycle_s": 5.41,
-   "corr": 0.086,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1753.076,
-   "refine": "onset"
-  },
-  {
-   "t": 1758.131,
-   "cycle_s": 5.05,
-   "corr": 0.463,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1758.124,
-   "refine": "onset"
-  },
-  {
-   "t": 1763.584,
-   "cycle_s": 5.45,
-   "corr": 0.554,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1763.572,
-   "refine": "onset"
-  },
-  {
-   "t": 1768.647,
-   "cycle_s": 5.06,
-   "corr": 0.072,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1768.64,
-   "refine": "onset"
-  },
-  {
-   "t": 1773.481,
-   "cycle_s": 4.83,
-   "corr": 0.18,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1773.469,
-   "refine": "onset"
-  },
-  {
-   "t": 1778.716,
+   "t": 1752.726,
    "cycle_s": 5.23,
-   "corr": 0.532,
+   "corr": 1.615,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1778.698,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1783.671,
-   "cycle_s": 4.96,
-   "corr": 0.724,
-   "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1783.666,
-   "refine": "onset"
-  },
-  {
-   "t": 1788.533,
-   "cycle_s": 4.86,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1788.515,
-   "refine": "onset"
-  },
-  {
-   "t": 1793.745,
-   "cycle_s": 5.21,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1793.723,
-   "refine": "onset"
-  },
-  {
-   "t": 1798.858,
-   "cycle_s": 5.11,
-   "corr": 1.0,
-   "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1798.852,
-   "refine": "onset"
-  },
-  {
-   "t": 1803.938,
+   "t": 1757.953,
    "cycle_s": 5.08,
-   "corr": 1.0,
+   "corr": 1.553,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1803.94,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1808.894,
+   "t": 1763.034,
+   "cycle_s": 5.23,
+   "corr": 2.227,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1768.265,
+   "cycle_s": 5.21,
+   "corr": 2.066,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1773.476,
+   "cycle_s": 5.22,
+   "corr": 2.253,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1778.7,
+   "cycle_s": 4.97,
+   "corr": 1.914,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-pitch+sah"
+  },
+  {
+   "t": 1783.666,
+   "cycle_s": 4.86,
+   "corr": 1.567,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1788.529,
+   "cycle_s": 5.21,
+   "corr": 1.355,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1793.74,
+   "cycle_s": 5.11,
+   "corr": 1.923,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1798.854,
+   "cycle_s": 5.08,
+   "corr": 1.679,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1803.933,
    "cycle_s": 4.96,
-   "corr": 1.0,
+   "corr": 1.311,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1808.889,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1813.779,
-   "cycle_s": 4.88,
-   "corr": 1.0,
+   "t": 1808.889,
+   "cycle_s": 4.93,
+   "corr": 1.921,
    "taal": "teentaal",
-   "source": "tap",
-   "t_tracked": 1813.798,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   },
   {
-   "t": 1818.617,
-   "cycle_s": 4.84,
-   "corr": 0.816,
+   "t": 1813.817,
+   "cycle_s": 4.82,
+   "corr": 1.417,
    "taal": "teentaal",
-   "source": "seeded",
-   "t_tracked": 1818.647,
-   "refine": "onset"
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1818.641,
+   "cycle_s": 4.98,
+   "corr": 0.776,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1823.625,
+   "cycle_s": 4.74,
+   "corr": 0.321,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
+  },
+  {
+   "t": 1828.37,
+   "cycle_s": 4.74,
+   "corr": 0.257,
+   "taal": "teentaal",
+   "laya": "madhya",
+   "source": "zero-tap-3mod",
+   "refine": "3mod-onset"
   }
  ],
- "refined": "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
+ "refined": "pipeline.audit_sam: zero-tap 3-modality (rhythm + pitch roll + phonetic roll, 1 ms)"
 }
