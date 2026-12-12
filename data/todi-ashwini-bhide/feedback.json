@@ -186,6 +186,17 @@
   "created": "2026-10-02T18:14:17.451Z"
  },
  {
+  "id": "mxk50gr2-p7jr",
+  "start": 1700.2,
+  "end": 1714.1,
+  "text": "is there tihai int his stretch?",
+  "mode": "notes",
+  "status": "applied",
+  "created": "2026-12-12T08:12:50.510Z",
+  "applied_at": "2026-12-12T10:07:38.000Z",
+  "resolution": "Yes — confirmed a 3-fold 'begun gun ga' closing tihai (pulses at 28:25.94, 28:27.72, 28:29.52, period 1.79s, resolving onto the closing Sam at 28:30.48 before the Tarana); added to corrections.json and rebuilt expression.json."
+ },
+ {
   "id": "mx7sqpni-held",
   "start": 1708.87,
   "end": 1712.27,
