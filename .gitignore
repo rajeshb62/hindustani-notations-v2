@@ -10,9 +10,11 @@ __pycache__/
 .ruff_cache/
 node_modules/
 
-# Demucs stems and scratch output are regenerable and large (300 MB per stem)
+# Demucs stems and regenerable work caches (large binaries derived from stems)
 data/*/work/*.wav
 data/*/work/demucs/
+data/*/work/rhythm_roll.npz
+data/*/work/phonetic_roll.npz
 
 # Recordings come from the Internet Archive: python3 -m pipeline.fetch_audio
 data/**/*.mp3
