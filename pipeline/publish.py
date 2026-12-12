@@ -147,11 +147,6 @@ def build_listener_track(perf: dict, track_dir: Path) -> tuple[dict, dict | None
         if "ref_db" in envelope:
             out["envelope_ref_db"] = envelope["ref_db"]
         detail["envelope"] = envelope
-    # Hearing: Notes plays these in place of the phase-aware notes (pipeline/hear_notes.py);
-    # only needed once Notes plays, so they ride with the lazily loaded detail.
-    hear = out.pop("hear_notes", None)
-    if isinstance(hear, list) and hear:
-        detail["hear_notes_p"] = pack_notes(hear)
     if detail:
         out["detail"] = "detail.json"
 

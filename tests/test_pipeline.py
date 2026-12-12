@@ -1259,39 +1259,6 @@ class PhaseNotes(unittest.TestCase):
         self.assertEqual(second["phase_notes"]["types"], ["sargam", "taan"])
         self.assertEqual(st["sargam_notes"], [3, 2])
         self.assertTrue(all(n.get("raga_only") and "orn" not in n for n in second["notes"][3:]))
-        # Hearing: Notes keeps the notes each cleaned run replaced, taans and sargam alike.
-        self.assertEqual([round(n["t"], 2) for n in second["hear_notes"]], [1.0, 1.12, 1.15, 9.0, 9.12, 9.15])
-        self.assertEqual([n["swara"] for n in second["hear_notes"]], ["S", "g", "R", "S", "g", "P"])
-
-
-class HearNotes(unittest.TestCase):
-    """Notes mode plays the transcribed notes in place of the phase-aware ones."""
-
-    def note(self, t, d, sw, **kw):
-        return {"t": t, "dur": d, "hz": 200.0, "swara": sw, "octave": 0, **kw}
-
-    def test_hear_notes_play_inside_their_phase_aware_note(self):
-        from pipeline.hear_notes import within, play_notes
-        n = self.note
-        display = [n(0.0, 0.5, "S"), n(1.0, 0.3, "R", raga_only=1), n(1.3, 0.2, "P", raga_only=1), n(2.0, 0.4, "M")]
-        originals = [n(0.0, 0.5, "S"), n(1.0, 0.1, "R"), n(1.1, 0.05, "g", orn=1), n(1.15, 0.15, "R"),
-                     n(1.3, 0.2, "P"), n(2.0, 0.4, "M")]
-        hear = within(display, originals)
-        self.assertEqual([h["swara"] for h in hear], ["R", "g", "R", "P"])
-        self.assertNotIn("orn", hear[1])
-        self.assertEqual([p["swara"] for p in play_notes(display, hear)], ["S", "R", "g", "R", "P", "M"])
-
-    def test_removed_phase_aware_notes_stay_silent_and_uncovered_ones_play_as_themselves(self):
-        from pipeline.hear_notes import within, play_notes
-        n = self.note
-        # 1.0-1.3 was cleaned out later (no voice): its originals are not played.
-        display = [n(2.0, 0.3, "P", raga_only=1), n(3.0, 0.2, "D", raga_only=1)]
-        originals = [n(1.0, 0.1, "R"), n(1.1, 0.2, "G"), n(2.0, 0.1, "P"), n(2.1, 0.2, "M+")]
-        hear = within(display, originals)
-        self.assertEqual([h["t"] for h in hear], [2.0, 2.1])
-        played = play_notes(display, hear)
-        self.assertEqual([p["swara"] for p in played], ["P", "M+", "D"])   # D has no originals: played as itself
-        self.assertTrue(played[-1].get("raga_only"))
 
     def test_dual_consensus_mask_keeps_loud_voice_and_drops_quiet_bleed(self):
         import numpy as np

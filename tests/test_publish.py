@@ -134,7 +134,6 @@ class Publish(unittest.TestCase):
                     {"t": 1.75, "dur": 0.12, "hz": 264.5, "conf": 0.62, "swara": "R", "octave": 0, "orn": 1, "glide": 0.04, "raga_only": 1},
                 ],
                 "removed_notes": [{"t": 0.1, "dur": 0.05, "hz": 100.0}],
-                "hear_notes": [{"t": 1.75, "dur": 0.05, "hz": 264.5, "conf": 0.6}, {"t": 1.8, "dur": 0.07, "hz": 280.0, "conf": 0.5}],
                 "contour": {"step": 0.01, "runs": [[1.25, [0, 2, 5, 3, -1] * 40]]},
                 "envelope": {"step": 0.02, "ref_db": -19.5, "b64": "AAAA"},
                 "pipeline": {"secret": "/Users/dev/x"},
@@ -165,8 +164,6 @@ class Publish(unittest.TestCase):
             self.assertEqual(detail["envelope"]["b64"], "AAAA")
             self.assertEqual(detail["contour_p"]["druns"][0][0], 125)
             self.assertEqual(detail["contour_p"]["druns"][0][1][:5], [0, 2, 3, -2, -4])
-            self.assertNotIn("hear_notes", perf)                        # Notes-mode notes ride with the lazy detail
-            self.assertEqual(detail["hear_notes_p"]["dt"], [1750, 50])
 
             cat = json.loads((out / "catalog.json").read_text())
             self.assertTrue(cat[0]["bundled"])
