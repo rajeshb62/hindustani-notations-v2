@@ -1,0 +1,245 @@
+{
+ "slug": "todi-ashwini-bhide",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 98.165,
+   "cycle_s": 42.01,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 98.177,
+   "refine": "onset"
+  },
+  {
+   "t": 182.225,
+   "cycle_s": 42.51,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 182.206,
+   "refine": "onset"
+  },
+  {
+   "t": 267.606,
+   "cycle_s": 42.68,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 267.592,
+   "refine": "onset"
+  },
+  {
+   "t": 310.484,
+   "cycle_s": 42.78,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 310.474,
+   "refine": "onset"
+  },
+  {
+   "t": 526.145,
+   "cycle_s": 42.97,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 524.827,
+   "refine": "listener"
+  },
+  {
+   "t": 906.508,
+   "cycle_s": 41.98,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 906.5,
+   "refine": "onset"
+  },
+  {
+   "t": 948.486,
+   "cycle_s": 41.78,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 948.484,
+   "refine": "onset"
+  },
+  {
+   "t": 990.214,
+   "cycle_s": 41.54,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 990.19,
+   "refine": "onset"
+  },
+  {
+   "t": 1075.712,
+   "cycle_s": 41.37,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1075.695,
+   "refine": "onset"
+  },
+  {
+   "t": 1158.471,
+   "cycle_s": 41.25,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1158.487,
+   "refine": "onset"
+  },
+  {
+   "t": 1197.44,
+   "cycle_s": 38.97,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1200.132,
+   "refine": "listener"
+  },
+  {
+   "t": 1355.748,
+   "cycle_s": 37.3,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1357.555,
+   "refine": "listener"
+  },
+  {
+   "t": 1433.79,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1433.707,
+   "cycle_s": 38.58
+  },
+  {
+   "t": 1472.384,
+   "cycle_s": 38.59,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1472.374,
+   "refine": "onset"
+  },
+  {
+   "t": 1491.649,
+   "cycle_s": 4.9,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1491.63,
+   "refine": "onset"
+  },
+  {
+   "t": 1628.885,
+   "cycle_s": 4.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1628.878,
+   "refine": "onset"
+  },
+  {
+   "t": 1632.646,
+   "cycle_s": 3.76,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1632.908
+  },
+  {
+   "t": 1673.841,
+   "cycle_s": 3.69,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1673.836,
+   "refine": "onset"
+  },
+  {
+   "t": 1681.233,
+   "cycle_s": 3.83,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1681.219,
+   "refine": "onset"
+  },
+  {
+   "t": 1703.301,
+   "cycle_s": 3.51,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1703.289,
+   "refine": "onset"
+  },
+  {
+   "t": 1760.43,
+   "cycle_s": 3.51,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1760.419,
+   "refine": "onset"
+  },
+  {
+   "t": 1789.463,
+   "cycle_s": 3.58,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1789.653,
+   "refine": "listener"
+  }
+ ],
+ "anchors": [
+  98.165,
+  182.225,
+  267.606,
+  310.484,
+  483.174,
+  526.145,
+  568.554,
+  653.599,
+  696.153,
+  781.065,
+  906.508,
+  948.486,
+  990.214,
+  1034.342,
+  1075.712,
+  1117.218,
+  1158.471,
+  1197.44,
+  1280.777,
+  1355.748,
+  1433.79,
+  1472.384,
+  1491.649,
+  1628.885,
+  1632.646,
+  1673.841,
+  1681.233,
+  1703.301,
+  1760.43,
+  1789.463
+ ],
+ "rejected_taps": [
+  1447.424
+ ],
+ "rejected_anchors": [
+  1757.007
+ ]
+}

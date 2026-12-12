@@ -33,13 +33,10 @@ on every Sam that changed) and moves matching `sam` times in bandish.json.
     .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide
     .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --dry-run
 
-Listener taps (data/<slug>/sam_taps.json, the S key in the player) are applied
-with --apply-taps: each tap goes on the Dha just before it (within 0.45 s; a tap
-lags the stroke) and replaces the Sam within half a cycle of it or fills a gap.
-No other Sam moves here. serve.py runs pipeline.propagate_taps after a tap, which
-calls this first and then re-solves the Sams around each verified tap.
-
-    .venv/bin/python -m pipeline.refine_sam todi-ashwini-bhide --apply-taps
+Legacy helper: `--apply-taps` was used when the player supported manual Sam
+tapping (`sam_taps.json`). Manual Sam marking has been retired from the UI and
+archived in `data/<slug>/manual_sams_archive.json`; active Sam estimation uses
+the zero-tap 3-modality solver (`pipeline.audit_sam`).
 """
 
 from __future__ import annotations

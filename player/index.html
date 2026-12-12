@@ -389,7 +389,7 @@ body.menu-open #menu-sheet{display:block}
 
   <div id="fb-dialog" class="modal"><div class="card">
     <div id="fb-range"></div>
-    <textarea id="fb-text" placeholder="What's wrong (or right) in this stretch?"></textarea>
+    <textarea id="fb-text" placeholder="What's wrong (or right) in this stretch? (e.g. check Sam, phase, voice…)"></textarea>
     <div id="fb-actions"><span>⌘/Ctrl+Enter save · Esc cancel</span>
       <span><button class="pill ghost" id="fb-cancel">Cancel</button><button class="pill on" id="fb-save">Save</button></span></div>
   </div></div>
@@ -405,7 +405,6 @@ body.menu-open #menu-sheet{display:block}
       <div class="help-row admin-only"><span class="kbd">Drag roll</span><span class="help-desc">Select &amp; loop phrase</span></div>
       <div class="help-row"><span class="kbd">W</span> / <span class="kbd">⇧W</span><span class="help-desc">Wah! / remove the nearest Wah!</span></div>
       <div class="help-row admin-only"><span class="kbd">F</span><span class="help-desc">Mark feedback start / end</span></div>
-      <div class="help-row admin-only"><span class="kbd">S</span> / <span class="kbd">⇧S</span><span class="help-desc">Tap / remove nearest Sam</span></div>
       <div class="help-row admin-only"><span class="kbd">P</span><span class="help-desc">Show / hide pitch roll</span></div>
       <div class="help-row"><span class="kbd">A</span><span class="help-desc">Toggle Aaroh / Avaroh</span></div>
       <div class="help-row"><span class="kbd">B</span><span class="help-desc">Toggle full Sahitya (Sthayi / Antara)</span></div>
@@ -3142,7 +3141,6 @@ const TAAL_RING = {
   keherwa:  {label: 'Keherwa',  matras: 8,  khali: new Set([5]),    tali: new Set([])},
   chautaal: {label: 'Chautaal', matras: 12, khali: new Set([3, 7]), tali: new Set([5, 9, 11])},
 };
-let samTaps = [];
 let samAuto = [];
 let taalSections = [];
 let bandishSections = [];
@@ -3156,10 +3154,7 @@ let tickUntil = -1;
 let dhaNoiseBuf = null;
 
 function rebuildSamCache(){
-  const all = samTaps.slice();
-  samAuto.forEach(t => { if(!samTaps.some(x => Math.abs(x - t) < 1.8)) all.push(t); });
-  all.sort((a, b) => a - b);
-  samTimesCache = all;
+  samTimesCache = samAuto.slice().sort((a, b) => a - b);
 }
 function samTimes(){ return samTimesCache; }
 
@@ -3486,8 +3481,7 @@ function drawExpressionPhase(t){
   el.className = `on t-${p.type}`;
 }
 
-function applySamsData(taps, samData, taalData, bandishData, expr){
-  samTaps = Array.isArray(taps) ? taps : [];
+function applySamsData(samData, taalData, bandishData, expr){
   samAuto = (samData && Array.isArray(samData.sams))
     ? samData.sams.map(x => (typeof x === 'number' ? x : x.t))
     : [];
@@ -3512,23 +3506,14 @@ function applySamsData(taps, samData, taalData, bandishData, expr){
 async function loadSams(prefetched = null){
   const s = slug;
   const reqs = prefetched || [
-    READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${s}/sam_taps.json`),
     fetchJsonOptional(`./data/${s}/sam.json`),
     fetchJsonOptional(`./data/${s}/taal.json`),
     fetchJsonOptional(`./data/${s}/bandish.json`),
     fetchJsonOptional(`./data/${s}/expression.json`),
   ];
-  const [taps, samData, taalData, bandishData, expr] = await Promise.all(reqs);
+  const [samData, taalData, bandishData, expr] = await Promise.all(reqs);
   if(s !== slug) return;
-  applySamsData(taps, samData, taalData, bandishData, expr);
-}
-async function saveSams(){
-  try{
-    const r = await fetch(`/api/sam_taps/${slug}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(samTaps)});
-    if(!r.ok) alert('Could not save sam taps: ' + r.status);
-  }catch(e){
-    alert('Could not save sam taps (is serve.py running?): ' + e.message);
-  }
+  applySamsData(samData, taalData, bandishData, expr);
 }
 function renderSams(){
   rebuildSamCache();
@@ -3540,18 +3525,6 @@ function renderSams(){
   });
   drawAvartan(tnow());
   tickUntil = -1;
-}
-function samKey(remove){
-  const t = tnow();
-  if(remove){
-    if(!samTaps.length) return;
-    let k = 0; samTaps.forEach((x, i) => { if(Math.abs(x - t) < Math.abs(samTaps[k] - t)) k = i; });
-    if(Math.abs(samTaps[k] - t) > 3) return;
-    samTaps.splice(k, 1);
-  } else {
-    samTaps.push(+t.toFixed(3)); samTaps.sort((a, b) => a - b);
-  }
-  renderSams(); saveSams();
 }
 function getDhaNoiseBuf(){
   if(dhaNoiseBuf && dhaNoiseBuf.sampleRate === ctx.sampleRate) return dhaNoiseBuf;
@@ -3833,7 +3806,7 @@ async function pollUpdates(){
     if(st.perf_mtime && st.perf_mtime !== prev.perf_mtime){
       await reloadPerfInPlace();
     }
-    if((st.sam_mtime && st.sam_mtime !== prev.sam_mtime) || (st.taps_mtime && st.taps_mtime !== prev.taps_mtime) || (st.expr_mtime && st.expr_mtime !== prev.expr_mtime) || (st.bandish_mtime && st.bandish_mtime !== prev.bandish_mtime)){
+    if((st.sam_mtime && st.sam_mtime !== prev.sam_mtime) || (st.expr_mtime && st.expr_mtime !== prev.expr_mtime) || (st.bandish_mtime && st.bandish_mtime !== prev.bandish_mtime)){
       await loadSams();
     }
     if(st.fb_mtime && st.fb_mtime !== prev.fb_mtime){
@@ -3954,7 +3927,6 @@ async function loadPerf(url, fromStart = false){
   }
   const fbP = READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${nextSlug}/feedback.json`);
   const samsP = expectBundled ? null : [
-    READONLY ? Promise.resolve(null) : fetchJsonOptional(`./data/${nextSlug}/sam_taps.json`),
     fetchJsonOptional(`./data/${nextSlug}/sam.json`),
     fetchJsonOptional(`./data/${nextSlug}/taal.json`),
     fetchJsonOptional(`./data/${nextSlug}/bandish.json`),
@@ -4019,7 +3991,7 @@ async function loadPerf(url, fromStart = false){
 
   if(perf.overlay){
     const ov = perf.overlay;
-    applySamsData(null, ov.sam || null, ov.taal || null, ov.bandish || null, ov.expression || null);
+    applySamsData(ov.sam || null, ov.taal || null, ov.bandish || null, ov.expression || null);
     if(!READONLY) await loadFeedback(fbP);
     else { feedback = []; renderFeedback(); }
   } else {
@@ -4178,8 +4150,7 @@ function wireControls(){
       else if(loopMode !== 'off'){ clearLoop(); }
       return;
     }
-    // While the feedback box is open, keys are typing, never shortcuts: a stray "s" in
-    // "there is…" once tapped a Sam and the space started playback. Send them to the box.
+    // While the feedback box is open, keys are typing, never shortcuts: send them to the box.
     if($('fb-dialog').classList.contains('on')){ $('fb-text').focus(); return; }
     if(e.key==='?'){ e.preventDefault(); $('help-dialog').classList.toggle('on'); return; }
     if(e.code==='Space'){ e.preventDefault(); toggle(); }
@@ -4192,7 +4163,6 @@ function wireControls(){
     if(e.key==='l'||e.key==='L') cycleLoop();
     if(e.key==='[') setLoopEdge('start');
     if(e.key===']') setLoopEdge('end');
-    if((e.key==='s'||e.key==='S') && !READONLY){ e.preventDefault(); samKey(e.shiftKey); }
     if((e.key==='w'||e.key==='W') && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); wahKey(e.shiftKey); }
     if(e.key==='p'||e.key==='P'){ e.preventDefault(); toggleRoll(); }
     if((e.key==='a'||e.key==='A') && $('raga').style.display !== 'none') $('raga-panel').classList.toggle('on');

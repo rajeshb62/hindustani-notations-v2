@@ -35,6 +35,8 @@ def make_repo(root: Path) -> None:
             "pipeline": {"isolate": {"vocals": "/Users/dev/secret/work/vocals.wav"}},
         }))
         (d / "sam.json").write_text("[]")
+        (d / "sam_taps.json").write_text("[12.3]")
+        (d / "manual_sams_archive.json").write_text('{"status": "archived", "used_for_estimation": false}')
         (d / "feedback.json").write_text('[{"text": "private"}]')
         (d / "wah.json").write_text('[{"t": 12.5}]')
         (d / "local.mp3").write_bytes(b"ID3")

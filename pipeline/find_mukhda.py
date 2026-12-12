@@ -414,11 +414,9 @@ def main() -> int:
     d = DATA / slug
     perf = json.loads((d / "performance.json").read_text())
     taal = json.loads((d / "taal.json").read_text())
-    taps_p = d / "sam_taps.json"
-    taps = json.loads(taps_p.read_text()).get("taps", []) if taps_p.exists() else []
     feats = track_sam.extract_tabla_features(d / "work" / "no_vocals.wav")
     for sec in taal["sections"]:
-        res = discover_section_anchors(perf, feats, sec, taps=taps)
+        res = discover_section_anchors(perf, feats, sec, taps=[])
         print(
             f"{sec.get('name', sec['taal'])}: {len(res['anchors'])} anchors "
             f"(T~{res.get('est_period_s')}s, delta={res.get('phase_delta_s')}s, {res.get('phase_source')})"

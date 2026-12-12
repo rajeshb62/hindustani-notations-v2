@@ -1,0 +1,647 @@
+{
+ "slug": "desh-kalyan-chattopadhyay",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 129.928,
+   "cycle_s": 62.04,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 130.007,
+   "t_tracked": 137.45
+  },
+  {
+   "t": 191.967,
+   "cycle_s": 62.04,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 192.186,
+   "t_tracked": 200.824
+  },
+  {
+   "t": 254.497,
+   "cycle_s": 62.53,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 254.65,
+   "t_tracked": 262.044
+  },
+  {
+   "t": 318.053,
+   "cycle_s": 63.56,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 318.143,
+   "t_tracked": 325.72
+  },
+  {
+   "t": 380.978,
+   "cycle_s": 62.93,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 381.109,
+   "t_tracked": 389.355
+  },
+  {
+   "t": 443.621,
+   "cycle_s": 62.64,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 443.811,
+   "t_tracked": 447.902
+  },
+  {
+   "t": 505.685,
+   "cycle_s": 62.06,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 505.696,
+   "t_tracked": 510.28
+  },
+  {
+   "t": 566.565,
+   "cycle_s": 60.88,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 566.816,
+   "t_tracked": 571.78
+  },
+  {
+   "t": 627.086,
+   "cycle_s": 60.52,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 627.254,
+   "t_tracked": 630.926
+  },
+  {
+   "t": 1034.919,
+   "cycle_s": 58.67,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1035.088,
+   "t_tracked": 1035.507
+  },
+  {
+   "t": 1091.923,
+   "cycle_s": 57.0,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1092.043,
+   "t_tracked": 1094.333
+  },
+  {
+   "t": 1146.893,
+   "cycle_s": 54.97,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1146.838,
+   "t_tracked": 1145.177
+  },
+  {
+   "t": 1201.735,
+   "cycle_s": 54.84,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1201.77,
+   "t_tracked": 1201.21
+  },
+  {
+   "t": 1255.655,
+   "cycle_s": 53.92,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1255.757,
+   "t_tracked": 1252.952
+  },
+  {
+   "t": 1360.584,
+   "cycle_s": 50.61,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1360.835,
+   "t_tracked": 1362.444
+  },
+  {
+   "t": 1411.273,
+   "cycle_s": 50.69,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap"
+  },
+  {
+   "t": 1649.625,
+   "cycle_s": 46.54,
+   "corr": 1.0,
+   "taal": "ektaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1649.944,
+   "t_tracked": 1650.2
+  },
+  {
+   "t": 1658.006,
+   "cycle_s": 5.96,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1659.129,
+   "refine": "listener",
+   "t_tapped": 1658.2
+  },
+  {
+   "t": 1663.964,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 5.96,
+   "t_tapped": 1664.113,
+   "t_tracked": 1663.72
+  },
+  {
+   "t": 1669.571,
+   "cycle_s": 5.61,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1669.605,
+   "refine": "onset"
+  },
+  {
+   "t": 1674.854,
+   "cycle_s": 5.28,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 1685.193,
+   "cycle_s": 5.23,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 1685.19,
+   "refine": "onset"
+  },
+  {
+   "t": 1705.948,
+   "cycle_s": 4.86,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1706.168,
+   "t_tracked": 1706.561
+  },
+  {
+   "t": 1711.177,
+   "cycle_s": 5.23,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1711.395,
+   "t_tracked": 1711.67
+  },
+  {
+   "t": 1721.513,
+   "cycle_s": 5.4,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1721.537,
+   "t_tracked": 1722.066
+  },
+  {
+   "t": 1736.812,
+   "cycle_s": 5.05,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "onset",
+   "t_tapped": 1736.932,
+   "t_tracked": 1737.312
+  },
+  {
+   "t": 1778.635,
+   "cycle_s": 5.23,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "onset",
+   "t_tapped": 1778.631,
+   "t_tracked": 1776.882
+  },
+  {
+   "t": 1783.789,
+   "cycle_s": 5.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1783.843,
+   "t_tracked": 1781.89
+  },
+  {
+   "t": 1799.406,
+   "cycle_s": 5.26,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1799.554,
+   "t_tracked": 1797.395
+  },
+  {
+   "t": 1825.344,
+   "cycle_s": 5.05,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1825.48,
+   "t_tracked": 1827.726
+  },
+  {
+   "t": 1969.144,
+   "cycle_s": 4.83,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 1969.28,
+   "t_tracked": 1970.761
+  },
+  {
+   "t": 2172.452,
+   "cycle_s": 3.47,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 2172.671,
+   "t_tracked": 2173.181
+  },
+  {
+   "t": 2183.558,
+   "cycle_s": 3.59,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "onset",
+   "t_tapped": 2183.714,
+   "t_tracked": 2184.116
+  },
+  {
+   "t": 2208.633,
+   "cycle_s": 3.69,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 2208.636,
+   "t_tracked": 2211.115
+  },
+  {
+   "t": 2222.396,
+   "cycle_s": 3.46,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "onset",
+   "t_tapped": 2222.535,
+   "t_tracked": 2222.17
+  },
+  {
+   "t": 2226.092,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 3.7,
+   "t_tapped": 2226.24,
+   "t_tracked": 2225.879
+  },
+  {
+   "t": 2229.672,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 3.58,
+   "t_tapped": 2229.849,
+   "t_tracked": 2229.536
+  },
+  {
+   "t": 2247.184,
+   "cycle_s": 3.5,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 2247.291,
+   "t_tracked": 2245.098
+  },
+  {
+   "t": 2335.865,
+   "cycle_s": 3.42,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "t_tapped": 2336.069,
+   "t_tracked": 2334.854
+  },
+  {
+   "t": 2384.752,
+   "taal": "teentaal",
+   "source": "tap",
+   "refine": "listener",
+   "corr": 1.0,
+   "cycle_s": 3.54,
+   "t_tapped": 2384.795,
+   "t_tracked": 2384.751
+  }
+ ],
+ "anchors": [
+  129.928,
+  191.967,
+  254.497,
+  318.053,
+  380.978,
+  443.621,
+  505.685,
+  566.565,
+  627.086,
+  1034.919,
+  1091.923,
+  1146.893,
+  1201.735,
+  1255.655,
+  1360.584,
+  1411.273,
+  1649.625,
+  1658.006,
+  1663.964,
+  1669.605,
+  1674.854,
+  1685.19,
+  1705.948,
+  1711.177,
+  1721.513,
+  1736.813,
+  1778.637,
+  1783.789,
+  1799.406,
+  1825.344,
+  1969.144,
+  2172.452,
+  2183.559,
+  2208.633,
+  2222.382,
+  2226.092,
+  2229.672,
+  2247.184,
+  2335.865,
+  2384.752
+ ],
+ "dropped_sams": [
+  {
+   "t": 2388.286,
+   "why": "tabla stops at 2384.76 (last Dha on Sam); the singer's closing cadence after it has no theka"
+  },
+  {
+   "t": 2391.735,
+   "why": "tabla stops at 2384.76 (last Dha on Sam); the singer's closing cadence after it has no theka"
+  }
+ ],
+ "tap_reviews": [
+  {
+   "span": [
+    1655.0,
+    2395.0
+   ],
+   "section": 1,
+   "taal": "teentaal",
+   "laya": "fast",
+   "taps": {
+    "1658.006": {
+     "verdict": "weak",
+     "best_offset_matras": -2,
+     "gain": 0.03,
+     "tabla_sam": 1657.267
+    },
+    "1669.571": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 1669.259
+    },
+    "1674.854": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1674.877
+    },
+    "1685.193": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1685.223
+    },
+    "1705.948": {
+     "verdict": "confirmed",
+     "best_offset_matras": 1,
+     "gain": 0.0,
+     "tabla_sam": 1706.116
+    },
+    "1711.177": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1711.054
+    },
+    "1721.513": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1721.541
+    },
+    "1736.812": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1736.826
+    },
+    "1778.635": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1778.651
+    },
+    "1783.789": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1783.809
+    },
+    "1799.406": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 1799.114
+    },
+    "1825.344": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1825.355
+    },
+    "1969.144": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 1969.168
+    },
+    "2172.452": {
+     "verdict": "confirmed",
+     "best_offset_matras": 1,
+     "gain": 0.0,
+     "tabla_sam": 2172.585
+    },
+    "2183.558": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 2183.58
+    },
+    "2208.633": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 2208.434
+    },
+    "2222.396": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 2222.412
+    },
+    "2247.184": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 2247.206
+    },
+    "2335.865": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 2335.884
+    }
+   },
+   "cause": "phase",
+   "old_count": 168,
+   "new_count": 168,
+   "median_shift_s": 0.021,
+   "old_new_cycle_ratio": 1.001,
+   "taal_check": {
+    "own": 0.167,
+    "best_other": "keherwa",
+    "other": 0.107,
+    "flag": false
+   }
+  },
+  {
+   "span": [
+    1658.006,
+    1669.571
+   ],
+   "section": 1,
+   "taal": "teentaal",
+   "laya": "fast",
+   "taps": {
+    "1663.964": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 1663.805
+    }
+   },
+   "cause": "none",
+   "old_count": 1,
+   "new_count": 1,
+   "median_shift_s": 0.0,
+   "old_new_cycle_ratio": 1.0
+  },
+  {
+   "span": [
+    2222.396,
+    2247.184
+   ],
+   "section": 1,
+   "taal": "teentaal",
+   "laya": "fast",
+   "taps": {
+    "2226.092": {
+     "verdict": "confirmed",
+     "best_offset_matras": 0,
+     "gain": 0.0,
+     "tabla_sam": 2226.129
+    },
+    "2229.672": {
+     "verdict": "confirmed",
+     "best_offset_matras": -1,
+     "gain": 0.0,
+     "tabla_sam": 2229.532
+    }
+   },
+   "cause": "none",
+   "old_count": 6,
+   "new_count": 6,
+   "median_shift_s": 0.009,
+   "old_new_cycle_ratio": 0.996,
+   "taal_check": {
+    "own": 0.304,
+    "best_other": "keherwa",
+    "other": 0.174,
+    "flag": false
+   }
+  }
+ ]
+}

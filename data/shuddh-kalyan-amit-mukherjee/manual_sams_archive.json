@@ -1,0 +1,613 @@
+{
+ "slug": "shuddh-kalyan-amit-mukherjee",
+ "status": "archived",
+ "used_for_estimation": false,
+ "archived_from_commit": "dcfb29dc8fb2eb1bc69d9012fb785a7253baad05",
+ "note": "Historical manually marked Sams preserved for record only; not read by active Sam estimation (pipeline.audit_sam zero-tap 3-modality solver) or the player. Human Sam feedback is now qualitative (check-again notes in feedback.json).",
+ "manual_sams": [
+  {
+   "t": 47.242,
+   "taal": "jhoomra",
+   "laya": "vilambit",
+   "corr": 1.0,
+   "source": "tap",
+   "t_tracked": 47.23,
+   "refine": "onset"
+  },
+  {
+   "t": 111.648,
+   "taal": "jhoomra",
+   "laya": "vilambit",
+   "corr": 1.0,
+   "source": "tap",
+   "t_tracked": 111.62,
+   "refine": "onset"
+  },
+  {
+   "t": 179.854,
+   "taal": "jhoomra",
+   "laya": "vilambit",
+   "corr": 1.0,
+   "source": "tap",
+   "t_tracked": 179.88,
+   "refine": "onset"
+  },
+  {
+   "t": 247.18,
+   "taal": "jhoomra",
+   "laya": "vilambit",
+   "corr": 1.0,
+   "source": "tap"
+  },
+  {
+   "t": 314.277,
+   "taal": "jhoomra",
+   "laya": "vilambit",
+   "corr": 1.0,
+   "source": "tap",
+   "t_tracked": 314.28,
+   "refine": "onset"
+  },
+  {
+   "t": 380.74,
+   "taal": "jhoomra",
+   "laya": "vilambit",
+   "corr": 1.0,
+   "source": "tap",
+   "t_tracked": 380.72,
+   "refine": "onset"
+  },
+  {
+   "t": 446.236,
+   "cycle_s": 65.21,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 446.23,
+   "refine": "onset"
+  },
+  {
+   "t": 511.429,
+   "cycle_s": 58.97,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 511.44,
+   "refine": "onset"
+  },
+  {
+   "t": 638.59,
+   "cycle_s": 61.39,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap"
+  },
+  {
+   "t": 765.794,
+   "cycle_s": 63.03,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 765.78,
+   "refine": "onset"
+  },
+  {
+   "t": 828.958,
+   "cycle_s": 63.56,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 828.98,
+   "refine": "onset"
+  },
+  {
+   "t": 892.051,
+   "cycle_s": 63.95,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 892.07,
+   "refine": "onset"
+  },
+  {
+   "t": 955.654,
+   "cycle_s": 64.2,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 955.67,
+   "refine": "onset"
+  },
+  {
+   "t": 1019.094,
+   "cycle_s": 64.26,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1019.1,
+   "refine": "onset"
+  },
+  {
+   "t": 1083.1,
+   "cycle_s": 64.22,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap"
+  },
+  {
+   "t": 1146.122,
+   "cycle_s": 64.07,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1146.1,
+   "refine": "onset"
+  },
+  {
+   "t": 1208.475,
+   "cycle_s": 63.82,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1208.47,
+   "refine": "onset"
+  },
+  {
+   "t": 1271.411,
+   "cycle_s": 63.46,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1271.39,
+   "refine": "onset"
+  },
+  {
+   "t": 1334.93,
+   "cycle_s": 63.02,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap"
+  },
+  {
+   "t": 1398.547,
+   "cycle_s": 62.52,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1398.52,
+   "refine": "onset"
+  },
+  {
+   "t": 1525.41,
+   "cycle_s": 61.33,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1525.43,
+   "refine": "onset"
+  },
+  {
+   "t": 1588.464,
+   "cycle_s": 60.69,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1588.45,
+   "refine": "onset"
+  },
+  {
+   "t": 1651.05,
+   "cycle_s": 60.02,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap"
+  },
+  {
+   "t": 1713.55,
+   "cycle_s": 59.34,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap"
+  },
+  {
+   "t": 1837.492,
+   "cycle_s": 58.01,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1837.5,
+   "refine": "onset"
+  },
+  {
+   "t": 1896.666,
+   "cycle_s": 57.4,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1896.67,
+   "refine": "onset"
+  },
+  {
+   "t": 1954.832,
+   "cycle_s": 56.83,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 1954.86,
+   "refine": "onset"
+  },
+  {
+   "t": 2014.086,
+   "cycle_s": 56.28,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 2014.1,
+   "refine": "onset"
+  },
+  {
+   "t": 2130.574,
+   "cycle_s": 55.34,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 2130.58,
+   "refine": "onset"
+  },
+  {
+   "t": 2186.776,
+   "cycle_s": 55.24,
+   "corr": 1.0,
+   "taal": "jhoomra",
+   "source": "tap",
+   "t_tracked": 2186.77,
+   "refine": "onset"
+  },
+  {
+   "t": 2255.366,
+   "cycle_s": 5.25,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2255.37,
+   "refine": "onset"
+  },
+  {
+   "t": 2260.623,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2260.62,
+   "refine": "onset"
+  },
+  {
+   "t": 2265.888,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2265.89,
+   "refine": "onset"
+  },
+  {
+   "t": 2292.51,
+   "cycle_s": 5.4,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2313.544,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2313.56,
+   "refine": "onset"
+  },
+  {
+   "t": 2323.837,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2323.84,
+   "refine": "onset"
+  },
+  {
+   "t": 2355.104,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2355.11,
+   "refine": "onset"
+  },
+  {
+   "t": 2406.684,
+   "cycle_s": 5.11,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2406.69,
+   "refine": "onset"
+  },
+  {
+   "t": 2436.987,
+   "cycle_s": 4.83,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2437.0,
+   "refine": "onset"
+  },
+  {
+   "t": 2442.188,
+   "cycle_s": 4.79,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2442.19,
+   "refine": "onset"
+  },
+  {
+   "t": 2451.525,
+   "cycle_s": 4.79,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2451.51,
+   "refine": "onset"
+  },
+  {
+   "t": 2456.264,
+   "cycle_s": 4.79,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2456.26,
+   "refine": "onset"
+  },
+  {
+   "t": 2485.377,
+   "cycle_s": 4.29,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2485.37,
+   "refine": "onset"
+  },
+  {
+   "t": 2493.942,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2493.95,
+   "refine": "onset"
+  },
+  {
+   "t": 2507.087,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2507.08,
+   "refine": "onset"
+  },
+  {
+   "t": 2532.479,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2532.48,
+   "refine": "onset"
+  },
+  {
+   "t": 2553.995,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2554.02,
+   "refine": "onset"
+  },
+  {
+   "t": 2562.425,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2562.44,
+   "refine": "onset"
+  },
+  {
+   "t": 2575.088,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2575.09,
+   "refine": "onset"
+  },
+  {
+   "t": 2591.985,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2591.99,
+   "refine": "onset"
+  },
+  {
+   "t": 2604.442,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2604.44,
+   "refine": "onset"
+  },
+  {
+   "t": 2621.209,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2621.2,
+   "refine": "onset"
+  },
+  {
+   "t": 2633.564,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2633.55,
+   "refine": "onset"
+  },
+  {
+   "t": 2654.327,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2654.33,
+   "refine": "onset"
+  },
+  {
+   "t": 2695.17,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2703.27,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2703.28,
+   "refine": "onset"
+  },
+  {
+   "t": 2711.42,
+   "cycle_s": 4.15,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap"
+  },
+  {
+   "t": 2738.973,
+   "cycle_s": 3.83,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2738.98,
+   "refine": "onset"
+  },
+  {
+   "t": 2778.655,
+   "cycle_s": 4.28,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2778.645,
+   "refine": "onset"
+  },
+  {
+   "t": 2787.203,
+   "cycle_s": 4.33,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2787.205,
+   "refine": "onset"
+  },
+  {
+   "t": 2795.872,
+   "cycle_s": 4.3,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2795.866,
+   "refine": "onset"
+  },
+  {
+   "t": 2813.168,
+   "cycle_s": 3.99,
+   "corr": 1.0,
+   "taal": "teentaal",
+   "source": "tap",
+   "t_tracked": 2813.146,
+   "refine": "onset"
+  }
+ ],
+ "anchors": [
+  47.242,
+  111.648,
+  179.854,
+  247.18,
+  314.277,
+  380.74,
+  446.236,
+  511.429,
+  638.59,
+  765.794,
+  828.958,
+  892.051,
+  955.654,
+  1019.094,
+  1083.1,
+  1146.122,
+  1208.475,
+  1271.411,
+  1334.93,
+  1398.547,
+  1525.41,
+  1588.464,
+  1651.05,
+  1713.55,
+  1837.492,
+  1896.666,
+  1954.832,
+  2014.086,
+  2130.574,
+  2186.776,
+  2255.366,
+  2260.623,
+  2265.888,
+  2292.51,
+  2313.544,
+  2323.837,
+  2355.104,
+  2406.684,
+  2436.987,
+  2442.188,
+  2451.525,
+  2456.264,
+  2485.377,
+  2493.942,
+  2507.087,
+  2532.479,
+  2553.995,
+  2562.425,
+  2575.088,
+  2591.985,
+  2604.442,
+  2621.209,
+  2633.564,
+  2654.327,
+  2695.17,
+  2703.27,
+  2711.42,
+  2738.973,
+  2778.655,
+  2787.203,
+  2795.872,
+  2813.168
+ ]
+}

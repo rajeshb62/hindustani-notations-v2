@@ -223,6 +223,25 @@ async function main() {
       await page.click('#fb-cancel');
     });
 
+    await check('manual_sam_marking_removed_from_ui', async () => {
+      const samTapCalls = [];
+      const onReq = (req) => {
+        if (req.url().includes('/api/sam_taps/')) samTapCalls.push(req.url());
+      };
+      page.on('request', onReq);
+      const beforeCount = await page.evaluate(() => (typeof samTimes === 'function' ? samTimes().length : 0));
+      await page.keyboard.press('s');
+      await page.keyboard.press('Shift+S');
+      await page.waitForTimeout(120);
+      const afterCount = await page.evaluate(() => (typeof samTimes === 'function' ? samTimes().length : 0));
+      const helpText = await page.evaluate(() => document.getElementById('help-dialog').textContent || '');
+      page.off('request', onReq);
+      assert.equal(afterCount, beforeCount, `pressing S/Shift+S must not alter Sams (${beforeCount} -> ${afterCount})`);
+      assert.deepEqual(samTapCalls, [], `pressing S must not call /api/sam_taps/: ${JSON.stringify(samTapCalls)}`);
+      assert(!helpText.includes('Tap / remove nearest Sam'), 'shortcuts dialog must not advertise manual Sam tapping');
+      return { samCount: afterCount };
+    });
+
     await check('desktop_no_horizontal_overflow', async () => {
       const dims = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
