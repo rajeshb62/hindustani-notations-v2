@@ -1858,6 +1858,46 @@ class TapPropagation(unittest.TestCase):
         oor = out_of_raga(perf)
         self.assertEqual([x["t"] for x in oor], [10.0, 130.0])
 
+    def test_align_bandish_l1_l2_helpers(self):
+        from pipeline.align_bandish import (
+            _discover_antara_start,
+            _extract_line_variants,
+            _find_mukhda_line_idx,
+            _l2_window_is_non_bol,
+        )
+
+        # Sliding breath-sized sub-phrases for long lines
+        vs = _extract_line_variants("Allah ke saamne jab jaaoge, tab poochhenge ye baat")
+        self.assertIn(["allah", "ke", "saamne", "jab", "jaaoge"], vs)
+        self.assertIn(["tab", "poochhenge", "ye", "baat"], vs)
+        self.assertIn(["allah", "ke", "saamne"], vs)
+
+        # Mukhda line index detection when mukhda is sthayi[1]
+        sec = {
+            "mukhda": "Maan ghate to kaa ghat jaaye",
+            "sthayi": [
+                {"text": "Chalo sakhi sautan ke ghar jaiye"},
+                {"text": "Maan ghate to kaa ghat jaaye, pi ke darshan paaiye"},
+            ],
+        }
+        self.assertEqual(_find_mukhda_line_idx(sec, sec["sthayi"]), 1)
+
+        # Layer-2 Sargam/Aakaar guard rejects pure sargam/aakaar windows, allows bol windows
+        utts = [
+            {"start": 10.0, "end": 16.0, "mode": "sargam", "mode_conf": 0.88},
+            {"start": 20.0, "end": 26.0, "mode": "bol", "mode_conf": 0.90},
+        ]
+        self.assertTrue(_l2_window_is_non_bol(utts, 11.0, 15.5))
+        self.assertFalse(_l2_window_is_non_bol(utts, 21.0, 25.0))
+
+        # Automated Antara onset discovery from curated antara line matches
+        line_occs = [
+            {"start": 50.0, "end": 54.0, "part": "sthayi", "line_idx": 0, "score": 0.65},
+            {"start": 210.0, "end": 215.0, "part": "antara", "line_idx": 0, "score": 0.42},
+            {"start": 240.0, "end": 245.0, "part": "antara", "line_idx": 1, "score": 0.45},
+        ]
+        self.assertAlmostEqual(_discover_antara_start(sec, line_occs, [], [], 0.0, 500.0), 210.0)
+
 
 if __name__ == "__main__":
     unittest.main()

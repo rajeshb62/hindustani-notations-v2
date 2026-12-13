@@ -1325,6 +1325,9 @@ def bandish_word_ranges(d: Path) -> tuple[list[tuple[float, float, float]], list
             tarana.append((float(sec["start"]), float(sec["end"])))
         for o in sec.get("occurrences", []):
             occ.append((float(o["start"]), float(o["end"]), float(o.get("score", 0.4))))
+        for lo in sec.get("line_occurrences", []):
+            if float(lo.get("score", 0.0)) >= 0.36:
+                occ.append((float(lo["start"]), float(lo["end"]), float(lo.get("score", 0.4))))
     return occ, tarana
 
 

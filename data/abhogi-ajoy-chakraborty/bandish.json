@@ -15,59 +15,57 @@
    "min_score": 0.21,
    "occurrences": [
     {
-     "sam": 579.284,
-     "start": 570.719,
-     "end": 580.284,
-     "score": 0.245
+     "sam": 117.108,
+     "start": 115.0,
+     "end": 118.108,
+     "score": 0.24
     },
     {
-     "sam": 707.23,
-     "start": 704.513,
-     "end": 708.23,
-     "score": 0.225
-    },
-    {
-     "sam": 769.626,
-     "start": 765.427,
-     "end": 770.626,
-     "score": 0.331
-    },
-    {
-     "sam": 1143.002,
-     "start": 1138.362,
-     "end": 1144.002,
-     "score": 0.318
-    },
-    {
-     "sam": 1203.276,
-     "start": 1193.97,
-     "end": 1204.276,
-     "score": 0.254
-    },
-    {
-     "sam": 1261.772,
-     "start": 1252.406,
-     "end": 1262.772,
+     "sam": 316.832,
+     "start": 305.03,
+     "end": 317.832,
      "score": 0.255
     },
     {
-     "sam": 1381.156,
-     "start": 1376.376,
-     "end": 1382.156,
-     "score": 0.329
+     "sam": 579.284,
+     "start": 570.71,
+     "end": 579.73,
+     "score": 0.226
     },
     {
-     "sam": 1613.346,
-     "start": 1612.031,
-     "end": 1614.346,
-     "score": 0.235
+     "sam": 769.626,
+     "start": 765.41,
+     "end": 770.08,
+     "score": 0.428
+    },
+    {
+     "sam": 896.135,
+     "start": 892.95,
+     "end": 896.59,
+     "score": 0.26
+    },
+    {
+     "sam": 958.914,
+     "start": 955.09,
+     "end": 959.36,
+     "score": 0.289
+    },
+    {
+     "sam": 1261.772,
+     "start": 1252.41,
+     "end": 1262.772,
+     "score": 0.226
     }
    ],
    "stats": {
     "sams_checked": 28,
-    "detected": 8,
+    "detected": 7,
+    "line_detected": 9,
+    "rejected_template": 0,
+    "rescued_template": 0,
     "median_detected_score": 0.255,
-    "median_all_score": 0.163
+    "median_all_score": 0.161,
+    "antara_start_auto": 1026.0
    },
    "composer": "Pt. Jnan Prakash Ghosh",
    "sthayi": [
@@ -91,7 +89,79 @@
     }
    ],
    "meaning": "To whom shall I speak of the sorrow in my heart? Whatever I wish to set right turns upside down — what remedy remains now?",
-   "antara_start": 1187.0
+   "antara_start": 1187.0,
+   "line_occurrences": [
+    {
+     "start": 115.0,
+     "end": 118.108,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.24,
+     "sam": 117.108
+    },
+    {
+     "start": 305.03,
+     "end": 317.832,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.255,
+     "sam": 316.832
+    },
+    {
+     "start": 570.71,
+     "end": 579.73,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.226,
+     "sam": 579.284
+    },
+    {
+     "start": 765.41,
+     "end": 770.08,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.428,
+     "sam": 769.626
+    },
+    {
+     "start": 892.95,
+     "end": 896.59,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.26,
+     "sam": 896.135
+    },
+    {
+     "start": 955.09,
+     "end": 959.36,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.289,
+     "sam": 958.914
+    },
+    {
+     "start": 1186.01,
+     "end": 1188.29,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.481
+    },
+    {
+     "start": 1252.41,
+     "end": 1262.772,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.226,
+     "sam": 1261.772
+    },
+    {
+     "start": 1374.36,
+     "end": 1377.07,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.391
+    }
+   ]
   },
   {
    "laya": "madhya",
@@ -107,125 +177,75 @@
    "min_score": 0.21,
    "occurrences": [
     {
-     "sam": 2352.59,
-     "start": 2350.0,
-     "end": 2353.59,
-     "score": 0.369
-    },
-    {
      "sam": 2359.387,
-     "start": 2355.839,
-     "end": 2360.387,
-     "score": 0.321
+     "start": 2355.85,
+     "end": 2359.84,
+     "score": 0.402
     },
     {
-     "sam": 2372.765,
-     "start": 2371.043,
-     "end": 2373.765,
-     "score": 0.261
+     "sam": 2366.14,
+     "start": 2363.49,
+     "end": 2367.14,
+     "score": 0.263
     },
     {
-     "sam": 2437.059,
-     "start": 2433.511,
-     "end": 2438.059,
-     "score": 0.287
+     "sam": 2430.715,
+     "start": 2427.77,
+     "end": 2431.16,
+     "score": 0.216
     },
     {
      "sam": 2529.465,
-     "start": 2526.339,
-     "end": 2530.465,
-     "score": 0.417
-    },
-    {
-     "sam": 2541.482,
-     "start": 2538.335,
-     "end": 2542.482,
-     "score": 0.255
-    },
-    {
-     "sam": 2553.411,
-     "start": 2550.124,
-     "end": 2554.411,
-     "score": 0.242
-    },
-    {
-     "sam": 2577.04,
-     "start": 2575.981,
-     "end": 2578.04,
-     "score": 0.279
-    },
-    {
-     "sam": 2594.751,
-     "start": 2592.829,
-     "end": 2595.751,
-     "score": 0.293
-    },
-    {
-     "sam": 2600.79,
-     "start": 2598.205,
-     "end": 2601.79,
-     "score": 0.251
+     "start": 2526.33,
+     "end": 2529.91,
+     "score": 0.214
     },
     {
      "sam": 2636.568,
-     "start": 2636.331,
-     "end": 2637.568,
-     "score": 0.264
+     "start": 2635.95,
+     "end": 2638.27,
+     "score": 0.27
+    },
+    {
+     "sam": 2642.526,
+     "start": 2642.71,
+     "end": 2644.27,
+     "score": 0.277
     },
     {
      "sam": 2648.512,
-     "start": 2646.59,
+     "start": 2645.15,
      "end": 2649.512,
-     "score": 0.293
+     "score": 0.297
     },
     {
-     "sam": 2683.309,
-     "start": 2682.029,
-     "end": 2684.309,
-     "score": 0.306
+     "sam": 2792.902,
+     "start": 2791.95,
+     "end": 2793.902,
+     "score": 0.272
     },
     {
-     "sam": 2700.909,
-     "start": 2698.706,
-     "end": 2701.909,
-     "score": 0.28
-    },
-    {
-     "sam": 2706.644,
-     "start": 2703.698,
-     "end": 2707.644,
-     "score": 0.222
-    },
-    {
-     "sam": 2712.38,
-     "start": 2709.374,
-     "end": 2713.38,
-     "score": 0.403
-    },
-    {
-     "sam": 2809.873,
-     "start": 2808.633,
-     "end": 2810.873,
-     "score": 0.314
-    },
-    {
-     "sam": 2826.738,
-     "start": 2825.578,
-     "end": 2827.738,
-     "score": 0.213
+     "sam": 2804.274,
+     "start": 2804.71,
+     "end": 2806.23,
+     "score": 0.283
     },
     {
      "sam": 2832.42,
-     "start": 2829.957,
+     "start": 2829.95,
      "end": 2833.42,
-     "score": 0.22
+     "score": 0.211
     }
    ],
    "stats": {
     "sams_checked": 81,
-    "detected": 19,
-    "median_detected_score": 0.28,
-    "median_all_score": 0.128
+    "detected": 10,
+    "line_detected": 10,
+    "rejected_template": 0,
+    "rescued_template": 0,
+    "median_detected_score": 0.271,
+    "median_all_score": 0.133,
+    "antara_start_auto": 2443.8
    },
    "composer": "Traditional",
    "sthayi": [
@@ -236,7 +256,90 @@
    ],
    "antara": [],
    "meaning": "Without a glimpse of the beloved, how can this restless heart find peace?",
-   "antara_start": null
+   "antara_start": 2443.8,
+   "antara_start_source": "auto",
+   "line_occurrences": [
+    {
+     "start": 2355.85,
+     "end": 2359.84,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.402,
+     "sam": 2359.387
+    },
+    {
+     "start": 2363.49,
+     "end": 2367.14,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.263,
+     "sam": 2366.14
+    },
+    {
+     "start": 2427.77,
+     "end": 2431.16,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.216,
+     "sam": 2430.715
+    },
+    {
+     "start": 2526.33,
+     "end": 2529.91,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.214,
+     "sam": 2529.465
+    },
+    {
+     "start": 2635.95,
+     "end": 2638.27,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.27,
+     "sam": 2636.568
+    },
+    {
+     "start": 2642.71,
+     "end": 2644.27,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.277,
+     "sam": 2642.526
+    },
+    {
+     "start": 2645.15,
+     "end": 2649.512,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.297,
+     "sam": 2648.512
+    },
+    {
+     "start": 2791.95,
+     "end": 2793.902,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.272,
+     "sam": 2792.902
+    },
+    {
+     "start": 2804.71,
+     "end": 2806.23,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.283,
+     "sam": 2804.274
+    },
+    {
+     "start": 2829.95,
+     "end": 2833.42,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.211,
+     "sam": 2832.42
+    }
+   ]
   }
  ]
 }
