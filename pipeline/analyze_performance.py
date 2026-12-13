@@ -1777,6 +1777,87 @@ def specialize_phases(
                 })
                 continue
 
+            # Carve sustained Sargam Taan peaks (>= 4s) inside longer Sargam runs whose calmer
+            # opening/closing bookends dilute the whole-block velocity average.
+            if dur >= 10.0:
+                lo_s = max(0, a)
+                hi_s = min(n_sec, b)
+                slen = hi_s - lo_s
+                fast_mask = np.zeros(slen, dtype=bool)
+                for k in range(slen):
+                    t = lo_s + k
+                    if voiced_s[t] < 0.25:
+                        continue
+                    w0 = max(lo_s, t - 2)
+                    w1 = min(hi_s, t + 3)
+                    vs = voiced_s[w0:w1]
+                    v_tot = float(np.sum(vs))
+                    if v_tot < 1.0:
+                        continue
+                    vc_l = float(np.sum(vel_c[w0:w1] * vs) / v_tot)
+                    tr_l = float(np.sum(trans_cnt[w0:w1]) / v_tot)
+                    hp = max_c[w0:w1] > -1e8
+                    sp_l = float(np.max(max_c[w0:w1][hp]) - np.min(min_c[w0:w1][hp])) if np.any(hp) else 0.0
+                    if (vc_l >= 1980.0 and tr_l >= 10.2 and sp_l >= 900.0) or (
+                        vc_l >= 2180.0 and tr_l >= 8.5 and sp_l >= 750.0
+                    ):
+                        fast_mask[k] = True
+                if slen >= 5 and np.any(fast_mask):
+                    # Bridge <= 2s breath pauses between back-to-back rapid sargam runs
+                    fast_mask = ndi.binary_closing(fast_mask, structure=np.ones(4, dtype=bool))
+                    st_spans: list[tuple[int, int, float]] = []
+                    k = 0
+                    while k < slen:
+                        if not fast_mask[k]:
+                            k += 1
+                            continue
+                        j = k
+                        while j < slen and fast_mask[j]:
+                            j += 1
+                        # Trim leading/trailing unvoiced breath seconds off the carved peak
+                        sa_k, sb_k = k, j
+                        while sa_k < sb_k and voiced_s[lo_s + sa_k] < 0.25:
+                            sa_k += 1
+                        while sb_k > sa_k and voiced_s[lo_s + sb_k - 1] < 0.25:
+                            sb_k -= 1
+                        if sb_k - sa_k >= 4:
+                            ms = _phase_metrics(lo_s + sa_k, lo_s + sb_k)
+                            v_sub = float(np.sum(voiced_s[lo_s + sa_k : lo_s + sb_k]))
+                            tr_voiced = float(np.sum(trans_cnt[lo_s + sa_k : lo_s + sb_k]) / max(1.0, v_sub))
+                            if (ms["vc"] >= 1980.0 and tr_voiced >= 10.0 and ms["span"] >= 900.0) or (
+                                ms["vc"] >= 2150.0 and ms["tr"] >= 7.2 and ms["span"] >= 750.0
+                            ):
+                                sc_st = min(
+                                    0.99,
+                                    0.72
+                                    + 0.14 * min(1.0, max(0.0, ms["vc"] - 1950.0) / 800.0)
+                                    + 0.13 * min(1.0, max(0.0, ms["span"] - 750.0) / 800.0),
+                                )
+                                st_spans.append((lo_s + sa_k, lo_s + sb_k, sc_st))
+                        k = j
+                    if st_spans:
+                        cur = float(a)
+                        for sa, sb, sc_st in st_spans:
+                            if float(sa) - cur >= 4.0:
+                                out.append({**p, "start": cur, "end": float(sa)})
+                            else:
+                                sa = int(round(cur))
+                            out.append({
+                                **p,
+                                "start": float(sa),
+                                "end": float(sb),
+                                "type": "sargam_taan",
+                                "label": PHASE_LABELS["sargam_taan"],
+                                "parent": "sargam",
+                                "conf": round(min(float(p.get("conf", 0.8)), sc_st), 3),
+                            })
+                            cur = float(sb)
+                        if float(b) - cur >= 4.0:
+                            out.append({**p, "start": cur, "end": float(b)})
+                        elif out and out[-1]["type"] == "sargam_taan":
+                            out[-1]["end"] = float(b)
+                        continue
+
         elif ptype == "taan" and dur >= PHASE_MIN_DUR["taan"]:
             # 1. Gamak Taan: sustained overlap with detected chest-resonant gamak oscillations
             g_ov = sum(max(0.0, min(p["end"], g["end"]) - max(p["start"], g["start"])) for g in gamaks)

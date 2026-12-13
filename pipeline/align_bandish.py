@@ -703,8 +703,8 @@ def align_bandish(
             all_scores.append(best_sc)
             strong_words = sum(1 for x in best_w if x >= 0.25)
             need_strong = max(1, (len(best_words) + 1) // 2)
-            # Keep candidates down to min_score - 0.08 for Pass-2 template rescue
-            if best_sc >= max(0.18, min_score - 0.08):
+            # Keep candidates down to min_score - 0.14 (floor 0.12) for Pass-2 soft-legato rescue
+            if best_sc >= max(0.12, min_score - 0.14):
                 ov_u = _overlapping_utts(utts, max(w0, best_ws - 0.2), min(w1, best_we + 0.2))
                 clusters = {int(u["cluster"]) for u in ov_u if u.get("cluster") is not None}
                 raw_cands.append(
@@ -822,13 +822,18 @@ def align_bandish(
                 # (0.82 phon, 168c MAE) both clear cleanly while weak corners stay rejected.
                 if c["is_ant_spot"] or ref_phon is None:
                     continue
-                strong_2mod = (
-                    ref_pitch is not None
-                    and p_mae <= 215.0
-                    and ph_cos >= 0.68
-                    and ((185.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
-                )
-                strong_cl = in_mukhda_cl and ph_cos >= 0.66
+                if sc >= max(0.18, min_score - 0.08):
+                    strong_2mod = (
+                        ref_pitch is not None
+                        and p_mae <= 215.0
+                        and ph_cos >= 0.68
+                        and ((185.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
+                    )
+                    strong_cl = in_mukhda_cl and ph_cos >= 0.66
+                else:
+                    # Soft legato Mukhda (sc 0.12..0.18): require tight lock on BOTH pitch & phonetics
+                    strong_2mod = ref_pitch is not None and p_mae <= 165.0 and ph_cos >= 0.82
+                    strong_cl = False
                 if not (strong_2mod or strong_cl):
                     continue
                 rescued_tpl += 1

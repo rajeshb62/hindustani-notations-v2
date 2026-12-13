@@ -213,6 +213,12 @@
      "score": 0.272
     },
     {
+     "sam": 582.184,
+     "start": 578.43,
+     "end": 582.72,
+     "score": 0.135
+    },
+    {
      "sam": 597.696,
      "start": 596.85,
      "end": 599.83,
@@ -377,11 +383,11 @@
    ],
    "stats": {
     "sams_checked": 166,
-    "detected": 60,
-    "line_detected": 62,
+    "detected": 61,
+    "line_detected": 63,
     "rejected_template": 3,
-    "rescued_template": 9,
-    "median_detected_score": 0.341,
+    "rescued_template": 10,
+    "median_detected_score": 0.339,
     "median_all_score": 0.184,
     "antara_start_auto": 260.7
    },
@@ -679,6 +685,14 @@
      "line_idx": 0,
      "score": 0.272,
      "sam": 527.87
+    },
+    {
+     "start": 578.43,
+     "end": 582.72,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.135,
+     "sam": 582.184
     },
     {
      "start": 596.85,
