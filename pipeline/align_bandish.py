@@ -409,17 +409,19 @@ def _align_section_lines(
                 scored.append((best_v[0], part, lidx, best_v[2], best_v[3], best_v[4], best_v[5], best_v[1]))
 
         if ov_occ is not None:
-            # Prefer verified Mukhda unless a non-mukhda line overwhelmingly beats it on this utterance
-            non_mukhda = [x for x in scored if not (x[1] == "sthayi" and x[2] == mukhda_idx)]
-            best_nm = max(non_mukhda, key=lambda x: x[0]) if non_mukhda else None
-            if best_nm is None or best_nm[7] < float(ov_occ["score"]) + 0.14:
+            occ_part = "antara" if ov_occ.get("part") == "antara" else "sthayi"
+            occ_lidx = 0 if occ_part == "antara" else mukhda_idx
+            # Prefer verified Sam occurrence unless another line overwhelmingly beats it on this utterance
+            other_lines = [x for x in scored if not (x[1] == occ_part and x[2] == occ_lidx)]
+            best_ol = max(other_lines, key=lambda x: x[0]) if other_lines else None
+            if best_ol is None or best_ol[7] < float(ov_occ["score"]) + 0.14:
                 covered_occ_idx.add(ov_occ_idx)
                 line_occs.append(
                     {
                         "start": round(float(ov_occ["start"]), 3),
                         "end": round(float(ov_occ["end"]), 3),
-                        "part": "sthayi",
-                        "line_idx": mukhda_idx,
+                        "part": occ_part,
+                        "line_idx": occ_lidx,
                         "score": round(float(ov_occ["score"]), 3),
                         "sam": round(float(ov_occ["sam"]), 3),
                     }
@@ -479,15 +481,17 @@ def _align_section_lines(
             }
         )
 
-    # Guarantee every verified Mukhda occurrence also appears in line_occurrences
+    # Guarantee every verified Sam occurrence also appears in line_occurrences
     for oi, o in enumerate(occs):
         if oi not in covered_occ_idx:
+            occ_part = "antara" if o.get("part") == "antara" else "sthayi"
+            occ_lidx = 0 if occ_part == "antara" else mukhda_idx
             line_occs.append(
                 {
                     "start": round(float(o["start"]), 3),
                     "end": round(float(o["end"]), 3),
-                    "part": "sthayi",
-                    "line_idx": mukhda_idx,
+                    "part": occ_part,
+                    "line_idx": occ_lidx,
                     "score": round(float(o["score"]), 3),
                     "sam": round(float(o["sam"]), 3),
                 }
@@ -843,14 +847,15 @@ def align_bandish(
             if o_end <= o_start + 0.15:
                 o_end = min(s_end, o_start + 0.5)
 
-            occs.append(
-                {
-                    "sam": round(t_sam, 3),
-                    "start": round(o_start, 3),
-                    "end": round(o_end, 3),
-                    "score": round(sc, 3),
-                }
-            )
+            occ_entry = {
+                "sam": round(t_sam, 3),
+                "start": round(o_start, 3),
+                "end": round(o_end, 3),
+                "score": round(sc, 3),
+            }
+            if c["is_ant_spot"]:
+                occ_entry["part"] = "antara"
+            occs.append(occ_entry)
 
         # --- Pass 3: Full-bandish line-level tracking across all Sthayi & Antara lines ---
         line_occs = _align_section_lines(

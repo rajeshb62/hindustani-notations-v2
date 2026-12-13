@@ -3470,15 +3470,18 @@ function drawBandish(t){
   let dispPartTag = '';
   let isAntaraActive = false;
 
-  if(activeLine && !activeOcc){
-    const pool = activeLine.part === 'antara' ? antaraLines : sthayiLines;
-    const ln = pool[activeLine.line_idx];
+  const isAntaraOcc = !!(activeOcc && activeOcc.part === 'antara');
+  if((activeLine && (!activeOcc || activeLine.part === 'antara')) || isAntaraOcc){
+    const part = activeLine ? activeLine.part : 'antara';
+    const lidx = activeLine ? activeLine.line_idx : 0;
+    const pool = part === 'antara' ? antaraLines : sthayiLines;
+    const ln = pool[lidx];
     if(ln && ln.text){
       dispText = ln.text;
       dispDev = ln.dev || '';
-      isAntaraActive = activeLine.part === 'antara';
+      isAntaraActive = part === 'antara';
       if(isAntaraActive){
-        dispSamWord = '';
+        dispSamWord = (activeOcc || (activeLine && typeof activeLine.sam === 'number')) ? (sec.antara_sam_word || '') : '';
         dispPartTag = 'Antara';
       } else if(dispText.toLowerCase() !== (sec.mukhda || '').toLowerCase()){
         dispSamWord = '';
