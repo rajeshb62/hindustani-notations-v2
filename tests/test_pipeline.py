@@ -1266,11 +1266,9 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertTrue(any(p["type"] == "bandish" and p["start"] == 60.0 and p["end"] == 66.0 for p in spec), spec)
 
     def test_utterance_roll_segments_and_classifies(self) -> None:
-        import json
-        import tempfile
         import numpy as np
-        from pathlib import Path
-        from pipeline.utterance_roll import build_utterance_roll
+        from pipeline.analyze_performance import extract_contour_features, extract_phonetic_features
+        from pipeline.utterance_roll import extract_utterances
 
         fps = 50.0
         dur = 44.0
@@ -1287,7 +1285,7 @@ class DynamicsAndGlide(unittest.TestCase):
         runs = []
         notes = []
 
-        # 3 repeating bol utterances (mukhda 'm-a-n-s-a-m-a-j-h-b-o') ending near Sams 10, 20, 30
+        # 3 repeating bol utterances ending near Sams 10, 20, 30
         bol_pat = ["m", "a", "n", "s", "a", "m", "a", "j", "h", "b", "o"]
         for t_sam in (10.0, 20.0, 30.0):
             t0, t1 = t_sam - 3.2, t_sam + 0.1
@@ -1319,45 +1317,22 @@ class DynamicsAndGlide(unittest.TestCase):
             lp[f : f + 2, 0] = -1.5
             lp[f : f + 2, idx_of["a"]] = -0.25
 
-        with tempfile.TemporaryDirectory() as td:
-            data_dir = Path(td)
-            slug = "demo-utt"
-            d = data_dir / slug
-            (d / "work").mkdir(parents=True)
-            (d / "performance.json").write_text(json.dumps({
-                "raga": "todi",
-                "sa_hz": 200.0,
-                "swara_positions": sw_c,
-                "notes": notes,
-                "contour": {"step": c_step, "runs": runs},
-            }))
-            (d / "sam.json").write_text(json.dumps({
-                "sams": [{"t": 10.0, "cycle_s": 10.0}, {"t": 20.0, "cycle_s": 10.0}, {"t": 30.0, "cycle_s": 10.0}]
-            }))
-            # Create dummy vocals.wav and matching phonetic_roll.npz cache
-            wav_p = d / "work" / "vocals.wav"
-            wav_p.write_bytes(b"RIFF")
-            st = wav_p.stat()
-            np.savez_compressed(
-                d / "work" / "phonetic_roll.npz",
-                wav_mtime=np.float64(st.st_mtime),
-                wav_size=np.int64(st.st_size),
-                dur=np.float64(dur),
-                fps=np.float64(fps),
-                labels=np.array(labels, dtype="<U4"),
-                log_probs=lp.astype(np.float16),
-                vocal_rms=np.full(T, 0.12, dtype=np.float32),
-                speech_act=np.clip(1.0 - np.exp(lp[:, 0]), 0.0, 1.0).astype(np.float32),
-                utterances=np.zeros((0, 2), dtype=np.float32),
-            )
-            res = build_utterance_roll(slug, data_dir=data_dir)
-            self.assertTrue((d / "work" / "utterance_roll.json").is_file())
-            self.assertEqual(res["stats"]["utterances"], 5)
-            modes = [u["mode"] for u in res["utterances"]]
-            self.assertEqual(modes[:3], ["bol", "bol", "bol"], res["utterances"])
-            self.assertEqual(modes[3], "sargam", res["utterances"][3])
-            self.assertEqual(modes[4], "aakaar", res["utterances"][4])
-            self.assertNotIn("clusters", res)
+        perf = {
+            "raga": "todi",
+            "sa_hz": 200.0,
+            "swara_positions": sw_c,
+            "notes": notes,
+            "contour": {"step": c_step, "runs": runs},
+        }
+        pr = {"log_probs": lp, "fps": fps, "labels": labels, "vocal_rms": np.full(T, 0.12, dtype=np.float32)}
+        cf = extract_contour_features(perf, dur, phonetic_fps=fps)
+        pf = extract_phonetic_features(pr, cf["sw_gi_grid"], dur)
+        utts = extract_utterances(perf, pr, pf, [10.0, 20.0, 30.0], dur)
+        self.assertEqual(len(utts), 5)
+        modes = [u["mode"] for u in utts]
+        self.assertEqual(modes[:3], ["bol", "bol", "bol"], utts)
+        self.assertEqual(modes[3], "sargam", utts[3])
+        self.assertEqual(modes[4], "aakaar", utts[4])
 
     def test_layer2_utterance_priors_enable_bol_alap_without_clustering(self) -> None:
         import numpy as np

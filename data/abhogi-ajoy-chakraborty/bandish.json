@@ -88,8 +88,7 @@
     "rejected_template": 0,
     "rescued_template": 4,
     "median_detected_score": 0.226,
-    "median_all_score": 0.161,
-    "antara_start_auto": 1026.0
+    "median_all_score": 0.161
    },
    "composer": "Pt. Jnan Prakash Ghosh",
    "sthayi": [
@@ -354,8 +353,7 @@
     "rejected_template": 1,
     "rescued_template": 10,
     "median_detected_score": 0.211,
-    "median_all_score": 0.133,
-    "antara_start_auto": 2443.8
+    "median_all_score": 0.133
    },
    "composer": "Traditional",
    "sthayi": [

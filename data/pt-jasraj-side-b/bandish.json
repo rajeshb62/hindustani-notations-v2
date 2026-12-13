@@ -16,6 +16,12 @@
    "min_score": 0.26,
    "occurrences": [
     {
+     "sam": 17.446,
+     "start": 13.31,
+     "end": 18.446,
+     "score": 0.296
+    },
+    {
      "sam": 24.612,
      "start": 21.55,
      "end": 26.45,
@@ -66,12 +72,12 @@
    ],
    "stats": {
     "sams_checked": 66,
-    "detected": 8,
-    "line_detected": 9,
+    "detected": 9,
+    "line_detected": 10,
     "rejected_template": 0,
     "rescued_template": 1,
-    "median_detected_score": 0.305,
-    "median_all_score": 0.098,
+    "median_detected_score": 0.296,
+    "median_all_score": 0.104,
     "antara_start_auto": 319.7
    },
    "composer": "Manrang (Ustad Bhupat Khan)",
@@ -98,6 +104,14 @@
    "meaning": "Come friend, even if my pride is humbled, let it be — at least I shall behold my beloved; youth is like water cupped in palms, fleeting before you know it.",
    "antara_start": 162.0,
    "line_occurrences": [
+    {
+     "start": 13.31,
+     "end": 18.446,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.296,
+     "sam": 17.446
+    },
     {
      "start": 21.55,
      "end": 26.45,
@@ -234,12 +248,6 @@
      "score": 0.167
     },
     {
-     "sam": 763.542,
-     "start": 762.91,
-     "end": 763.99,
-     "score": 0.251
-    },
-    {
      "sam": 803.632,
      "start": 801.13,
      "end": 804.08,
@@ -254,12 +262,12 @@
    ],
    "stats": {
     "sams_checked": 170,
-    "detected": 11,
-    "line_detected": 14,
+    "detected": 10,
+    "line_detected": 13,
     "rejected_template": 0,
     "rescued_template": 2,
-    "median_detected_score": 0.276,
-    "median_all_score": 0.026,
+    "median_detected_score": 0.278,
+    "median_all_score": 0.018,
     "antara_start_auto": 689.0
    },
    "composer": "Attributed to Miyan Tansen",
@@ -370,14 +378,6 @@
      "line_idx": 0,
      "score": 0.167,
      "sam": 697.26
-    },
-    {
-     "start": 762.91,
-     "end": 763.99,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.251,
-     "sam": 763.542
     },
     {
      "start": 801.13,
@@ -523,12 +523,11 @@
    "stats": {
     "sams_checked": 52,
     "detected": 18,
-    "line_detected": 40,
+    "line_detected": 39,
     "rejected_template": 5,
     "rescued_template": 0,
     "median_detected_score": 0.345,
-    "median_all_score": 0.252,
-    "antara_start_auto": 1234.4
+    "median_all_score": 0.252
    },
    "composer": "Traditional (Mewati Gharana)",
    "sthayi": [
@@ -764,13 +763,6 @@
      "line_idx": 0,
      "score": 0.442,
      "sam": 2143.583
-    },
-    {
-     "start": 2158.45,
-     "end": 2162.01,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.509
     },
     {
      "start": 2234.65,
