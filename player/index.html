@@ -75,10 +75,11 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #cents{margin-top:3px;font-size:.54rem;letter-spacing:.02em;color:var(--dim);opacity:.7;min-height:1em}
 #cents.bad{color:#e07a7a}
 
-/* Quiet macro performance phase whisper (Alap / Vistar / Bandish / Sargam / Sargam Taan / Taan / Bol-Taan / Gamak Taan / Taar Saptak) */
+/* Quiet macro performance phase whisper (Alap / Vistar / Bol-Alap / Bandish / Sargam / Sargam Taan / Taan / Bol-Taan / Gamak Taan / Taar Saptak) */
 #phase-line{position:absolute;left:50%;top:14px;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:clamp(.92rem,1.5vw,1.08rem);letter-spacing:.08em;color:rgba(212,192,158,.54);text-shadow:0 2px 14px rgba(8,7,15,.82);opacity:0;transition:opacity .95s ease,color .95s ease;white-space:nowrap}
 #phase-line.on{opacity:1}
 #phase-line.t-vistar{color:rgba(212,192,158,.28)}
+#phase-line.t-bol_alap{color:rgba(226,208,176,.46)}
 #phase-line.t-bandish{color:rgba(236,226,206,.56)}
 #phase-line.t-sargam{color:rgba(196,232,210,.62)}
 #phase-line.t-sargam_taan{color:rgba(208,240,214,.74)}
@@ -1687,7 +1688,8 @@ function drawAmbientBg(t){
     pType === 'sargam_taan' ? 1.95 :
     pType === 'sargam' ? 1.15 :
     pType === 'taar' ? 0.95 :
-    pType === 'bandish' ? 0.80 : 0.72
+    pType === 'bandish' ? 0.80 :
+    pType === 'bol_alap' ? 0.76 : 0.72
   );
   const phaseRate = Math.min(1, dt * 1.1);
   amb.phaseFlow += (targetFlow - amb.phaseFlow) * phaseRate;

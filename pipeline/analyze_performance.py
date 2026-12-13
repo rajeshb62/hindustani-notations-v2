@@ -84,6 +84,7 @@ PHASE_STATES: tuple[str, ...] = ("alap", "vistar", "sargam", "taan", "taar")
 ALL_PHASE_TYPES: tuple[str, ...] = (
     "alap",
     "vistar",
+    "bol_alap",
     "bandish",
     "sargam",
     "sargam_taan",
@@ -97,10 +98,12 @@ PHASE_PARENT: dict[str, str] = {
     "bol_taan": "taan",
     "gamak_taan": "taan",
     "bandish": "vistar",
+    "bol_alap": "vistar",
 }
 PHASE_LABELS: dict[str, str] = {
     "alap": "Alap",
     "vistar": "Vistar",
+    "bol_alap": "Bol-Alap",
     "bandish": "Bandish",
     "sargam": "Sargam",
     "sargam_taan": "Sargam Taan",
@@ -112,6 +115,7 @@ PHASE_LABELS: dict[str, str] = {
 PHASE_MIN_DUR: dict[str, float] = {
     "alap": 3.0,
     "vistar": 4.5,
+    "bol_alap": 4.0,
     "bandish": 3.0,
     "sargam": 2.5,
     "sargam_taan": 2.5,
@@ -1150,19 +1154,37 @@ def detect_tihais(
 # Zero-override 3-modality Viterbi macro-phase decoder
 # ---------------------------------------------------------------------------
 
-def _viterbi_decode(scores: np.ndarray, switch_penalty: float = 3.4) -> np.ndarray:
-    """Decode optimal smooth state sequence maximizing sum(scores[t, s]) - switch_penalty * switches."""
+def _viterbi_decode(
+    scores: np.ndarray,
+    switch_penalty: float = 3.4,
+    boundary_mask: np.ndarray | None = None,
+    boundary_penalty: float = 1.6,
+) -> np.ndarray:
+    """Decode optimal smooth state sequence maximizing sum(scores[t, s]) - penalty * switches.
+
+    When `boundary_mask` (Layer-2 breath/utterance edges) is provided, transitions at real
+    breath boundaries use the nimbler `boundary_penalty`, keeping intra-breath segments smooth
+    while snapping phase changes cleanly to musical phrase edges.
+    """
     T, K = scores.shape
     dp = np.empty((T, K), dtype=np.float64)
     ptr = np.zeros((T, K), dtype=np.int8)
     dp[0] = scores[0]
-    pen = np.full((K, K), switch_penalty, dtype=np.float64)
-    np.fill_diagonal(pen, 0.0)
-    # Alap <-> metered transitions happen at clear rhythmic boundaries, so keep them nimble
-    pen[0, :] = 1.8
-    pen[:, 0] = 1.8
-    pen[0, 0] = 0.0
+    pen_mid = np.full((K, K), switch_penalty, dtype=np.float64)
+    np.fill_diagonal(pen_mid, 0.0)
+    pen_mid[0, :] = 1.8
+    pen_mid[:, 0] = 1.8
+    pen_mid[0, 0] = 0.0
+
+    pen_edge = np.full((K, K), boundary_penalty, dtype=np.float64)
+    np.fill_diagonal(pen_edge, 0.0)
+    pen_edge[0, :] = 1.4
+    pen_edge[:, 0] = 1.4
+    pen_edge[0, 0] = 0.0
+
+    has_b = boundary_mask is not None and boundary_mask.size >= T
     for t in range(1, T):
+        pen = pen_edge if (has_b and bool(boundary_mask[t])) else pen_mid
         cand = dp[t - 1][:, None] - pen
         best_prev = cand.argmax(axis=0)
         ptr[t] = best_prev
@@ -1172,6 +1194,113 @@ def _viterbi_decode(scores: np.ndarray, switch_penalty: float = 3.4) -> np.ndarr
     for t in range(T - 2, -1, -1):
         path[t] = ptr[t + 1, path[t + 1]]
     return path
+
+
+def extract_utterance_priors(
+    utterance_roll: dict | None,
+    duration: float,
+) -> dict[str, np.ndarray]:
+    """Convert Layer-2 breath-segmented utterance roll into per-second phase priors.
+
+    Reads ONLY acoustic/clustering fields of utterance_roll (never `phase`) so there is
+    zero circularity with expression.json.
+    """
+    n_sec = max(1, int(math.ceil(duration)))
+    utt_edge = np.zeros(n_sec, dtype=bool)
+    utt_sargam = np.zeros(n_sec, dtype=np.float32)
+    utt_bol_guard = np.zeros(n_sec, dtype=np.float32)
+    utt_bol_alap = np.zeros(n_sec, dtype=np.float32)
+    utt_bandish_cl = np.zeros(n_sec, dtype=np.float32)
+    utt_bol_taan = np.zeros(n_sec, dtype=np.float32)
+
+    if not utterance_roll or not utterance_roll.get("utterances"):
+        return {
+            "utt_edge": utt_edge,
+            "utt_sargam": utt_sargam,
+            "utt_bol_guard": utt_bol_guard,
+            "utt_bol_alap": utt_bol_alap,
+            "utt_bandish_cl": utt_bandish_cl,
+            "utt_bol_taan": utt_bol_taan,
+            "has_l2": np.array(0, dtype=np.int8),
+        }
+
+    utts = utterance_roll["utterances"]
+    # Classify unsupervised clusters into sargam-like vs genuine bandish-bol clusters
+    cl_members: dict[int, list[dict]] = {}
+    for u in utts:
+        cid = u.get("cluster")
+        if cid is not None:
+            cl_members.setdefault(int(cid), []).append(u)
+
+    sargam_clusters: set[int] = set()
+    bandish_clusters: set[int] = set()
+    for cid, ms in cl_members.items():
+        if len(ms) < 3:
+            continue
+        pm = [u.get("phonetic_metrics") or {} for u in ms]
+        m_sync = float(np.mean([float(x.get("sync", 1.0)) for x in pm]))
+        m_sh = float(np.mean([float(x.get("s_share", 0.5)) for x in pm]))
+        m_ou = float(np.mean([float(x.get("ou", 0.1)) for x in pm]))
+        m_hit = float(np.mean([float(x.get("hit_s", 0.0)) for x in pm]))
+        m_cons = float(np.mean([float(x.get("cons_s", 0.0)) for x in pm]))
+        if m_sync >= 1.45 and m_sh >= 0.62 and m_ou <= 0.07 and m_hit >= 0.30:
+            sargam_clusters.add(cid)
+        elif m_sync < 1.32 and m_cons >= 1.35:
+            bandish_clusters.add(cid)
+
+    for u in utts:
+        a = float(u["start"])
+        b = float(u["end"])
+        dur = max(0.0, b - a)
+        i0 = max(0, min(n_sec - 1, int(math.floor(a))))
+        i1 = max(i0 + 1, min(n_sec, int(math.ceil(b))))
+        utt_edge[i0] = True
+        if i1 < n_sec:
+            utt_edge[i1] = True
+
+        mode = str(u.get("mode") or "")
+        conf = float(u.get("mode_conf", 0.5))
+        pm = u.get("phonetic_metrics") or {}
+        sync = float(pm.get("sync", 1.0))
+        s_sh = float(pm.get("s_share", 0.5))
+        cons_s = float(pm.get("cons_s", 0.0))
+        ou = float(pm.get("ou", 0.0))
+        cid = u.get("cluster")
+        in_sarg_cl = cid is not None and int(cid) in sargam_clusters
+        in_band_cl = cid is not None and int(cid) in bandish_clusters
+
+        # 1. Utterance-level Sargam boost (whole breath confirmed sargam or repeating sargam cluster)
+        if mode == "sargam" and conf >= 0.72 and dur >= 1.2:
+            boost = 1.4 + 0.8 * min(1.0, (conf - 0.72) / 0.24)
+            utt_sargam[i0:i1] = np.maximum(utt_sargam[i0:i1], boost)
+        elif in_sarg_cl and dur >= 1.5 and sync >= 1.32 and s_sh >= 0.60 and ou <= 0.08:
+            utt_sargam[i0:i1] = np.maximum(utt_sargam[i0:i1], 1.75)
+
+        # 2. Utterance-level Bol anti-Sargam guard (prevents sliding-window bleed into bandish breaths)
+        if mode == "bol" and conf >= 0.74 and sync < 1.28 and (s_sh < 0.65 or ou >= 0.08 or u.get("bandish")):
+            utt_bol_guard[i0:i1] = np.maximum(utt_bol_guard[i0:i1], 1.8)
+
+        # 3. Bol-Alap candidate score (sustained word-bearing elaboration utterance)
+        if mode == "bol" and conf >= 0.75 and cons_s >= 1.50 and dur >= 1.8 and not in_band_cl:
+            utt_bol_alap[i0:i1] = np.maximum(utt_bol_alap[i0:i1], min(0.96, conf))
+
+        # 4. Unsupervised repeating Bandish / Antara cluster signal (works without bandish.json!)
+        if in_band_cl and dur >= 2.2:
+            utt_bandish_cl[i0:i1] = np.maximum(utt_bandish_cl[i0:i1], 0.76)
+
+        # 5. Utterance-level Bol-Taan corroboration
+        if mode == "bol" and conf >= 0.74 and cons_s >= 1.80 and (ou >= 0.08 or s_sh < 0.68):
+            utt_bol_taan[i0:i1] = np.maximum(utt_bol_taan[i0:i1], conf)
+
+    return {
+        "utt_edge": utt_edge,
+        "utt_sargam": utt_sargam,
+        "utt_bol_guard": utt_bol_guard,
+        "utt_bol_alap": utt_bol_alap,
+        "utt_bandish_cl": utt_bandish_cl,
+        "utt_bol_taan": utt_bol_taan,
+        "has_l2": np.array(1, dtype=np.int8),
+    }
 
 
 def _softmax_conf(scores: np.ndarray, path: np.ndarray) -> np.ndarray:
@@ -1208,7 +1337,8 @@ def detect_phases(
     *,
     rhythm: dict[str, np.ndarray] | None = None,
     contour_feat: dict[str, np.ndarray] | None = None,
-    bandish_words: list[tuple[float, float]] | None = None,
+    utterance_priors: dict[str, np.ndarray] | None = None,
+    bandish_words: list[tuple[float, float]] | list[tuple[float, float, float]] | None = None,
     tarana_ranges: list[tuple[float, float]] | None = None,
     sahitya: list[tuple[float, float]] | None = None,
 ) -> list[dict]:
@@ -1279,6 +1409,15 @@ def detect_phases(
     tarana_mask = np.zeros(n_sec, dtype=bool)
     for a, b in tarana_ranges or []:
         tarana_mask[max(0, int(math.floor(a))) : min(n_sec, int(math.ceil(b)))] = True
+
+    # Layer-2 utterance priors (optional: zero-cost fallback when not provided)
+    has_l2 = bool(
+        utterance_priors is not None
+        and int(np.asarray(utterance_priors.get("has_l2", 0)).item())
+    )
+    utt_edge = np.asarray(utterance_priors["utt_edge"], dtype=bool)[:n_sec] if has_l2 else None
+    utt_sargam = np.asarray(utterance_priors["utt_sargam"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
+    utt_bol_guard = np.asarray(utterance_priors["utt_bol_guard"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
 
     # Recording-adaptive phonetic baseline for softer/legato vocalists (computed on metered voiced seconds)
     mv_mask = metered & (voiced_s >= 0.30)
@@ -1422,7 +1561,10 @@ def detect_phases(
             pen_aakaar = 2.2 if (hit_rate < 0.16 and sp_rate < 0.45 and c_mean < 1.0) else 0.0
             cv_bonus = 0.45 if (0.14 <= a_mean <= 0.52 and ou_mean <= 0.06 and ho_mean <= 0.22 and has_density) else 0.0
 
-            sargam_sc = -1.7 + sync_ev + pulse_ev + cv_bonus - pen_ou - pen_ho - pen_sh - pen_word - pen_aakaar
+            # Layer-2 phrase-level Sargam boost & Bandish-utterance seam guard
+            l2_term = float(utt_sargam[t]) - float(utt_bol_guard[t])
+
+            sargam_sc = -1.7 + sync_ev + pulse_ev + cv_bonus + l2_term - pen_ou - pen_ho - pen_sh - pen_word - pen_aakaar
         else:
             # Lightweight fallback for synthetic unit tests using legacy 4-key phonetic dicts
             if words_mask[t]:
@@ -1448,8 +1590,13 @@ def detect_phases(
             taan_sc = -3.5 + 1.5 * max(0.0, speed_idx - 0.90)
         scores[t, 3] = taan_sc
 
-    # Smooth global Viterbi decode
-    path = _viterbi_decode(scores, switch_penalty=3.6)
+    # Smooth global Viterbi decode (nimbler transitions at Layer-2 breath/utterance boundaries!)
+    path = _viterbi_decode(
+        scores,
+        switch_penalty=3.8 if has_l2 else 3.6,
+        boundary_mask=utt_edge,
+        boundary_penalty=1.6,
+    )
     conf_arr = _softmax_conf(scores, path)
 
     # Convert active-voice seconds into contiguous phase runs, bridging <=2s breath pauses
@@ -1507,17 +1654,19 @@ def specialize_phases(
     phonetic: dict[str, np.ndarray],
     gamaks: list[dict],
     *,
+    utterance_priors: dict[str, np.ndarray] | None = None,
     bandish_words: list[tuple[float, float, float]] | list[tuple[float, float]] | None = None,
     tarana_ranges: list[tuple[float, float]] | None = None,
 ) -> list[dict]:
     """Confidence-gated hierarchical phase specialization over the coarse Viterbi backbone.
 
-    Promotes coarse phases ONLY when multi-modal evidence clears a strict confidence bar;
+    Promotes coarse phases ONLY when Layer 1 + Layer 2 evidence clears a strict confidence bar;
     otherwise keeps the parent phase untouched:
       - sargam -> sargam_taan  ("Sargam Taan"): taan-speed, wide-span swara runs
       - taan   -> gamak_taan   ("Gamak Taan"):  sustained heavy gamak-driven taans
       - taan   -> bol_taan     ("Bol-Taan"):    consonant-rich, lyric-bearing rapid runs
-      - vistar -> bandish      ("Bandish"):     sustained (>= 3.0s) high-confidence mukhda/bandish statements
+      - vistar -> bandish      ("Bandish"):     sustained (>= 3.0s) high-confidence mukhda/sthayi/antara statements
+      - vistar -> bol_alap     ("Bol-Alap"):    sustained (>= 4.0s) word-bearing calm elaboration (Layer 2)
     """
     if not phases:
         return phases
@@ -1545,6 +1694,14 @@ def specialize_phases(
     ou_v = _arr("ou_vowel_frac")
     hard_oth = _arr("hard_other_frac")
     mukhda_sim = _arr("mukhda_sim")
+
+    has_l2 = bool(
+        utterance_priors is not None
+        and int(np.asarray(utterance_priors.get("has_l2", 0)).item())
+    )
+    utt_bol_alap = np.asarray(utterance_priors["utt_bol_alap"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
+    utt_bandish_cl = np.asarray(utterance_priors["utt_bandish_cl"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
+    utt_bol_taan = np.asarray(utterance_priors["utt_bol_taan"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
 
     # Build per-second bandish score from automated aligner occurrences + lyric-free mukhda_sim
     bw_score = np.zeros(n_sec, dtype=np.float32)
@@ -1618,18 +1775,20 @@ def specialize_phases(
             #    Guard against blurry fast sargam (which has ou < 0.06 & ho < 0.16) and tarana sections.
             if has_roll and not in_tarana and dur >= PHASE_MIN_DUR["bol_taan"]:
                 m = _phase_metrics(a, b)
+                l2_bt_frac = float(np.mean(utt_bol_taan[max(0, a) : min(n_sec, b)] >= 0.74)) if has_l2 else 0.0
                 has_bandish_phon = (
                     (m["ou"] >= 0.085)
                     or (m["ho"] >= 0.24)
                     or (m["op_r"] >= 0.55)
                     or (float(np.mean(bw_score[max(0, a) : min(n_sec, b)])) >= 0.18)
+                    or (l2_bt_frac >= 0.65)
                 )
-                if m["pls"] >= 1.25 and m["cr"] >= 2.00 and has_bandish_phon:
+                if ((m["pls"] >= 1.25 and m["cr"] >= 2.00) or (l2_bt_frac >= 0.70 and m["cr"] >= 1.85)) and has_bandish_phon:
                     spec_conf = min(
                         0.98,
                         0.68
-                        + 0.15 * min(1.0, (m["pls"] - 1.25) / 1.2)
-                        + 0.15 * min(1.0, (m["cr"] - 2.00) / 1.5),
+                        + 0.15 * min(1.0, max(0.0, m["pls"] - 1.15) / 1.2)
+                        + 0.15 * min(1.0, max(0.0, m["cr"] - 1.85) / 1.5),
                     )
                     out.append({
                         **p,
@@ -1641,47 +1800,67 @@ def specialize_phases(
                     continue
 
         elif ptype == "vistar" and not in_tarana and dur >= PHASE_MIN_DUR["bandish"]:
-            # Carve out sustained (>= 3.0s) high-confidence Bandish / Mukhda statements inside Vistar.
-            # Keeps Vistar calm by skipping short < 3s drut mukhda pickups and requiring real evidence.
+            # Carve out sustained (>= 3.0s) high-confidence Bandish statements (automated aligner,
+            # lyric-free mukhda_sim, OR Layer-2 unsupervised repeating bol clusters — catching
+            # Sthayi line 2 & Antara too!) and sustained (>= 4.0s) Layer-2 Bol-Alap phrases.
             lo_b = max(0, a)
             hi_b = min(n_sec, b)
-            is_b = np.zeros(hi_b - lo_b, dtype=bool)
-            b_conf_arr = np.zeros(hi_b - lo_b, dtype=np.float32)
-            for k in range(hi_b - lo_b):
+            seg_len = hi_b - lo_b
+            # Per-second sub-label: 0=vistar, 1=bandish, 2=bol_alap
+            sub_lbl = np.zeros(seg_len, dtype=np.int8)
+            sub_conf = np.zeros(seg_len, dtype=np.float32)
+            for k in range(seg_len):
                 t = lo_b + k
                 if voiced_s[t] < 0.25:
                     continue
                 bws = float(bw_score[t])
                 mks = float(mukhda_sim[t])
-                if bws >= 0.36 or mks >= 0.60 or (bws >= 0.28 and mks >= 0.35):
-                    is_b[k] = True
-                    b_conf_arr[k] = min(0.98, max(0.68 + 0.5 * max(0.0, bws - 0.30), 0.66 + 0.5 * max(0.0, mks - 0.50)))
-            # Close 1s intra-phrase gaps inside a bandish line
-            if is_b.size >= 3:
-                is_b = ndi.binary_closing(is_b, structure=np.ones(2, dtype=bool))
-            # Find contiguous runs >= 3.0s
-            sub_spans: list[tuple[int, int, float]] = []
+                bcl = float(utt_bandish_cl[t])
+                bal = float(utt_bol_alap[t])
+                if bws >= 0.36 or mks >= 0.60 or (bws >= 0.28 and mks >= 0.35) or bcl >= 0.72:
+                    sub_lbl[k] = 1
+                    sub_conf[k] = min(
+                        0.98,
+                        max(
+                            0.68 + 0.5 * max(0.0, bws - 0.30),
+                            0.66 + 0.5 * max(0.0, mks - 0.50),
+                            bcl,
+                        ),
+                    )
+                elif has_l2 and bal >= 0.76 and float(vel_c[t]) < 1500.0:
+                    sub_lbl[k] = 2
+                    sub_conf[k] = bal
+
+            # Close 1s intra-phrase gaps for Bandish (1) and Bol-Alap (2) separately
+            if seg_len >= 3:
+                m_band = ndi.binary_closing(sub_lbl == 1, structure=np.ones(2, dtype=bool))
+                m_bal = ndi.binary_closing(sub_lbl == 2, structure=np.ones(2, dtype=bool)) & ~m_band
+                sub_lbl = np.where(m_band, 1, np.where(m_bal, 2, 0)).astype(np.int8)
+
+            # Extract sustained runs (>= 3s for Bandish, >= 4s for Bol-Alap)
+            sub_spans: list[tuple[int, int, str, float]] = []
             k = 0
-            while k < is_b.size:
-                if not is_b[k]:
+            while k < seg_len:
+                code = int(sub_lbl[k])
+                if code == 0:
                     k += 1
                     continue
                 j = k
-                while j < is_b.size and is_b[j]:
+                while j < seg_len and int(sub_lbl[j]) == code:
                     j += 1
-                if j - k >= 3:
-                    # Require non-trivial vocal articulation across the statement
+                min_s = 3 if code == 1 else 4
+                if j - k >= min_s:
                     cr_m = float(np.mean(cons_rate[lo_b + k : lo_b + j])) if has_roll else 1.5
-                    if not has_roll or cr_m >= 0.90:
-                        nz = b_conf_arr[k:j]
-                        sc = float(np.mean(nz[nz > 0])) if np.any(nz > 0) else 0.72
-                        sub_spans.append((lo_b + k, lo_b + j, sc))
+                    min_cr = 0.90 if code == 1 else 1.45
+                    if not has_roll or cr_m >= min_cr:
+                        nz = sub_conf[k:j]
+                        sc = float(np.mean(nz[nz > 0])) if np.any(nz > 0) else 0.74
+                        sub_spans.append((lo_b + k, lo_b + j, "bandish" if code == 1 else "bol_alap", sc))
                 k = j
 
             if sub_spans:
-                # Split the parent Vistar around the sustained Bandish statements, dropping tiny <2.5s stubs
                 cur = float(a)
-                for sa, sb, sc in sub_spans:
+                for sa, sb, stype, sc in sub_spans:
                     if float(sa) - cur >= 2.5:
                         out.append({**p, "start": cur, "end": float(sa)})
                     elif out and out[-1]["type"] == "vistar" and cur - out[-1]["end"] <= 2.5:
@@ -1689,8 +1868,8 @@ def specialize_phases(
                     out.append({
                         "start": float(sa),
                         "end": float(sb),
-                        "type": "bandish",
-                        "label": PHASE_LABELS["bandish"],
+                        "type": stype,
+                        "label": PHASE_LABELS[stype],
                         "parent": "vistar",
                         "conf": round(sc, 3),
                     })
@@ -1814,6 +1993,15 @@ def analyze_recording(
         )
         rhythm_feat = extract_rhythm_features(rhythm_roll, sam_entries, taal_sections, duration)
         bw_spans, tarana_spans = bandish_word_ranges(d)
+        # Load Layer-2 utterance roll if present (never reads `phase` -> zero circularity)
+        utterance_roll = None
+        ur_path = d / "work" / "utterance_roll.json"
+        if ur_path.is_file():
+            try:
+                utterance_roll = json.loads(ur_path.read_text())
+            except Exception:
+                utterance_roll = None
+        utt_priors = extract_utterance_priors(utterance_roll, duration)
         coarse_phases = detect_phases(
             perf,
             sam_entries,
@@ -1822,6 +2010,7 @@ def analyze_recording(
             duration,
             rhythm=rhythm_feat,
             contour_feat=contour_feat,
+            utterance_priors=utt_priors,
             bandish_words=bw_spans,
             tarana_ranges=tarana_spans,
         )
@@ -1830,6 +2019,7 @@ def analyze_recording(
             contour_feat,
             phonetic_feat,
             gamaks,
+            utterance_priors=utt_priors,
             bandish_words=bw_spans,
             tarana_ranges=tarana_spans,
         )

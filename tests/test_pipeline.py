@@ -1362,6 +1362,58 @@ class DynamicsAndGlide(unittest.TestCase):
             self.assertEqual(res["clusters"][0]["count"], 3)
             self.assertGreaterEqual(res["clusters"][0]["near_sam_frac"], 0.99)
 
+    def test_layer2_utterance_priors_enable_bol_alap_and_bandish_clusters(self) -> None:
+        import numpy as np
+        from pipeline.analyze_performance import extract_utterance_priors, specialize_phases
+
+        dur = 50.0
+        n_sec = int(dur)
+        ur = {
+            "utterances": [
+                # 3 repeating bandish-cluster utterances (even without bandish.json!)
+                {"start": 5.0, "end": 9.0, "mode": "bol", "mode_conf": 0.85, "cluster": 0,
+                 "phonetic_metrics": {"sync": 0.9, "s_share": 0.45, "cons_s": 2.0, "ou": 0.14}},
+                {"start": 20.0, "end": 24.0, "mode": "bol", "mode_conf": 0.86, "cluster": 0,
+                 "phonetic_metrics": {"sync": 0.95, "s_share": 0.48, "cons_s": 2.1, "ou": 0.12}},
+                {"start": 40.0, "end": 44.0, "mode": "bol", "mode_conf": 0.84, "cluster": 0,
+                 "phonetic_metrics": {"sync": 0.88, "s_share": 0.42, "cons_s": 1.9, "ou": 0.15}},
+                # 1 non-repeating sustained Bol-Alap utterance (12-18s)
+                {"start": 12.0, "end": 18.0, "mode": "bol", "mode_conf": 0.84,
+                 "phonetic_metrics": {"sync": 0.92, "s_share": 0.50, "cons_s": 2.1, "ou": 0.11}},
+                # 1 pure aakaar utterance (28-36s) -> must remain Vistar
+                {"start": 28.0, "end": 36.0, "mode": "aakaar", "mode_conf": 0.90,
+                 "phonetic_metrics": {"sync": 1.0, "s_share": 0.5, "cons_s": 0.6, "ou": 0.02}},
+            ]
+        }
+        up = extract_utterance_priors(ur, dur)
+        self.assertEqual(int(up["has_l2"]), 1)
+        self.assertTrue(up["utt_edge"][5] and up["utt_edge"][12])
+        self.assertGreaterEqual(float(up["utt_bandish_cl"][6]), 0.72)
+        self.assertGreaterEqual(float(up["utt_bol_alap"][14]), 0.80)
+        self.assertEqual(float(up["utt_bol_alap"][32]), 0.0)
+
+        cf = {
+            "voiced_s": np.full(n_sec, 0.9, dtype=np.float32),
+            "vel_c": np.full(n_sec, 650.0, dtype=np.float32),
+            "trans_cnt": np.full(n_sec, 4.5, dtype=np.float32),
+            "min_c": np.full(n_sec, 0.0, dtype=np.float32),
+            "max_c": np.full(n_sec, 500.0, dtype=np.float32),
+        }
+        ph = {
+            "has_roll": np.array(1, dtype=np.int8),
+            "sargam_pulses": np.zeros(n_sec, dtype=np.float32),
+            "other_pulses": np.zeros(n_sec, dtype=np.float32),
+            "cons_rate": np.full(n_sec, 1.8, dtype=np.float32),
+            "ou_vowel_frac": np.zeros(n_sec, dtype=np.float32),
+            "hard_other_frac": np.zeros(n_sec, dtype=np.float32),
+            "mukhda_sim": np.zeros(n_sec, dtype=np.float32),
+        }
+        coarse = [{"start": 0.0, "end": 50.0, "type": "vistar", "label": "Vistar", "conf": 0.9}]
+        spec = specialize_phases(coarse, cf, ph, [], utterance_priors=up)
+        self.assertTrue(any(p["type"] == "bandish" and p["start"] == 5.0 and p["end"] == 9.0 for p in spec), spec)
+        self.assertTrue(any(p["type"] == "bol_alap" and p["start"] == 12.0 and p["end"] == 18.0 for p in spec), spec)
+        self.assertTrue(any(p["type"] == "vistar" and p["start"] <= 28.0 and p["end"] >= 36.0 for p in spec), spec)
+
     def test_analyze_recording_ignores_manual_phase_overrides_and_works_after_phase_notes(self) -> None:
         import json
         import tempfile
