@@ -2019,6 +2019,92 @@ class TapPropagation(unittest.TestCase):
         self.assertTrue(g["pass"], g["failures"])
         self.assertGreaterEqual(g["total"], 19)
 
+    def test_phase_warning_edge_cases_resolved(self):
+        import numpy as np
+        from pipeline.analyze_performance import extract_utterance_priors, specialize_phases
+
+        # 1. Bandish-aware utt_bol_guard fires even when sync >= 1.28 (e.g. Malkauns "Man samajh")
+        ur = {
+            "utterances": [
+                {
+                    "start": 10.0, "end": 14.0, "mode": "bol", "mode_conf": 0.97,
+                    "bandish": {"line": "Man samajh baavare", "score": 0.57},
+                    "phonetic_metrics": {"sync": 2.35, "s_share": 0.70, "cons_s": 3.4, "ou": 0.13},
+                },
+                {
+                    "start": 20.0, "end": 23.0, "mode": "bol", "mode_conf": 0.82,
+                    "phonetic_metrics": {"sync": 2.80, "s_share": 0.85, "cons_s": 3.9, "ou": 0.18},
+                },
+            ]
+        }
+        up = extract_utterance_priors(ur, 30.0)
+        self.assertGreaterEqual(float(up["utt_bol_guard"][11]), 3.0)
+        self.assertGreaterEqual(float(up["utt_bol_guard"][21]), 2.0)
+
+        # 2. 3s leading/trailing remainders, per-second tarana_mask, cross-boundary Mukhda,
+        #    and voiced-only l2_sarg_frac inside a taan with 2s silence
+        n_sec = 70
+        voiced_s = np.full(n_sec, 0.95, dtype=np.float32)
+        voiced_s[52:54] = 0.0  # 2s breath silence inside 9s taan (50..59)
+        cf = {
+            "voiced_s": voiced_s,
+            "vel_c": np.full(n_sec, 900.0, dtype=np.float32),
+            "trans_cnt": np.full(n_sec, 5.0, dtype=np.float32),
+            "min_c": np.zeros(n_sec, dtype=np.float32),
+            "max_c": np.full(n_sec, 900.0, dtype=np.float32),
+        }
+        ph = {
+            "has_roll": np.array(1, dtype=np.int8),
+            "sargam_pulses": np.full(n_sec, 1.0, dtype=np.float32),
+            "other_pulses": np.full(n_sec, 1.0, dtype=np.float32),
+            "match_pulses": np.full(n_sec, 0.4, dtype=np.float32),
+            "exp_mass": np.full(n_sec, 0.3, dtype=np.float32),
+            "null_mass": np.full(n_sec, 0.3, dtype=np.float32),
+            "cons_rate": np.full(n_sec, 2.5, dtype=np.float32),
+            "ou_vowel_frac": np.full(n_sec, 0.04, dtype=np.float32),
+            "hard_other_frac": np.full(n_sec, 0.25, dtype=np.float32),
+            "mukhda_sim": np.zeros(n_sec, dtype=np.float32),
+        }
+        utt_sarg = np.zeros(n_sec, dtype=np.float32)
+        utt_sarg[54:59] = 1.75  # 5/7 voiced = 71.4% >= 70%, while 5/9 total = 55.6%
+        priors = {
+            "has_l2": np.array(1, dtype=np.int8),
+            "utt_edge": np.zeros(n_sec, dtype=bool),
+            "utt_sargam": utt_sarg,
+            "utt_bol_guard": np.zeros(n_sec, dtype=np.float32),
+            "utt_bol_alap": np.zeros(n_sec, dtype=np.float32),
+            "utt_bandish_cl": np.zeros(n_sec, dtype=np.float32),
+            "utt_bol_taan": np.zeros(n_sec, dtype=np.float32),
+        }
+        coarse = [
+            {"start": 0.0, "end": 5.0, "type": "taan", "label": "Taan", "conf": 0.8},
+            # 3s leading (5..8) + 4s bandish (8..12) + 3s trailing (12..15)
+            {"start": 5.0, "end": 15.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
+            {"start": 15.0, "end": 22.0, "type": "taan", "label": "Taan", "conf": 0.8},
+            # Pre-tarana Mukhda (23..27) inside vistar (22..38) whose tail crosses tarana (31..40)
+            {"start": 22.0, "end": 38.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
+            # Cross-boundary Mukhda (43..46) split between vistar (38..45) and taan (45..50)
+            {"start": 38.0, "end": 45.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
+            {"start": 45.0, "end": 50.0, "type": "taan", "label": "Taan", "conf": 0.8},
+            # Taan with 2s silence + 5s L2 sargam -> sargam_taan (not bol_taan)
+            {"start": 50.0, "end": 59.0, "type": "taan", "label": "Taan", "conf": 0.75},
+        ]
+        bw = [(8.0, 12.0, 0.45), (23.0, 27.0, 0.40), (43.0, 46.0, 0.42)]
+        spec = specialize_phases(
+            coarse, cf, ph, [], utterance_priors=priors, bandish_words=bw, tarana_ranges=[(31.0, 40.0)]
+        )
+        # No 3s gap at 5..8 or 12..15
+        covered = np.zeros(n_sec, dtype=bool)
+        for p in spec:
+            covered[int(p["start"]) : int(p["end"])] = True
+        self.assertTrue(bool(np.all(covered[5:15])), spec)
+        # Pre-tarana Mukhda 23..27 carved despite tarana starting at 31
+        self.assertTrue(any(p["type"] == "bandish" and p["start"] <= 23.0 and p["end"] >= 27.0 for p in spec), spec)
+        # Cross-boundary Mukhda 43..46 carved cleanly
+        self.assertTrue(any(p["type"] == "bandish" and p["start"] <= 43.0 and p["end"] >= 46.0 for p in spec), spec)
+        # Voiced-only l2_sarg_frac promotes 50..59 to sargam_taan, not bol_taan
+        self.assertTrue(any(p["type"] == "sargam_taan" and p["start"] == 50.0 and p["end"] == 59.0 for p in spec), spec)
+
 
 if __name__ == "__main__":
     unittest.main()

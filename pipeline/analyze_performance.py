@@ -1276,9 +1276,17 @@ def extract_utterance_priors(
         elif in_sarg_cl and dur >= 1.5 and sync >= 1.32 and s_sh >= 0.60 and ou <= 0.08:
             utt_sargam[i0:i1] = np.maximum(utt_sargam[i0:i1], 1.75)
 
-        # 2. Utterance-level Bol anti-Sargam guard (prevents sliding-window bleed into bandish breaths)
-        if mode == "bol" and conf >= 0.74 and sync < 1.28 and (s_sh < 0.65 or ou >= 0.08 or u.get("bandish")):
-            utt_bol_guard[i0:i1] = np.maximum(utt_bol_guard[i0:i1], 1.8)
+        # 2. Utterance-level Bol anti-Sargam guard (prevents sliding-window bleed into bandish breaths,
+        #    including lyrics whose consonants incidentally correlate with raga swaras like Malkauns "Man samajh")
+        b_info = u.get("bandish")
+        has_verified_bandish = isinstance(b_info, dict) and float(b_info.get("score", 0.0)) >= 0.30
+        if mode == "bol" and conf >= 0.74 and (
+            (sync < 1.28 and (s_sh < 0.65 or ou >= 0.08 or b_info))
+            or has_verified_bandish
+            or (conf >= 0.80 and ou >= 0.11)
+        ):
+            guard = 3.2 if has_verified_bandish else (2.2 if (conf >= 0.80 and ou >= 0.11) else 1.8)
+            utt_bol_guard[i0:i1] = np.maximum(utt_bol_guard[i0:i1], guard)
 
         # 3. Bol-Alap candidate score (sustained word-bearing elaboration utterance)
         if mode == "bol" and conf >= 0.75 and cons_s >= 1.50 and dur >= 1.8 and not in_band_cl:
@@ -1677,6 +1685,28 @@ def detect_phases(
             elif next_ok:
                 runs[j + 1]["start"] = min(runs[j + 1]["start"], span_a)
                 runs[j + 1]["_confs"] = [c for rr in runs[idx : j + 1] for c in rr["_confs"]] + runs[j + 1]["_confs"]
+            elif span_b - span_a >= 3.0:
+                # Run bordered only by sargam: attach to sargam when not bandish-guarded, else preserve as vistar
+                ia_s = max(0, int(span_a))
+                ib_s = min(n_sec, int(span_b))
+                has_w = bool(words_mask[ia_s:ib_s].any()) or bool(np.any(utt_bol_guard[ia_s:ib_s] > 0.0))
+                prev_sarg = bool(promoted) and (span_a - promoted[-1]["end"]) <= 1.0 and promoted[-1]["type"] == "sargam"
+                next_sarg = (j + 1 < len(runs)) and kept_flags[j + 1] and (runs[j + 1]["start"] - span_b) <= 1.0 and runs[j + 1]["type"] == "sargam"
+                if not has_w and prev_sarg:
+                    promoted[-1]["end"] = max(promoted[-1]["end"], span_b)
+                    promoted[-1]["_confs"].extend(c for rr in runs[idx : j + 1] for c in rr["_confs"])
+                elif not has_w and next_sarg:
+                    runs[j + 1]["start"] = min(runs[j + 1]["start"], span_a)
+                    runs[j + 1]["_confs"] = [c for rr in runs[idx : j + 1] for c in rr["_confs"]] + runs[j + 1]["_confs"]
+                elif prev_sarg or next_sarg:
+                    confs_all = [c for rr in runs[idx : j + 1] for c in rr["_confs"]]
+                    promoted.append({
+                        "start": span_a,
+                        "end": span_b,
+                        "type": "vistar",
+                        "label": PHASE_LABELS["vistar"],
+                        "_confs": confs_all,
+                    })
         idx = j + 1
 
     cleaned: list[dict] = []
@@ -1928,7 +1958,11 @@ def specialize_phases(
             if has_roll and not in_tarana:
                 m = _phase_metrics(a, b)
                 bw_m = float(np.mean(bw_score[max(0, a) : min(n_sec, b)]))
-                l2_sarg_frac = float(np.mean(utt_sargam[max(0, a) : min(n_sec, b)] >= 1.50)) if has_l2 else 0.0
+                v_win = voiced_s[max(0, a) : min(n_sec, b)] >= 0.25
+                if has_l2 and np.any(v_win):
+                    l2_sarg_frac = float(np.mean(utt_sargam[max(0, a) : min(n_sec, b)][v_win] >= 1.50))
+                else:
+                    l2_sarg_frac = 0.0
                 is_fast_sargam = (
                     (
                         m["hit"] >= 0.45
@@ -1987,7 +2021,7 @@ def specialize_phases(
                         })
                         continue
 
-        elif ptype in ("vistar", "taar", "alap") and not in_tarana and dur >= PHASE_MIN_DUR["bandish"]:
+        elif ptype in ("vistar", "taar", "alap") and dur >= PHASE_MIN_DUR["bandish"]:
             # Carve out sustained (>= 3.0s) high-confidence Bandish statements (automated aligner,
             # lyric-free mukhda_sim, OR Layer-2 unsupervised repeating bol clusters inside vistar;
             # verified aligner occurrences only inside taar/alap) and sustained (>= 4.0s) Bol-Alap.
@@ -1999,9 +2033,11 @@ def specialize_phases(
             sub_conf = np.zeros(seg_len, dtype=np.float32)
             for k in range(seg_len):
                 t = lo_b + k
-                if voiced_s[t] < 0.25:
+                if tarana_mask[t]:
                     continue
                 bws = float(bw_score[t])
+                if voiced_s[t] < (0.15 if bws >= 0.36 else 0.25):
+                    continue
                 mks = float(mukhda_sim[t])
                 bcl = float(utt_bandish_cl[t])
                 bal = float(utt_bol_alap[t])
@@ -2026,7 +2062,8 @@ def specialize_phases(
                         sub_lbl[k] = sub_lbl[k - 1]
                         sub_conf[k] = 0.5 * (sub_conf[k - 1] + sub_conf[k + 1])
 
-            # Extract sustained runs (>= 3s for Bandish, >= 4s for Bol-Alap)
+            # Extract sustained runs (>= 3s for Bandish, >= 4s for Bol-Alap; allow 2s edge Bandish
+            # when the same verified Mukhda continues immediately across a coarse phase boundary)
             sub_spans: list[tuple[int, int, str, float]] = []
             k = 0
             while k < seg_len:
@@ -2038,7 +2075,16 @@ def specialize_phases(
                 while j < seg_len and int(sub_lbl[j]) == code:
                     j += 1
                 min_s = 3 if code == 1 else 4
-                if j - k >= min_s:
+                edge_bw_cont = (
+                    code == 1
+                    and (j - k) == 2
+                    and float(np.min(bw_score[lo_b + k : lo_b + j])) >= 0.36
+                    and (
+                        (k == 0 and lo_b > 0 and float(bw_score[lo_b - 1]) >= 0.36)
+                        or (j == seg_len and hi_b < n_sec and float(bw_score[hi_b]) >= 0.36)
+                    )
+                )
+                if j - k >= min_s or edge_bw_cont:
                     has_verified_bw = code == 1 and float(np.max(bw_score[lo_b + k : lo_b + j])) >= 0.36
                     cr_m = float(np.mean(cons_rate[lo_b + k : lo_b + j])) if has_roll else 1.5
                     min_cr = 0.90 if code == 1 else 1.45
@@ -2055,6 +2101,8 @@ def specialize_phases(
                         out.append({**p, "start": cur, "end": float(sa)})
                     elif out and out[-1]["type"] == ptype and cur - out[-1]["end"] <= 4.0:
                         out[-1]["end"] = float(sa)
+                    elif float(sa) - cur >= 3.0:
+                        out.append({**p, "start": cur, "end": float(sa)})
                     out.append({
                         "start": float(sa),
                         "end": float(sb),
@@ -2068,6 +2116,8 @@ def specialize_phases(
                     out.append({**p, "start": cur, "end": float(b)})
                 elif out and out[-1]["type"] in ("bandish", "bol_alap") and float(b) - cur <= 2.0:
                     out[-1]["end"] = float(b)
+                elif float(b) - cur >= 3.0:
+                    out.append({**p, "start": cur, "end": float(b)})
                 continue
 
         out.append(p)
@@ -2106,6 +2156,29 @@ def specialize_phases(
             res.append({**r, "start": float(sa), "end": float(sb)})
         return res
 
+    # Claim up to 2s of an adjacent taan/vistar/alap edge when a 2s carved Bandish stub sits on
+    # a coarse boundary that bisected a >=3s verified Mukhda (prevents stub absorption from erasing it).
+    for idx_o, r in enumerate(out):
+        if r["type"] != "bandish" or (r["end"] - r["start"]) >= PHASE_MIN_DUR["bandish"]:
+            continue
+        ra = max(0, int(round(r["start"])))
+        rb = min(n_sec, int(round(r["end"])))
+        if idx_o > 0 and out[idx_o - 1]["type"] in ("taan", "bol_taan", "gamak_taan") and ra == int(round(out[idx_o - 1]["end"])):
+            ext = 0
+            while ext < 2 and ra - ext - 1 >= int(round(out[idx_o - 1]["start"])) and float(bw_score[ra - ext - 1]) >= 0.36:
+                ext += 1
+            if ext > 0 and (out[idx_o - 1]["end"] - ext - out[idx_o - 1]["start"]) >= PHASE_MIN_DUR["taan"]:
+                out[idx_o - 1]["end"] -= float(ext)
+                r["start"] -= float(ext)
+                ra -= ext
+        if (r["end"] - r["start"]) < PHASE_MIN_DUR["bandish"] and idx_o + 1 < len(out) and out[idx_o + 1]["type"] in ("taan", "bol_taan", "gamak_taan") and rb == int(round(out[idx_o + 1]["start"])):
+            ext = 0
+            while ext < 2 and rb + ext < int(round(out[idx_o + 1]["end"])) and float(bw_score[rb + ext]) >= 0.36:
+                ext += 1
+            if ext > 0 and (out[idx_o + 1]["end"] - (out[idx_o + 1]["start"] + ext)) >= PHASE_MIN_DUR["taan"]:
+                out[idx_o + 1]["start"] += float(ext)
+                r["end"] += float(ext)
+
     merged = _merge_adj(_trim_silent_edges(out))
     for _ in range(2):
         # Absorb short A -> B -> A islands
@@ -2140,6 +2213,27 @@ def specialize_phases(
             if dur_r < min_d:
                 prev_ok = bool(cleaned) and (r["start"] - cleaned[-1]["end"]) <= 2.0
                 next_ok = (idx + 1 < len(merged)) and (merged[idx + 1]["start"] - r["end"]) <= 2.0
+                # For >=3s vistar remainders, don't bleed into sargam/bol_alap/bandish without matching evidence
+                if r["type"] == "vistar" and dur_r >= 3.0:
+                    ra_i = max(0, int(round(r["start"])))
+                    rb_i = min(n_sec, int(round(r["end"])))
+                    bal_m = float(np.mean(utt_bol_alap[ra_i:rb_i])) if rb_i > ra_i else 0.0
+                    bw_m_r = float(np.mean(bw_score[ra_i:rb_i])) if rb_i > ra_i else 0.0
+                    if prev_ok:
+                        pt = cleaned[-1]["type"]
+                        if pt in ("sargam", "sargam_taan") or (pt == "bol_alap" and bal_m < 0.35) or (pt == "bandish" and bw_m_r < 0.25):
+                            prev_ok = False
+                    if next_ok:
+                        nt = merged[idx + 1]["type"]
+                        if nt in ("sargam", "sargam_taan") or (nt == "bol_alap" and bal_m < 0.35) or (nt == "bandish" and bw_m_r < 0.25):
+                            next_ok = False
+                elif r["type"] not in ("sargam", "sargam_taan") and prev_ok and next_ok:
+                    prev_is_sarg = cleaned[-1]["type"] in ("sargam", "sargam_taan")
+                    next_is_sarg = merged[idx + 1]["type"] in ("sargam", "sargam_taan")
+                    if prev_is_sarg and not next_is_sarg:
+                        prev_ok = False
+                    elif next_is_sarg and not prev_is_sarg:
+                        next_ok = False
                 if prev_ok and (not next_ok or (cleaned[-1]["end"] - cleaned[-1]["start"]) >= (merged[idx + 1]["end"] - merged[idx + 1]["start"])):
                     cleaned[-1]["end"] = max(cleaned[-1]["end"], r["end"])
                     changed = True
