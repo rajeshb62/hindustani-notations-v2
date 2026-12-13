@@ -15,83 +15,99 @@
    "min_score": 0.26,
    "occurrences": [
     {
+     "sam": 100.035,
+     "start": 95.61,
+     "end": 100.48,
+     "score": 0.259
+    },
+    {
      "sam": 157.408,
-     "start": 154.144,
-     "end": 159.477,
-     "score": 0.462
+     "start": 154.089,
+     "end": 158.408,
+     "score": 0.149
     },
     {
      "sam": 214.42,
-     "start": 208.85,
-     "end": 215.42,
-     "score": 0.398
+     "start": 208.88,
+     "end": 214.87,
+     "score": 0.366
     },
     {
      "sam": 271.416,
-     "start": 267.31,
-     "end": 273.345,
-     "score": 0.448
+     "start": 267.36,
+     "end": 271.87,
+     "score": 0.283
     },
     {
      "sam": 383.309,
-     "start": 380.326,
-     "end": 384.556,
-     "score": 0.373
+     "start": 380.31,
+     "end": 384.45,
+     "score": 0.439
     },
     {
      "sam": 490.92,
-     "start": 485.731,
-     "end": 491.92,
-     "score": 0.324
+     "start": 485.73,
+     "end": 491.37,
+     "score": 0.279
     },
     {
      "sam": 596.845,
-     "start": 593.942,
-     "end": 598.453,
-     "score": 0.428
+     "start": 593.93,
+     "end": 598.43,
+     "score": 0.362
     },
     {
      "sam": 648.73,
-     "start": 646.108,
-     "end": 649.777,
-     "score": 0.377
+     "start": 646.11,
+     "end": 649.18,
+     "score": 0.255
     },
     {
      "sam": 803.7,
-     "start": 801.138,
-     "end": 804.887,
-     "score": 0.359
+     "start": 801.13,
+     "end": 804.83,
+     "score": 0.374
     },
     {
      "sam": 853.633,
-     "start": 852.014,
-     "end": 855.121,
-     "score": 0.273
+     "start": 852.01,
+     "end": 854.08,
+     "score": 0.372
     },
     {
      "sam": 1052.562,
-     "start": 1050.421,
-     "end": 1053.562,
-     "score": 0.364
+     "start": 1048.27,
+     "end": 1053.01,
+     "score": 0.259
     },
     {
      "sam": 1098.438,
-     "start": 1096.097,
-     "end": 1100.688,
-     "score": 0.43
+     "start": 1096.09,
+     "end": 1100.59,
+     "score": 0.437
     },
     {
      "sam": 1190.614,
-     "start": 1185.205,
-     "end": 1191.614,
-     "score": 0.269
+     "start": 1185.21,
+     "end": 1191.06,
+     "score": 0.331
+    },
+    {
+     "sam": 1236.362,
+     "start": 1232.37,
+     "end": 1236.81,
+     "score": 0.304
     }
    ],
    "stats": {
     "sams_checked": 23,
-    "detected": 12,
-    "median_detected_score": 0.375,
-    "median_all_score": 0.273
+    "detected": 14,
+    "line_detected": 14,
+    "rejected_template": 0,
+    "rescued_template": 5,
+    "median_detected_score": 0.318,
+    "median_all_score": 0.259,
+    "antara_start_auto": 915.7
    },
    "composer": "Traditional",
    "sthayi": [
@@ -115,7 +131,121 @@
     }
    ],
    "meaning": "Tell me, dear friend, what can I do? How the days pass in the company of my beloved — only he truly knows the ways of the heart.",
-   "antara_start": 918.0
+   "antara_start": 918.0,
+   "line_occurrences": [
+    {
+     "start": 95.61,
+     "end": 100.48,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.259,
+     "sam": 100.035
+    },
+    {
+     "start": 154.089,
+     "end": 158.408,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.149,
+     "sam": 157.408
+    },
+    {
+     "start": 208.88,
+     "end": 214.87,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.366,
+     "sam": 214.42
+    },
+    {
+     "start": 267.36,
+     "end": 271.87,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.283,
+     "sam": 271.416
+    },
+    {
+     "start": 380.31,
+     "end": 384.45,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.439,
+     "sam": 383.309
+    },
+    {
+     "start": 485.73,
+     "end": 491.37,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.279,
+     "sam": 490.92
+    },
+    {
+     "start": 593.93,
+     "end": 598.43,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.362,
+     "sam": 596.845
+    },
+    {
+     "start": 646.11,
+     "end": 649.18,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.255,
+     "sam": 648.73
+    },
+    {
+     "start": 801.13,
+     "end": 804.83,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.374,
+     "sam": 803.7
+    },
+    {
+     "start": 852.01,
+     "end": 854.08,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.372,
+     "sam": 853.633
+    },
+    {
+     "start": 1048.27,
+     "end": 1053.01,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.259,
+     "sam": 1052.562
+    },
+    {
+     "start": 1096.09,
+     "end": 1100.59,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.437,
+     "sam": 1098.438
+    },
+    {
+     "start": 1185.21,
+     "end": 1191.06,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.331,
+     "sam": 1190.614
+    },
+    {
+     "start": 1232.37,
+     "end": 1236.81,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.304,
+     "sam": 1236.362
+    }
+   ]
   },
   {
    "laya": "madhya",
@@ -132,190 +262,158 @@
    "occurrences": [
     {
      "sam": 1272.158,
-     "start": 1269.752,
+     "start": 1270.0,
      "end": 1273.158,
-     "score": 0.52
+     "score": 0.628
     },
     {
      "sam": 1279.684,
-     "start": 1277.439,
-     "end": 1280.684,
-     "score": 0.591
+     "start": 1277.45,
+     "end": 1280.13,
+     "score": 0.668
     },
     {
      "sam": 1287.123,
-     "start": 1284.898,
+     "start": 1284.89,
      "end": 1288.123,
-     "score": 0.584
+     "score": 0.375
     },
     {
      "sam": 1302.437,
-     "start": 1300.232,
-     "end": 1303.437,
-     "score": 0.502
+     "start": 1300.23,
+     "end": 1302.89,
+     "score": 0.493
     },
     {
      "sam": 1317.55,
-     "start": 1315.144,
-     "end": 1318.55,
-     "score": 0.733
-    },
-    {
-     "sam": 1339.934,
-     "start": 1337.669,
-     "end": 1340.934,
-     "score": 0.565
-    },
-    {
-     "sam": 1354.468,
-     "start": 1352.363,
-     "end": 1355.468,
+     "start": 1315.15,
+     "end": 1318.0,
      "score": 0.658
     },
     {
+     "sam": 1339.934,
+     "start": 1337.65,
+     "end": 1340.38,
+     "score": 0.624
+    },
+    {
+     "sam": 1354.468,
+     "start": 1352.37,
+     "end": 1354.92,
+     "score": 0.488
+    },
+    {
      "sam": 1369.091,
-     "start": 1367.147,
-     "end": 1370.091,
-     "score": 0.579
+     "start": 1367.15,
+     "end": 1369.54,
+     "score": 0.527
     },
     {
      "sam": 1383.199,
-     "start": 1381.395,
-     "end": 1384.199,
-     "score": 0.272
-    },
-    {
-     "sam": 1390.421,
-     "start": 1388.537,
-     "end": 1391.421,
-     "score": 0.407
-    },
-    {
-     "sam": 1412.093,
-     "start": 1409.185,
-     "end": 1413.093,
-     "score": 0.333
-    },
-    {
-     "sam": 1426.833,
-     "start": 1424.146,
-     "end": 1427.833,
-     "score": 0.294
-    },
-    {
-     "sam": 1434.149,
-     "start": 1434.113,
-     "end": 1435.999,
-     "score": 0.273
+     "start": 1381.41,
+     "end": 1385.13,
+     "score": 0.375
     },
     {
      "sam": 1441.193,
-     "start": 1438.988,
-     "end": 1442.193,
-     "score": 0.699
+     "start": 1438.99,
+     "end": 1441.64,
+     "score": 0.663
     },
     {
      "sam": 1468.655,
      "start": 1466.59,
      "end": 1469.655,
-     "score": 0.372
+     "score": 0.445
     },
     {
      "sam": 1496.06,
-     "start": 1493.935,
+     "start": 1494.12,
      "end": 1497.06,
-     "score": 0.621
+     "score": 0.625
     },
     {
      "sam": 1516.937,
-     "start": 1514.35,
+     "start": 1514.52,
      "end": 1517.937,
-     "score": 0.52
+     "score": 0.59
     },
     {
      "sam": 1536.395,
-     "start": 1534.23,
+     "start": 1534.4,
      "end": 1537.395,
-     "score": 0.562
+     "score": 0.625
     },
     {
      "sam": 1556.463,
-     "start": 1554.338,
+     "start": 1554.33,
      "end": 1557.463,
-     "score": 0.457
+     "score": 0.514
     },
     {
      "sam": 1563.212,
-     "start": 1560.103,
+     "start": 1560.09,
      "end": 1564.212,
-     "score": 0.528
-    },
-    {
-     "sam": 1610.582,
-     "start": 1609.2,
-     "end": 1611.582,
-     "score": 0.392
-    },
-    {
-     "sam": 1671.698,
-     "start": 1668.669,
-     "end": 1672.698,
-     "score": 0.413
+     "score": 0.531
     },
     {
      "sam": 1698.165,
-     "start": 1696.06,
-     "end": 1699.165,
-     "score": 0.557
+     "start": 1696.05,
+     "end": 1698.62,
+     "score": 0.693
     },
     {
      "sam": 1741.785,
-     "start": 1740.303,
+     "start": 1740.29,
      "end": 1742.785,
-     "score": 0.364
+     "score": 0.302
     },
     {
      "sam": 1757.953,
      "start": 1756.23,
      "end": 1758.953,
-     "score": 0.357
+     "score": 0.355
     },
     {
      "sam": 1778.7,
-     "start": 1776.876,
-     "end": 1779.7,
-     "score": 0.385
+     "start": 1777.01,
+     "end": 1779.15,
+     "score": 0.415
     },
     {
      "sam": 1783.666,
-     "start": 1782.003,
-     "end": 1784.666,
-     "score": 0.476
+     "start": 1781.99,
+     "end": 1784.62,
+     "score": 0.485
     },
     {
      "sam": 1798.854,
-     "start": 1797.492,
+     "start": 1797.68,
      "end": 1799.854,
-     "score": 0.763
+     "score": 0.749
     },
     {
      "sam": 1808.889,
-     "start": 1807.326,
-     "end": 1809.889,
-     "score": 0.682
+     "start": 1807.31,
+     "end": 1809.34,
+     "score": 0.38
     },
     {
      "sam": 1813.817,
-     "start": 1812.094,
-     "end": 1814.817,
-     "score": 0.542
+     "start": 1812.09,
+     "end": 1814.27,
+     "score": 0.545
     }
    ],
    "stats": {
     "sams_checked": 90,
-    "detected": 30,
-    "median_detected_score": 0.52,
-    "median_all_score": 0.104
+    "detected": 24,
+    "line_detected": 24,
+    "rejected_template": 3,
+    "rescued_template": 0,
+    "median_detected_score": 0.529,
+    "median_all_score": 0.089,
+    "antara_start_auto": 1636.3
    },
    "composer": "Traditional",
    "sthayi": [
@@ -326,7 +424,202 @@
    ],
    "antara": [],
    "meaning": "Do not tease me so, lest my sleep be broken — a bright Madhya Teentaal khayal in Raga Yaman.",
-   "antara_start": null
+   "antara_start": 1636.3,
+   "antara_start_source": "auto",
+   "line_occurrences": [
+    {
+     "start": 1270.0,
+     "end": 1273.158,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.628,
+     "sam": 1272.158
+    },
+    {
+     "start": 1277.45,
+     "end": 1280.13,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.668,
+     "sam": 1279.684
+    },
+    {
+     "start": 1284.89,
+     "end": 1288.123,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.375,
+     "sam": 1287.123
+    },
+    {
+     "start": 1300.23,
+     "end": 1302.89,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.493,
+     "sam": 1302.437
+    },
+    {
+     "start": 1315.15,
+     "end": 1318.0,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.658,
+     "sam": 1317.55
+    },
+    {
+     "start": 1337.65,
+     "end": 1340.38,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.624,
+     "sam": 1339.934
+    },
+    {
+     "start": 1352.37,
+     "end": 1354.92,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.488,
+     "sam": 1354.468
+    },
+    {
+     "start": 1367.15,
+     "end": 1369.54,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.527,
+     "sam": 1369.091
+    },
+    {
+     "start": 1381.41,
+     "end": 1385.13,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.375,
+     "sam": 1383.199
+    },
+    {
+     "start": 1438.99,
+     "end": 1441.64,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.663,
+     "sam": 1441.193
+    },
+    {
+     "start": 1466.59,
+     "end": 1469.655,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.445,
+     "sam": 1468.655
+    },
+    {
+     "start": 1494.12,
+     "end": 1497.06,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.625,
+     "sam": 1496.06
+    },
+    {
+     "start": 1514.52,
+     "end": 1517.937,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.59,
+     "sam": 1516.937
+    },
+    {
+     "start": 1534.4,
+     "end": 1537.395,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.625,
+     "sam": 1536.395
+    },
+    {
+     "start": 1554.33,
+     "end": 1557.463,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.514,
+     "sam": 1556.463
+    },
+    {
+     "start": 1560.09,
+     "end": 1564.212,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.531,
+     "sam": 1563.212
+    },
+    {
+     "start": 1696.05,
+     "end": 1698.62,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.693,
+     "sam": 1698.165
+    },
+    {
+     "start": 1740.29,
+     "end": 1742.785,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.302,
+     "sam": 1741.785
+    },
+    {
+     "start": 1756.23,
+     "end": 1758.953,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.355,
+     "sam": 1757.953
+    },
+    {
+     "start": 1777.01,
+     "end": 1779.15,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.415,
+     "sam": 1778.7
+    },
+    {
+     "start": 1781.99,
+     "end": 1784.62,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.485,
+     "sam": 1783.666
+    },
+    {
+     "start": 1797.68,
+     "end": 1799.854,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.749,
+     "sam": 1798.854
+    },
+    {
+     "start": 1807.31,
+     "end": 1809.34,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.38,
+     "sam": 1808.889
+    },
+    {
+     "start": 1812.09,
+     "end": 1814.27,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.545,
+     "sam": 1813.817
+    }
+   ]
   }
  ]
 }
