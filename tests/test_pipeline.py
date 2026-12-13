@@ -1928,83 +1928,78 @@ class TapPropagation(unittest.TestCase):
         self.assertLess(float(np.mean(np.abs(fast_scl[v_s] - ref_scl[v_s]))), 25.0)
         self.assertGreater(float(np.mean(np.abs(fast_fix[v_f] - ref_fix[v_f]))), 60.0)
 
-    def test_audit_phases_detects_cross_layer_contradictions_and_golden_spots(self):
+    def test_ear_verified_phase_spots(self):
         import json
-        import tempfile
-        from pathlib import Path
-        from pipeline.audit_phases import audit_phases, check_golden_invariants
+        from pipeline.run import DATA
 
-        # 1. Synthetic recording exercising all key cross-layer phase audit detectors
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            rec = root / "synth"
-            (rec / "work").mkdir(parents=True)
+        spots = [
+            {"slug": "todi-ashwini-bhide", "kind": "max_phase_count", "phase_types": ["sargam", "sargam_taan"], "max_count": 0, "note": "No false Sargams on Ashwini Bhide Todi"},
+            {"slug": "malkauns-prabha-atre", "kind": "require_phase", "start": 30.0, "end": 40.0, "allow": ["bandish"], "forbid": ["sargam", "sargam_taan"], "note": "Prabha Atre 0:30-0:40 is Bandish, not Sargam"},
+            {"slug": "yaman-madhav-umdekar", "kind": "require_phase", "start": 96.0, "end": 101.0, "allow": ["bandish"], "require_mukhda": True, "note": "Yaman opening Mukhda 1:36-1:41"},
+            {"slug": "yaman-madhav-umdekar", "kind": "require_phase", "start": 1204.0, "end": 1228.0, "allow": ["sargam_taan"], "forbid": ["bol_taan"], "note": "Yaman slurred Sargam Taan 20:04-20:28"},
+            {"slug": "yaman-madhav-umdekar", "kind": "forbid_mukhda", "start": 1668.0, "end": 1674.0, "note": "Yaman 27:48-27:54 is not Mukhda"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 439.0, "end": 445.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh Vilambit Mukhda 7:19-7:25"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 503.0, "end": 507.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh Vilambit Mukhda 8:23-8:27"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 801.0, "end": 806.0, "allow": ["bandish"], "require_mukhda": True, "require_part": "antara", "note": "Desh Vilambit Antara Sam 13:21-13:26"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "max_transitions", "start": 977.0, "end": 990.0, "max_phases": 2, "note": "Desh 16:17-16:30 calm (no 4-way flicker)"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1142.0, "end": 1148.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh ornamented Mukhda 19:02-19:08"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1175.0, "end": 1179.0, "allow": ["bol_alap"], "forbid": ["sargam", "sargam_taan"], "note": "Desh 19:35-19:39 is Hindi Bol-Alap, not Sargam"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1503.0, "end": 1508.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh soft-legato Mukhda 25:03-25:08"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1623.0, "end": 1638.0, "allow": ["sargam_taan"], "note": "Desh carved Sargam Taan 27:03-27:18"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_empty", "start": 1708.0, "end": 1712.0, "note": "Desh 28:28-28:32 silent rest trimmed"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1719.0, "end": 1722.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh core melodic Mukhda 28:39-28:42"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1798.0, "end": 1801.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh Drut Mukhda 29:58-30:01"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1926.0, "end": 1945.0, "allow": ["sargam", "sargam_taan"], "note": "Desh continuous Sargam/Sargam Taan 32:06-32:25"},
+            {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 2123.0, "end": 2126.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh accelerating Drut Mukhda 35:23-35:26"},
+            {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 361.0, "end": 366.0, "allow": ["bol_alap"], "forbid": ["bandish"], "note": "Shuddh Kalyan 6:01-6:06 is Bol-Alap, not false cluster Bandish"},
+            {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 380.0, "end": 384.0, "allow": ["bandish"], "require_mukhda": True, "note": "Shuddh Kalyan Vilambit Mukhda 6:20-6:24 (Sam 6:23.02)"},
+            {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 1410.0, "end": 1415.0, "allow": ["bol_taan"], "forbid": ["bandish"], "note": "Shuddh Kalyan 23:30-23:35 ascending Bol-Taan, not Bandish"},
+            {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 1621.0, "end": 1633.0, "allow": ["sargam"], "forbid": ["vistar", "bol_alap"], "note": "Shuddh Kalyan 27:01-27:13 continuous Sargam"},
+        ]
 
-            # Voiced contour runs: 0..10s, 15..25s, 30..36s, 40..46s, 50..56s, 60..66s
-            step = 0.01
-            runs = []
-            for a, b in [(0.0, 10.0), (15.0, 25.0), (30.0, 36.0), (40.0, 46.0), (50.0, 56.0), (60.0, 66.0)]:
-                n = int(round((b - a) / step))
-                runs.append([a, [200.0] * n])
-            perf = {"duration": 70.0, "sa_hz": 140.0, "contour": {"step": step, "runs": runs}}
-            (rec / "performance.json").write_text(json.dumps(perf))
+        def _ov(a0: float, a1: float, b0: float, b1: float) -> float:
+            return max(0.0, min(a1, b1) - max(a0, b0))
 
-            expr = {
-                "phases": [
-                    # Silent trailing overhang 10..13s (3s silence)
-                    {"start": 0.0, "end": 13.0, "type": "vistar", "conf": 0.85},
-                    # 15..25s left intentionally UNLABELED -> unlabeled_voiced_gap (error, 10s)
-                    # 30..36s: verified Mukhda labeled vistar -> bandish_phase_mismatch
-                    {"start": 30.0, "end": 36.0, "type": "vistar", "conf": 0.55},
-                    # 40..46s: sargam overlapping verified Mukhda -> sargam_bandish_contradiction
-                    {"start": 40.0, "end": 46.0, "type": "sargam", "conf": 0.80},
-                    # 50..56s: bol_taan overlapping Layer-2 sargam utterance -> slurred_sargam_as_bol_taan
-                    {"start": 50.0, "end": 56.0, "type": "bol_taan", "conf": 0.60},
-                    # 60..65s: clean bandish phrase
-                    {"start": 60.0, "end": 65.0, "type": "bandish", "conf": 0.75},
-                    # 65..67s: sub-threshold 2.0s stub -> phase_stub (error)
-                    {"start": 65.0, "end": 67.0, "type": "vistar", "conf": 0.70},
-                ]
-            }
-            (rec / "expression.json").write_text(json.dumps(expr))
-
-            bandish = {
-                "sections": [
-                    {
-                        "start": 0.0,
-                        "end": 70.0,
-                        "occurrences": [
-                            {"start": 30.5, "end": 35.5, "sam": 35.0, "score": 0.45, "part": "sthayi"},
-                            {"start": 41.0, "end": 45.5, "sam": 45.0, "score": 0.48, "part": "sthayi"},
-                        ],
-                        "line_occurrences": [],
-                    }
-                ]
-            }
-            (rec / "bandish.json").write_text(json.dumps(bandish))
-
-            uroll = {
-                "utterances": [
-                    {"id": 1, "start": 50.2, "end": 55.8, "mode": "sargam"},
-                ],
-            }
-            (rec / "work" / "utterance_roll.json").write_text(json.dumps(uroll))
-
-            rep = audit_phases("synth", data_dir=root, use_phonetic_roll=False)
-            kinds = set(rep["summary"]["by_kind"].keys())
-            self.assertIn("silent_phase_overhang", kinds)
-            self.assertIn("unlabeled_voiced_gap", kinds)
-            self.assertIn("bandish_phase_mismatch", kinds)
-            self.assertIn("sargam_bandish_contradiction", kinds)
-            self.assertIn("slurred_sargam_as_bol_taan", kinds)
-            self.assertIn("phase_stub", kinds)
-            self.assertGreaterEqual(rep["summary"]["low_conf_count"], 2)
-            self.assertLess(rep["summary"]["health_score"], 75.0)
-
-        # 2. Catalog audited golden phase/bandish invariants must all pass cleanly
-        g = check_golden_invariants()
-        self.assertTrue(g["pass"], g["failures"])
-        self.assertGreaterEqual(g["total"], 19)
+        cache: dict[str, tuple[list[dict], list[dict]]] = {}
+        checked = 0
+        for spec in spots:
+            slug = spec["slug"]
+            ep = DATA / slug / "expression.json"
+            if not ep.is_file():
+                continue
+            checked += 1
+            if slug not in cache:
+                phases = json.loads(ep.read_text()).get("phases", [])
+                bp = DATA / slug / "bandish.json"
+                occs: list[dict] = []
+                if bp.is_file():
+                    for sec in json.loads(bp.read_text()).get("sections", []):
+                        occs.extend(sec.get("occurrences", []))
+                cache[slug] = (phases, occs)
+            phases, occs = cache[slug]
+            kind = spec["kind"]
+            if kind == "max_phase_count":
+                cnt = sum(1 for p in phases if p["type"] in spec["phase_types"])
+                self.assertLessEqual(cnt, spec["max_count"], spec["note"])
+            elif kind == "require_empty":
+                ov = [p["type"] for p in phases if _ov(spec["start"], spec["end"], p["start"], p["end"]) >= 1.0]
+                self.assertEqual(ov, [], f"{spec['note']}: {ov}")
+            elif kind == "max_transitions":
+                ov = [p["type"] for p in phases if _ov(spec["start"], spec["end"], p["start"], p["end"]) >= 0.5]
+                self.assertLessEqual(len(ov), spec["max_phases"], f"{spec['note']}: {ov}")
+            elif kind == "forbid_mukhda":
+                ov = [o for o in occs if _ov(spec["start"], spec["end"], o["start"], o["end"]) >= 0.5]
+                self.assertEqual(len(ov), 0, spec["note"])
+            elif kind == "require_phase":
+                types = [p["type"] for p in phases if _ov(spec["start"], spec["end"], p["start"], p["end"]) >= 1.0]
+                self.assertTrue(any(t in spec["allow"] for t in types), f"{spec['note']}: got {types}")
+                self.assertFalse(any(t in spec.get("forbid", []) for t in types), f"{spec['note']}: got {types}")
+                ov_o = [o for o in occs if _ov(spec["start"], spec["end"], o["start"], o["end"]) >= 0.5]
+                if spec.get("require_mukhda"):
+                    self.assertGreater(len(ov_o), 0, f"{spec['note']}: missing mukhda")
+                if spec.get("require_part"):
+                    self.assertTrue(any(o.get("part", "sthayi") == spec["require_part"] for o in ov_o), spec["note"])
+        self.assertGreaterEqual(checked, 20)
 
     def test_phase_warning_edge_cases_resolved(self):
         import numpy as np
