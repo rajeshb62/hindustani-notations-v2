@@ -1376,16 +1376,20 @@ def detect_phases(
             mk_sim = float(mukhda_sim[t])
 
             # Primary signal: sustained pitch-synchronized swara-consonant match
-            # Genuine Sargam has BOTH elevated sync_ratio AND real matched density.
+            # Genuine Sargam has BOTH elevated sync_ratio AND real matched density,
+            # with sargam consonants dominating non-sargam consonants (s_share >= 0.60
+            # unless matched swara pulse rate is very high >= 1.05/s).
             # Slow vilambit Sargam holds swaras longer (lower pulses/s) but has crisp
-            # pitch-sync (>=1.48) and clean sargam vowels (ou <= 0.06, hard_oth <= 0.24).
+            # pitch-sync (>=1.48), s_share >= 0.65, and clean vowels (ou <= 0.06).
             sync_ev = 0.0
-            has_density = (sp_rate >= 0.70) and (hit_rate >= 0.32 or mp_rate >= 0.55)
+            s_share_ok = (s_share >= 0.60) or (mp_rate >= 1.05)
+            has_density = (sp_rate >= 0.70) and (hit_rate >= 0.36 or mp_rate >= 0.65) and s_share_ok
             has_slow_sargam = (
                 (is_vilambit or tr < 6.0)
                 and sp_rate >= 0.45
-                and hit_rate >= 0.22
+                and hit_rate >= 0.24
                 and sync_ratio >= 1.48
+                and s_share >= 0.65
                 and ou_mean <= 0.06
                 and ho_mean <= 0.24
             )
@@ -1400,12 +1404,13 @@ def detect_phases(
 
             # Secondary corroboration: discrete pulse match + Sargam phonotactics
             pulse_ev = 0.0
-            if sp_rate >= 0.85 and s_share >= 0.60 and mp_rate >= 0.60 and m_rate >= 0.32:
-                pulse_ev = 1.4 * min(1.6, mp_rate) + 1.3 * (m_rate - 0.28)
+            if sp_rate >= 0.85 and s_share >= 0.62 and mp_rate >= 0.65 and m_rate >= 0.34:
+                pulse_ev = 1.4 * min(1.6, mp_rate) + 1.3 * (m_rate - 0.30)
 
-            # Phonotactic penalties (bandish lyrics have o/u vowels & h/j/v/w/y/f consonants)
+            # Phonotactic penalties (bandish lyrics have o/u vowels, non-sargam consonants & low s_share)
             pen_ou = 8.0 * max(0.0, ou_mean - 0.075)
             pen_ho = 4.5 * max(0.0, ho_mean - 0.25)
+            pen_sh = 5.0 * max(0.0, 0.58 - s_share) if mp_rate < 1.05 else 0.0
             # Local mukhda / bandish word penalty (only on exact word seconds)
             pen_word = 0.0
             if words_mask[t]:
@@ -1417,7 +1422,7 @@ def detect_phases(
             pen_aakaar = 2.2 if (hit_rate < 0.16 and sp_rate < 0.45 and c_mean < 1.0) else 0.0
             cv_bonus = 0.45 if (0.14 <= a_mean <= 0.52 and ou_mean <= 0.06 and ho_mean <= 0.22 and has_density) else 0.0
 
-            sargam_sc = -1.7 + sync_ev + pulse_ev + cv_bonus - pen_ou - pen_ho - pen_word - pen_aakaar
+            sargam_sc = -1.7 + sync_ev + pulse_ev + cv_bonus - pen_ou - pen_ho - pen_sh - pen_word - pen_aakaar
         else:
             # Lightweight fallback for synthetic unit tests using legacy 4-key phonetic dicts
             if words_mask[t]:
