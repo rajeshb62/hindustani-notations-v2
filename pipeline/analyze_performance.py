@@ -1961,11 +1961,12 @@ def specialize_phases(
                     sub_lbl[k] = 2
                     sub_conf[k] = bal
 
-            # Close 1s intra-phrase gaps for Bandish (1) and Bol-Alap (2) separately
+            # Close 1s intra-phrase gaps without eroding boundary seconds (k=0 or k=seg_len-1)
             if seg_len >= 3:
-                m_band = ndi.binary_closing(sub_lbl == 1, structure=np.ones(2, dtype=bool))
-                m_bal = ndi.binary_closing(sub_lbl == 2, structure=np.ones(2, dtype=bool)) & ~m_band
-                sub_lbl = np.where(m_band, 1, np.where(m_bal, 2, 0)).astype(np.int8)
+                for k in range(1, seg_len - 1):
+                    if sub_lbl[k] == 0 and sub_lbl[k - 1] != 0 and sub_lbl[k - 1] == sub_lbl[k + 1]:
+                        sub_lbl[k] = sub_lbl[k - 1]
+                        sub_conf[k] = 0.5 * (sub_conf[k - 1] + sub_conf[k + 1])
 
             # Extract sustained runs (>= 3s for Bandish, >= 4s for Bol-Alap)
             sub_spans: list[tuple[int, int, str, float]] = []
@@ -2075,7 +2076,21 @@ def specialize_phases(
         merged = _merge_adj(cleaned)
         if not changed:
             break
-    return merged
+
+    # Trim completely silent vocal edges (voiced_s < 0.05) so phases don't linger across
+    # multi-second instrumental rests (e.g. Bandish holding across a 5s tabla interlude).
+    trimmed: list[dict] = []
+    for r in merged:
+        sa = max(0, int(round(r["start"])))
+        sb = min(n_sec, int(round(r["end"])))
+        while sa < sb and float(voiced_s[sa]) < 0.05:
+            sa += 1
+        while sb > sa and float(voiced_s[sb - 1]) < 0.05:
+            sb -= 1
+        if sb - sa < 2:
+            continue
+        trimmed.append({**r, "start": float(sa), "end": float(sb)})
+    return trimmed
 
 
 # ---------------------------------------------------------------------------

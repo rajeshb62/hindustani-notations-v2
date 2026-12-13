@@ -703,24 +703,23 @@ def align_bandish(
             all_scores.append(best_sc)
             strong_words = sum(1 for x in best_w if x >= 0.25)
             need_strong = max(1, (len(best_words) + 1) // 2)
-            # Keep candidates down to min_score - 0.14 (floor 0.12) for Pass-2 soft-legato rescue
-            if best_sc >= max(0.12, min_score - 0.14):
-                ov_u = _overlapping_utts(utts, max(w0, best_ws - 0.2), min(w1, best_we + 0.2))
-                clusters = {int(u["cluster"]) for u in ov_u if u.get("cluster") is not None}
-                raw_cands.append(
-                    {
-                        "sam": t_sam,
-                        "ws": best_ws,
-                        "we": best_we,
-                        "score": best_sc,
-                        "strong": strong_words,
-                        "need_strong": need_strong,
-                        "sam_w_sc": sam_w_sc,
-                        "is_ant_spot": is_ant_spot,
-                        "clusters": clusters,
-                        "ov_utts": ov_u,
-                    }
-                )
+            # Keep all non-sargam/non-aakaar Sam windows for Pass-2 template verification & melodic lock
+            ov_u = _overlapping_utts(utts, max(w0, best_ws - 0.2), min(w1, best_we + 0.2))
+            clusters = {int(u["cluster"]) for u in ov_u if u.get("cluster") is not None}
+            raw_cands.append(
+                {
+                    "sam": t_sam,
+                    "ws": best_ws,
+                    "we": best_we,
+                    "score": best_sc,
+                    "strong": strong_words,
+                    "need_strong": need_strong,
+                    "sam_w_sc": sam_w_sc,
+                    "is_ant_spot": is_ant_spot,
+                    "clusters": clusters,
+                    "ov_utts": ov_u,
+                }
+            )
 
         # --- Pass 2: Self-calibrated 2-modality Mukhda Template Verification ---
         # Phonetic template uses the aligned phrase span [ws, we] (tempo/beat-shift invariant!),
@@ -753,14 +752,21 @@ def align_bandish(
             )[:8]
 
         ref_pitch: np.ndarray | None = None
+        ref_pitch_core: np.ndarray | None = None
+        core_pre = min(2.8, pre_s)
+        core_post = min(0.8, post_s)
         ref_phon: np.ndarray | None = None
         mukhda_cluster_counts: dict[int, int] = {}
         if len(anchors) >= 3:
             p_stack = [_pitch_slice(pgrid, c["sam"] - tpl_pre, c["sam"] + tpl_post) for c in anchors]
+            pc_stack = [_pitch_slice(pgrid, c["sam"] - core_pre, c["sam"] + core_post) for c in anchors]
             with np.errstate(all="ignore"):
                 rp = np.nanmedian(np.vstack(p_stack), axis=0)
+                rpc = np.nanmedian(np.vstack(pc_stack), axis=0)
             if int(np.isfinite(rp).sum()) >= 10:
                 ref_pitch = rp
+            if int(np.isfinite(rpc).sum()) >= 14:
+                ref_pitch_core = rpc
             ph_list = [
                 v
                 for c in anchors
@@ -816,12 +822,10 @@ def align_bandish(
                         rejected_windows.append((c["ws"] - 0.2, max(c["we"], t_sam + 0.5)))
                         continue
             else:
-                # Rescue slightly slurred real Mukhda returns confirmed by BOTH templates (or bol cluster).
-                # Uses a smooth joint 2-modality trade-off instead of brittle box corners so an
-                # ultra-tight melodic lock (e.g. 126c MAE, 0.71 phon) or strong phonetic lock
-                # (0.82 phon, 168c MAE) both clear cleanly while weak corners stay rejected.
+                # Rescue slightly slurred or noise-masked real Mukhda returns confirmed by templates.
                 if c["is_ant_spot"] or ref_phon is None:
                     continue
+                rescued_melodic_only = False
                 if sc >= max(0.18, min_score - 0.08):
                     strong_2mod = (
                         ref_pitch is not None
@@ -830,13 +834,36 @@ def align_bandish(
                         and ((185.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
                     )
                     strong_cl = in_mukhda_cl and ph_cos >= 0.66
-                else:
+                elif sc >= max(0.12, min_score - 0.14):
                     # Soft legato Mukhda (sc 0.12..0.18): require tight lock on BOTH pitch & phonetics
                     strong_2mod = ref_pitch is not None and p_mae <= 165.0 and ph_cos >= 0.82
                     strong_cl = False
+                else:
+                    strong_2mod = False
+                    strong_cl = False
+
+                # Sub-semitone core melodic Mukhda lock (catches fast Drut cadences where tabla/bleed
+                # blanks out MMS_FA consonants, while CREPE pitch locks <= 80c onto the Mukhda tune)
+                if not (strong_2mod or strong_cl) and ref_pitch_core is not None:
+                    wpc = _pitch_slice(pgrid, t_sam - core_pre, t_sam + core_post)
+                    val_c = np.isfinite(wpc) & np.isfinite(ref_pitch_core)
+                    n_ref_c = int(np.isfinite(ref_pitch_core).sum())
+                    if int(val_c.sum()) >= max(14, int(0.65 * n_ref_c)):
+                        mae_c = float(np.mean(np.abs(wpc[val_c] - ref_pitch_core[val_c])))
+                        bol_c = [
+                            u for u in _overlapping_utts(utts, t_sam - core_pre, t_sam + core_post)
+                            if u.get("mode") in ("bol", "mixed")
+                            and float((u.get("phonetic_metrics") or {}).get("cons_s", 0.0)) >= 1.25
+                        ]
+                        if mae_c <= 80.0 and bol_c:
+                            strong_2mod = True
+                            rescued_melodic_only = True
+
                 if not (strong_2mod or strong_cl):
                     continue
                 rescued_tpl += 1
+                if rescued_melodic_only:
+                    c = {**c, "ws": max(s_start, t_sam - core_pre), "we": min(s_end, t_sam + 0.5)}
 
             # Breath-exact boundary refinement using overlapping Layer-2 bol utterances
             o_start = max(s_start, c["ws"] - 0.15)

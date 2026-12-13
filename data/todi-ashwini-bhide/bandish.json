@@ -15,6 +15,12 @@
    "min_score": 0.26,
    "occurrences": [
     {
+     "sam": 98.159,
+     "start": 96.0,
+     "end": 98.61,
+     "score": 0.079
+    },
+    {
      "sam": 182.219,
      "start": 179.29,
      "end": 182.67,
@@ -31,6 +37,12 @@
      "start": 523.77,
      "end": 526.59,
      "score": 0.448
+    },
+    {
+     "sam": 653.594,
+     "start": 650.8,
+     "end": 654.04,
+     "score": 0.109
     },
     {
      "sam": 738.867,
@@ -107,11 +119,11 @@
    ],
    "stats": {
     "sams_checked": 34,
-    "detected": 15,
-    "line_detected": 22,
+    "detected": 17,
+    "line_detected": 24,
     "rejected_template": 0,
-    "rescued_template": 0,
-    "median_detected_score": 0.451,
+    "rescued_template": 2,
+    "median_detected_score": 0.448,
     "median_all_score": 0.26,
     "antara_start_auto": 305.0
    },
@@ -140,6 +152,14 @@
    "antara_start": 1129.0,
    "line_occurrences": [
     {
+     "start": 96.0,
+     "end": 98.61,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.079,
+     "sam": 98.159
+    },
+    {
      "start": 179.29,
      "end": 182.67,
      "part": "sthayi",
@@ -162,6 +182,14 @@
      "line_idx": 0,
      "score": 0.448,
      "sam": 526.138
+    },
+    {
+     "start": 650.8,
+     "end": 654.04,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.109,
+     "sam": 653.594
     },
     {
      "start": 710.68,
@@ -366,6 +394,12 @@
      "score": 0.356
     },
     {
+     "sam": 1600.052,
+     "start": 1597.302,
+     "end": 1601.052,
+     "score": 0.229
+    },
+    {
      "sam": 1710.459,
      "start": 1709.11,
      "end": 1710.91,
@@ -374,11 +408,11 @@
    ],
    "stats": {
     "sams_checked": 54,
-    "detected": 8,
-    "line_detected": 9,
+    "detected": 9,
+    "line_detected": 10,
     "rejected_template": 0,
-    "rescued_template": 1,
-    "median_detected_score": 0.37,
+    "rescued_template": 2,
+    "median_detected_score": 0.356,
     "median_all_score": 0.06,
     "antara_start_auto": 1516.6
    },
@@ -468,6 +502,14 @@
      "line_idx": 0,
      "score": 0.356,
      "sam": 1550.392
+    },
+    {
+     "start": 1597.302,
+     "end": 1601.052,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.229,
+     "sam": 1600.052
     },
     {
      "start": 1709.11,
