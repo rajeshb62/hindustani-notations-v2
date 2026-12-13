@@ -1632,8 +1632,9 @@ def detect_phases(
                 "_confs": [c_val],
             })
 
-    # Drop ultra-short flickers and bridge brief breath interruptions inside continuous phases
-    cleaned: list[dict] = []
+    # Drop ultra-short flickers, bridge brief breath interruptions, and prevent consecutive
+    # sub-threshold voiced runs from disappearing into multi-second unlabeled singing holes.
+    kept_flags: list[bool] = []
     for r in runs:
         min_d = PHASE_MIN_DUR[r["type"]]
         if (
@@ -1641,8 +1642,45 @@ def detect_phases(
             and int(words_mask[max(0, int(r["start"])) : min(n_sec, int(r["end"]))].sum()) >= 2
         ):
             min_d = PHASE_MIN_DUR["bandish"]
-        if r["end"] - r["start"] < min_d:
+        kept_flags.append((r["end"] - r["start"]) >= min_d)
+
+    # Rescue contiguous chains of dropped voiced runs spanning >= 4.5s as vistar/alap
+    promoted: list[dict] = []
+    idx = 0
+    while idx < len(runs):
+        if kept_flags[idx]:
+            promoted.append(runs[idx])
+            idx += 1
             continue
+        j = idx
+        while j + 1 < len(runs) and not kept_flags[j + 1] and (runs[j + 1]["start"] - runs[j]["end"]) <= 1.5:
+            j += 1
+        span_a = runs[idx]["start"]
+        span_b = runs[j]["end"]
+        if span_b - span_a >= PHASE_MIN_DUR["vistar"]:
+            confs_all = [c for rr in runs[idx : j + 1] for c in rr["_confs"]]
+            base_lbl = "alap" if all(rr["type"] == "alap" for rr in runs[idx : j + 1]) else "vistar"
+            promoted.append({
+                "start": span_a,
+                "end": span_b,
+                "type": base_lbl,
+                "label": PHASE_LABELS[base_lbl],
+                "_confs": confs_all,
+            })
+        elif span_b - span_a >= 2.0:
+            # Attach isolated 2..4s voiced run to an immediately bordering surviving phase (<= 1.0s)
+            prev_ok = bool(promoted) and (span_a - promoted[-1]["end"]) <= 1.0 and promoted[-1]["type"] != "sargam"
+            next_ok = (j + 1 < len(runs)) and kept_flags[j + 1] and (runs[j + 1]["start"] - span_b) <= 1.0 and runs[j + 1]["type"] != "sargam"
+            if prev_ok and (not next_ok or (promoted[-1]["end"] - promoted[-1]["start"]) >= (runs[j + 1]["end"] - runs[j + 1]["start"])):
+                promoted[-1]["end"] = max(promoted[-1]["end"], span_b)
+                promoted[-1]["_confs"].extend(c for rr in runs[idx : j + 1] for c in rr["_confs"])
+            elif next_ok:
+                runs[j + 1]["start"] = min(runs[j + 1]["start"], span_a)
+                runs[j + 1]["_confs"] = [c for rr in runs[idx : j + 1] for c in rr["_confs"]] + runs[j + 1]["_confs"]
+        idx = j + 1
+
+    cleaned: list[dict] = []
+    for r in promoted:
         bridge = 3.5 if r["type"] == "sargam" else 2.5
         if (
             cleaned
@@ -1717,6 +1755,7 @@ def specialize_phases(
         utterance_priors is not None
         and int(np.asarray(utterance_priors.get("has_l2", 0)).item())
     )
+    utt_sargam = np.asarray(utterance_priors["utt_sargam"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
     utt_bol_alap = np.asarray(utterance_priors["utt_bol_alap"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
     utt_bandish_cl = np.asarray(utterance_priors["utt_bandish_cl"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
     utt_bol_taan = np.asarray(utterance_priors["utt_bol_taan"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
@@ -1889,13 +1928,22 @@ def specialize_phases(
             if has_roll and not in_tarana:
                 m = _phase_metrics(a, b)
                 bw_m = float(np.mean(bw_score[max(0, a) : min(n_sec, b)]))
+                l2_sarg_frac = float(np.mean(utt_sargam[max(0, a) : min(n_sec, b)] >= 1.50)) if has_l2 else 0.0
                 is_fast_sargam = (
-                    m["hit"] >= 0.45
-                    and m["mp_r"] >= 0.58
-                    and m["ou"] <= 0.075
-                    and m["ho"] <= 0.30
-                    and (m["sync"] >= 1.32 or m["s_sh"] >= 0.72)
-                    and (bw_m < 0.18 or (m["hit"] >= 0.80 and m["s_sh"] >= 0.90 and m["ou"] <= 0.04))
+                    (
+                        m["hit"] >= 0.45
+                        and m["mp_r"] >= 0.58
+                        and m["ou"] <= 0.075
+                        and m["ho"] <= 0.30
+                        and (m["sync"] >= 1.32 or m["s_sh"] >= 0.72)
+                        and (bw_m < 0.18 or (m["hit"] >= 0.80 and m["s_sh"] >= 0.90 and m["ou"] <= 0.04))
+                    )
+                    or (
+                        l2_sarg_frac >= 0.70
+                        and bw_m < 0.18
+                        and m["ou"] <= 0.085
+                        and m["ho"] <= 0.30
+                    )
                 )
                 if is_fast_sargam and dur >= PHASE_MIN_DUR["sargam_taan"]:
                     spec_conf = min(
@@ -1939,14 +1987,14 @@ def specialize_phases(
                         })
                         continue
 
-        elif ptype == "vistar" and not in_tarana and dur >= PHASE_MIN_DUR["bandish"]:
+        elif ptype in ("vistar", "taar", "alap") and not in_tarana and dur >= PHASE_MIN_DUR["bandish"]:
             # Carve out sustained (>= 3.0s) high-confidence Bandish statements (automated aligner,
-            # lyric-free mukhda_sim, OR Layer-2 unsupervised repeating bol clusters — catching
-            # Sthayi line 2 & Antara too!) and sustained (>= 4.0s) Layer-2 Bol-Alap phrases.
+            # lyric-free mukhda_sim, OR Layer-2 unsupervised repeating bol clusters inside vistar;
+            # verified aligner occurrences only inside taar/alap) and sustained (>= 4.0s) Bol-Alap.
             lo_b = max(0, a)
             hi_b = min(n_sec, b)
             seg_len = hi_b - lo_b
-            # Per-second sub-label: 0=vistar, 1=bandish, 2=bol_alap
+            # Per-second sub-label: 0=parent, 1=bandish, 2=bol_alap
             sub_lbl = np.zeros(seg_len, dtype=np.int8)
             sub_conf = np.zeros(seg_len, dtype=np.float32)
             for k in range(seg_len):
@@ -1957,17 +2005,17 @@ def specialize_phases(
                 mks = float(mukhda_sim[t])
                 bcl = float(utt_bandish_cl[t])
                 bal = float(utt_bol_alap[t])
-                if bws >= 0.36 or mks >= 0.60 or (bws >= 0.28 and mks >= 0.35) or bcl >= 0.72:
+                if bws >= 0.36 or (ptype == "vistar" and (mks >= 0.60 or (bws >= 0.28 and mks >= 0.35) or bcl >= 0.72)):
                     sub_lbl[k] = 1
                     sub_conf[k] = min(
                         0.98,
                         max(
                             0.68 + 0.5 * max(0.0, bws - 0.30),
-                            0.66 + 0.5 * max(0.0, mks - 0.50),
-                            bcl,
+                            0.66 + 0.5 * max(0.0, mks - 0.50) if ptype == "vistar" else 0.0,
+                            bcl if ptype == "vistar" else 0.0,
                         ),
                     )
-                elif has_l2 and bal >= 0.76 and float(vel_c[t]) < 1500.0:
+                elif ptype == "vistar" and has_l2 and bal >= 0.76 and float(vel_c[t]) < 1500.0:
                     sub_lbl[k] = 2
                     sub_conf[k] = bal
 
@@ -1991,9 +2039,10 @@ def specialize_phases(
                     j += 1
                 min_s = 3 if code == 1 else 4
                 if j - k >= min_s:
+                    has_verified_bw = code == 1 and float(np.max(bw_score[lo_b + k : lo_b + j])) >= 0.36
                     cr_m = float(np.mean(cons_rate[lo_b + k : lo_b + j])) if has_roll else 1.5
                     min_cr = 0.90 if code == 1 else 1.45
-                    if not has_roll or cr_m >= min_cr:
+                    if has_verified_bw or not has_roll or cr_m >= min_cr:
                         nz = sub_conf[k:j]
                         sc = float(np.mean(nz[nz > 0])) if np.any(nz > 0) else 0.74
                         sub_spans.append((lo_b + k, lo_b + j, "bandish" if code == 1 else "bol_alap", sc))
@@ -2004,14 +2053,14 @@ def specialize_phases(
                 for sa, sb, stype, sc in sub_spans:
                     if float(sa) - cur >= 4.0:
                         out.append({**p, "start": cur, "end": float(sa)})
-                    elif out and out[-1]["type"] == "vistar" and cur - out[-1]["end"] <= 4.0:
+                    elif out and out[-1]["type"] == ptype and cur - out[-1]["end"] <= 4.0:
                         out[-1]["end"] = float(sa)
                     out.append({
                         "start": float(sa),
                         "end": float(sb),
                         "type": stype,
                         "label": PHASE_LABELS[stype],
-                        "parent": "vistar",
+                        "parent": ptype,
                         "conf": round(sc, 3),
                     })
                     cur = float(sb)
@@ -2041,7 +2090,23 @@ def specialize_phases(
                 res.append(dict(r))
         return res
 
-    merged = _merge_adj(out)
+    # Trim completely silent vocal edges (voiced_s < 0.05) BEFORE anti-flicker consolidation
+    # so phases shrunk below PHASE_MIN_DUR by silent-tail trimming are cleanly absorbed.
+    def _trim_silent_edges(items: list[dict]) -> list[dict]:
+        res: list[dict] = []
+        for r in items:
+            sa = max(0, int(round(r["start"])))
+            sb = min(n_sec, int(round(r["end"])))
+            while sa < sb and float(voiced_s[sa]) < 0.05:
+                sa += 1
+            while sb > sa and float(voiced_s[sb - 1]) < 0.05:
+                sb -= 1
+            if sb - sa < 2:
+                continue
+            res.append({**r, "start": float(sa), "end": float(sb)})
+        return res
+
+    merged = _merge_adj(_trim_silent_edges(out))
     for _ in range(2):
         # Absorb short A -> B -> A islands
         changed = False
@@ -2088,20 +2153,8 @@ def specialize_phases(
         if not changed:
             break
 
-    # Trim completely silent vocal edges (voiced_s < 0.05) so phases don't linger across
-    # multi-second instrumental rests (e.g. Bandish holding across a 5s tabla interlude).
-    trimmed: list[dict] = []
-    for r in merged:
-        sa = max(0, int(round(r["start"])))
-        sb = min(n_sec, int(round(r["end"])))
-        while sa < sb and float(voiced_s[sa]) < 0.05:
-            sa += 1
-        while sb > sa and float(voiced_s[sb - 1]) < 0.05:
-            sb -= 1
-        if sb - sa < 2:
-            continue
-        trimmed.append({**r, "start": float(sa), "end": float(sb)})
-    return trimmed
+    # Final silent-edge check and drop any isolated < 2.5s post-trim stub
+    return [r for r in _trim_silent_edges(merged) if (r["end"] - r["start"]) >= 2.5]
 
 
 # ---------------------------------------------------------------------------
