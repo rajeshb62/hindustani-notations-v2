@@ -1635,7 +1635,13 @@ def detect_phases(
     # Drop ultra-short flickers and bridge brief breath interruptions inside continuous phases
     cleaned: list[dict] = []
     for r in runs:
-        if r["end"] - r["start"] < PHASE_MIN_DUR[r["type"]]:
+        min_d = PHASE_MIN_DUR[r["type"]]
+        if (
+            r["type"] == "vistar"
+            and int(words_mask[max(0, int(r["start"])) : min(n_sec, int(r["end"]))].sum()) >= 2
+        ):
+            min_d = PHASE_MIN_DUR["bandish"]
+        if r["end"] - r["start"] < min_d:
             continue
         bridge = 3.5 if r["type"] == "sargam" else 2.5
         if (

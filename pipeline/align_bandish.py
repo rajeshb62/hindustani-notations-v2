@@ -247,6 +247,51 @@ def _pitch_slice(pgrid: np.ndarray, t0: float, t1: float, dt: float = 0.1) -> np
     return out
 
 
+def _compute_local_cycles(sec_sams: list[float]) -> list[float]:
+    """Smoothed local avartan duration (seconds) at each tracked Sam via ±3-cycle rolling median."""
+    n = len(sec_sams)
+    if n < 2:
+        return [5.0] * n
+    diffs = [sec_sams[i] - sec_sams[i - 1] for i in range(1, n)]
+    med = float(np.median(diffs))
+    if med <= 0.1:
+        return [5.0] * n
+    lo, hi = 0.45 * med, 1.55 * med
+    out: list[float] = []
+    for i in range(n):
+        win = [diffs[j] for j in range(max(0, i - 3), min(len(diffs), i + 3)) if lo <= diffs[j] <= hi]
+        out.append(float(np.median(win)) if win else med)
+    return out
+
+
+def _tempo_scale(local_cyc: float, anchor_cyc: float) -> float:
+    """Cycle-length ratio with a ±6% steady-tempo deadband so steady sections avoid resampling jitter."""
+    if anchor_cyc <= 0.1:
+        return 1.0
+    s = float(np.clip(local_cyc / anchor_cyc, 0.55, 1.45))
+    return 1.0 if abs(s - 1.0) <= 0.06 else s
+
+
+def _pitch_slice_scaled(
+    pgrid: np.ndarray,
+    t_sam: float,
+    pre_s: float,
+    post_s: float,
+    scale: float = 1.0,
+    n_pts: int | None = None,
+    dt: float = 0.1,
+) -> np.ndarray:
+    """Sample pitch contour over [t_sam - pre_s*scale, t_sam + post_s*scale) onto fixed n_pts grid."""
+    if n_pts is None:
+        n_pts = max(4, int(round((pre_s + post_s) / dt)))
+    ts = np.linspace(t_sam - pre_s * scale, t_sam + post_s * scale, n_pts, endpoint=False)
+    idx = np.round(ts / dt).astype(int)
+    out = np.full(n_pts, np.nan, dtype=np.float32)
+    ok = (idx >= 0) & (idx < pgrid.size)
+    out[ok] = pgrid[idx[ok]]
+    return out
+
+
 def _phon_profile(probs: np.ndarray | None, fps: float, t0: float, t1: float, n_bins: int = 5) -> np.ndarray | None:
     """Time-warped phrase phonetic profile (temporal bins + bag) for [t0, t1], L2-normalized."""
     if probs is None:
@@ -671,11 +716,12 @@ def align_bandish(
         min_score = float(sec.get("min_score", 0.28))
 
         sec_sams = [t for t in sams if s_start - 2.0 <= t <= s_end + 2.0]
+        sec_cycs = _compute_local_cycles(sec_sams)
         raw_cands: list[dict] = []
         all_scores: list[float] = []
 
         # --- Pass 1: Score every tracked Sam (with Layer-2 Sargam/Aakaar guard) ---
-        for t_sam in sec_sams:
+        for t_sam, local_cyc in zip(sec_sams, sec_cycs):
             if any(a <= t_sam <= b for a, b in no_voice):
                 all_scores.append(0.0)
                 continue
@@ -711,6 +757,7 @@ def align_bandish(
             raw_cands.append(
                 {
                     "sam": t_sam,
+                    "cyc": local_cyc,
                     "ws": best_ws,
                     "we": best_we,
                     "score": best_sc,
@@ -725,9 +772,8 @@ def align_bandish(
 
         # --- Pass 2: Self-calibrated 2-modality Mukhda Template Verification ---
         # Phonetic template uses the aligned phrase span [ws, we] (tempo/beat-shift invariant!),
-        # while melodic template uses the Sam-anchored contour [sam - tpl_pre, sam + tpl_post].
-        # Adaptive anchor floor handles slow Vilambit sections (where heavy meend lowers raw
-        # MMS_FA scores to 0.25-0.38) as cleanly as crisp Madhya/Drut sections.
+        # while melodic template uses cycle-normalized Sam-anchored contours so accelerating
+        # Madhya/Drut cycles (e.g. 5.1 s -> 3.6 s) stay beat-aligned to the Mukhda tune.
         tpl_pre = min(4.5, pre_s)
         tpl_post = min(1.5, post_s)
         anchor_floor = max(min_score + 0.03, 0.28)
@@ -757,11 +803,24 @@ def align_bandish(
         ref_pitch_core: np.ndarray | None = None
         core_pre = min(2.8, pre_s)
         core_post = min(0.8, post_s)
+        n_tpl = max(4, int(round((tpl_pre + tpl_post) / 0.1)))
+        n_core = max(4, int(round((core_pre + core_post) / 0.1)))
+        anchor_cyc = float(np.median([a["cyc"] for a in anchors])) if anchors else 5.0
         ref_phon: np.ndarray | None = None
         mukhda_cluster_counts: dict[int, int] = {}
         if len(anchors) >= 3:
-            p_stack = [_pitch_slice(pgrid, c["sam"] - tpl_pre, c["sam"] + tpl_post) for c in anchors]
-            pc_stack = [_pitch_slice(pgrid, c["sam"] - core_pre, c["sam"] + core_post) for c in anchors]
+            p_stack = [
+                _pitch_slice_scaled(
+                    pgrid, c["sam"], tpl_pre, tpl_post, _tempo_scale(c["cyc"], anchor_cyc), n_tpl
+                )
+                for c in anchors
+            ]
+            pc_stack = [
+                _pitch_slice_scaled(
+                    pgrid, c["sam"], core_pre, core_post, _tempo_scale(c["cyc"], anchor_cyc), n_core
+                )
+                for c in anchors
+            ]
             with np.errstate(all="ignore"):
                 rp = np.nanmedian(np.vstack(p_stack), axis=0)
                 rpc = np.nanmedian(np.vstack(pc_stack), axis=0)
@@ -794,18 +853,23 @@ def align_bandish(
         rejected_windows: list[tuple[float, float]] = []
         rejected_tpl = 0
         rescued_tpl = 0
+        jitter_shifts = (-0.2, -0.1, 0.0, 0.1, 0.2)
         for c in raw_cands:
             t_sam = c["sam"]
             sc = c["score"]
+            scale = _tempo_scale(c["cyc"], anchor_cyc)
             passed_raw = sc >= min_score and c["strong"] >= c["need_strong"]
 
             p_mae = 999.0
             ph_cos = 1.0
             if ref_pitch is not None:
-                wp = _pitch_slice(pgrid, t_sam - tpl_pre, t_sam + tpl_post)
-                val = np.isfinite(wp) & np.isfinite(ref_pitch)
-                if int(val.sum()) >= 8:
-                    p_mae = float(np.mean(np.abs(wp[val] - ref_pitch[val])))
+                for sh in jitter_shifts:
+                    wp = _pitch_slice_scaled(pgrid, t_sam + sh, tpl_pre, tpl_post, scale, n_tpl)
+                    val = np.isfinite(wp) & np.isfinite(ref_pitch)
+                    if int(val.sum()) >= 8:
+                        m = float(np.mean(np.abs(wp[val] - ref_pitch[val])))
+                        if m < p_mae:
+                            p_mae = m
             if ref_phon is not None:
                 vph = _phon_profile(probs, fps, c["ws"], max(c["we"], c["ws"] + 0.45))
                 ph_cos = float(np.dot(vph, ref_phon)) if vph is not None else 0.0
@@ -852,28 +916,42 @@ def align_bandish(
                     strong_2mod = False
                     strong_cl = False
 
-                # Sub-semitone core melodic Mukhda lock (catches fast Drut cadences where tabla/bleed
-                # blanks out MMS_FA consonants, while CREPE pitch locks <= 80c onto the Mukhda tune)
+                # Sub-semitone cycle-normalized core melodic Mukhda lock (catches fast/accelerating
+                # Drut cadences where tabla/bleed blanks out MMS_FA consonants while CREPE locks onto
+                # the Mukhda tune within <= 80c alone, or <= 95c when corroborated by bol/phonetics).
                 if not (strong_2mod or strong_cl) and ref_pitch_core is not None:
-                    wpc = _pitch_slice(pgrid, t_sam - core_pre, t_sam + core_post)
-                    val_c = np.isfinite(wpc) & np.isfinite(ref_pitch_core)
                     n_ref_c = int(np.isfinite(ref_pitch_core).sum())
-                    if int(val_c.sum()) >= max(14, int(0.65 * n_ref_c)):
-                        mae_c = float(np.mean(np.abs(wpc[val_c] - ref_pitch_core[val_c])))
-                        bol_c = [
-                            u for u in _overlapping_utts(utts, t_sam - core_pre, t_sam + core_post)
-                            if u.get("mode") in ("bol", "mixed")
-                            and float((u.get("phonetic_metrics") or {}).get("cons_s", 0.0)) >= 1.25
-                        ]
-                        if mae_c <= 80.0 and bol_c:
-                            strong_2mod = True
-                            rescued_melodic_only = True
+                    mae_c = 999.0
+                    for sh in jitter_shifts:
+                        wpc = _pitch_slice_scaled(pgrid, t_sam + sh, core_pre, core_post, scale, n_core)
+                        val_c = np.isfinite(wpc) & np.isfinite(ref_pitch_core)
+                        if int(val_c.sum()) >= max(14, int(0.65 * n_ref_c)):
+                            mc = float(np.mean(np.abs(wpc[val_c] - ref_pitch_core[val_c])))
+                            if mc < mae_c:
+                                mae_c = mc
+                    bol_c = [
+                        u for u in _overlapping_utts(utts, t_sam - core_pre * scale, t_sam + core_post * scale)
+                        if u.get("mode") in ("bol", "mixed")
+                        and float((u.get("phonetic_metrics") or {}).get("cons_s", 0.0)) >= 1.25
+                    ]
+                    has_pure_bol = any(u.get("mode") == "bol" for u in bol_c)
+                    corroborated = (sc >= 0.12 and has_pure_bol) or (ph_cos >= 0.72)
+                    if bol_c and (mae_c <= 80.0 or (mae_c <= 95.0 and corroborated)):
+                        strong_2mod = True
+                        rescued_melodic_only = True
 
                 if not (strong_2mod or strong_cl):
                     continue
                 rescued_tpl += 1
                 if rescued_melodic_only:
-                    c = {**c, "ws": max(s_start, t_sam - core_pre), "we": min(s_end, t_sam + 0.5)}
+                    ws_c = max(s_start, t_sam - core_pre * scale)
+                    we_c = min(s_end, t_sam + 0.5 * scale)
+                    c = {
+                        **c,
+                        "ws": ws_c,
+                        "we": we_c,
+                        "ov_utts": _overlapping_utts(utts, ws_c, we_c + 0.3),
+                    }
 
             # Breath-exact boundary refinement using overlapping Layer-2 bol utterances
             o_start = max(s_start, c["ws"] - 0.15)
@@ -882,7 +960,8 @@ def align_bandish(
             if bol_ov:
                 u_min = min(float(u["start"]) for u in bol_ov)
                 u_max = max(float(u["end"]) for u in bol_ov)
-                if u_min > o_start and u_min <= c["ws"] + 0.25:
+                snap_tol = 0.65 if (not passed_raw and c["ws"] < u_min) else 0.25
+                if u_min > o_start and u_min <= c["ws"] + snap_tol:
                     o_start = u_min
                 if u_max < o_end and u_max >= t_sam + 0.25:
                     o_end = u_max

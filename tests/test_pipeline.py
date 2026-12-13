@@ -1898,6 +1898,46 @@ class TapPropagation(unittest.TestCase):
         ]
         self.assertAlmostEqual(_discover_antara_start(sec, line_occs, [], [], 0.0, 500.0), 210.0)
 
+    def test_align_bandish_cycle_normalized_melodic_template(self):
+        import numpy as np
+        from pipeline.align_bandish import (
+            _compute_local_cycles,
+            _pitch_slice,
+            _pitch_slice_scaled,
+            _tempo_scale,
+        )
+
+        # Accelerating Drut sams (5.0s -> 3.5s) with one jittered Sam (+0.2s)
+        sams = [0.0, 5.0, 10.0, 15.2, 20.0, 25.0, 29.0, 32.5, 36.0, 39.5, 43.0]
+        cycs = _compute_local_cycles(sams)
+        self.assertAlmostEqual(cycs[2], 5.0, delta=0.1)  # smoothed across jittered 15.2
+        self.assertAlmostEqual(cycs[-1], 3.5, delta=0.1)
+
+        # Steady tempo within ±6% stays exact scale=1.0; 30% speedup scales cleanly to 0.70
+        self.assertEqual(_tempo_scale(5.2, 5.0), 1.0)
+        self.assertAlmostEqual(_tempo_scale(3.5, 5.0), 0.70, places=3)
+
+        # Synthetic pitch contour: same linear Mukhda ramp over 5.0s cycle (anchor) and 3.5s cycle (fast)
+        dt = 0.1
+        pgrid = np.full(500, np.nan, dtype=np.float32)
+        for t_sam, cyc in [(10.0, 5.0), (40.0, 3.5)]:
+            sc = cyc / 5.0
+            ts = np.linspace(t_sam - 2.8 * sc, t_sam + 0.8 * sc, 36, endpoint=False)
+            vals = np.linspace(0.0, 700.0, 36)
+            for t, v in zip(ts, vals):
+                pgrid[int(round(t / dt))] = v
+        # At scale=1.0, scaled slice reproduces _pitch_slice bit-for-bit
+        ref_fix = _pitch_slice(pgrid, 10.0 - 2.8, 10.0 + 0.8)
+        ref_scl = _pitch_slice_scaled(pgrid, 10.0, 2.8, 0.8, 1.0, 36)
+        self.assertTrue(np.allclose(ref_fix, ref_scl, equal_nan=True))
+        # Fast cycle at scale=0.70 locks closely onto anchor template (far tighter than unscaled)
+        fast_scl = _pitch_slice_scaled(pgrid, 40.0, 2.8, 0.8, 0.70, 36)
+        fast_fix = _pitch_slice(pgrid, 40.0 - 2.8, 40.0 + 0.8)
+        v_s = np.isfinite(ref_scl) & np.isfinite(fast_scl)
+        v_f = np.isfinite(ref_fix) & np.isfinite(fast_fix)
+        self.assertLess(float(np.mean(np.abs(fast_scl[v_s] - ref_scl[v_s]))), 25.0)
+        self.assertGreater(float(np.mean(np.abs(fast_fix[v_f] - ref_fix[v_f]))), 60.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -153,6 +153,12 @@
      "score": 0.363
     },
     {
+     "sam": 345.624,
+     "start": 342.674,
+     "end": 346.624,
+     "score": 0.253
+    },
+    {
      "sam": 361.969,
      "start": 358.55,
      "end": 363.31,
@@ -333,6 +339,12 @@
      "score": 0.507
     },
     {
+     "sam": 1056.773,
+     "start": 1054.079,
+     "end": 1057.773,
+     "score": 0.153
+    },
+    {
      "sam": 1063.356,
      "start": 1060.2,
      "end": 1065.33,
@@ -381,6 +393,12 @@
      "score": 0.237
     },
     {
+     "sam": 1244.23,
+     "start": 1241.627,
+     "end": 1244.48,
+     "score": 0.113
+    },
+    {
      "sam": 1305.087,
      "start": 1301.59,
      "end": 1304.0,
@@ -389,11 +407,11 @@
    ],
    "stats": {
     "sams_checked": 166,
-    "detected": 62,
-    "line_detected": 63,
+    "detected": 65,
+    "line_detected": 66,
     "rejected_template": 3,
-    "rescued_template": 11,
-    "median_detected_score": 0.339,
+    "rescued_template": 14,
+    "median_detected_score": 0.335,
     "median_all_score": 0.184,
     "antara_start_auto": 260.7
    },
@@ -611,6 +629,14 @@
      "line_idx": 0,
      "score": 0.363,
      "sam": 329.706
+    },
+    {
+     "start": 342.674,
+     "end": 346.624,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.253,
+     "sam": 345.624
     },
     {
      "start": 358.55,
@@ -853,6 +879,14 @@
      "sam": 1049.729
     },
     {
+     "start": 1054.079,
+     "end": 1057.773,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.153,
+     "sam": 1056.773
+    },
+    {
      "start": 1060.2,
      "end": 1065.33,
      "part": "sthayi",
@@ -917,6 +951,14 @@
      "sam": 1216.193
     },
     {
+     "start": 1241.627,
+     "end": 1244.48,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.113,
+     "sam": 1244.23
+    },
+    {
      "start": 1301.59,
      "end": 1304.0,
      "part": "sthayi",
@@ -939,6 +981,12 @@
    "post_sam_s": 1.2,
    "min_score": 0.26,
    "occurrences": [
+    {
+     "sam": 1305.087,
+     "start": 1305.0,
+     "end": 1305.54,
+     "score": 0.286
+    },
     {
      "sam": 1315.874,
      "start": 1315.13,
@@ -1056,11 +1104,11 @@
    ],
    "stats": {
     "sams_checked": 111,
-    "detected": 19,
-    "line_detected": 19,
-    "rejected_template": 4,
+    "detected": 20,
+    "line_detected": 20,
+    "rejected_template": 3,
     "rescued_template": 0,
-    "median_detected_score": 0.357,
+    "median_detected_score": 0.333,
     "median_all_score": 0.075,
     "antara_start_auto": 1420.1
    },
@@ -1088,6 +1136,14 @@
    "meaning": "Drut Teentaal culmination on the same devotional refrain, accelerating into sargam and cascading taans.",
    "antara_start": 1511.0,
    "line_occurrences": [
+    {
+     "start": 1305.0,
+     "end": 1305.54,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.286,
+     "sam": 1305.087
+    },
     {
      "start": 1315.13,
      "end": 1317.19,
