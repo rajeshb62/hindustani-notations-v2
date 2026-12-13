@@ -1526,8 +1526,12 @@ def detect_phases(
             # Slow vilambit Sargam holds swaras longer (lower pulses/s) but has crisp
             # pitch-sync (>=1.48), s_share >= 0.65, and clean vowels (ou <= 0.06).
             sync_ev = 0.0
-            s_share_ok = (s_share >= 0.60) or (mp_rate >= 1.05)
-            has_density = (sp_rate >= 0.70) and (hit_rate >= 0.36 or mp_rate >= 0.65) and s_share_ok
+            l2_sarg_ok = (float(utt_sargam[t]) >= 2.00) and (sync_ratio >= 1.80) and (ou_mean <= 0.05)
+            s_share_ok = (s_share >= 0.60) or (mp_rate >= 1.05) or l2_sarg_ok
+            has_density = (
+                ((sp_rate >= 0.70) and (hit_rate >= 0.36 or mp_rate >= 0.65) and s_share_ok)
+                or (l2_sarg_ok and (sp_rate >= 0.40) and (hit_rate >= 0.28))
+            )
             has_slow_sargam = (
                 (is_vilambit or tr < 6.0)
                 and sp_rate >= 0.45
@@ -2044,6 +2048,7 @@ def specialize_phases(
                 and nxt
                 and nxt[-1]["type"] == merged[i + 1]["type"]
                 and merged[i]["type"] != "bandish"
+                and not (merged[i]["type"] in ("sargam", "sargam_taan") and float(merged[i].get("conf", 0.0)) >= 0.85)
                 and (merged[i]["end"] - merged[i]["start"]) < 4.5
                 and (merged[i]["start"] - nxt[-1]["end"]) <= 2.0
                 and (merged[i + 1]["start"] - merged[i]["end"]) <= 2.0
