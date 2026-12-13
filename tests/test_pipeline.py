@@ -1938,6 +1938,87 @@ class TapPropagation(unittest.TestCase):
         self.assertLess(float(np.mean(np.abs(fast_scl[v_s] - ref_scl[v_s]))), 25.0)
         self.assertGreater(float(np.mean(np.abs(fast_fix[v_f] - ref_fix[v_f]))), 60.0)
 
+    def test_audit_phases_detects_cross_layer_contradictions_and_golden_spots(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from pipeline.audit_phases import audit_phases, check_golden_invariants
+
+        # 1. Synthetic recording exercising all key cross-layer phase audit detectors
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            rec = root / "synth"
+            (rec / "work").mkdir(parents=True)
+
+            # Voiced contour runs: 0..10s, 15..25s, 30..36s, 40..46s, 50..56s, 60..66s
+            step = 0.01
+            runs = []
+            for a, b in [(0.0, 10.0), (15.0, 25.0), (30.0, 36.0), (40.0, 46.0), (50.0, 56.0), (60.0, 66.0)]:
+                n = int(round((b - a) / step))
+                runs.append([a, [200.0] * n])
+            perf = {"duration": 70.0, "sa_hz": 140.0, "contour": {"step": step, "runs": runs}}
+            (rec / "performance.json").write_text(json.dumps(perf))
+
+            expr = {
+                "phases": [
+                    # Silent trailing overhang 10..13s (3s silence)
+                    {"start": 0.0, "end": 13.0, "type": "vistar", "conf": 0.85},
+                    # 15..25s left intentionally UNLABELED -> unlabeled_voiced_gap (error, 10s)
+                    # 30..36s: verified Mukhda labeled vistar -> bandish_phase_mismatch
+                    {"start": 30.0, "end": 36.0, "type": "vistar", "conf": 0.55},
+                    # 40..46s: sargam overlapping verified Mukhda -> sargam_bandish_contradiction
+                    {"start": 40.0, "end": 46.0, "type": "sargam", "conf": 0.80},
+                    # 50..56s: bol_taan overlapping Layer-2 sargam utterance -> slurred_sargam_as_bol_taan
+                    {"start": 50.0, "end": 56.0, "type": "bol_taan", "conf": 0.60},
+                    # 60..65s: bandish backed by unmatched Layer-2 cluster -> unmatched_bandish_cluster
+                    {"start": 60.0, "end": 65.0, "type": "bandish", "conf": 0.75},
+                    # 65..67s: sub-threshold 2.0s stub -> phase_stub (error)
+                    {"start": 65.0, "end": 67.0, "type": "vistar", "conf": 0.70},
+                ]
+            }
+            (rec / "expression.json").write_text(json.dumps(expr))
+
+            bandish = {
+                "sections": [
+                    {
+                        "start": 0.0,
+                        "end": 70.0,
+                        "occurrences": [
+                            {"start": 30.5, "end": 35.5, "sam": 35.0, "score": 0.45, "part": "sthayi"},
+                            {"start": 41.0, "end": 45.5, "sam": 45.0, "score": 0.48, "part": "sthayi"},
+                        ],
+                        "line_occurrences": [],
+                    }
+                ]
+            }
+            (rec / "bandish.json").write_text(json.dumps(bandish))
+
+            uroll = {
+                "clusters": [{"cluster": 7, "count": 3, "bandish_match": None}],
+                "utterances": [
+                    {"id": 1, "start": 50.2, "end": 55.8, "mode": "sargam", "cluster": None},
+                    {"id": 2, "start": 60.2, "end": 64.8, "mode": "bol", "cluster": 7},
+                ],
+            }
+            (rec / "work" / "utterance_roll.json").write_text(json.dumps(uroll))
+
+            rep = audit_phases("synth", data_dir=root, use_phonetic_roll=False)
+            kinds = set(rep["summary"]["by_kind"].keys())
+            self.assertIn("silent_phase_overhang", kinds)
+            self.assertIn("unlabeled_voiced_gap", kinds)
+            self.assertIn("bandish_phase_mismatch", kinds)
+            self.assertIn("sargam_bandish_contradiction", kinds)
+            self.assertIn("slurred_sargam_as_bol_taan", kinds)
+            self.assertIn("unmatched_bandish_cluster", kinds)
+            self.assertIn("phase_stub", kinds)
+            self.assertGreaterEqual(rep["summary"]["low_conf_count"], 2)
+            self.assertLess(rep["summary"]["health_score"], 75.0)
+
+        # 2. Catalog audited golden phase/bandish invariants must all pass cleanly
+        g = check_golden_invariants()
+        self.assertTrue(g["pass"], g["failures"])
+        self.assertGreaterEqual(g["total"], 19)
+
 
 if __name__ == "__main__":
     unittest.main()
