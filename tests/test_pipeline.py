@@ -1265,6 +1265,103 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertEqual(by_start[45]["type"], "taan")
         self.assertTrue(any(p["type"] == "bandish" and p["start"] == 60.0 and p["end"] == 66.0 for p in spec), spec)
 
+    def test_utterance_roll_segments_classifies_and_clusters(self) -> None:
+        import json
+        import tempfile
+        import numpy as np
+        from pathlib import Path
+        from pipeline.utterance_roll import build_utterance_roll
+
+        fps = 50.0
+        dur = 44.0
+        T = int(dur * fps)
+        labels = ["-", "a", "e", "i", "o", "u", "s", "r", "g", "m", "p", "d", "n", "h", "j", "v", "b"]
+        idx_of = {c: i for i, c in enumerate(labels)}
+        lp = np.full((T, len(labels)), -12.0, dtype=np.float32)
+        lp[:, 0] = -0.05
+
+        sw_c = {"S": 0.0, "r": 100.0, "g": 300.0, "M": 500.0, "P": 700.0, "d": 800.0, "n": 1000.0}
+        sw_seq = ["S", "r", "g", "M", "P", "d", "n"]
+        sw_ch = {"S": "s", "r": "r", "g": "g", "M": "m", "P": "p", "d": "d", "n": "n"}
+        c_step = 0.01
+        runs = []
+        notes = []
+
+        # 3 repeating bol utterances (mukhda 'm-a-n-s-a-m-a-j-h-b-o') ending near Sams 10, 20, 30
+        bol_pat = ["m", "a", "n", "s", "a", "m", "a", "j", "h", "b", "o"]
+        for t_sam in (10.0, 20.0, 30.0):
+            t0, t1 = t_sam - 3.2, t_sam + 0.1
+            runs.append([t0, [300.0] * int(round((t1 - t0) / c_step))])
+            notes.append({"t": t0, "dur": t1 - t0, "swara": "g", "octave": 0, "hz": 240.0})
+            for k, ch in enumerate(bol_pat):
+                f = int(round((t0 + 0.2 + k * 0.25) * fps))
+                lp[f : f + 3, 0] = -3.0
+                lp[f : f + 3, idx_of[ch]] = -0.1
+
+        # 1 sargam utterance at 33.0-37.5s (pitch-synchronized swaras)
+        c_sarg = []
+        for k in range(15):
+            sw = sw_seq[k % len(sw_seq)]
+            t_n = 33.0 + k * 0.30
+            c_sarg.extend([sw_c[sw]] * 30)
+            notes.append({"t": t_n, "dur": 0.28, "swara": sw, "octave": 0, "hz": 200.0})
+            f = int(round((t_n - 0.04) * fps))
+            lp[f : f + 3, 0] = -3.0
+            lp[f : f + 3, idx_of[sw_ch[sw]]] = -0.1
+            lp[f + 3 : f + 6, 0] = -2.0
+            lp[f + 3 : f + 6, idx_of["a"]] = -0.2
+        runs.append([33.0, c_sarg])
+
+        # 1 pure aakaar utterance at 39.0-42.0s (open 'a' only)
+        runs.append([39.0, [500.0] * 300])
+        notes.append({"t": 39.0, "dur": 3.0, "swara": "M", "octave": 0, "hz": 260.0})
+        for f in range(int(39.2 * fps), int(41.8 * fps), 4):
+            lp[f : f + 2, 0] = -1.5
+            lp[f : f + 2, idx_of["a"]] = -0.25
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td)
+            slug = "demo-utt"
+            d = data_dir / slug
+            (d / "work").mkdir(parents=True)
+            (d / "performance.json").write_text(json.dumps({
+                "raga": "todi",
+                "sa_hz": 200.0,
+                "swara_positions": sw_c,
+                "notes": notes,
+                "contour": {"step": c_step, "runs": runs},
+            }))
+            (d / "sam.json").write_text(json.dumps({
+                "sams": [{"t": 10.0, "cycle_s": 10.0}, {"t": 20.0, "cycle_s": 10.0}, {"t": 30.0, "cycle_s": 10.0}]
+            }))
+            # Create dummy vocals.wav and matching phonetic_roll.npz cache
+            wav_p = d / "work" / "vocals.wav"
+            wav_p.write_bytes(b"RIFF")
+            st = wav_p.stat()
+            np.savez_compressed(
+                d / "work" / "phonetic_roll.npz",
+                wav_mtime=np.float64(st.st_mtime),
+                wav_size=np.int64(st.st_size),
+                dur=np.float64(dur),
+                fps=np.float64(fps),
+                labels=np.array(labels, dtype="<U4"),
+                log_probs=lp.astype(np.float16),
+                vocal_rms=np.full(T, 0.12, dtype=np.float32),
+                speech_act=np.clip(1.0 - np.exp(lp[:, 0]), 0.0, 1.0).astype(np.float32),
+                utterances=np.zeros((0, 2), dtype=np.float32),
+            )
+            res = build_utterance_roll(slug, data_dir=data_dir)
+            self.assertTrue((d / "work" / "utterance_roll.json").is_file())
+            self.assertEqual(res["stats"]["utterances"], 5)
+            modes = [u["mode"] for u in res["utterances"]]
+            self.assertEqual(modes[:3], ["bol", "bol", "bol"], res["utterances"])
+            self.assertEqual(modes[3], "sargam", res["utterances"][3])
+            self.assertEqual(modes[4], "aakaar", res["utterances"][4])
+            # Unsupervised end-anchored clustering must group the 3 repeating mukhda bols into cluster 0
+            self.assertEqual(len(res["clusters"]), 1, res["clusters"])
+            self.assertEqual(res["clusters"][0]["count"], 3)
+            self.assertGreaterEqual(res["clusters"][0]["near_sam_frac"], 0.99)
+
     def test_analyze_recording_ignores_manual_phase_overrides_and_works_after_phase_notes(self) -> None:
         import json
         import tempfile

@@ -176,6 +176,8 @@ Because this automated 3-modality solver is more reliable than manual timestamp 
 
 The earlier tabla-only tracker (`pipeline/track_sam.py`), 1 ms stroke refiner (`pipeline/refine_sam.py`), and tap-propagation helper (`pipeline/propagate_taps.py`) remain in `pipeline/` for shared utilities (`TAAL_BAYAN_PROFILE`, `_Tabla`, `_FastGrid`) and `evals/sam_eval.py`.
 
+`pipeline.utterance_roll` builds a compact, breath-segmented phrase log (`data/<slug>/work/utterance_roll.json`, ~100–220 KB per track) directly from the cached continuous rolls (`performance.json`, `work/phonetic_roll.npz`, `sam.json`). Each utterance records its sung swara phrase, mode (`sargam`, `bol`, `aakaar`, `tarana`, `mixed`), CTC phonetic decode, Sam alignment, and unsupervised end-anchored repeating-bol cluster ID (automatically surfacing recurring mukhda/bandish lines and their cleanest representative clips without requiring lyrics).
+
 ## Where is it weakest? (`pipeline/report.py`)
 
 ```bash
