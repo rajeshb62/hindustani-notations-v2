@@ -618,10 +618,22 @@
      "score": 0.3
     },
     {
+     "sam": 2271.203,
+     "start": 2269.39,
+     "end": 2271.72,
+     "score": 0.237
+    },
+    {
      "sam": 2276.467,
      "start": 2274.81,
      "end": 2276.92,
      "score": 0.287
+    },
+    {
+     "sam": 2292.505,
+     "start": 2290.67,
+     "end": 2293.18,
+     "score": 0.233
     },
     {
      "sam": 2355.099,
@@ -758,11 +770,11 @@
    ],
    "stats": {
     "sams_checked": 112,
-    "detected": 24,
-    "line_detected": 41,
+    "detected": 26,
+    "line_detected": 42,
     "rejected_template": 2,
-    "rescued_template": 6,
-    "median_detected_score": 0.374,
+    "rescued_template": 8,
+    "median_detected_score": 0.357,
     "median_all_score": 0.07,
     "antara_start_auto": 2332.9
    },
@@ -776,7 +788,15 @@
      "sam": 2250.012
     },
     {
-     "start": 2270.05,
+     "start": 2269.39,
+     "end": 2270.885,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.237,
+     "sam": 2271.203
+    },
+    {
+     "start": 2270.885,
      "end": 2271.72,
      "part": "sthayi",
      "line_idx": 1,
@@ -791,11 +811,12 @@
      "sam": 2276.467
     },
     {
-     "start": 2289.65,
-     "end": 2291.83,
+     "start": 2290.67,
+     "end": 2293.18,
      "part": "sthayi",
-     "line_idx": 1,
-     "score": 0.355
+     "line_idx": 0,
+     "score": 0.233,
+     "sam": 2292.505
     },
     {
      "start": 2304.25,

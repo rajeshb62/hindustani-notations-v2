@@ -34,6 +34,18 @@
      "score": 0.357
     },
     {
+     "sam": 239.621,
+     "start": 236.99,
+     "end": 240.65,
+     "score": 0.221
+    },
+    {
+     "sam": 289.053,
+     "start": 286.39,
+     "end": 290.053,
+     "score": 0.353
+    },
+    {
      "sam": 398.066,
      "start": 395.19,
      "end": 398.52,
@@ -50,6 +62,12 @@
      "start": 445.15,
      "end": 448.45,
      "score": 0.422
+    },
+    {
+     "sam": 467.851,
+     "start": 466.03,
+     "end": 469.31,
+     "score": 0.392
     },
     {
      "sam": 477.221,
@@ -108,11 +126,11 @@
    ],
    "stats": {
     "sams_checked": 112,
-    "detected": 15,
-    "line_detected": 18,
-    "rejected_template": 4,
-    "rescued_template": 0,
-    "median_detected_score": 0.314,
+    "detected": 18,
+    "line_detected": 21,
+    "rejected_template": 2,
+    "rescued_template": 1,
+    "median_detected_score": 0.33,
     "median_all_score": 0.101,
     "antara_start_auto": 302.6
    },
@@ -174,6 +192,22 @@
      "score": 0.525
     },
     {
+     "start": 236.99,
+     "end": 240.65,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.221,
+     "sam": 239.621
+    },
+    {
+     "start": 286.39,
+     "end": 290.053,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.353,
+     "sam": 289.053
+    },
+    {
      "start": 395.19,
      "end": 398.52,
      "part": "sthayi",
@@ -196,6 +230,14 @@
      "line_idx": 0,
      "score": 0.422,
      "sam": 448.0
+    },
+    {
+     "start": 466.03,
+     "end": 469.31,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.392,
+     "sam": 467.851
     },
     {
      "start": 475.15,
@@ -310,6 +352,12 @@
      "score": 0.773
     },
     {
+     "sam": 1292.563,
+     "start": 1290.87,
+     "end": 1293.563,
+     "score": 0.293
+    },
+    {
      "sam": 1397.506,
      "start": 1395.93,
      "end": 1398.506,
@@ -348,11 +396,11 @@
    ],
    "stats": {
     "sams_checked": 66,
-    "detected": 10,
-    "line_detected": 14,
-    "rejected_template": 5,
+    "detected": 11,
+    "line_detected": 15,
+    "rejected_template": 4,
     "rescued_template": 0,
-    "median_detected_score": 0.413,
+    "median_detected_score": 0.4,
     "median_all_score": 0.122,
     "antara_start_auto": 1310.3
    },
@@ -413,6 +461,14 @@
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.609
+    },
+    {
+     "start": 1290.87,
+     "end": 1293.563,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.293,
+     "sam": 1292.563
     },
     {
      "start": 1395.93,

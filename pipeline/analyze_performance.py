@@ -1324,7 +1324,9 @@ def bandish_word_ranges(d: Path) -> tuple[list[tuple[float, float, float]], list
         if sec.get("kind") == "tarana":
             tarana.append((float(sec["start"]), float(sec["end"])))
         for o in sec.get("occurrences", []):
-            occ.append((float(o["start"]), float(o["end"]), float(o.get("score", 0.4))))
+            # Every `occurrences` entry is already 2-modality + Layer-2 verified per section
+            # (including slow Vilambit mukhdas whose raw MMS_FA score is 0.21..0.35).
+            occ.append((float(o["start"]), float(o["end"]), max(0.38, float(o.get("score", 0.4)))))
         for lo in sec.get("line_occurrences", []):
             if float(lo.get("score", 0.0)) >= 0.36:
                 occ.append((float(lo["start"]), float(lo["end"]), float(lo.get("score", 0.4))))

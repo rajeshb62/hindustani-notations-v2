@@ -721,18 +721,32 @@ def align_bandish(
         # --- Pass 2: Self-calibrated 2-modality Mukhda Template Verification ---
         # Phonetic template uses the aligned phrase span [ws, we] (tempo/beat-shift invariant!),
         # while melodic template uses the Sam-anchored contour [sam - tpl_pre, sam + tpl_post].
-        tpl_pre = min(3.2, pre_s)
-        tpl_post = min(1.0, post_s)
+        # Adaptive anchor floor handles slow Vilambit sections (where heavy meend lowers raw
+        # MMS_FA scores to 0.25-0.38) as cleanly as crisp Madhya/Drut sections.
+        tpl_pre = min(4.5, pre_s)
+        tpl_post = min(1.5, post_s)
+        anchor_floor = max(min_score + 0.03, 0.28)
         anchors = sorted(
             [
                 c
                 for c in raw_cands
                 if not c["is_ant_spot"]
-                and c["score"] >= max(min_score + 0.10, 0.42)
+                and c["score"] >= anchor_floor
                 and c["strong"] >= c["need_strong"]
             ],
             key=lambda x: -x["score"],
         )[:8]
+        if len(anchors) < 3:
+            anchors = sorted(
+                [
+                    c
+                    for c in raw_cands
+                    if not c["is_ant_spot"]
+                    and c["score"] >= min_score
+                    and c["strong"] >= c["need_strong"]
+                ],
+                key=lambda x: -x["score"],
+            )[:8]
 
         ref_pitch: np.ndarray | None = None
         ref_phon: np.ndarray | None = None
@@ -798,10 +812,18 @@ def align_bandish(
                         rejected_windows.append((c["ws"] - 0.2, max(c["we"], t_sam + 0.5)))
                         continue
             else:
-                # Rescue slightly slurred real Mukhda returns confirmed by BOTH templates (or bol cluster)
+                # Rescue slightly slurred real Mukhda returns confirmed by BOTH templates (or bol cluster).
+                # Uses a smooth joint 2-modality trade-off instead of brittle box corners so an
+                # ultra-tight melodic lock (e.g. 126c MAE, 0.71 phon) or strong phonetic lock
+                # (0.82 phon, 168c MAE) both clear cleanly while weak corners stay rejected.
                 if c["is_ant_spot"] or ref_phon is None:
                     continue
-                strong_2mod = ref_pitch is not None and p_mae <= 165.0 and ph_cos >= 0.72
+                strong_2mod = (
+                    ref_pitch is not None
+                    and p_mae <= 175.0
+                    and ph_cos >= 0.68
+                    and ((175.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
+                )
                 strong_cl = in_mukhda_cl and ph_cos >= 0.66
                 if not (strong_2mod or strong_cl):
                     continue

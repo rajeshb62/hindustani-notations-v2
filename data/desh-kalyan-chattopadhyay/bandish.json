@@ -21,6 +21,24 @@
      "score": 0.327
     },
     {
+     "sam": 318.048,
+     "start": 315.45,
+     "end": 319.048,
+     "score": 0.227
+    },
+    {
+     "sam": 443.615,
+     "start": 439.61,
+     "end": 444.06,
+     "score": 0.216
+    },
+    {
+     "sam": 505.68,
+     "start": 503.21,
+     "end": 506.13,
+     "score": 0.214
+    },
+    {
      "sam": 566.56,
      "start": 561.43,
      "end": 567.01,
@@ -69,6 +87,30 @@
      "score": 0.31
     },
     {
+     "sam": 1091.632,
+     "start": 1089.87,
+     "end": 1092.08,
+     "score": 0.216
+    },
+    {
+     "sam": 1201.729,
+     "start": 1199.33,
+     "end": 1202.18,
+     "score": 0.201
+    },
+    {
+     "sam": 1255.44,
+     "start": 1252.63,
+     "end": 1255.89,
+     "score": 0.264
+    },
+    {
+     "sam": 1360.372,
+     "start": 1356.36,
+     "end": 1360.82,
+     "score": 0.2
+    },
+    {
      "sam": 1603.083,
      "start": 1600.07,
      "end": 1604.15,
@@ -77,11 +119,11 @@
    ],
    "stats": {
     "sams_checked": 28,
-    "detected": 10,
-    "line_detected": 11,
+    "detected": 17,
+    "line_detected": 18,
     "rejected_template": 0,
-    "rescued_template": 0,
-    "median_detected_score": 0.345,
+    "rescued_template": 7,
+    "median_detected_score": 0.293,
     "median_all_score": 0.223,
     "antara_start_auto": 675.8
    },
@@ -117,6 +159,30 @@
      "line_idx": 0,
      "score": 0.327,
      "sam": 191.962
+    },
+    {
+     "start": 315.45,
+     "end": 319.048,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.227,
+     "sam": 318.048
+    },
+    {
+     "start": 439.61,
+     "end": 444.06,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.216,
+     "sam": 443.615
+    },
+    {
+     "start": 503.21,
+     "end": 506.13,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.214,
+     "sam": 505.68
     },
     {
      "start": 561.43,
@@ -183,6 +249,38 @@
      "sam": 1034.913
     },
     {
+     "start": 1089.87,
+     "end": 1092.08,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.216,
+     "sam": 1091.632
+    },
+    {
+     "start": 1199.33,
+     "end": 1202.18,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.201,
+     "sam": 1201.729
+    },
+    {
+     "start": 1252.63,
+     "end": 1255.89,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.264,
+     "sam": 1255.44
+    },
+    {
+     "start": 1356.36,
+     "end": 1360.82,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.2,
+     "sam": 1360.372
+    },
+    {
      "start": 1600.07,
      "end": 1604.15,
      "part": "sthayi",
@@ -205,6 +303,12 @@
    "post_sam_s": 1.4,
    "min_score": 0.24,
    "occurrences": [
+    {
+     "sam": 1657.774,
+     "start": 1655.0,
+     "end": 1659.35,
+     "score": 0.218
+    },
     {
      "sam": 1685.178,
      "start": 1682.52,
@@ -248,6 +352,12 @@
      "score": 0.578
     },
     {
+     "sam": 1866.52,
+     "start": 1862.98,
+     "end": 1867.89,
+     "score": 0.369
+    },
+    {
      "sam": 1871.541,
      "start": 1868.87,
      "end": 1872.81,
@@ -260,6 +370,12 @@
      "score": 0.419
     },
     {
+     "sam": 1949.594,
+     "start": 1945.75,
+     "end": 1950.04,
+     "score": 0.195
+    },
+    {
      "sam": 1954.56,
      "start": 1951.95,
      "end": 1956.15,
@@ -270,6 +386,12 @@
      "start": 1966.49,
      "end": 1970.16,
      "score": 0.397
+    },
+    {
+     "sam": 2099.413,
+     "start": 2095.93,
+     "end": 2099.86,
+     "score": 0.312
     },
     {
      "sam": 2136.159,
@@ -314,6 +436,12 @@
      "score": 0.351
     },
     {
+     "sam": 2370.847,
+     "start": 2366.95,
+     "end": 2372.57,
+     "score": 0.333
+    },
+    {
      "sam": 2374.097,
      "start": 2373.05,
      "end": 2375.13,
@@ -328,11 +456,11 @@
    ],
    "stats": {
     "sams_checked": 170,
-    "detected": 20,
-    "line_detected": 22,
-    "rejected_template": 4,
-    "rescued_template": 0,
-    "median_detected_score": 0.353,
+    "detected": 25,
+    "line_detected": 27,
+    "rejected_template": 1,
+    "rescued_template": 2,
+    "median_detected_score": 0.351,
     "median_all_score": 0.046,
     "antara_start_auto": 1851.3
    },
@@ -360,6 +488,14 @@
    "meaning": "Dark monsoon clouds have gathered and my heart finds no rest without my beloved; lightning flashes on all sides as the koel deepens the fire of longing.",
    "antara_start": 2006.0,
    "line_occurrences": [
+    {
+     "start": 1655.0,
+     "end": 1659.35,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.218,
+     "sam": 1657.774
+    },
     {
      "start": 1682.52,
      "end": 1686.08,
@@ -424,6 +560,14 @@
      "sam": 1825.339
     },
     {
+     "start": 1862.98,
+     "end": 1867.89,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.369,
+     "sam": 1866.52
+    },
+    {
      "start": 1868.87,
      "end": 1872.81,
      "part": "sthayi",
@@ -438,6 +582,14 @@
      "line_idx": 0,
      "score": 0.419,
      "sam": 1896.318
+    },
+    {
+     "start": 1945.75,
+     "end": 1950.04,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.195,
+     "sam": 1949.594
     },
     {
      "start": 1951.95,
@@ -461,6 +613,14 @@
      "part": "sthayi",
      "line_idx": 1,
      "score": 0.313
+    },
+    {
+     "start": 2095.93,
+     "end": 2099.86,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.312,
+     "sam": 2099.413
     },
     {
      "start": 2134.27,
@@ -517,6 +677,14 @@
      "line_idx": 0,
      "score": 0.351,
      "sam": 2335.859
+    },
+    {
+     "start": 2366.95,
+     "end": 2372.57,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.333,
+     "sam": 2370.847
     },
     {
      "start": 2373.05,
