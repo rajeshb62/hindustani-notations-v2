@@ -34,8 +34,6 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-import torch
-import torchaudio
 
 from .phonetic_roll import build_phonetic_roll, load_phonetic_roll
 from .run import DATA
@@ -94,12 +92,17 @@ def _find_mukhda_line_idx(sec: dict, sthayi_raw: list) -> int:
 
 def _load_roll_aligner():
     """Lightweight MMS_FA tokenizer + forced aligner (no neural weights loaded)."""
+    import torchaudio
+
     bundle = torchaudio.pipelines.MMS_FA
     return bundle, None, None, bundle.get_tokenizer(), bundle.get_aligner()
 
 
 def _load_aligner():
     """Full MMS_FA neural aligner context (fallback when phonetic_roll.npz is missing)."""
+    import torch
+    import torchaudio
+
     bundle = torchaudio.pipelines.MMS_FA
     device = torch.device(
         "cuda"
@@ -134,6 +137,8 @@ def _spot_roll_window(
         seg_rms = vocal_rms[i0:i1]
         if float(np.sqrt(np.mean(seg_rms * seg_rms))) < 0.008:
             return 0.0, t0, t1, []
+
+    import torch
 
     lp = np.asarray(log_probs[i0:i1], dtype=np.float32)
     # Exact match to torchaudio MMS_FA `append_star=True` (zero column in log-prob space)
@@ -191,6 +196,9 @@ def _spot_window(
         y = y.mean(axis=1)
     if float(np.sqrt(np.mean(y * y))) < 0.008:
         return 0.0, t0, t1, []
+    import torch
+    import torchaudio
+
     wf = torch.from_numpy(y).unsqueeze(0)
     if info_sr != bundle.sample_rate:
         wf = torchaudio.functional.resample(wf, info_sr, bundle.sample_rate)
