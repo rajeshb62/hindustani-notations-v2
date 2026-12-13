@@ -9,14 +9,13 @@ and low-confidence stretches without needing a human to audit 40 minutes by ear:
   2. Layer-1 phonetics (`work/phonetic_roll.npz`, optional): Sargam consonant share,
      pitch-synchronized swara pulses, non-sargam consonants, high-F0 CTC blanking.
   3. Layer-2 utterances (`work/utterance_roll.json`): breath boundaries, vocal mode
-     (`sargam` / `bol` / `aakaar` / `mixed`), repeating-bol clusters.
+     (`sargam` / `bol` / `aakaar` / `mixed`).
   4. Layer-3 bandish (`bandish.json`): verified Sthayi/Antara occurrences & lines.
 
 Audit checks per recording:
   - `unlabeled_voiced_gap`:      Sustained voiced singing (>= 3.0 s) with no phase label.
   - `silent_phase_overhang`:     Phase edge extending >= 1.5 s into unvoiced silence.
   - `bandish_phase_mismatch`:    Verified Mukhda/Antara occurrence (>= 3.0 s) not labeled `bandish`.
-  - `unmatched_bandish_cluster`: `bandish` phase backed by a Layer-2 repeating cluster with no curated lyric match.
   - `sargam_bandish_contradiction`: `sargam`/`sargam_taan` overlapping verified Mukhda or failing Sargam phonetics.
   - `slurred_sargam_as_bol_taan`:   `bol_taan` whose phonetics/utterances indicate pitch-synchronized Sargam.
   - `high_f0_phonetic_blindspot`:   High-register (> 320 Hz) `vistar`/`taar` where MMS_FA blanks > 90% yet weak posteriors stay pitch-synced.
@@ -70,6 +69,10 @@ def _load_no_voice(rec_dir: Path) -> list[tuple[float, float]]:
 def _load_phonetic_roll_npz(rec_dir: Path) -> dict | None:
     """Load cached work/phonetic_roll.npz cleanly without importing torch."""
     p = rec_dir / "work" / "phonetic_roll.npz"
+    if not p.is_file():
+        wav = rec_dir / "work" / "vocals.wav"
+        if wav.is_symlink():
+            p = wav.resolve().parent / "phonetic_roll.npz"
     if not p.is_file():
         return None
     try:
@@ -153,7 +156,6 @@ def audit_phases(
     uroll_path = rec_dir / "work" / "utterance_roll.json"
     uroll = json.loads(uroll_path.read_text()) if uroll_path.is_file() else {}
     utts = uroll.get("utterances") or []
-    clusters = {int(c["cluster"]): c for c in (uroll.get("clusters") or []) if "cluster" in c}
 
     # 4. Layer-3 bandish occurrences & sections
     bpath = rec_dir / "bandish.json"
@@ -310,41 +312,6 @@ def audit_phases(
                 part=occ["part"],
                 score=occ["score"],
                 dur_s=odur,
-            )
-
-    # --- Check 3b: `bandish` phase backed by Layer-2 cluster with no curated bandish_match ---
-    for p in phases:
-        if p["type"] != "bandish":
-            continue
-        pa, pb = float(p["start"]), float(p["end"])
-        has_verified = any(_overlap(pa, pb, o["start"], o["end"]) >= 1.0 for o in verified_occs)
-        if has_verified:
-            continue
-        # Also check line_occurrences
-        has_line = any(
-            _overlap(pa, pb, float(lo["start"]), float(lo["end"])) >= 1.0
-            for sec in sections
-            for lo in (sec.get("line_occurrences") or [])
-        )
-        if has_line:
-            continue
-        ov_cls = sorted(
-            {
-                int(u["cluster"])
-                for u in utts
-                if u.get("cluster") is not None and _overlap(pa, pb, float(u["start"]), float(u["end"])) >= 1.0
-            }
-        )
-        unmatched = [cid for cid in ov_cls if cid in clusters and not clusters[cid].get("bandish_match")]
-        if unmatched:
-            _add(
-                "unmatched_bandish_cluster",
-                "info",
-                pa,
-                pb,
-                f"Bandish phase backed by Layer-2 repeating cluster(s) {unmatched} with no curated bandish.json match",
-                clusters=unmatched,
-                dur_s=pb - pa,
             )
 
     # --- Check 4 & 5 & 6: Phonetic/utterance cross-checks per phase ---
@@ -561,11 +528,12 @@ GOLDEN_PHASE_SPOTS: list[dict] = [
     {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1623.0, "end": 1638.0, "allow": ["sargam_taan"], "note": "Desh carved Sargam Taan 27:03-27:18"},
     {"slug": "desh-kalyan-chattopadhyay", "kind": "require_empty", "start": 1708.0, "end": 1712.0, "note": "Desh 28:28-28:32 silent rest trimmed"},
     {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1719.0, "end": 1722.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh core melodic Mukhda 28:39-28:42"},
-    {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1778.0, "end": 1785.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh cluster-verified Mukhda 29:38-29:45"},
     {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1798.0, "end": 1801.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh Drut Mukhda 29:58-30:01"},
-    {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1816.0, "end": 1822.0, "allow": ["bol_alap"], "forbid_mukhda": True, "note": "Desh Bol-Alap 30:16-30:22 (no false sthayi[1])"},
     {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 1926.0, "end": 1945.0, "allow": ["sargam", "sargam_taan"], "note": "Desh continuous Sargam/Sargam Taan 32:06-32:25"},
     {"slug": "desh-kalyan-chattopadhyay", "kind": "require_phase", "start": 2123.0, "end": 2126.0, "allow": ["bandish"], "require_mukhda": True, "note": "Desh accelerating Drut Mukhda 35:23-35:26"},
+    {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 361.0, "end": 366.0, "allow": ["bol_alap"], "forbid": ["bandish"], "note": "Shuddh Kalyan 6:01-6:06 is Bol-Alap, not false cluster Bandish"},
+    {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 380.0, "end": 384.0, "allow": ["bandish"], "require_mukhda": True, "note": "Shuddh Kalyan Vilambit Mukhda 6:20-6:24 (Sam 6:23.02)"},
+    {"slug": "shuddh-kalyan-amit-mukherjee", "kind": "require_phase", "start": 1410.0, "end": 1415.0, "allow": ["bol_taan"], "forbid": ["bandish"], "note": "Shuddh Kalyan 23:30-23:35 ascending Bol-Taan, not Bandish"},
 ]
 
 

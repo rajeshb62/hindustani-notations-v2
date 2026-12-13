@@ -49,6 +49,10 @@ Organized into four dedicated tracks for future improvement runs:
 - **Observed behavior:** At `desh-kalyan-chattopadhyay` `34:55.9–34:59.9` (`taar_frac = 0.80`), Pass 3 scored `antara[0]` (*"daamini chamak janaayi"*) at `0.427` (`[0.46, 0.34, 0.49]`), whereas Pass 1 accepted Sthayi `Kaari badariyaa` at `0.312` despite an `817 c` pitch MAE against the Sthayi Mukhda template (it survived because `ph_cos = 0.67 >= 0.62`).
 - **Proposed solution:** In Pass 2/3, when a raw Sthayi Mukhda match has extreme melodic disagreement (`p_mae > 450 c`, > 4.5 semitones off the Mukhda tune!) and a curated Antara line beats it cleanly in Pass 3, prefer the Antara line rather than mislabeling a Taar Antara landing as the Sthayi Mukhda.
 
+### 2.5 Curated Sahitya Verification — `desh-kalyan-chattopadhyay` Drut `sthayi[1]` Mismatch
+- **Observed discrepancy (verified by ear):** In `data/desh-kalyan-chattopadhyay/bandish.json` Drut section (*"Kaari badariyaa gheri aayi"*), `sthayi[1]` is currently listed as *"Piya bin laage naa mora jiyaa"* (`पिया बिन लागे ना मोरा जिया`), followed by Antara *"Chahun disi se daamini chamak janaayi"* / *"Koyal kuhu-kuhu hiya mein birahaa agan badhaayi"*. However, at **`30:16–30:22`** Pt. Kalyan Chattopadhyay clearly sings ***"Chahun or andhiyaari chhaayi"*** as the second line of the Bandish (not *"Piya bin laage naa mora jiyaa"*), which also caused a previous regression check to mislabel `30:16–30:22` as `Bol-Alap`.
+- **Proposed solution:** Re-verify the full Drut Sthayi and Antara lyrics of `desh-kalyan-chattopadhyay` by ear against the recording, update `bandish.json` (`sthayi` / `antara` text & Devanagari), and re-run `align_bandish` + `analyze_performance` on `desh-kalyan-chattopadhyay`.
+
 ---
 
 ## 3. Sam Marking & Taal Tracking
@@ -76,3 +80,7 @@ Organized into four dedicated tracks for future improvement runs:
 ### 4.3 Golden Audited Regression Suite in `evals/`
 - **Observed lesson:** Throughout this worktree, auditing real musical timestamps across `desh-kalyan-chattopadhyay`, `yaman-madhav-umdekar`, `todi-ashwini-bhide`, and `malkauns-prabha-atre` caught subtle regressions immediately (e.g. `binary_closing` edge erosion, single-Sam tempo jitter, island absorption of confident Sargam).
 - **Proposed solution:** Formalize our audited golden-spot invariants (Sargam precision, Mukhda recall/rejection, Antara tagging, anti-flicker `rapid_4_in_12s`) as an automated `evals/phase_bandish_audit.py` regression script runnable in CI and before every future improvement commit.
+
+### 4.4 Sparse Held-Note Sargam Cadences Before Mukhda
+- **Observed gap (parked for later):** At `shuddh-kalyan-amit-mukherjee` `26:19–26:27` (Avartan 1 tail before Mukhda *"E karam"*), Pt. Amit Mukherjee sings slow, sparse swara names with a long ~3 s held *"Saaaa..."* followed by *"Dha Pa Dha"* into the Mukhda (`26:27`). Because consonant density drops during the sustained vowel and the phrase flows directly into the Mukhda breath without a following Sargam section to bridge to, it currently stays `Vistar` (similarly brief pre-Mukhda / post-Mukhda edge gaps at `25:29–25:40` and `27:24–27:30`).
+- **Proposed solution:** Revisit only if a clean, high-precision utterance-level Sargam detector emerges (e.g. from a singing-trained phonetic encoder in **1.1**) that can distinguish sparse held swara names from *aakaar* without triggering false positives on Hindi lyrics.

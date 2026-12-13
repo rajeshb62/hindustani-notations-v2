@@ -192,12 +192,6 @@
      "score": 0.39
     },
     {
-     "sam": 409.62,
-     "start": 407.11,
-     "end": 410.07,
-     "score": 0.25
-    },
-    {
      "sam": 418.48,
      "start": 416.83,
      "end": 418.93,
@@ -216,6 +210,12 @@
      "score": 0.399
     },
     {
+     "sam": 688.315,
+     "start": 686.63,
+     "end": 689.57,
+     "score": 0.242
+    },
+    {
      "sam": 691.36,
      "start": 688.75,
      "end": 692.36,
@@ -226,6 +226,12 @@
      "start": 693.09,
      "end": 695.49,
      "score": 0.276
+    },
+    {
+     "sam": 697.26,
+     "start": 695.13,
+     "end": 697.71,
+     "score": 0.167
     },
     {
      "sam": 763.542,
@@ -248,13 +254,13 @@
    ],
    "stats": {
     "sams_checked": 170,
-    "detected": 10,
-    "line_detected": 12,
+    "detected": 11,
+    "line_detected": 14,
     "rejected_template": 0,
-    "rescued_template": 1,
-    "median_detected_score": 0.278,
+    "rescued_template": 2,
+    "median_detected_score": 0.276,
     "median_all_score": 0.026,
-    "antara_start_auto": 688.5
+    "antara_start_auto": 689.0
    },
    "composer": "Attributed to Miyan Tansen",
    "sthayi": [
@@ -290,11 +296,10 @@
     },
     {
      "start": 404.0,
-     "end": 410.07,
+     "end": 406.53,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.458,
-     "sam": 409.62
+     "score": 0.458
     },
     {
      "start": 416.83,
@@ -328,7 +333,15 @@
      "sam": 439.3
     },
     {
-     "start": 688.5,
+     "start": 686.63,
+     "end": 689.035,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.242,
+     "sam": 688.315
+    },
+    {
+     "start": 689.035,
      "end": 689.975,
      "part": "antara",
      "line_idx": 1,
@@ -344,11 +357,19 @@
     },
     {
      "start": 693.09,
-     "end": 695.49,
+     "end": 695.31,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.276,
      "sam": 694.398
+    },
+    {
+     "start": 695.31,
+     "end": 697.71,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.167,
+     "sam": 697.26
     },
     {
      "start": 762.91,

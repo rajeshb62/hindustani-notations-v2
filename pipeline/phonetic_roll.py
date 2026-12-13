@@ -221,10 +221,21 @@ def build_phonetic_roll(
     return {k: (float(v) if np.ndim(v) == 0 else v) for k, v in payload.items()}
 
 
+def phonetic_roll_path(rec_dir: Path) -> Path:
+    """Resolve phonetic_roll.npz alongside the real vocals.wav so worktrees share one cache."""
+    local = rec_dir / "work" / "phonetic_roll.npz"
+    if local.is_file() and not local.is_symlink():
+        return local
+    wav = rec_dir / "work" / "vocals.wav"
+    if wav.is_symlink():
+        return wav.resolve().parent / "phonetic_roll.npz"
+    return local
+
+
 def load_phonetic_roll(slug: str, *, force: bool = False, model_ctx: tuple | None = None) -> dict:
     d = DATA / slug
     return build_phonetic_roll(
-        d / "work" / "vocals.wav", d / "work" / "phonetic_roll.npz", force=force, model_ctx=model_ctx
+        d / "work" / "vocals.wav", phonetic_roll_path(d), force=force, model_ctx=model_ctx
     )
 
 

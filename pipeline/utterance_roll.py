@@ -12,9 +12,7 @@ Fuses Layer-1 continuous acoustic rolls (zero audio re-reading once rolls exist)
 
 Each utterance captures one breath-bounded (or phrase-valley / post-Sam split) vocal phrase
 with its sung swaras, vocal mode (`sargam` | `bol` | `aakaar` | `tarana` | `mixed`),
-CTC-decoded phonetic skeleton, pitch-sync metrics, Sam alignment, and unsupervised
-repeating-phrase cluster ID (automatically surfacing Sthayi mukhda & Antara candidates
-without needing lyrics).
+CTC-decoded phonetic skeleton, pitch-sync metrics, and Sam alignment.
 
 Usage:
     .venv/bin/python -m pipeline.utterance_roll malkauns-prabha-atre
@@ -66,12 +64,14 @@ def _segment_utterances(
     phonetic_roll: dict | None,
     sams: list[float],
     duration: float,
+    mukhda_starts: list[float] | None = None,
 ) -> list[tuple[float, float]]:
     """Segment continuous singing into breath-bounded vocal phrases.
 
     Starts from voiced pitch contour runs (backed by phonetic vocal_rms), closes brief
-    <= 260 ms intra-phrase stops, and splits overly long legato breaths (> 9 s) cleanly
-    at post-Sam phrase resolutions (Sam + 0.45 s) or local vocal RMS valleys.
+    <= 260 ms intra-phrase stops, splits unbroken pre-Mukhda breaths cleanly at verified
+    Mukhda starts (when >= 1.8 s of singing precedes the Mukhda), and splits overly long
+    legato breaths (> 9 s) at post-Sam resolutions (Sam + 0.45 s) or local vocal RMS valleys.
     """
     fps = 50.0
     n_f = max(1, int(math.ceil(duration * fps)))
@@ -115,6 +115,22 @@ def _segment_utterances(
         t0, t1 = s / fps, e / fps
         if t1 - t0 >= MIN_UTT_DUR_S:
             raw_spans.append((t0, t1))
+
+    # Split unbroken pre-Mukhda breaths cleanly at verified Mukhda starts (e.g. Sargam running
+    # directly into the Mukhda without a breath pause), then split > MAX_BREATH_DUR_S spans.
+    mk_arr = np.asarray(sorted(mukhda_starts), dtype=np.float64) if mukhda_starts else np.empty(0, dtype=np.float64)
+    if mk_arr.size:
+        split_spans: list[tuple[float, float]] = []
+        for t0, t1 in raw_spans:
+            in_mk = mk_arr[(mk_arr >= t0 + 1.8) & (mk_arr <= t1 - 1.2)]
+            if in_mk.size:
+                pts_m = sorted(set([t0] + [float(x) for x in in_mk] + [t1]))
+                for a, b in zip(pts_m[:-1], pts_m[1:]):
+                    if b - a >= MIN_UTT_DUR_S:
+                        split_spans.append((a, b))
+            else:
+                split_spans.append((t0, t1))
+        raw_spans = split_spans
 
     # Split long legato breaths (> MAX_BREATH_DUR_S) at post-Sam resolution or deep RMS valleys
     sam_arr = np.asarray(sorted(sams), dtype=np.float64) if sams else np.empty(0, dtype=np.float64)
@@ -252,30 +268,59 @@ def _classify_utterance_mode(
     if in_tarana:
         return "tarana", 0.90, metrics
 
-    # 1. Strong pitch-synchronized Sargam (even in slow vilambit or fast repeated-tetrachord runs)
+    # 1. Strong pitch-synchronized Sargam (even in slow vilambit or fast repeated-tetrachord runs).
+    #    Allow slightly rounded vowels (ou <= 0.14-0.15) when consonants are strong pitch-synced Sargam
+    #    (e.g. Bengali-inflected Pa/Ma/Ga), and allow lower hit_s (>= 0.20) on held slow/soft Sargam
+    #    when pitch-sync is overwhelmingly strong (sync >= 2.0, clean vowels).
     s_share_ok = (s_share >= 0.60) or (mp_r >= 1.05)
     not_bandish = not (bandish_hit is not None and bandish_hit["score"] >= 0.45)
+    if s_share >= 0.95 and ((sync >= 1.55 and mp_r >= 0.85) or (sync >= 1.38 and hit_s >= 0.45)):
+        ou_max = 0.155
+    elif s_share >= 0.80 and hit_s >= 0.40 and sync >= 1.38:
+        ou_max = 0.135
+    else:
+        ou_max = 0.11
     is_sync_sargam = (
         sync >= 1.38
         and s_share_ok
         and sp_r >= 0.55
         and (hit_s >= 0.34 or mp_r >= 0.62)
-        and ou <= 0.11
+        and ou <= ou_max
         and ho <= 0.28
+        and not_bandish
+    )
+    is_high_sync_held_sargam = (
+        sync >= 2.00
+        and s_share >= 0.65
+        and sp_r >= 0.40
+        and hit_s >= 0.20
+        and ou <= 0.075
+        and ho <= 0.25
         and not_bandish
     )
     # Fast repeated-tetrachord Sargam can have a high shifted null (lower sync ratio)
     # while still maintaining very high absolute pitch-matched swara hit density & clean vowels.
     is_dense_sargam = (
-        hit_s >= 0.55
-        and mp_r >= 0.75
-        and s_share >= 0.72
-        and ou <= 0.06
+        (
+            (hit_s >= 0.55 and mp_r >= 0.75 and s_share >= 0.72 and ou <= 0.06)
+            or (hit_s >= 0.70 and mp_r >= 0.75 and s_share >= 0.65 and ou <= 0.07)
+        )
         and ho <= 0.25
         and not_bandish
     )
-    if is_sync_sargam or is_dense_sargam:
-        conf = min(0.98, 0.65 + 0.15 * min(1.5, max(0.0, sync - 1.30)) + 0.15 * min(1.0, hit_s / 0.8))
+    # Repeated-swara Sargam (e.g. "Pa Ma Ga Ga Ga Re Dha") raises the shifted null baseline
+    # slightly while keeping 100% pure Sargam consonants matching their exact underlying swaras.
+    is_rep_sargam = (
+        s_share >= 0.95
+        and sp_r >= 0.70
+        and mp_r >= 0.80 * sp_r
+        and sync >= 1.25
+        and ou <= 0.11
+        and ho <= 0.25
+        and not_bandish
+    )
+    if is_sync_sargam or is_high_sync_held_sargam or is_dense_sargam or is_rep_sargam:
+        conf = min(0.98, 0.65 + 0.15 * min(1.5, max(0.0, sync - 1.20)) + 0.15 * min(1.0, hit_s / 0.8))
         return "sargam", round(conf, 3), metrics
 
     # 2. Pure Aakaar (open vowel, very low consonant articulation)
@@ -297,164 +342,6 @@ def _classify_utterance_mode(
     if tot_p_r >= 0.45 or cr >= 1.35:
         return "mixed", 0.58, metrics
     return "aakaar", 0.65, metrics
-
-
-def _build_utterance_embedding(
-    probs: np.ndarray,
-    fps: float,
-    a: float,
-    b: float,
-    *,
-    n_bins: int = 6,
-    tail_s: float = 4.0,
-) -> np.ndarray | None:
-    """Fixed-length normalized phonetic embedding combining end-anchored trajectory + global profile.
-
-    End-anchoring to the final <= 4.0 s aligns recurring mukhdas that land on Sam even when
-    the singer's breath started earlier or later in the cycle.
-    """
-    T = probs.shape[0]
-    i0 = max(0, int(round(a * fps)))
-    i1 = min(T, int(round(b * fps)))
-    if i1 - i0 < 12:
-        return None
-    sub_all = probs[i0:i1, 1:].astype(np.float64)
-    p_nb = 1.0 - probs[i0:i1, 0].astype(np.float64)
-    act = np.where(p_nb >= 0.12)[0]
-    if act.size < 6:
-        return None
-    # Active span trimmed of trailing silence; focus end-anchored bins on final <= tail_s
-    last_a = int(act[-1]) + 1
-    first_a = max(int(act[0]), last_a - int(round(tail_s * fps)))
-    sub = sub_all[first_a:last_a]
-    if sub.shape[0] < n_bins:
-        return None
-    edges = np.linspace(0, sub.shape[0], n_bins + 1).astype(int)
-    bins = np.zeros((n_bins, sub.shape[1]), dtype=np.float64)
-    for k in range(n_bins):
-        s0, s1 = edges[k], max(edges[k] + 1, edges[k + 1])
-        bins[k] = sub[s0:s1].mean(axis=0)
-    # Concatenate end-anchored temporal trajectory + order-invariant phonetic bag profile
-    bag = sub.mean(axis=0)
-    vec = np.concatenate([bins.ravel(), bag * math.sqrt(n_bins * 0.8)])
-    nrm = float(np.linalg.norm(vec))
-    if nrm < 1e-4:
-        return None
-    return vec / nrm
-
-
-def _cluster_repeating_bol_utterances(
-    utterances: list[dict],
-    probs: np.ndarray | None,
-    fps: float,
-    *,
-    sim_thresh: float = 0.56,
-    min_cluster_size: int = 3,
-) -> list[dict]:
-    """Unsupervised greedy medoid clustering of repeating bol/mixed utterances.
-
-    Discovers Sthayi mukhda & Antara lyric families purely from end-anchored phonetic
-    similarity — zero lyrics needed. Mutates `utterances[i]["cluster"]` in place.
-    """
-    if probs is None:
-        return []
-    cand_indices: list[int] = []
-    vecs: list[np.ndarray] = []
-    for idx, u in enumerate(utterances):
-        if u["mode"] not in ("bol", "mixed"):
-            continue
-        phon = u.get("phonetic", "")
-        cons_n = sum(1 for ch in phon if ch.isalpha() and ch not in VOWEL_CHARS)
-        if u["dur"] < 0.8 or cons_n < 3:
-            continue
-        emb = _build_utterance_embedding(probs, fps, u["start"], u["end"])
-        if emb is not None:
-            cand_indices.append(idx)
-            vecs.append(emb)
-    if len(cand_indices) < min_cluster_size:
-        return []
-
-    V = np.vstack(vecs)
-    # Subtract corpus-wide mean vector when there is a diverse background (>= 8 bol utterances)
-    # so shared 'a'/blank bias doesn't collapse clusters without zeroing out small homogeneous sets.
-    if len(V) >= 8:
-        V = V - V.mean(axis=0, keepdims=True)
-        nrms = np.linalg.norm(V, axis=1, keepdims=True)
-        valid = nrms[:, 0] > 1e-4
-        if int(valid.sum()) < min_cluster_size:
-            return []
-        cand_indices = [cand_indices[i] for i in range(len(cand_indices)) if valid[i]]
-        V = V[valid] / nrms[valid]
-
-    sim = V @ V.T
-    adj = sim >= sim_thresh
-
-    assigned = np.zeros(len(cand_indices), dtype=bool)
-    raw_clusters: list[list[int]] = []
-    while True:
-        # Pick unassigned node with highest number of unassigned neighbors
-        rem = ~assigned
-        if int(rem.sum()) < min_cluster_size:
-            break
-        deg = (adj & rem[None, :]).sum(axis=1) * rem
-        best_i = int(np.argmax(deg))
-        if int(deg[best_i]) < min_cluster_size:
-            break
-        members = np.where(adj[best_i] & rem)[0]
-        assigned[members] = True
-        raw_clusters.append([cand_indices[m] for m in members])
-
-    # Sort clusters by size descending, assign IDs, and summarize cleanly
-    raw_clusters.sort(key=lambda c: -len(c))
-    summaries: list[dict] = []
-    for cid, u_idxs in enumerate(raw_clusters):
-        u_idxs.sort()
-        for ui in u_idxs:
-            utterances[ui]["cluster"] = cid
-        members_u = [utterances[ui] for ui in u_idxs]
-        d_med = float(np.median([u["dur"] for u in members_u]))
-        near_sam = sum(
-            1 for u in members_u
-            if u.get("sam_rel_s") is not None and -1.5 <= float(u["sam_rel_s"]) <= 1.5
-        )
-        taar_m = float(np.mean([u["taar_frac"] for u in members_u]))
-        # Rank cleanest representative clips (high consonant clarity + rich phonetic decode + near median duration)
-        ranked = sorted(
-            members_u,
-            key=lambda u: -(
-                len(u.get("phonetic", "")) * 0.4
-                + u["phonetic_metrics"]["cons_s"] * 1.2
-                + (1.5 if u.get("bandish") else 0.0)
-                - abs(u["dur"] - d_med) * 0.5
-            ),
-        )
-        reps = [
-            {
-                "id": r["id"],
-                "start": r["start"],
-                "end": r["end"],
-                "phonetic": r["phonetic"],
-                "swaras": r["swaras"],
-            }
-            for r in ranked[:3]
-        ]
-        # Summarize any automated bandish.json line match (for verification; clustering was lyric-free)
-        b_lines = [u["bandish"]["line"] for u in members_u if u.get("bandish")]
-        b_top = max(set(b_lines), key=b_lines.count) if b_lines else None
-        entry: dict = {
-            "cluster": cid,
-            "count": len(members_u),
-            "med_dur": round(d_med, 2),
-            "near_sam_frac": round(near_sam / len(members_u), 2),
-            "taar_frac": round(taar_m, 2),
-            "time_range": [members_u[0]["start"], members_u[-1]["end"]],
-            "consensus_phonetic": reps[0]["phonetic"] if reps else "",
-            "representative_clips": reps,
-        }
-        if b_top is not None:
-            entry["bandish_match"] = b_top
-        summaries.append(entry)
-    return summaries
 
 
 def build_utterance_roll(
@@ -529,7 +416,8 @@ def build_utterance_roll(
         probs = np.exp(np.clip(lp, -15.0, 0.0))
         labels = [str(x) for x in phonetic_roll["labels"]]
 
-    spans = _segment_utterances(perf, phonetic_roll, sams, duration)
+    mk_starts = [bo["start"] for bo in bandish_occs if bo["score"] >= 0.25]
+    spans = _segment_utterances(perf, phonetic_roll, sams, duration, mukhda_starts=mk_starts)
     sam_arr = np.asarray(sams, dtype=np.float64) if sams else np.empty(0, dtype=np.float64)
     n_sec = cf["voiced_s"].size
 
@@ -603,8 +491,6 @@ def build_utterance_roll(
             row["bandish"] = b_hit
         utterances.append(row)
 
-    clusters = _cluster_repeating_bol_utterances(utterances, probs, p_fps)
-
     mode_counts = {m: 0 for m in ("sargam", "bol", "aakaar", "tarana", "mixed")}
     mode_durs = {m: 0.0 for m in ("sargam", "bol", "aakaar", "tarana", "mixed")}
     for u in utterances:
@@ -622,10 +508,7 @@ def build_utterance_roll(
             "voiced_dur_s": round(sum(u["dur"] for u in utterances), 1),
             "mode_counts": mode_counts,
             "mode_durs_s": mode_durs,
-            "repeating_bol_clusters": len(clusters),
-            "clustered_utterances": sum(c["count"] for c in clusters),
         },
-        "clusters": clusters,
         "utterances": utterances,
     }
     if write:
@@ -648,15 +531,9 @@ def main() -> int:
         p = DATA / slug / "work" / "utterance_roll.json"
         kb = p.stat().st_size / 1024.0 if p.exists() else 0.0
         st = res["stats"]
-        top_cl = res["clusters"][0] if res["clusters"] else None
-        top_s = (
-            f"top_cl(n={top_cl['count']}, sam={top_cl['near_sam_frac']:.0%}, '{top_cl['consensus_phonetic'][:22]}')"
-            if top_cl
-            else "no_clusters"
-        )
         print(
             f"=== {slug:30s}: {st['utterances']:3d} utts ({kb:5.1f} KB) | "
-            f"modes={st['mode_counts']} | clusters={st['repeating_bol_clusters']} ({top_s}) ===",
+            f"modes={st['mode_counts']} ===",
             flush=True,
         )
     return 0

@@ -1265,7 +1265,7 @@ class DynamicsAndGlide(unittest.TestCase):
         self.assertEqual(by_start[45]["type"], "taan")
         self.assertTrue(any(p["type"] == "bandish" and p["start"] == 60.0 and p["end"] == 66.0 for p in spec), spec)
 
-    def test_utterance_roll_segments_classifies_and_clusters(self) -> None:
+    def test_utterance_roll_segments_and_classifies(self) -> None:
         import json
         import tempfile
         import numpy as np
@@ -1357,12 +1357,9 @@ class DynamicsAndGlide(unittest.TestCase):
             self.assertEqual(modes[:3], ["bol", "bol", "bol"], res["utterances"])
             self.assertEqual(modes[3], "sargam", res["utterances"][3])
             self.assertEqual(modes[4], "aakaar", res["utterances"][4])
-            # Unsupervised end-anchored clustering must group the 3 repeating mukhda bols into cluster 0
-            self.assertEqual(len(res["clusters"]), 1, res["clusters"])
-            self.assertEqual(res["clusters"][0]["count"], 3)
-            self.assertGreaterEqual(res["clusters"][0]["near_sam_frac"], 0.99)
+            self.assertNotIn("clusters", res)
 
-    def test_layer2_utterance_priors_enable_bol_alap_and_bandish_clusters(self) -> None:
+    def test_layer2_utterance_priors_enable_bol_alap_without_clustering(self) -> None:
         import numpy as np
         from pipeline.analyze_performance import extract_utterance_priors, specialize_phases
 
@@ -1370,25 +1367,18 @@ class DynamicsAndGlide(unittest.TestCase):
         n_sec = int(dur)
         ur = {
             "utterances": [
-                # 3 repeating bandish-cluster utterances (even without bandish.json!)
-                {"start": 5.0, "end": 9.0, "mode": "bol", "mode_conf": 0.85, "cluster": 0,
-                 "phonetic_metrics": {"sync": 0.9, "s_share": 0.45, "cons_s": 2.0, "ou": 0.14}},
-                {"start": 20.0, "end": 24.0, "mode": "bol", "mode_conf": 0.86, "cluster": 0,
-                 "phonetic_metrics": {"sync": 0.95, "s_share": 0.48, "cons_s": 2.1, "ou": 0.12}},
-                {"start": 40.0, "end": 44.0, "mode": "bol", "mode_conf": 0.84, "cluster": 0,
-                 "phonetic_metrics": {"sync": 0.88, "s_share": 0.42, "cons_s": 1.9, "ou": 0.15}},
-                # 1 non-repeating sustained Bol-Alap utterance (12-18s)
+                # Sustained Bol-Alap utterance (12-18s)
                 {"start": 12.0, "end": 18.0, "mode": "bol", "mode_conf": 0.84,
                  "phonetic_metrics": {"sync": 0.92, "s_share": 0.50, "cons_s": 2.1, "ou": 0.11}},
-                # 1 pure aakaar utterance (28-36s) -> must remain Vistar
+                # Pure aakaar utterance (28-36s) -> must remain Vistar
                 {"start": 28.0, "end": 36.0, "mode": "aakaar", "mode_conf": 0.90,
                  "phonetic_metrics": {"sync": 1.0, "s_share": 0.5, "cons_s": 0.6, "ou": 0.02}},
             ]
         }
         up = extract_utterance_priors(ur, dur)
         self.assertEqual(int(up["has_l2"]), 1)
-        self.assertTrue(up["utt_edge"][5] and up["utt_edge"][12])
-        self.assertGreaterEqual(float(up["utt_bandish_cl"][6]), 0.72)
+        self.assertTrue(up["utt_edge"][12])
+        self.assertNotIn("utt_bandish_cl", up)
         self.assertGreaterEqual(float(up["utt_bol_alap"][14]), 0.80)
         self.assertEqual(float(up["utt_bol_alap"][32]), 0.0)
 
@@ -1410,7 +1400,7 @@ class DynamicsAndGlide(unittest.TestCase):
         }
         coarse = [{"start": 0.0, "end": 50.0, "type": "vistar", "label": "Vistar", "conf": 0.9}]
         spec = specialize_phases(coarse, cf, ph, [], utterance_priors=up)
-        self.assertTrue(any(p["type"] == "bandish" and p["start"] == 5.0 and p["end"] == 9.0 for p in spec), spec)
+        self.assertFalse(any(p["type"] == "bandish" for p in spec), spec)
         self.assertTrue(any(p["type"] == "bol_alap" and p["start"] == 12.0 and p["end"] == 18.0 for p in spec), spec)
         self.assertTrue(any(p["type"] == "vistar" and p["start"] <= 28.0 and p["end"] >= 36.0 for p in spec), spec)
 
@@ -1970,7 +1960,7 @@ class TapPropagation(unittest.TestCase):
                     {"start": 40.0, "end": 46.0, "type": "sargam", "conf": 0.80},
                     # 50..56s: bol_taan overlapping Layer-2 sargam utterance -> slurred_sargam_as_bol_taan
                     {"start": 50.0, "end": 56.0, "type": "bol_taan", "conf": 0.60},
-                    # 60..65s: bandish backed by unmatched Layer-2 cluster -> unmatched_bandish_cluster
+                    # 60..65s: clean bandish phrase
                     {"start": 60.0, "end": 65.0, "type": "bandish", "conf": 0.75},
                     # 65..67s: sub-threshold 2.0s stub -> phase_stub (error)
                     {"start": 65.0, "end": 67.0, "type": "vistar", "conf": 0.70},
@@ -1994,10 +1984,8 @@ class TapPropagation(unittest.TestCase):
             (rec / "bandish.json").write_text(json.dumps(bandish))
 
             uroll = {
-                "clusters": [{"cluster": 7, "count": 3, "bandish_match": None}],
                 "utterances": [
-                    {"id": 1, "start": 50.2, "end": 55.8, "mode": "sargam", "cluster": None},
-                    {"id": 2, "start": 60.2, "end": 64.8, "mode": "bol", "cluster": 7},
+                    {"id": 1, "start": 50.2, "end": 55.8, "mode": "sargam"},
                 ],
             }
             (rec / "work" / "utterance_roll.json").write_text(json.dumps(uroll))
@@ -2009,7 +1997,6 @@ class TapPropagation(unittest.TestCase):
             self.assertIn("bandish_phase_mismatch", kinds)
             self.assertIn("sargam_bandish_contradiction", kinds)
             self.assertIn("slurred_sargam_as_bol_taan", kinds)
-            self.assertIn("unmatched_bandish_cluster", kinds)
             self.assertIn("phase_stub", kinds)
             self.assertGreaterEqual(rep["summary"]["low_conf_count"], 2)
             self.assertLess(rep["summary"]["health_score"], 75.0)
@@ -2073,7 +2060,6 @@ class TapPropagation(unittest.TestCase):
             "utt_sargam": utt_sarg,
             "utt_bol_guard": np.zeros(n_sec, dtype=np.float32),
             "utt_bol_alap": np.zeros(n_sec, dtype=np.float32),
-            "utt_bandish_cl": np.zeros(n_sec, dtype=np.float32),
             "utt_bol_taan": np.zeros(n_sec, dtype=np.float32),
         }
         coarse = [
@@ -2104,6 +2090,98 @@ class TapPropagation(unittest.TestCase):
         self.assertTrue(any(p["type"] == "bandish" and p["start"] <= 43.0 and p["end"] >= 46.0 for p in spec), spec)
         # Voiced-only l2_sarg_frac promotes 50..59 to sargam_taan, not bol_taan
         self.assertTrue(any(p["type"] == "sargam_taan" and p["start"] == 50.0 and p["end"] == 59.0 for p in spec), spec)
+
+    def test_build_pitch_grid_half_bin_alignment(self):
+        import numpy as np
+        from pipeline.align_bandish import _build_pitch_grid
+
+        # A continuous voiced contour starting on a .x5 timestamp (half a 0.1s bin)
+        # must populate EVERY 0.1s bin, not leave odd bins NaN via round-half-to-even.
+        perf = {
+            "contour": {
+                "step": 0.01,
+                "runs": [[378.35, [200.0] * 437]],  # 378.35 .. 382.71s
+            }
+        }
+        grid = _build_pitch_grid(perf, 385.0, dt=0.1)
+        # Every 0.1s bin from 378.4 (idx 3784) through 382.7 (idx 3827) must be finite
+        sub = grid[3784:3828]
+        self.assertEqual(int(np.isfinite(sub).sum()), sub.size)
+        self.assertTrue(bool(np.allclose(sub, 200.0)))
+
+    def test_mid_cycle_mukhda_words_never_force_bandish(self):
+        import json, tempfile
+        from pathlib import Path
+        import numpy as np
+        from pipeline.analyze_performance import (
+            bandish_word_ranges,
+            mid_cycle_mukhda_ranges,
+            specialize_phases,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            bandish = {
+                "sections": [
+                    {
+                        "start": 0.0,
+                        "end": 60.0,
+                        "mukhda": "E karam karo, kripal dayal",
+                        "sthayi": [
+                            {"text": "E karam karo, kripal dayal"},
+                            {"text": "Tum ho sab jag ke data"},
+                        ],
+                        "occurrences": [
+                            {"start": 45.0, "end": 49.0, "sam": 48.0, "score": 0.45},
+                        ],
+                        "line_occurrences": [
+                            # Mid-cycle sthayi[0] (sam=None) -> NOT bandish (goes to mid_cycle_mukhda_ranges)
+                            {"start": 5.0, "end": 10.0, "part": "sthayi", "line_idx": 0, "score": 0.55},
+                            # Mid-cycle sthayi[0] fast run -> NOT bandish (bol_taan)
+                            {"start": 16.0, "end": 21.0, "part": "sthayi", "line_idx": 0, "score": 0.48},
+                            # Non-mukhda sthayi[1] -> stays bandish
+                            {"start": 30.0, "end": 35.0, "part": "sthayi", "line_idx": 1, "score": 0.65},
+                            # Sam-anchored sthayi[0] -> stays bandish
+                            {"start": 45.0, "end": 49.0, "part": "sthayi", "line_idx": 0, "score": 0.45, "sam": 48.0},
+                        ],
+                    }
+                ]
+            }
+            (d / "bandish.json").write_text(json.dumps(bandish))
+            bw, _ = bandish_word_ranges(d)
+            mm = mid_cycle_mukhda_ranges(d)
+            self.assertEqual(len(mm), 2)
+            # Only sthayi[1] (30..35) and Sam-anchored Mukhda (45..49) enter bandish_word_ranges
+            self.assertFalse(any(a <= 7.0 <= b for a, b, _ in bw))
+            self.assertFalse(any(a <= 18.0 <= b for a, b, _ in bw))
+            self.assertTrue(any(a <= 32.0 <= b for a, b, _ in bw))
+            self.assertTrue(any(a <= 47.0 <= b for a, b, _ in bw))
+
+            n_sec = 60
+            vel = np.full(n_sec, 900.0, dtype=np.float32)
+            vel[16:21] = 2400.0
+            cf = {
+                "voiced_s": np.full(n_sec, 0.95, dtype=np.float32),
+                "vel_c": vel,
+                "trans_cnt": np.full(n_sec, 4.0, dtype=np.float32),
+                "min_c": np.zeros(n_sec, dtype=np.float32),
+                "max_c": np.full(n_sec, 1000.0, dtype=np.float32),
+            }
+            ph = {
+                "has_roll": np.array(1, dtype=np.int8),
+                "sargam_pulses": np.zeros(n_sec, dtype=np.float32),
+                "other_pulses": np.zeros(n_sec, dtype=np.float32),
+                "cons_rate": np.full(n_sec, 2.0, dtype=np.float32),
+                "ou_vowel_frac": np.zeros(n_sec, dtype=np.float32),
+                "hard_other_frac": np.zeros(n_sec, dtype=np.float32),
+                "mukhda_sim": np.zeros(n_sec, dtype=np.float32),
+            }
+            coarse = [{"start": 0.0, "end": 60.0, "type": "vistar", "label": "Vistar", "conf": 0.9}]
+            spec = specialize_phases(coarse, cf, ph, [], bandish_words=bw, mid_mukhda_words=mm)
+            self.assertTrue(any(p["type"] == "bol_alap" and p["start"] == 5.0 and p["end"] == 10.0 for p in spec), spec)
+            self.assertTrue(any(p["type"] == "bol_taan" and p["start"] == 16.0 and p["end"] == 21.0 for p in spec), spec)
+            self.assertTrue(any(p["type"] == "bandish" and p["start"] == 30.0 and p["end"] == 35.0 for p in spec), spec)
+            self.assertTrue(any(p["type"] == "bandish" and p["start"] == 45.0 and p["end"] == 49.0 for p in spec), spec)
 
 
 if __name__ == "__main__":

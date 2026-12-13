@@ -64,7 +64,8 @@ SWARA_TO_GROUP: dict[str, int] = {
     "n": 6, "N": 6,
 }
 SARGAM_CORE_CHARS = frozenset("srgmpdn")
-HARD_OTHER_CONS = frozenset("hjvwyfqx")
+# Exclude 'h': Dha ('dh') is aspirated and breathy swara singing naturally emits 'h'.
+HARD_OTHER_CONS = frozenset("jvwyfqx")
 VOWEL_CHARS = frozenset("aeiouy")
 OU_VOWELS = frozenset("ou")
 AEI_VOWELS = frozenset("aei")
@@ -387,6 +388,7 @@ def extract_phonetic_features(
 
     sarg_core_ids = [idx_of[c] for c in SARGAM_CORE_CHARS if c in idx_of]
     hard_oth_ids = [idx_of[c] for c in HARD_OTHER_CONS if c in idx_of]
+    h_idx = idx_of.get("h")
     all_other_cons_ids = [
         i for i, ch in enumerate(labels)
         if i > 0 and ch.isalpha() and ch not in VOWEL_CHARS and ch not in SARGAM_CORE_CHARS
@@ -397,6 +399,7 @@ def extract_phonetic_features(
 
     sarg_c_p = probs[:, sarg_core_ids].sum(axis=1) if sarg_core_ids else np.zeros(T, dtype=np.float32)
     hard_o_p = probs[:, hard_oth_ids].sum(axis=1) if hard_oth_ids else np.zeros(T, dtype=np.float32)
+    h_p = probs[:, h_idx] if h_idx is not None else np.zeros(T, dtype=np.float32)
     oth_c_p = probs[:, all_other_cons_ids].sum(axis=1) if all_other_cons_ids else np.zeros(T, dtype=np.float32)
     ou_p = probs[:, ou_ids].sum(axis=1) if ou_ids else np.zeros(T, dtype=np.float32)
     aei_p = probs[:, aei_ids].sum(axis=1) if aei_ids else np.zeros(T, dtype=np.float32)
@@ -406,32 +409,61 @@ def extract_phonetic_features(
     ts = (np.arange(T, dtype=np.float64) + 0.5) / fps
     bins = np.clip(ts.astype(np.int32), 0, n_sec - 1)
 
-    # Pitch-synchronized expected vs unbiased time-shifted null (+-2.5 s)
-    lead = max(1, int(round(0.06 * fps)))     # +60 ms consonant onset lead before sung vowel pitch
+    # Pitch-synchronized expected vs unbiased time-shifted null (+-2.5 s).
+    # Velocity-adaptive arrival window:
+    # - Fast taan stretches (>= 7 swara changes/s over +-0.5 s): crisp single +60 ms lead so
+    #   rapid 8-12 notes/s runs don't dilute the +-2.5 s shifted null across multiple notes.
+    # - Slow/medium stretches (< 7 swara changes/s, even with brief kan-swara/meend glides):
+    #   check strictly causal (+60, +140, +220 ms) symmetrically on BOTH real pitch and +-2.5 s null.
+    lead_fast = max(1, int(round(0.06 * fps)))
+    leads_slow = tuple(sorted({max(1, int(round(ms * fps))) for ms in (0.06, 0.14, 0.22)}))
     shift = max(10, int(round(2.5 * fps)))    # +-2.5 s null shift preserves raga swara prior
-    gi_t = np.full(T, -1, dtype=np.int8)
-    gi_t[:-lead] = gi_arr[lead:]
-    gi_plus = np.full(T, -1, dtype=np.int8)
-    gi_minus = np.full(T, -1, dtype=np.int8)
-    if T > lead + shift:
-        gi_plus[: -(lead + shift)] = gi_arr[lead + shift :]
-    if T > shift:
-        gi_minus[shift:] = gi_arr[: T - shift]
+    half_w = max(5, int(round(0.5 * fps)))
+    sw_chg = np.zeros(T, dtype=np.int32)
+    if T > 1:
+        sw_chg[1:] = ((gi_arr[1:] != gi_arr[:-1]) & (gi_arr[1:] >= 0) & (gi_arr[:-1] >= 0)).astype(np.int32)
+    cs_chg = np.concatenate(([0], np.cumsum(sw_chg)))
+    idx_s_chg = np.maximum(0, np.arange(T) - half_w)
+    idx_e_chg = np.minimum(T, np.arange(T) + half_w)
+    is_slow_f = (cs_chg[idx_e_chg] - cs_chg[idx_s_chg]) < 7
 
+    def _max_match_at_shift(f_idxs: np.ndarray, base_shift: int, use_leads: tuple[int, ...]) -> tuple[np.ndarray, np.ndarray]:
+        best = np.full(f_idxs.size, -1.0, dtype=np.float32)
+        for ld in use_leads:
+            pos = f_idxs + base_shift + ld
+            ok = (pos >= 0) & (pos < T)
+            if not np.any(ok):
+                continue
+            g = np.full(f_idxs.size, -1, dtype=np.int8)
+            g[ok] = gi_arr[pos[ok]]
+            hit_ok = g >= 0
+            if np.any(hit_ok):
+                vals = grp_p[f_idxs[hit_ok], g[hit_ok]]
+                best[hit_ok] = np.maximum(best[hit_ok], vals)
+        return best, best >= 0.0
+
+    has_pitch_fast = np.zeros(T, dtype=bool)
+    if lead_fast < T:
+        has_pitch_fast[:-lead_fast] = gi_arr[lead_fast:] >= 0
+    has_pitch_slow = has_pitch_fast.copy()
+    for ld in leads_slow:
+        if ld < T:
+            has_pitch_slow[:-ld] |= gi_arr[ld:] >= 0
     cons_tot = grp_p.sum(axis=1) + hard_o_p
-    valid_sync = rms_gate & (gi_t >= 0) & (cons_tot >= 0.06)
-    f_idx = np.where(valid_sync)[0]
-    if f_idx.size > 0:
-        g_cur = gi_t[f_idx]
-        exp_v = grp_p[f_idx, g_cur]
-        # Build matched time-shifted null (fallback to uniform mean of other 6 groups if shift is unvoiced)
-        gp_p = gi_plus[f_idx]
-        gp_m = gi_minus[f_idx]
-        n_p = np.where(gp_p >= 0, grp_p[f_idx, np.maximum(0, gp_p)], -1.0)
-        n_m = np.where(gp_m >= 0, grp_p[f_idx, np.maximum(0, gp_m)], -1.0)
-        both = (n_p >= 0) & (n_m >= 0)
-        only_p = (n_p >= 0) & (n_m < 0)
-        only_m = (n_m >= 0) & (n_p < 0)
+    for subset_mask, use_leads in (
+        (rms_gate & is_slow_f & has_pitch_slow & (cons_tot >= 0.06), leads_slow),
+        (rms_gate & (~is_slow_f) & has_pitch_fast & (cons_tot >= 0.06), (lead_fast,)),
+    ):
+        f_idx = np.where(subset_mask)[0]
+        if f_idx.size == 0:
+            continue
+        exp_v, _ = _max_match_at_shift(f_idx, 0, use_leads)
+        exp_v = np.maximum(0.0, exp_v)
+        n_p, ok_p = _max_match_at_shift(f_idx, shift, use_leads)
+        n_m, ok_m = _max_match_at_shift(f_idx, -shift, use_leads)
+        both = ok_p & ok_m
+        only_p = ok_p & (~ok_m)
+        only_m = ok_m & (~ok_p)
         uni_null = (grp_p[f_idx].sum(axis=1) - exp_v) / 6.0
         null_v = np.where(both, 0.5 * (n_p + n_m), np.where(only_p, n_p, np.where(only_m, n_m, uni_null)))
         np.add.at(out["exp_mass"], bins[f_idx], exp_v)
@@ -442,6 +474,8 @@ def extract_phonetic_features(
     top_p = probs[:, 1:].max(axis=1)
     sarg_core_set = set(sarg_core_ids)
     oth_cons_set = set(all_other_cons_ids)
+    pulse_hi_slow = max(7, int(round(0.24 * fps)) + 1)
+    pulse_hi_fast = max(5, int(round(0.12 * fps)) + 1)
     prev_tok = -1
     for fi in range(T):
         if not rms_gate[fi] or float(top_p[fi]) <= 0.18:
@@ -454,9 +488,9 @@ def extract_phonetic_features(
                 out["sargam_pulses"][bi] += 1.0
                 gi_c = char_to_gi.get(tok, -1)
                 if gi_c >= 0:
-                    # Check pitch in [t + 20ms, t + 120ms]
+                    # Slow/medium: [t + 20ms, t + 240ms] (meend arrival); fast taan: [t + 20ms, t + 120ms]
                     lo_f = min(T - 1, fi + 1)
-                    hi_f = min(T, fi + 7)
+                    hi_f = min(T, fi + (pulse_hi_slow if is_slow_f[fi] else pulse_hi_fast))
                     if np.any(gi_arr[lo_f:hi_f] == gi_c):
                         out["match_pulses"][bi] += 1.0
             elif tok in oth_cons_set:
@@ -470,6 +504,7 @@ def extract_phonetic_features(
     sec_ou = np.zeros(n_sec, dtype=np.float32)
     sec_aei = np.zeros(n_sec, dtype=np.float32)
     sec_hard_o = np.zeros(n_sec, dtype=np.float32)
+    sec_h = np.zeros(n_sec, dtype=np.float32)
     sec_grp_sum = np.zeros(n_sec, dtype=np.float32)
 
     m_rms = rms_gate.astype(np.float32)
@@ -479,6 +514,7 @@ def extract_phonetic_features(
     np.add.at(sec_ou, bins, ou_p * m_rms)
     np.add.at(sec_aei, bins, aei_p * m_rms)
     np.add.at(sec_hard_o, bins, hard_o_p * m_rms)
+    np.add.at(sec_h, bins, h_p * m_rms)
     np.add.at(sec_grp_sum, bins, grp_p.sum(axis=1) * m_rms)
     np.add.at(out["sarg_cons_mass"], bins, sarg_c_p * m_rms)
     np.add.at(out["other_cons_mass"], bins, oth_c_p * m_rms)
@@ -487,7 +523,7 @@ def extract_phonetic_features(
     out["vowel_a_frac"] = sec_a / np.maximum(1e-4, sec_nb)
     out["ou_vowel_frac"] = sec_ou / np.maximum(1e-4, sec_ou + sec_aei)
     out["hard_other_frac"] = sec_hard_o / np.maximum(1e-4, sec_grp_sum + sec_hard_o)
-    out["cons_rate"] = (sec_grp_sum + sec_hard_o) / np.maximum(1.0, sec_frames / fps)
+    out["cons_rate"] = (sec_grp_sum + sec_hard_o + sec_h) / np.maximum(1.0, sec_frames / fps)
 
     # Lyric-free mukhda recurrence curve per section using tracked Sams
     if sams and len(sams) >= 3:
@@ -929,14 +965,21 @@ def detect_tihais(
     has_pitch = bool(contour and contour.get("runs"))
     pitch = np.full(n_grid, np.nan, dtype=np.float32)
     if has_pitch:
-        c_step = float(contour.get("step", 0.01))
-        stride = max(1, int(round((1.0 / fps) / c_step)))
-        for t0, arr in contour["runs"]:
+        c_step = max(1e-4, float(contour.get("step", 0.01)))
+        dt_g = 1.0 / fps
+        for t0_raw, arr in contour["runs"]:
             a = np.asarray(arr, dtype=np.float32)
-            for k in range(0, a.size, stride):
-                idx = int(round((t0 + k * c_step) * fps))
-                if 0 <= idx < n_grid:
-                    pitch[idx] = a[k]
+            if a.size == 0:
+                continue
+            t0 = float(t0_raw)
+            t1 = t0 + (a.size - 1) * c_step
+            i0 = max(0, int(math.ceil((t0 - 0.5 * c_step) / dt_g)))
+            i1 = min(n_grid - 1, int(math.floor((t1 + 0.5 * c_step) / dt_g)))
+            if i1 < i0:
+                continue
+            t_bins = np.arange(i0, i1 + 1, dtype=np.float64) * dt_g
+            k = np.clip(np.round((t_bins - t0) / c_step).astype(int), 0, a.size - 1)
+            pitch[i0 : i1 + 1] = a[k]
 
     # 2. Phonetic posterior matrix @ 20 Hz (for bol tihais like 'maula jaane x3', 'begun gun ga x3', 'kaise x3')
     phon_mat: np.ndarray | None = None
@@ -1202,7 +1245,7 @@ def extract_utterance_priors(
 ) -> dict[str, np.ndarray]:
     """Convert Layer-2 breath-segmented utterance roll into per-second phase priors.
 
-    Reads ONLY acoustic/clustering fields of utterance_roll (never `phase`) so there is
+    Reads ONLY acoustic/mode fields of utterance_roll (never `phase`) so there is
     zero circularity with expression.json.
     """
     n_sec = max(1, int(math.ceil(duration)))
@@ -1210,7 +1253,6 @@ def extract_utterance_priors(
     utt_sargam = np.zeros(n_sec, dtype=np.float32)
     utt_bol_guard = np.zeros(n_sec, dtype=np.float32)
     utt_bol_alap = np.zeros(n_sec, dtype=np.float32)
-    utt_bandish_cl = np.zeros(n_sec, dtype=np.float32)
     utt_bol_taan = np.zeros(n_sec, dtype=np.float32)
 
     if not utterance_roll or not utterance_roll.get("utterances"):
@@ -1219,34 +1261,11 @@ def extract_utterance_priors(
             "utt_sargam": utt_sargam,
             "utt_bol_guard": utt_bol_guard,
             "utt_bol_alap": utt_bol_alap,
-            "utt_bandish_cl": utt_bandish_cl,
             "utt_bol_taan": utt_bol_taan,
             "has_l2": np.array(0, dtype=np.int8),
         }
 
     utts = utterance_roll["utterances"]
-    # Classify unsupervised clusters into sargam-like vs genuine bandish-bol clusters
-    cl_members: dict[int, list[dict]] = {}
-    for u in utts:
-        cid = u.get("cluster")
-        if cid is not None:
-            cl_members.setdefault(int(cid), []).append(u)
-
-    sargam_clusters: set[int] = set()
-    bandish_clusters: set[int] = set()
-    for cid, ms in cl_members.items():
-        if len(ms) < 3:
-            continue
-        pm = [u.get("phonetic_metrics") or {} for u in ms]
-        m_sync = float(np.mean([float(x.get("sync", 1.0)) for x in pm]))
-        m_sh = float(np.mean([float(x.get("s_share", 0.5)) for x in pm]))
-        m_ou = float(np.mean([float(x.get("ou", 0.1)) for x in pm]))
-        m_hit = float(np.mean([float(x.get("hit_s", 0.0)) for x in pm]))
-        m_cons = float(np.mean([float(x.get("cons_s", 0.0)) for x in pm]))
-        if m_sync >= 1.45 and m_sh >= 0.62 and m_ou <= 0.07 and m_hit >= 0.30:
-            sargam_clusters.add(cid)
-        elif m_sync < 1.32 and m_cons >= 1.35:
-            bandish_clusters.add(cid)
 
     for u in utts:
         a = float(u["start"])
@@ -1265,16 +1284,11 @@ def extract_utterance_priors(
         s_sh = float(pm.get("s_share", 0.5))
         cons_s = float(pm.get("cons_s", 0.0))
         ou = float(pm.get("ou", 0.0))
-        cid = u.get("cluster")
-        in_sarg_cl = cid is not None and int(cid) in sargam_clusters
-        in_band_cl = cid is not None and int(cid) in bandish_clusters
 
-        # 1. Utterance-level Sargam boost (whole breath confirmed sargam or repeating sargam cluster)
+        # 1. Utterance-level Sargam boost (whole breath confirmed sargam)
         if mode == "sargam" and conf >= 0.72 and dur >= 1.2:
             boost = 1.4 + 0.8 * min(1.0, (conf - 0.72) / 0.24)
             utt_sargam[i0:i1] = np.maximum(utt_sargam[i0:i1], boost)
-        elif in_sarg_cl and dur >= 1.5 and sync >= 1.32 and s_sh >= 0.60 and ou <= 0.08:
-            utt_sargam[i0:i1] = np.maximum(utt_sargam[i0:i1], 1.75)
 
         # 2. Utterance-level Bol anti-Sargam guard (prevents sliding-window bleed into bandish breaths,
         #    including lyrics whose consonants incidentally correlate with raga swaras like Malkauns "Man samajh")
@@ -1289,14 +1303,10 @@ def extract_utterance_priors(
             utt_bol_guard[i0:i1] = np.maximum(utt_bol_guard[i0:i1], guard)
 
         # 3. Bol-Alap candidate score (sustained word-bearing elaboration utterance)
-        if mode == "bol" and conf >= 0.75 and cons_s >= 1.50 and dur >= 1.8 and not in_band_cl:
+        if mode == "bol" and conf >= 0.75 and cons_s >= 1.50 and dur >= 1.8:
             utt_bol_alap[i0:i1] = np.maximum(utt_bol_alap[i0:i1], min(0.96, conf))
 
-        # 4. Unsupervised repeating Bandish / Antara cluster signal (works without bandish.json!)
-        if in_band_cl and mode == "bol" and cons_s >= 1.50 and dur >= 2.2:
-            utt_bandish_cl[i0:i1] = np.maximum(utt_bandish_cl[i0:i1], 0.76)
-
-        # 5. Utterance-level Bol-Taan corroboration
+        # 4. Utterance-level Bol-Taan corroboration
         if mode == "bol" and conf >= 0.74 and cons_s >= 1.80 and (ou >= 0.08 or s_sh < 0.68):
             utt_bol_taan[i0:i1] = np.maximum(utt_bol_taan[i0:i1], conf)
 
@@ -1305,7 +1315,6 @@ def extract_utterance_priors(
         "utt_sargam": utt_sargam,
         "utt_bol_guard": utt_bol_guard,
         "utt_bol_alap": utt_bol_alap,
-        "utt_bandish_cl": utt_bandish_cl,
         "utt_bol_taan": utt_bol_taan,
         "has_l2": np.array(1, dtype=np.int8),
     }
@@ -1318,10 +1327,36 @@ def _softmax_conf(scores: np.ndarray, path: np.ndarray) -> np.ndarray:
     return probs[np.arange(len(path)), path].astype(np.float32)
 
 
+def _mukhda_line_idx(sec: dict) -> int:
+    """Return which index in `sec['sthayi']` matches `sec['mukhda']` (usually 0)."""
+    import re
+    sthayi_raw = sec.get("sthayi") or []
+    if len(sthayi_raw) <= 1:
+        return 0
+    _toks = lambda s: set(re.sub(r"[^a-z\s]", " ", str(s or "").lower()).split())
+    mk_ws = _toks(sec.get("mukhda") or sec.get("spot_bol") or "")
+    if not mk_ws:
+        return 0
+    best_idx, best_ov = 0, -1.0
+    for idx, item in enumerate(sthayi_raw):
+        txt = item.get("text", "") if isinstance(item, dict) else str(item)
+        ws = _toks(txt)
+        if not ws:
+            continue
+        ov = len(mk_ws & ws) / max(1, len(mk_ws))
+        if ov > best_ov:
+            best_ov = ov
+            best_idx = idx
+    return best_idx
+
+
 def bandish_word_ranges(d: Path) -> tuple[list[tuple[float, float, float]], list[tuple[float, float]]]:
     """Return (bandish_occurrences_with_score, tarana_sections) from automated bandish.json only.
 
-    Never reads corrections.json["sahitya"]. Each occurrence tuple is (start, end, score).
+    Promotes Sam-anchored Mukhdas (`occurrences`) and non-Mukhda bandish lines (`antara`,
+    second `sthayi` lines) to `Bandish`. Mid-cycle Mukhda-word fragments (`sthayi[mukhda_idx]`
+    with `sam is None`) are excluded here because singing Mukhda words away from Sam is
+    Bol-Alap or Bol-Taan, not a Mukhda return; see `mid_cycle_mukhda_ranges()`.
     """
     occ: list[tuple[float, float, float]] = []
     tarana: list[tuple[float, float]] = []
@@ -1331,14 +1366,45 @@ def bandish_word_ranges(d: Path) -> tuple[list[tuple[float, float, float]], list
     for sec in json.loads(bp.read_text()).get("sections", []):
         if sec.get("kind") == "tarana":
             tarana.append((float(sec["start"]), float(sec["end"])))
+        mk_idx = _mukhda_line_idx(sec)
         for o in sec.get("occurrences", []):
             # Every `occurrences` entry is already 2-modality + Layer-2 verified per section
             # (including slow Vilambit mukhdas whose raw MMS_FA score is 0.21..0.35).
             occ.append((float(o["start"]), float(o["end"]), max(0.38, float(o.get("score", 0.4)))))
         for lo in sec.get("line_occurrences", []):
-            if float(lo.get("score", 0.0)) >= 0.36:
+            if float(lo.get("score", 0.0)) < 0.36:
+                continue
+            is_mid_mukhda = (
+                lo.get("sam") is None
+                and lo.get("part", "sthayi") == "sthayi"
+                and int(lo.get("line_idx", 0)) == mk_idx
+            )
+            if not is_mid_mukhda:
                 occ.append((float(lo["start"]), float(lo["end"]), float(lo.get("score", 0.4))))
     return occ, tarana
+
+
+def mid_cycle_mukhda_ranges(d: Path) -> list[tuple[float, float, float]]:
+    """Return mid-cycle (`sam is None`) Mukhda-word matches for Bol-Alap / Bol-Taan evidence."""
+    out: list[tuple[float, float, float]] = []
+    bp = d / "bandish.json"
+    if not bp.exists():
+        return out
+    for sec in json.loads(bp.read_text()).get("sections", []):
+        if sec.get("kind") == "tarana":
+            continue
+        mk_idx = _mukhda_line_idx(sec)
+        for lo in sec.get("line_occurrences", []):
+            sc = float(lo.get("score", 0.0))
+            if sc < 0.36:
+                continue
+            if (
+                lo.get("sam") is None
+                and lo.get("part", "sthayi") == "sthayi"
+                and int(lo.get("line_idx", 0)) == mk_idx
+            ):
+                out.append((float(lo["start"]), float(lo["end"]), sc))
+    return out
 
 
 def detect_phases(
@@ -1534,11 +1600,15 @@ def detect_phases(
             # Slow vilambit Sargam holds swaras longer (lower pulses/s) but has crisp
             # pitch-sync (>=1.48), s_share >= 0.65, and clean vowels (ou <= 0.06).
             sync_ev = 0.0
-            l2_sarg_ok = (float(utt_sargam[t]) >= 2.00) and (sync_ratio >= 1.80) and (ou_mean <= 0.05)
+            l2_sarg_ok = (
+                (float(utt_sargam[t]) >= 2.00 and sync_ratio >= 1.80 and ou_mean <= 0.05)
+                or (float(utt_sargam[t]) >= 1.60 and s_share >= 0.95 and sync_ratio >= 1.35 and ou_mean <= 0.15)
+                or (float(utt_sargam[t]) >= 1.65 and float(utt_bol_guard[t]) < 1.0 and s_share >= 0.65 and sync_ratio >= 1.35 and ou_mean <= 0.13)
+            )
             s_share_ok = (s_share >= 0.60) or (mp_rate >= 1.05) or l2_sarg_ok
             has_density = (
-                ((sp_rate >= 0.70) and (hit_rate >= 0.36 or mp_rate >= 0.65) and s_share_ok)
-                or (l2_sarg_ok and (sp_rate >= 0.40) and (hit_rate >= 0.28))
+                ((sp_rate >= 0.70) and (hit_rate >= 0.36 or mp_rate >= 0.65) and s_share_ok and ou_mean <= 0.20)
+                or (l2_sarg_ok and (sp_rate >= 0.40) and (hit_rate >= 0.20 or mp_rate >= 0.40))
             )
             has_slow_sargam = (
                 (is_vilambit or tr < 6.0)
@@ -1564,7 +1634,7 @@ def detect_phases(
                 pulse_ev = 1.4 * min(1.6, mp_rate) + 1.3 * (m_rate - 0.30)
 
             # Phonotactic penalties (bandish lyrics have o/u vowels, non-sargam consonants & low s_share)
-            pen_ou = 8.0 * max(0.0, ou_mean - 0.075)
+            pen_ou = 8.0 * max(0.0, ou_mean - 0.075) + 18.0 * max(0.0, ou_mean - 0.19)
             pen_ho = 4.5 * max(0.0, ho_mean - 0.25)
             pen_sh = 5.0 * max(0.0, 0.58 - s_share) if mp_rate < 1.05 else 0.0
             # Local mukhda / bandish word penalty (only on exact word seconds)
@@ -1739,6 +1809,7 @@ def specialize_phases(
     *,
     utterance_priors: dict[str, np.ndarray] | None = None,
     bandish_words: list[tuple[float, float, float]] | list[tuple[float, float]] | None = None,
+    mid_mukhda_words: list[tuple[float, float, float]] | None = None,
     tarana_ranges: list[tuple[float, float]] | None = None,
 ) -> list[dict]:
     """Confidence-gated hierarchical phase specialization over the coarse Viterbi backbone.
@@ -1786,8 +1857,8 @@ def specialize_phases(
         and int(np.asarray(utterance_priors.get("has_l2", 0)).item())
     )
     utt_sargam = np.asarray(utterance_priors["utt_sargam"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
+    utt_bol_guard = np.asarray(utterance_priors["utt_bol_guard"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
     utt_bol_alap = np.asarray(utterance_priors["utt_bol_alap"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
-    utt_bandish_cl = np.asarray(utterance_priors["utt_bandish_cl"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
     utt_bol_taan = np.asarray(utterance_priors["utt_bol_taan"], dtype=np.float32)[:n_sec] if has_l2 else np.zeros(n_sec, dtype=np.float32)
 
     # Build per-second bandish score from automated aligner occurrences + lyric-free mukhda_sim
@@ -1798,6 +1869,15 @@ def specialize_phases(
         sc = float(item[2]) if len(item) >= 3 else 0.45
         if b > a:
             bw_score[a:b] = np.maximum(bw_score[a:b], sc)
+
+    # Mid-cycle Mukhda-word matches (away from Sam): signal Bol-Alap (slow) or Bol-Taan (fast), never Bandish
+    mm_score = np.zeros(n_sec, dtype=np.float32)
+    for item in mid_mukhda_words or []:
+        a = max(0, int(math.floor(float(item[0]))))
+        b = min(n_sec, int(math.ceil(float(item[1]))))
+        sc = float(item[2]) if len(item) >= 3 else 0.40
+        if b > a:
+            mm_score[a:b] = np.maximum(mm_score[a:b], sc)
 
     tarana_mask = np.zeros(n_sec, dtype=bool)
     for ta, tb in tarana_ranges or []:
@@ -2022,13 +2102,13 @@ def specialize_phases(
                         continue
 
         elif ptype in ("vistar", "taar", "alap") and dur >= PHASE_MIN_DUR["bandish"]:
-            # Carve out sustained (>= 3.0s) high-confidence Bandish statements (automated aligner,
-            # lyric-free mukhda_sim, OR Layer-2 unsupervised repeating bol clusters inside vistar;
-            # verified aligner occurrences only inside taar/alap) and sustained (>= 4.0s) Bol-Alap.
+            # Carve out sustained (>= 3.0s) high-confidence Bandish statements (Sam-anchored Mukhdas,
+            # non-Mukhda lines, or lyric-free mukhda_sim inside vistar), sustained (>= 4.0s) Bol-Alap,
+            # and fast word-bearing Bol-Taan bursts (>= 4.0s) inside vistar.
             lo_b = max(0, a)
             hi_b = min(n_sec, b)
             seg_len = hi_b - lo_b
-            # Per-second sub-label: 0=parent, 1=bandish, 2=bol_alap
+            # Per-second sub-label: 0=parent, 1=bandish, 2=bol_alap, 3=bol_taan
             sub_lbl = np.zeros(seg_len, dtype=np.int8)
             sub_conf = np.zeros(seg_len, dtype=np.float32)
             for k in range(seg_len):
@@ -2039,31 +2119,39 @@ def specialize_phases(
                 if voiced_s[t] < (0.15 if bws >= 0.36 else 0.25):
                     continue
                 mks = float(mukhda_sim[t])
-                bcl = float(utt_bandish_cl[t])
+                mms = float(mm_score[t])
                 bal = float(utt_bol_alap[t])
-                if bws >= 0.36 or (ptype == "vistar" and (mks >= 0.60 or (bws >= 0.28 and mks >= 0.35) or bcl >= 0.72)):
+                bta = float(utt_bol_taan[t])
+                if bws >= 0.36 or (ptype == "vistar" and (mks >= 0.60 or (bws >= 0.28 and mks >= 0.35))):
                     sub_lbl[k] = 1
                     sub_conf[k] = min(
                         0.98,
                         max(
                             0.68 + 0.5 * max(0.0, bws - 0.30),
                             0.66 + 0.5 * max(0.0, mks - 0.50) if ptype == "vistar" else 0.0,
-                            bcl if ptype == "vistar" else 0.0,
                         ),
                     )
-                elif ptype == "vistar" and has_l2 and bal >= 0.76 and float(vel_c[t]) < 1500.0:
+                elif ptype == "vistar" and float(vel_c[t]) >= 1650.0 and ((has_l2 and bta >= 0.74) or mms >= 0.36):
+                    sub_lbl[k] = 3
+                    sub_conf[k] = max(bta if has_l2 else 0.0, 0.72 + 0.3 * max(0.0, mms - 0.36))
+                elif ptype == "vistar" and float(vel_c[t]) < 1500.0 and ((has_l2 and bal >= 0.76) or mms >= 0.40):
                     sub_lbl[k] = 2
-                    sub_conf[k] = bal
+                    sub_conf[k] = max(bal if has_l2 else 0.0, 0.74 + 0.3 * max(0.0, mms - 0.40))
 
-            # Close 1s intra-phrase gaps without eroding boundary seconds (k=0 or k=seg_len-1)
+            # Close 1s intra-phrase dips without eroding boundary seconds or overwriting Bandish
             if seg_len >= 3:
                 for k in range(1, seg_len - 1):
-                    if sub_lbl[k] == 0 and sub_lbl[k - 1] != 0 and sub_lbl[k - 1] == sub_lbl[k + 1]:
+                    if (
+                        sub_lbl[k] != 1
+                        and sub_lbl[k] != sub_lbl[k - 1]
+                        and sub_lbl[k - 1] != 0
+                        and sub_lbl[k - 1] == sub_lbl[k + 1]
+                    ):
                         sub_lbl[k] = sub_lbl[k - 1]
                         sub_conf[k] = 0.5 * (sub_conf[k - 1] + sub_conf[k + 1])
 
-            # Extract sustained runs (>= 3s for Bandish, >= 4s for Bol-Alap; allow 2s edge Bandish
-            # when the same verified Mukhda continues immediately across a coarse phase boundary)
+            # Extract sustained runs (>= 3s for Bandish, >= 4s for Bol-Alap / Bol-Taan; allow 2s edge
+            # Bandish when the same verified Mukhda continues immediately across a coarse phase boundary)
             sub_spans: list[tuple[int, int, str, float]] = []
             k = 0
             while k < seg_len:
@@ -2086,12 +2174,18 @@ def specialize_phases(
                 )
                 if j - k >= min_s or edge_bw_cont:
                     has_verified_bw = code == 1 and float(np.max(bw_score[lo_b + k : lo_b + j])) >= 0.36
+                    has_verified_mm = code in (2, 3) and float(np.max(mm_score[lo_b + k : lo_b + j])) >= 0.40
                     cr_m = float(np.mean(cons_rate[lo_b + k : lo_b + j])) if has_roll else 1.5
-                    min_cr = 0.90 if code == 1 else 1.45
-                    if has_verified_bw or not has_roll or cr_m >= min_cr:
+                    min_cr = 0.90 if code == 1 else (1.50 if code == 3 else 1.45)
+                    kin_ok = True
+                    if code == 3:
+                        m_sub = _phase_metrics(lo_b + k, lo_b + j)
+                        kin_ok = m_sub["vc"] >= 1850.0 and m_sub["span"] >= 700.0
+                    if kin_ok and (has_verified_bw or has_verified_mm or not has_roll or cr_m >= min_cr):
                         nz = sub_conf[k:j]
                         sc = float(np.mean(nz[nz > 0])) if np.any(nz > 0) else 0.74
-                        sub_spans.append((lo_b + k, lo_b + j, "bandish" if code == 1 else "bol_alap", sc))
+                        stype_k = "bandish" if code == 1 else ("bol_taan" if code == 3 else "bol_alap")
+                        sub_spans.append((lo_b + k, lo_b + j, stype_k, sc))
                 k = j
 
             if sub_spans:
@@ -2108,13 +2202,13 @@ def specialize_phases(
                         "end": float(sb),
                         "type": stype,
                         "label": PHASE_LABELS[stype],
-                        "parent": ptype,
+                        "parent": PHASE_PARENT.get(stype, ptype),
                         "conf": round(sc, 3),
                     })
                     cur = float(sb)
                 if float(b) - cur >= 4.0:
                     out.append({**p, "start": cur, "end": float(b)})
-                elif out and out[-1]["type"] in ("bandish", "bol_alap") and float(b) - cur <= 2.0:
+                elif out and out[-1]["type"] in ("bandish", "bol_alap", "bol_taan") and float(b) - cur <= 2.0:
                     out[-1]["end"] = float(b)
                 elif float(b) - cur >= 3.0:
                     out.append({**p, "start": cur, "end": float(b)})
@@ -2186,14 +2280,60 @@ def specialize_phases(
         nxt: list[dict] = []
         i = 0
         while i < len(merged):
-            if (
+            mid_dur = merged[i]["end"] - merged[i]["start"]
+            mid_a = max(0, int(round(merged[i]["start"])))
+            mid_b = min(n_sec, int(round(merged[i]["end"])))
+            mid_m = _phase_metrics(mid_a, mid_b) if (mid_b > mid_a and merged[i]["type"] in ("vistar", "taan")) else None
+            is_articulated_sargam_dip = (
+                mid_m is not None
+                and mid_dur <= 18.0
+                and mid_m["mp_r"] >= 0.30
+                and mid_m["s_sh"] >= 0.72
+                and mid_m["ou"] <= 0.075
+                and mid_m["ho"] <= 0.18
+                and mid_m["sync"] >= 1.15
+            )
+            is_short_sargam_dip = (
+                i > 0
+                and i + 1 < len(merged)
+                and bool(nxt)
+                and nxt[-1]["type"] in ("sargam", "sargam_taan")
+                and merged[i + 1]["type"] == nxt[-1]["type"]
+                and merged[i]["type"] == "vistar"
+                and (mid_dur <= 8.0 or is_articulated_sargam_dip)
+                and float(nxt[-1].get("conf", 0.0)) >= 0.70
+                and float(merged[i + 1].get("conf", 0.0)) >= 0.70
+                and (merged[i]["start"] - nxt[-1]["end"]) <= 2.0
+                and (merged[i + 1]["start"] - merged[i]["end"]) <= 2.0
+                and not np.any(bw_score[mid_a:mid_b] >= 0.36)
+                and not np.any(utt_bol_guard[mid_a:mid_b] >= 1.5)
+            )
+            is_short_sargam_taan_dip = (
+                mid_m is not None
+                and merged[i]["type"] == "taan"
+                and i > 0
+                and i + 1 < len(merged)
+                and bool(nxt)
+                and nxt[-1]["type"] == "sargam_taan"
+                and merged[i + 1]["type"] == "sargam_taan"
+                and mid_dur <= 6.5
+                and float(nxt[-1].get("conf", 0.0)) >= 0.75
+                and float(merged[i + 1].get("conf", 0.0)) >= 0.75
+                and (merged[i]["start"] - nxt[-1]["end"]) <= 2.0
+                and (merged[i + 1]["start"] - merged[i]["end"]) <= 2.0
+                and mid_m["ou"] <= 0.065
+                and mid_m["s_sh"] >= 0.68
+                and not np.any(bw_score[mid_a:mid_b] >= 0.36)
+                and not np.any(utt_bol_guard[mid_a:mid_b] >= 1.5)
+            )
+            if is_short_sargam_dip or is_short_sargam_taan_dip or (
                 i > 0
                 and i + 1 < len(merged)
                 and nxt
                 and nxt[-1]["type"] == merged[i + 1]["type"]
                 and merged[i]["type"] != "bandish"
                 and not (merged[i]["type"] in ("sargam", "sargam_taan") and float(merged[i].get("conf", 0.0)) >= 0.85)
-                and (merged[i]["end"] - merged[i]["start"]) < 4.5
+                and mid_dur < 4.5
                 and (merged[i]["start"] - nxt[-1]["end"]) <= 2.0
                 and (merged[i + 1]["start"] - merged[i]["end"]) <= 2.0
             ):
@@ -2349,6 +2489,7 @@ def analyze_recording(
         )
         rhythm_feat = extract_rhythm_features(rhythm_roll, sam_entries, taal_sections, duration)
         bw_spans, tarana_spans = bandish_word_ranges(d)
+        mm_spans = mid_cycle_mukhda_ranges(d)
         # Load Layer-2 utterance roll if present (never reads `phase` -> zero circularity)
         utterance_roll = None
         ur_path = d / "work" / "utterance_roll.json"
@@ -2377,6 +2518,7 @@ def analyze_recording(
             gamaks,
             utterance_priors=utt_priors,
             bandish_words=bw_spans,
+            mid_mukhda_words=mm_spans,
             tarana_ranges=tarana_spans,
         )
 
