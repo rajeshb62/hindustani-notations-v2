@@ -824,9 +824,9 @@ def align_bandish(
                     continue
                 strong_2mod = (
                     ref_pitch is not None
-                    and p_mae <= 175.0
+                    and p_mae <= 215.0
                     and ph_cos >= 0.68
-                    and ((175.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
+                    and ((185.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
                 )
                 strong_cl = in_mukhda_cl and ph_cos >= 0.66
                 if not (strong_2mod or strong_cl):
