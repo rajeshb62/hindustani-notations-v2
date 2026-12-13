@@ -120,7 +120,7 @@
    "stats": {
     "sams_checked": 34,
     "detected": 17,
-    "line_detected": 24,
+    "line_detected": 23,
     "rejected_template": 0,
     "rescued_template": 2,
     "median_detected_score": 0.448,
@@ -304,13 +304,6 @@
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.492
-    },
-    {
-     "start": 1347.2,
-     "end": 1350.79,
-     "part": "sthayi",
-     "line_idx": 1,
-     "score": 0.418
     },
     {
      "start": 1354.03,

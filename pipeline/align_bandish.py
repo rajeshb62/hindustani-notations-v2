@@ -439,8 +439,10 @@ def _align_section_lines(
         if other_part and (top[0] - other_part[0][0]) < 0.035:
             continue
 
-        # Calibrated threshold for standalone mid-cycle lines vs Sam-anchored mukhdas
-        min_line_sc = 0.30 if nw >= 3 else 0.38
+        # Calibrated threshold for standalone mid-cycle lines vs Sam-anchored mukhdas.
+        # Short <= 3-word sub-phrases away from Sam need crisp phonetic certainty (>= 0.44)
+        # so unrelated bol-alap words don't falsely match common short word triples.
+        min_line_sc = 0.38 if nw >= 4 else 0.44
         if part == "sthayi" and lidx == mukhda_idx:
             # Never re-admit a Sam window already rejected by Pass-2 2-modality template verifier
             if rejected_windows and any(not (ub <= ra or ua >= rb) for ra, rb in rejected_windows):
@@ -780,6 +782,12 @@ def align_bandish(
             for c in anchors:
                 for cid in c["clusters"]:
                     mukhda_cluster_counts[cid] = mukhda_cluster_counts.get(cid, 0) + 1
+        # Also track clusters that contain at least one raw-verified Mukhda (handles clusters
+        # whose verified members weren't in the top-8 score anchors, e.g. melodic variations).
+        passed_mukhda_clusters: set[int] = set()
+        for c in raw_cands:
+            if not c["is_ant_spot"] and c["score"] >= min_score and c["strong"] >= c["need_strong"]:
+                passed_mukhda_clusters.update(c["clusters"])
         mukhda_clusters = {cid for cid, cnt in mukhda_cluster_counts.items() if cnt >= 2}
 
         occs: list[dict] = []
@@ -833,7 +841,9 @@ def align_bandish(
                         and ph_cos >= 0.68
                         and ((185.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
                     )
-                    strong_cl = in_mukhda_cl and ph_cos >= 0.66
+                    strong_cl = (in_mukhda_cl and ph_cos >= 0.66) or (
+                        bool(c["clusters"] & passed_mukhda_clusters) and ph_cos >= 0.78
+                    )
                 elif sc >= max(0.12, min_score - 0.14):
                     # Soft legato Mukhda (sc 0.12..0.18): require tight lock on BOTH pitch & phonetics
                     strong_2mod = ref_pitch is not None and p_mae <= 165.0 and ph_cos >= 0.82

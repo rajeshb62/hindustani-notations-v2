@@ -67,7 +67,7 @@
    "stats": {
     "sams_checked": 66,
     "detected": 8,
-    "line_detected": 11,
+    "line_detected": 9,
     "rejected_template": 0,
     "rescued_template": 1,
     "median_detected_score": 0.305,
@@ -123,13 +123,6 @@
      "sam": 60.278
     },
     {
-     "start": 101.5,
-     "end": 103.51,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.383
-    },
-    {
      "start": 113.99,
      "end": 118.93,
      "part": "sthayi",
@@ -144,13 +137,6 @@
      "line_idx": 1,
      "score": 0.315,
      "sam": 124.131
-    },
-    {
-     "start": 142.53,
-     "end": 146.34,
-     "part": "antara",
-     "line_idx": 0,
-     "score": 0.371
     },
     {
      "start": 213.01,
@@ -206,6 +192,12 @@
      "score": 0.39
     },
     {
+     "sam": 409.62,
+     "start": 407.11,
+     "end": 410.07,
+     "score": 0.25
+    },
+    {
      "sam": 418.48,
      "start": 416.83,
      "end": 418.93,
@@ -256,11 +248,11 @@
    ],
    "stats": {
     "sams_checked": 170,
-    "detected": 9,
-    "line_detected": 15,
+    "detected": 10,
+    "line_detected": 12,
     "rejected_template": 0,
-    "rescued_template": 0,
-    "median_detected_score": 0.28,
+    "rescued_template": 1,
+    "median_detected_score": 0.278,
     "median_all_score": 0.026,
     "antara_start_auto": 688.5
    },
@@ -298,10 +290,11 @@
     },
     {
      "start": 404.0,
-     "end": 406.53,
+     "end": 410.07,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.458
+     "score": 0.458,
+     "sam": 409.62
     },
     {
      "start": 416.83,
@@ -335,13 +328,6 @@
      "sam": 439.3
     },
     {
-     "start": 685.13,
-     "end": 688.12,
-     "part": "antara",
-     "line_idx": 0,
-     "score": 0.339
-    },
-    {
      "start": 688.5,
      "end": 689.975,
      "part": "antara",
@@ -371,20 +357,6 @@
      "line_idx": 0,
      "score": 0.251,
      "sam": 763.542
-    },
-    {
-     "start": 786.49,
-     "end": 790.51,
-     "part": "antara",
-     "line_idx": 1,
-     "score": 0.312
-    },
-    {
-     "start": 798.23,
-     "end": 801.13,
-     "part": "antara",
-     "line_idx": 0,
-     "score": 0.366
     },
     {
      "start": 801.13,
