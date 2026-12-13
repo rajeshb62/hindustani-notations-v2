@@ -1690,6 +1690,9 @@ def specialize_phases(
     has_roll = bool(int(np.asarray(phonetic.get("has_roll", 0)).item())) if "has_roll" in phonetic else False
     sp = _arr("sargam_pulses")
     op = _arr("other_pulses")
+    mp = _arr("match_pulses")
+    exp_m = _arr("exp_mass")
+    null_m = _arr("null_mass")
     cons_rate = _arr("cons_rate")
     ou_v = _arr("ou_vowel_frac")
     hard_oth = _arr("hard_other_frac")
@@ -1719,17 +1722,30 @@ def specialize_phases(
     def _phase_metrics(a: int, b: int) -> dict[str, float]:
         a = max(0, min(n_sec - 1, a))
         b = max(a + 1, min(n_sec, b))
+        d = max(1, b - a)
         v_sum = float(np.sum(voiced_s[a:b]))
         vc = float(np.sum(vel_c[a:b] * voiced_s[a:b]) / max(0.1, v_sum))
         tr = float(np.mean(trans_cnt[a:b]))
         has_p = max_c[a:b] > -1e8
         span = float(np.max(max_c[a:b][has_p]) - np.min(min_c[a:b][has_p])) if np.any(has_p) else 0.0
-        pls = float(np.mean(sp[a:b] + op[a:b]))
-        op_r = float(np.mean(op[a:b]))
+        sp_s = float(np.sum(sp[a:b]))
+        op_s = float(np.sum(op[a:b]))
+        mp_r = float(np.sum(mp[a:b])) / d
+        exp_s = float(np.sum(exp_m[a:b]))
+        nul_s = float(np.sum(null_m[a:b]))
+        pls = (sp_s + op_s) / d
+        op_r = op_s / d
+        s_sh = sp_s / max(1.0, sp_s + op_s)
+        hit = exp_s / d
+        sync = (exp_s + 0.35) / (nul_s + 0.35)
         cr = float(np.mean(cons_rate[a:b]))
         ou = float(np.mean(ou_v[a:b]))
         ho = float(np.mean(hard_oth[a:b]))
-        return {"vc": vc, "tr": tr, "span": span, "pls": pls, "op_r": op_r, "cr": cr, "ou": ou, "ho": ho}
+        return {
+            "vc": vc, "tr": tr, "span": span, "pls": pls, "op_r": op_r,
+            "mp_r": mp_r, "s_sh": s_sh, "hit": hit, "sync": sync,
+            "cr": cr, "ou": ou, "ho": ho,
+        }
 
     out: list[dict] = []
     for p in phases:
@@ -1771,33 +1787,61 @@ def specialize_phases(
                 })
                 continue
 
-            # 2. Bol-Taan: rapid wide run sung with bandish lyrics (high consonants + bandish phonotactics)
-            #    Guard against blurry fast sargam (which has ou < 0.06 & ho < 0.16) and tarana sections.
-            if has_roll and not in_tarana and dur >= PHASE_MIN_DUR["bol_taan"]:
+            # 2. Fast / slurred Sargam Taan rescue: a high-velocity taan whose consonants are
+            #    strongly pitch-synchronized with sung swaras (even when rapid/elderly slurring
+            #    shifts voicing Ga->k, Dha->t, Pa->b, Sa->c) is Sargam Taan, NOT Bol-Taan.
+            if has_roll and not in_tarana:
                 m = _phase_metrics(a, b)
-                l2_bt_frac = float(np.mean(utt_bol_taan[max(0, a) : min(n_sec, b)] >= 0.74)) if has_l2 else 0.0
-                has_bandish_phon = (
-                    (m["ou"] >= 0.085)
-                    or (m["ho"] >= 0.24)
-                    or (m["op_r"] >= 0.55)
-                    or (float(np.mean(bw_score[max(0, a) : min(n_sec, b)])) >= 0.18)
-                    or (l2_bt_frac >= 0.65)
+                bw_m = float(np.mean(bw_score[max(0, a) : min(n_sec, b)]))
+                is_fast_sargam = (
+                    m["hit"] >= 0.45
+                    and m["mp_r"] >= 0.58
+                    and m["ou"] <= 0.075
+                    and m["ho"] <= 0.30
+                    and (m["sync"] >= 1.32 or m["s_sh"] >= 0.72)
+                    and (bw_m < 0.18 or (m["hit"] >= 0.80 and m["s_sh"] >= 0.90 and m["ou"] <= 0.04))
                 )
-                if ((m["pls"] >= 1.25 and m["cr"] >= 2.00) or (l2_bt_frac >= 0.70 and m["cr"] >= 1.85)) and has_bandish_phon:
+                if is_fast_sargam and dur >= PHASE_MIN_DUR["sargam_taan"]:
                     spec_conf = min(
                         0.98,
-                        0.68
-                        + 0.15 * min(1.0, max(0.0, m["pls"] - 1.15) / 1.2)
-                        + 0.15 * min(1.0, max(0.0, m["cr"] - 1.85) / 1.5),
+                        0.72
+                        + 0.14 * min(1.0, max(0.0, m["hit"] - 0.40) / 0.50)
+                        + 0.12 * min(1.0, max(0.0, m["mp_r"] - 0.55) / 0.90),
                     )
                     out.append({
                         **p,
-                        "type": "bol_taan",
-                        "label": PHASE_LABELS["bol_taan"],
-                        "parent": "taan",
+                        "type": "sargam_taan",
+                        "label": PHASE_LABELS["sargam_taan"],
+                        "parent": "sargam",
                         "conf": round(min(float(p.get("conf", 0.8)), spec_conf), 3),
                     })
                     continue
+
+                # 3. Bol-Taan: rapid wide run sung with bandish lyrics (high consonants + bandish phonotactics)
+                if dur >= PHASE_MIN_DUR["bol_taan"]:
+                    l2_bt_frac = float(np.mean(utt_bol_taan[max(0, a) : min(n_sec, b)] >= 0.74)) if has_l2 else 0.0
+                    has_bandish_phon = (
+                        (m["ou"] >= 0.085)
+                        or (m["ho"] >= 0.24)
+                        or (m["op_r"] >= 0.55)
+                        or (bw_m >= 0.18)
+                        or (l2_bt_frac >= 0.65)
+                    )
+                    if ((m["pls"] >= 1.25 and m["cr"] >= 2.00) or (l2_bt_frac >= 0.70 and m["cr"] >= 1.85)) and has_bandish_phon:
+                        spec_conf = min(
+                            0.98,
+                            0.68
+                            + 0.15 * min(1.0, max(0.0, m["pls"] - 1.15) / 1.2)
+                            + 0.15 * min(1.0, max(0.0, m["cr"] - 1.85) / 1.5),
+                        )
+                        out.append({
+                            **p,
+                            "type": "bol_taan",
+                            "label": PHASE_LABELS["bol_taan"],
+                            "parent": "taan",
+                            "conf": round(min(float(p.get("conf", 0.8)), spec_conf), 3),
+                        })
+                        continue
 
         elif ptype == "vistar" and not in_tarana and dur >= PHASE_MIN_DUR["bandish"]:
             # Carve out sustained (>= 3.0s) high-confidence Bandish statements (automated aligner,

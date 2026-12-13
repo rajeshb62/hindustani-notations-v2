@@ -252,19 +252,30 @@ def _classify_utterance_mode(
     if in_tarana:
         return "tarana", 0.90, metrics
 
-    # 1. Strong pitch-synchronized Sargam (even in slow vilambit!)
+    # 1. Strong pitch-synchronized Sargam (even in slow vilambit or fast repeated-tetrachord runs)
     s_share_ok = (s_share >= 0.60) or (mp_r >= 1.05)
-    is_sargam = (
+    not_bandish = not (bandish_hit is not None and bandish_hit["score"] >= 0.45)
+    is_sync_sargam = (
         sync >= 1.38
         and s_share_ok
         and sp_r >= 0.55
         and (hit_s >= 0.34 or mp_r >= 0.62)
         and ou <= 0.11
         and ho <= 0.28
-        and not (bandish_hit is not None and bandish_hit["score"] >= 0.45)
+        and not_bandish
     )
-    if is_sargam:
-        conf = min(0.98, 0.65 + 0.15 * min(1.5, sync - 1.30) + 0.15 * min(1.0, hit_s / 0.8))
+    # Fast repeated-tetrachord Sargam can have a high shifted null (lower sync ratio)
+    # while still maintaining very high absolute pitch-matched swara hit density & clean vowels.
+    is_dense_sargam = (
+        hit_s >= 0.55
+        and mp_r >= 0.75
+        and s_share >= 0.72
+        and ou <= 0.06
+        and ho <= 0.25
+        and not_bandish
+    )
+    if is_sync_sargam or is_dense_sargam:
+        conf = min(0.98, 0.65 + 0.15 * min(1.5, max(0.0, sync - 1.30)) + 0.15 * min(1.0, hit_s / 0.8))
         return "sargam", round(conf, 3), metrics
 
     # 2. Pure Aakaar (open vowel, very low consonant articulation)
