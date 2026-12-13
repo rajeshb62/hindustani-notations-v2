@@ -117,12 +117,12 @@ PHASE_MIN_DUR: dict[str, float] = {
     "vistar": 4.5,
     "bol_alap": 4.0,
     "bandish": 3.0,
-    "sargam": 2.5,
-    "sargam_taan": 2.5,
-    "taan": 2.2,
-    "bol_taan": 2.5,
-    "gamak_taan": 2.2,
-    "taar": 2.0,
+    "sargam": 3.5,
+    "sargam_taan": 3.5,
+    "taan": 3.5,
+    "bol_taan": 3.5,
+    "gamak_taan": 3.5,
+    "taar": 4.0,
 }
 
 
@@ -1285,7 +1285,7 @@ def extract_utterance_priors(
             utt_bol_alap[i0:i1] = np.maximum(utt_bol_alap[i0:i1], min(0.96, conf))
 
         # 4. Unsupervised repeating Bandish / Antara cluster signal (works without bandish.json!)
-        if in_band_cl and dur >= 2.2:
+        if in_band_cl and mode == "bol" and cons_s >= 1.50 and dur >= 2.2:
             utt_bandish_cl[i0:i1] = np.maximum(utt_bandish_cl[i0:i1], 0.76)
 
         # 5. Utterance-level Bol-Taan corroboration
@@ -1910,9 +1910,9 @@ def specialize_phases(
             if sub_spans:
                 cur = float(a)
                 for sa, sb, stype, sc in sub_spans:
-                    if float(sa) - cur >= 2.5:
+                    if float(sa) - cur >= 4.0:
                         out.append({**p, "start": cur, "end": float(sa)})
-                    elif out and out[-1]["type"] == "vistar" and cur - out[-1]["end"] <= 2.5:
+                    elif out and out[-1]["type"] == "vistar" and cur - out[-1]["end"] <= 4.0:
                         out[-1]["end"] = float(sa)
                     out.append({
                         "start": float(sa),
@@ -1923,24 +1923,77 @@ def specialize_phases(
                         "conf": round(sc, 3),
                     })
                     cur = float(sb)
-                if float(b) - cur >= 2.5:
+                if float(b) - cur >= 4.0:
                     out.append({**p, "start": cur, "end": float(b)})
+                elif out and out[-1]["type"] in ("bandish", "bol_alap") and float(b) - cur <= 2.0:
+                    out[-1]["end"] = float(b)
                 continue
 
         out.append(p)
 
-    # Clean merge of any adjacent identical phases created when tiny stubs were dropped
-    merged: list[dict] = []
-    for r in out:
-        if merged and merged[-1]["type"] == r["type"] and r["start"] - merged[-1]["end"] <= 2.5:
-            d1 = merged[-1]["end"] - merged[-1]["start"]
-            d2 = r["end"] - r["start"]
-            merged[-1]["end"] = max(merged[-1]["end"], r["end"])
-            merged[-1]["conf"] = round(
-                (merged[-1]["conf"] * d1 + r["conf"] * d2) / max(1e-6, d1 + d2), 3
-            )
-        else:
-            merged.append(dict(r))
+    # Anti-flicker consolidation:
+    # 1) Absorb short A -> B -> A islands (B < 4.5s, except verified bandish >= 3.0s) into A.
+    # 2) Absorb isolated sub-threshold stubs (< PHASE_MIN_DUR) into their adjacent neighbor.
+    def _merge_adj(items: list[dict]) -> list[dict]:
+        res: list[dict] = []
+        for r in items:
+            bridge = 3.8 if r["type"] == "bandish" else 3.0
+            if res and res[-1]["type"] == r["type"] and r["start"] - res[-1]["end"] <= bridge:
+                d1 = res[-1]["end"] - res[-1]["start"]
+                d2 = r["end"] - r["start"]
+                res[-1]["end"] = max(res[-1]["end"], r["end"])
+                res[-1]["conf"] = round(
+                    (res[-1]["conf"] * d1 + r["conf"] * d2) / max(1e-6, d1 + d2), 3
+                )
+            else:
+                res.append(dict(r))
+        return res
+
+    merged = _merge_adj(out)
+    for _ in range(2):
+        # Absorb short A -> B -> A islands
+        changed = False
+        nxt: list[dict] = []
+        i = 0
+        while i < len(merged):
+            if (
+                i > 0
+                and i + 1 < len(merged)
+                and nxt
+                and nxt[-1]["type"] == merged[i + 1]["type"]
+                and merged[i]["type"] != "bandish"
+                and (merged[i]["end"] - merged[i]["start"]) < 4.5
+                and (merged[i]["start"] - nxt[-1]["end"]) <= 2.0
+                and (merged[i + 1]["start"] - merged[i]["end"]) <= 2.0
+            ):
+                nxt[-1]["end"] = merged[i + 1]["end"]
+                i += 2
+                changed = True
+                continue
+            nxt.append(merged[i])
+            i += 1
+        merged = _merge_adj(nxt)
+
+        # Absorb remaining tiny stubs below PHASE_MIN_DUR into adjacent neighbor
+        cleaned: list[dict] = []
+        for idx, r in enumerate(merged):
+            dur_r = r["end"] - r["start"]
+            min_d = PHASE_MIN_DUR.get(r["type"], 3.5)
+            if dur_r < min_d:
+                prev_ok = bool(cleaned) and (r["start"] - cleaned[-1]["end"]) <= 2.0
+                next_ok = (idx + 1 < len(merged)) and (merged[idx + 1]["start"] - r["end"]) <= 2.0
+                if prev_ok and (not next_ok or (cleaned[-1]["end"] - cleaned[-1]["start"]) >= (merged[idx + 1]["end"] - merged[idx + 1]["start"])):
+                    cleaned[-1]["end"] = max(cleaned[-1]["end"], r["end"])
+                    changed = True
+                    continue
+                if next_ok:
+                    merged[idx + 1]["start"] = min(merged[idx + 1]["start"], r["start"])
+                    changed = True
+                    continue
+            cleaned.append(r)
+        merged = _merge_adj(cleaned)
+        if not changed:
+            break
     return merged
 
 
