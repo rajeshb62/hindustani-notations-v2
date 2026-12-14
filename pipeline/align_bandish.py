@@ -368,7 +368,16 @@ def _align_section_sams(
     jitter_shifts = (-0.2, -0.1, 0.0, 0.1, 0.2)
     rej_list = [float(r["sam"]) for r in (rejected_sams or []) if "sam" in r]
     ver_list = [v for v in (verified_sams or []) if "sam" in v]
+    has_antara = bool(sec.get("antara"))
     score_by_sam = {round(t, 3): sc for t, sc in zip(sec_sams, all_scores)}
+
+    # Block standalone mukhda line matches over any ear-rejected Sam window
+    if rej_list:
+        for t_sam, local_cyc in zip(sec_sams, sec_cycs):
+            if any(abs(t_sam - rt) <= 0.35 for rt in rej_list):
+                pre_eff = min(pre_s, max(1.2, 0.90 * local_cyc))
+                post_eff = min(post_s, max(0.8, 0.85 * local_cyc))
+                rejected_windows.append((max(s_start, t_sam - pre_eff), min(s_end, t_sam + post_eff)))
 
     for c in cands:
         t_sam = c["sam"]
@@ -442,8 +451,7 @@ def _align_section_sams(
         )
         med_pre = float(np.clip(med_pre, 0.8, max(0.8, pre_s)))
         med_post = float(np.clip(med_post, 0.4, max(0.4, post_s + 0.35)))
-        existing_sams = [o["sam"] for o in occs]
-        for t_sam in sec_sams:
+        for t_sam, local_cyc in zip(sec_sams, sec_cycs):
             if any(a <= t_sam <= b for a, b in no_voice):
                 continue
             if any(abs(t_sam - rt) <= 0.35 for rt in rej_list):
@@ -451,12 +459,22 @@ def _align_section_sams(
             match_v = next((v for v in ver_list if abs(t_sam - float(v["sam"])) <= 0.35), None)
             if match_v is None:
                 continue
-            if any(abs(t_sam - es) <= 0.35 for es in existing_sams):
+            want_ant = match_v.get("part") == "antara"
+            existing = next((o for o in occs if abs(t_sam - float(o["sam"])) <= 0.35), None)
+            if existing is not None:
+                existing["verified"] = True
+                if want_ant and has_antara:
+                    existing["part"] = "antara"
                 continue
-            o_start = max(s_start, t_sam - med_pre)
+            # Do not tag or emit an antara occurrence when the section has no curated antara lines
+            if want_ant and not has_antara:
+                continue
+            pre_v = min(med_pre, max(0.8, 0.72 * local_cyc))
+            post_v = min(med_post, max(0.35, 0.22 * local_cyc))
+            o_start = max(s_start, t_sam - pre_v)
             if pre_s >= post_s:
                 o_start = min(o_start, t_sam)
-            o_end = min(s_end, t_sam + med_post)
+            o_end = min(s_end, t_sam + post_v)
             if o_end <= o_start + 0.15:
                 o_end = min(s_end, o_start + 0.5)
             entry = {
@@ -466,10 +484,9 @@ def _align_section_sams(
                 "score": round(float(score_by_sam.get(round(t_sam, 3), 0.0)), 3),
                 "verified": True,
             }
-            if match_v.get("part") == "antara":
+            if want_ant:
                 entry["part"] = "antara"
             occs.append(entry)
-            existing_sams.append(entry["sam"])
             verified_added += 1
         if verified_added:
             occs.sort(key=lambda o: o["sam"])
@@ -665,7 +682,12 @@ def _align_section_lines(
                 merged[-1]["sam"] = item["sam"]
         else:
             if merged and item["start"] < merged[-1]["end"]:
-                if item["end"] <= merged[-1]["end"] + 0.1:
+                distinct_sams = (
+                    "sam" in item
+                    and "sam" in merged[-1]
+                    and abs(merged[-1]["sam"] - item["sam"]) > 1.0
+                )
+                if not distinct_sams and item["end"] <= merged[-1]["end"] + 0.1:
                     # Contained overlap: keep Sam-anchored or higher-scoring entry
                     if ("sam" in item and "sam" not in merged[-1]) or (
                         ("sam" in item) == ("sam" in merged[-1]) and item["score"] > merged[-1]["score"]
@@ -676,7 +698,12 @@ def _align_section_lines(
                 hi_b = item["end"] - 0.05
                 if hi_b <= lo_b:
                     continue
-                mid = round(float(np.clip(0.5 * (merged[-1]["end"] + item["start"]), lo_b, hi_b)), 3)
+                anchor_mid = (
+                    0.5 * (merged[-1]["sam"] + item["sam"])
+                    if distinct_sams
+                    else 0.5 * (merged[-1]["end"] + item["start"])
+                )
+                mid = round(float(np.clip(anchor_mid, lo_b, hi_b)), 3)
                 merged[-1]["end"] = mid
                 item = {**item, "start": mid}
             if item["end"] > item["start"]:
