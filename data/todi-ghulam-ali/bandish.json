@@ -54,7 +54,8 @@
      "sam": 93.579,
      "start": 88.33,
      "end": 95.25,
-     "score": 0.181
+     "score": 0.181,
+     "rescued": true
     },
     {
      "sam": 101.474,
@@ -120,13 +121,15 @@
      "sam": 214.598,
      "start": 208.97,
      "end": 216.63,
-     "score": 0.176
+     "score": 0.176,
+     "rescued": true
     },
     {
      "sam": 222.457,
      "start": 218.63,
      "end": 224.13,
-     "score": 0.224
+     "score": 0.224,
+     "rescued": true
     },
     {
      "sam": 238.714,
@@ -138,7 +141,8 @@
      "sam": 246.832,
      "start": 242.69,
      "end": 247.832,
-     "score": 0.243
+     "score": 0.243,
+     "rescued": true
     },
     {
      "sam": 255.046,
@@ -210,7 +214,8 @@
      "sam": 353.754,
      "start": 349.65,
      "end": 354.81,
-     "score": 0.21
+     "score": 0.21,
+     "rescued": true
     },
     {
      "sam": 361.969,
@@ -246,7 +251,8 @@
      "sam": 417.125,
      "start": 412.99,
      "end": 418.45,
-     "score": 0.221
+     "score": 0.221,
+     "rescued": true
     },
     {
      "sam": 441.53,
@@ -270,7 +276,8 @@
      "sam": 473.224,
      "start": 469.21,
      "end": 474.41,
-     "score": 0.17
+     "score": 0.17,
+     "rescued": true
     },
     {
      "sam": 481.145,
@@ -354,7 +361,8 @@
      "sam": 697.862,
      "start": 694.21,
      "end": 699.49,
-     "score": 0.274
+     "score": 0.274,
+     "rescued": true
     },
     {
      "sam": 705.636,
@@ -420,7 +428,8 @@
      "sam": 892.471,
      "start": 889.11,
      "end": 893.471,
-     "score": 0.202
+     "score": 0.202,
+     "rescued": true
     },
     {
      "sam": 907.096,
@@ -480,7 +489,8 @@
      "sam": 1056.773,
      "start": 1051.39,
      "end": 1057.773,
-     "score": 0.153
+     "score": 0.153,
+     "rescued": true
     },
     {
      "sam": 1063.356,
@@ -516,7 +526,8 @@
      "sam": 1166.882,
      "start": 1161.43,
      "end": 1167.882,
-     "score": 0.199
+     "score": 0.199,
+     "rescued": true
     },
     {
      "sam": 1194.547,
@@ -535,22 +546,16 @@
      "start": 1211.05,
      "end": 1217.193,
      "score": 0.237
-    },
-    {
-     "sam": 1305.087,
-     "start": 1300.27,
-     "end": 1304.0,
-     "score": 0.267
     }
    ],
    "stats": {
-    "sams_checked": 166,
-    "detected": 88,
-    "line_detected": 89,
+    "sams_checked": 165,
+    "detected": 87,
+    "line_detected": 88,
     "rejected_template": 1,
     "rescued_template": 11,
-    "median_detected_score": 0.307,
-    "median_all_score": 0.223
+    "median_detected_score": 0.308,
+    "median_all_score": 0.221
    },
    "composer": "Traditional (Patiala Gharana)",
    "sthayi": [
@@ -1278,14 +1283,6 @@
      "line_idx": 0,
      "score": 0.237,
      "sam": 1216.193
-    },
-    {
-     "start": 1300.27,
-     "end": 1304.0,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.267,
-     "sam": 1305.087
     }
    ]
   },

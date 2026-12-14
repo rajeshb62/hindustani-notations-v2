@@ -11,8 +11,7 @@ Reads:
 Writes back into `data/<slug>/bandish.json`:
   - `occurrences`: Sam-anchored Mukhda / Antara returns (used by player & phase detection)
   - `line_occurrences`: full-bandish Sthayi & Antara line spans across utterances
-  - `antara_start`: filled automatically when absent and curated Antara lines match cleanly
-  - `stats`: detection summary per section
+  - `stats`: detection summary per section (including `antara_start_auto` suggestion when detected)
 
 Usage:
     .venv/bin/python -m pipeline.align_bandish todi-paluskar-side-a
@@ -300,6 +299,9 @@ def _align_section_sams(
         all_scores.append(sc)
         strong = sum(1 for x in w_scores if x >= 0.22)
         need = max(1, (len(best_words) + 1) // 2)
+        # For pre-Sam mukhdas (resolving onto Sam), reject phrases that start after Sam
+        if pre_s >= post_s and ws > t_sam + 0.15:
+            continue
         cands.append(
             {
                 "sam": t_sam,
@@ -382,6 +384,7 @@ def _align_section_sams(
             vph = _phrase_phon_vec(probs, fps, c["ws"], max(c["we"], c["ws"] + 0.45))
             ph_cos = float(np.dot(vph, ref_phon)) if vph is not None else 0.0
 
+        was_rescued = False
         if passed_raw:
             if not c["is_ant"] and ref_phon is not None and sc < max(0.45, min_score + 0.18):
                 if ph_cos < 0.40 or (ref_pitch is not None and p_mae > 260.0 and ph_cos < 0.58):
@@ -397,8 +400,11 @@ def _align_section_sams(
             if not rescued:
                 continue
             rescued_tpl += 1
+            was_rescued = True
 
         o_start = max(s_start, c["ws"] - 0.15)
+        if pre_s >= post_s:
+            o_start = min(o_start, t_sam)
         o_end = min(s_end, max(c["we"], t_sam + 0.65) + 0.35)
         if o_end <= o_start + 0.15:
             o_end = min(s_end, o_start + 0.5)
@@ -410,6 +416,8 @@ def _align_section_sams(
         }
         if c["is_ant"]:
             entry["part"] = "antara"
+        if was_rescued:
+            entry["rescued"] = True
         occs.append(entry)
 
     return occs, all_scores, ref_phon, rejected_windows, rejected_tpl, rescued_tpl
@@ -628,7 +636,7 @@ def _discover_antara_start(
     s_start: float,
     s_end: float,
 ) -> float | None:
-    """Estimate Antara onset timestamp from high-confidence curated Antara line matches."""
+    """Suggest Antara onset timestamp from high-confidence curated Antara line matches."""
     sec_dur = s_end - s_start
     if sec_dur < 50.0 or sec.get("kind") == "tarana" or not sec.get("antara"):
         return None
@@ -637,12 +645,13 @@ def _discover_antara_start(
     if not ant_hits:
         return None
     for i, h in enumerate(ant_hits):
+        # Require either a crisp standalone match (>= 0.44) or an independent repeat >= 10 s later
         corroborated = any(
-            0.0 < (ant_hits[j]["start"] - h["start"]) <= 90.0 for j in range(i + 1, len(ant_hits))
+            10.0 <= (ant_hits[j]["start"] - h["start"]) <= 90.0 for j in range(i + 1, len(ant_hits))
         )
         if corroborated or h["score"] >= 0.44:
             return round(float(h["start"]), 1)
-    return round(float(ant_hits[0]["start"]), 1)
+    return None
 
 
 def align_bandish(
@@ -677,7 +686,7 @@ def align_bandish(
     roll_path = phonetic_roll_path(d)
     roll = None
     if roll_path.is_file():
-        if data_dir is None:
+        if data_dir is None and wav.is_file():
             roll = load_phonetic_roll(slug)
         else:
             z = np.load(roll_path, allow_pickle=False)
@@ -699,7 +708,7 @@ def align_bandish(
             continue
         s_start = float(sec.get("start", 0.0))
         s_end = float(sec.get("end", duration))
-        sec_sams = [t for t in sams if s_start - 2.0 <= t <= s_end + 2.0]
+        sec_sams = [t for t in sams if s_start <= t <= s_end]
 
         occs, all_scores, ref_phon, rejected_windows, rej_n, resc_n = _align_section_sams(
             sec, sec_sams, roll, probs, fps, pgrid, s_start, s_end, no_voice
@@ -718,10 +727,8 @@ def align_bandish(
             rejected_windows=rejected_windows,
         )
 
+        # Keep auto Antara onset strictly advisory in stats (never overwrite curated antara_start)
         auto_ant = _discover_antara_start(sec, line_occs, s_start, s_end)
-        if sec.get("antara_start") is None and auto_ant is not None:
-            sec["antara_start"] = auto_ant
-            sec["antara_start_source"] = "auto"
 
         sec["occurrences"] = occs
         sec["line_occurrences"] = line_occs

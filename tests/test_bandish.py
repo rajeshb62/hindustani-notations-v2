@@ -67,8 +67,23 @@ class TestBandishHelpers(unittest.TestCase):
         # Sub-0.8 s utterance [35.0, 35.4] is outside s_end and too short
         self.assertTrue(all(w[1] <= 28.0 for w in wins))
 
-    def test_discover_antara_start_prefers_corroborated_or_strong_hit(self):
+    def test_discover_antara_start_requires_strong_or_independent_corroboration(self):
         sec = {"antara": [{"text": "Hari ke charan chit laao re"}]}
+        # Single weak uncorroborated hit -> None (no weak fallback)
+        weak_only = [
+            {"start": 60.0, "end": 63.0, "part": "antara", "line_idx": 0, "score": 0.39},
+            {"start": 64.5, "end": 67.0, "part": "antara", "line_idx": 0, "score": 0.40},  # <10 s apart, same passage
+        ]
+        self.assertIsNone(_discover_antara_start(sec, weak_only, 0.0, 600.0))
+
+        # Independent repeat >= 10 s later corroborates weak hit
+        corroborated = [
+            {"start": 60.0, "end": 63.0, "part": "antara", "line_idx": 0, "score": 0.39},
+            {"start": 75.0, "end": 78.0, "part": "antara", "line_idx": 0, "score": 0.39},
+        ]
+        self.assertEqual(_discover_antara_start(sec, corroborated, 0.0, 600.0), 60.0)
+
+        # Strong standalone hit (>= 0.44) after opening 10%
         line_occs = [
             {"start": 10.0, "end": 12.0, "part": "antara", "line_idx": 0, "score": 0.45},  # too early
             {"start": 60.0, "end": 63.0, "part": "antara", "line_idx": 0, "score": 0.39},  # uncorroborated
@@ -219,10 +234,13 @@ class TestAlignBandishSynthetic(unittest.TestCase):
 
             sec = out["sections"][0]
             occ_sams = [o["sam"] for o in sec["occurrences"]]
-            # Anchors 10..40 kept, slurred 50 rescued, collision 60 rejected, no_voice 70 skipped
+            # Anchors 10..40 kept, slurred 50 rescued (marked rescued=True), collision 60 rejected, no_voice 70 skipped
             self.assertEqual(occ_sams, [10.0, 20.0, 30.0, 40.0, 50.0])
             self.assertEqual(sec["stats"]["rejected_template"], 1)
             self.assertEqual(sec["stats"]["rescued_template"], 1)
+            self.assertTrue(sec["occurrences"][-1].get("rescued"))
+            self.assertTrue(all(not o.get("rescued") for o in sec["occurrences"][:-1]))
+            self.assertTrue(all(o["start"] <= o["sam"] for o in sec["occurrences"]))
 
             # Line occurrences include all 5 mukhdas + antara at [83.85, 88.25], NOT sargam [75, 79]
             ant_lines = [x for x in sec["line_occurrences"] if x["part"] == "antara"]
@@ -230,9 +248,9 @@ class TestAlignBandishSynthetic(unittest.TestCase):
             self.assertAlmostEqual(ant_lines[0]["start"], 83.85, places=1)
             self.assertTrue(all(not (74.5 <= x["start"] <= 79.5) for x in sec["line_occurrences"]))
 
-            # Auto-discovered antara_start filled from curated antara match
-            self.assertAlmostEqual(sec["antara_start"], 83.8, places=1)
-            self.assertEqual(sec["antara_start_source"], "auto")
+            # Advisory antara_start stays in stats without mutating curated antara_start
+            self.assertIsNone(sec["antara_start"])
+            self.assertAlmostEqual(sec["stats"]["antara_start_auto"], 83.8, places=1)
             self.assertEqual(out_dry["sections"][0]["occurrences"], sec["occurrences"])
 
 
@@ -244,10 +262,18 @@ class TestCatalogBandishInvariants(unittest.TestCase):
             obj = json.loads(bp.read_text())
             self.assertIsInstance(obj.get("sections"), list, str(bp))
             for si, sec in enumerate(obj["sections"]):
+                s_start = float(sec.get("start", 0.0))
+                s_end = float(sec.get("end", 1e9))
+                pre_s = float(sec.get("pre_sam_s", 3.5))
+                post_s = float(sec.get("post_sam_s", 1.2))
                 occs = sec.get("occurrences") or []
                 prev_sam = -1.0
                 for o in occs:
                     self.assertLessEqual(o["start"], o["end"], f"{bp.parent.name}[{si}]")
+                    self.assertGreaterEqual(o["sam"], s_start, f"{bp.parent.name}[{si}] sam < start")
+                    self.assertLessEqual(o["sam"], s_end, f"{bp.parent.name}[{si}] sam > end")
+                    if pre_s >= post_s:
+                        self.assertLessEqual(o["start"], o["sam"], f"{bp.parent.name}[{si}] start > sam")
                     self.assertGreater(o["sam"], prev_sam, f"{bp.parent.name}[{si}]")
                     prev_sam = o["sam"]
 
@@ -294,8 +320,11 @@ class TestCatalogBandishInvariants(unittest.TestCase):
                             {
                                 "start": 0,
                                 "end": 100,
+                                "sthayi": [{"text": "Line 1"}],
                                 "line_occurrences": [
-                                    {"start": 20.0, "end": 10.0, "part": "bogus", "line_idx": -1}
+                                    {"start": 20.0, "end": 10.0, "part": "bogus", "line_idx": -1},
+                                    {"start": 10.0, "end": 12.0, "part": "sthayi", "line_idx": True},
+                                    {"start": 15.0, "end": 17.0, "part": "sthayi", "line_idx": 5},
                                 ],
                             }
                         ]
@@ -305,8 +334,9 @@ class TestCatalogBandishInvariants(unittest.TestCase):
             res = validate_track("bad-bandish", data_dir=root)
             self.assertFalse(res["pass"])
             self.assertTrue(any("line_occurrences[0] start > end" in e for e in res["errors"]))
-            self.assertTrue(any("invalid part" in e for e in res["errors"]))
-            self.assertTrue(any("invalid line_idx" in e for e in res["errors"]))
+            self.assertTrue(any("line_occurrences[0] invalid part" in e for e in res["errors"]))
+            self.assertTrue(any("line_occurrences[1] invalid line_idx" in e for e in res["errors"]))
+            self.assertTrue(any("line_occurrences[2] invalid line_idx" in e for e in res["errors"]))
 
 
 if __name__ == "__main__":

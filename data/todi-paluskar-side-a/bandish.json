@@ -30,7 +30,8 @@
      "sam": 158.647,
      "start": 156.29,
      "end": 159.647,
-     "score": 0.265
+     "score": 0.265,
+     "rescued": true
     },
     {
      "sam": 185.9,
@@ -48,7 +49,8 @@
      "sam": 264.379,
      "start": 262.13,
      "end": 265.379,
-     "score": 0.234
+     "score": 0.234,
+     "rescued": true
     },
     {
      "sam": 312.187,
@@ -72,7 +74,8 @@
      "sam": 410.145,
      "start": 408.15,
      "end": 411.145,
-     "score": 0.257
+     "score": 0.257,
+     "rescued": true
     },
     {
      "sam": 458.921,
@@ -84,7 +87,8 @@
      "sam": 506.822,
      "start": 504.65,
      "end": 507.822,
-     "score": 0.165
+     "score": 0.165,
+     "rescued": true
     },
     {
      "sam": 554.389,
@@ -132,7 +136,8 @@
      "sam": 892.949,
      "start": 891.13,
      "end": 893.949,
-     "score": 0.213
+     "score": 0.213,
+     "rescued": true
     },
     {
      "sam": 913.005,
@@ -168,7 +173,8 @@
      "sam": 1081.457,
      "start": 1077.49,
      "end": 1082.457,
-     "score": 0.168
+     "score": 0.168,
+     "rescued": true
     },
     {
      "sam": 1142.228,
@@ -551,7 +557,8 @@
      "sam": 1180.649,
      "start": 1178.89,
      "end": 1181.73,
-     "score": 0.239
+     "score": 0.239,
+     "rescued": true
     },
     {
      "sam": 1184.168,
@@ -581,7 +588,8 @@
      "sam": 1214.94,
      "start": 1213.17,
      "end": 1216.17,
-     "score": 0.215
+     "score": 0.215,
+     "rescued": true
     },
     {
      "sam": 1218.226,
@@ -677,7 +685,8 @@
      "sam": 1405.832,
      "start": 1404.29,
      "end": 1406.832,
-     "score": 0.231
+     "score": 0.231,
+     "rescued": true
     },
     {
      "sam": 1414.521,
@@ -815,7 +824,8 @@
      "sam": 1687.415,
      "start": 1685.95,
      "end": 1688.59,
-     "score": 0.177
+     "score": 0.177,
+     "rescued": true
     },
     {
      "sam": 1697.895,
@@ -838,7 +848,7 @@
     "rescued_template": 4,
     "median_detected_score": 0.546,
     "median_all_score": 0.128,
-    "antara_start_auto": 1610.5
+    "antara_start_auto": 1615.2
    },
    "composer": "Traditional",
    "sthayi": [

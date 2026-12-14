@@ -18,13 +18,15 @@
      "sam": 117.108,
      "start": 115.01,
      "end": 118.17,
-     "score": 0.155
+     "score": 0.155,
+     "rescued": true
     },
     {
      "sam": 184.402,
      "start": 182.79,
      "end": 185.402,
-     "score": 0.161
+     "score": 0.161,
+     "rescued": true
     },
     {
      "sam": 316.832,
@@ -36,7 +38,8 @@
      "sam": 447.195,
      "start": 441.87,
      "end": 448.195,
-     "score": 0.144
+     "score": 0.144,
+     "rescued": true
     },
     {
      "sam": 512.949,
@@ -281,12 +284,6 @@
    "min_score": 0.21,
    "occurrences": [
     {
-     "sam": 2352.59,
-     "start": 2352.67,
-     "end": 2354.17,
-     "score": 0.205
-    },
-    {
      "sam": 2359.387,
      "start": 2355.85,
      "end": 2360.387,
@@ -320,13 +317,15 @@
      "sam": 2462.325,
      "start": 2459.49,
      "end": 2463.325,
-     "score": 0.179
+     "score": 0.179,
+     "rescued": true
     },
     {
      "sam": 2511.554,
      "start": 2508.41,
      "end": 2512.554,
-     "score": 0.186
+     "score": 0.186,
+     "rescued": true
     },
     {
      "sam": 2529.465,
@@ -344,13 +343,15 @@
      "sam": 2559.357,
      "start": 2556.21,
      "end": 2560.357,
-     "score": 0.145
+     "score": 0.145,
+     "rescued": true
     },
     {
      "sam": 2571.019,
      "start": 2567.87,
      "end": 2572.019,
-     "score": 0.176
+     "score": 0.176,
+     "rescued": true
     },
     {
      "sam": 2577.04,
@@ -369,12 +370,6 @@
      "start": 2616.19,
      "end": 2619.778,
      "score": 0.232
-    },
-    {
-     "sam": 2642.526,
-     "start": 2642.71,
-     "end": 2644.39,
-     "score": 0.228
     },
     {
      "sam": 2648.512,
@@ -431,12 +426,6 @@
      "score": 0.262
     },
     {
-     "sam": 2804.274,
-     "start": 2804.71,
-     "end": 2805.67,
-     "score": 0.339
-    },
-    {
      "sam": 2809.873,
      "start": 2807.35,
      "end": 2810.873,
@@ -457,11 +446,11 @@
    ],
    "stats": {
     "sams_checked": 81,
-    "detected": 29,
-    "line_detected": 29,
+    "detected": 26,
+    "line_detected": 26,
     "rejected_template": 1,
     "rescued_template": 4,
-    "median_detected_score": 0.22,
+    "median_detected_score": 0.214,
     "median_all_score": 0.138
    },
    "composer": "Traditional",
@@ -488,14 +477,6 @@
    "meaning": "Lord Shiva, wielder of the Pinaka bow, adorned with fragrant garlands, matted locks crowning his head as the damaru sounds dimi-dimi — remover of all obstacles and bestower of auspiciousness, at whose very name sorrow flees.",
    "antara_start": null,
    "line_occurrences": [
-    {
-     "start": 2352.67,
-     "end": 2354.17,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.205,
-     "sam": 2352.59
-    },
     {
      "start": 2355.85,
      "end": 2360.387,
@@ -609,14 +590,6 @@
      "sam": 2618.778
     },
     {
-     "start": 2642.71,
-     "end": 2644.39,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.228,
-     "sam": 2642.526
-    },
-    {
      "start": 2645.15,
      "end": 2649.512,
      "part": "sthayi",
@@ -687,14 +660,6 @@
      "line_idx": 0,
      "score": 0.262,
      "sam": 2798.635
-    },
-    {
-     "start": 2804.71,
-     "end": 2805.67,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.339,
-     "sam": 2804.274
     },
     {
      "start": 2807.35,

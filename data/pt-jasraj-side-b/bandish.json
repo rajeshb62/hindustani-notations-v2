@@ -113,8 +113,7 @@
     "rejected_template": 0,
     "rescued_template": 0,
     "median_detected_score": 0.28,
-    "median_all_score": 0.142,
-    "antara_start_auto": 312.7
+    "median_all_score": 0.142
    },
    "composer": "Manrang (Ustad Bhupat Khan)",
    "sthayi": [
@@ -314,22 +313,10 @@
      "score": 0.273
     },
     {
-     "sam": 427.42,
-     "start": 427.75,
-     "end": 428.69,
-     "score": 0.272
-    },
-    {
      "sam": 430.424,
      "start": 428.49,
      "end": 431.424,
      "score": 0.269
-    },
-    {
-     "sam": 433.39,
-     "start": 433.49,
-     "end": 434.67,
-     "score": 0.24
     },
     {
      "sam": 439.3,
@@ -387,13 +374,13 @@
     }
    ],
    "stats": {
-    "sams_checked": 170,
-    "detected": 17,
-    "line_detected": 22,
+    "sams_checked": 169,
+    "detected": 15,
+    "line_detected": 20,
     "rejected_template": 0,
     "rescued_template": 0,
     "median_detected_score": 0.269,
-    "median_all_score": 0.049,
+    "median_all_score": 0.05,
     "antara_start_auto": 500.2
    },
    "composer": "Attributed to Miyan Tansen",
@@ -461,15 +448,7 @@
      "sam": 406.664
     },
     {
-     "start": 427.75,
-     "end": 428.59,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.272,
-     "sam": 427.42
-    },
-    {
-     "start": 428.59,
+     "start": 428.49,
      "end": 431.424,
      "part": "sthayi",
      "line_idx": 0,
@@ -477,19 +456,11 @@
      "sam": 430.424
     },
     {
-     "start": 433.49,
-     "end": 434.67,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.24,
-     "sam": 433.39
-    },
-    {
-     "start": 434.91,
+     "start": 433.21,
      "end": 437.86,
      "part": "sthayi",
      "line_idx": 1,
-     "score": 0.581
+     "score": 0.917
     },
     {
      "start": 437.86,
@@ -686,18 +657,6 @@
      "score": 0.438
     },
     {
-     "sam": 1812.577,
-     "start": 1814.31,
-     "end": 1815.17,
-     "score": 0.28
-    },
-    {
-     "sam": 1881.254,
-     "start": 1883.21,
-     "end": 1884.07,
-     "score": 0.323
-    },
-    {
      "sam": 1914.781,
      "start": 1912.41,
      "end": 1916.37,
@@ -778,11 +737,11 @@
    ],
    "stats": {
     "sams_checked": 52,
-    "detected": 28,
-    "line_detected": 61,
+    "detected": 26,
+    "line_detected": 60,
     "rejected_template": 0,
     "rescued_template": 0,
-    "median_detected_score": 0.327,
+    "median_detected_score": 0.332,
     "median_all_score": 0.278
    },
    "composer": "Traditional (Mewati Gharana)",
@@ -1059,12 +1018,11 @@
      "score": 0.437
     },
     {
-     "start": 1814.31,
+     "start": 1816.29,
      "end": 1817.87,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.62,
-     "sam": 1812.577
+     "score": 0.62
     },
     {
      "start": 1836.95,
@@ -1086,14 +1044,6 @@
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.552
-    },
-    {
-     "start": 1883.21,
-     "end": 1884.07,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.323,
-     "sam": 1881.254
     },
     {
      "start": 1912.41,

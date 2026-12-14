@@ -48,7 +48,8 @@
      "sam": 696.147,
      "start": 694.03,
      "end": 697.147,
-     "score": 0.22
+     "score": 0.22,
+     "rescued": true
     },
     {
      "sam": 738.867,
@@ -60,7 +61,8 @@
      "sam": 781.059,
      "start": 778.87,
      "end": 782.059,
-     "score": 0.172
+     "score": 0.172,
+     "rescued": true
     },
     {
      "sam": 906.502,
@@ -132,7 +134,8 @@
      "sam": 1433.785,
      "start": 1431.87,
      "end": 1434.785,
-     "score": 0.183
+     "score": 0.183,
+     "rescued": true
     },
     {
      "sam": 1472.378,
@@ -428,7 +431,8 @@
      "sam": 1501.492,
      "start": 1499.81,
      "end": 1502.492,
-     "score": 0.215
+     "score": 0.215,
+     "rescued": true
     },
     {
      "sam": 1506.411,
@@ -452,7 +456,8 @@
      "sam": 1600.052,
      "start": 1598.37,
      "end": 1601.052,
-     "score": 0.229
+     "score": 0.229,
+     "rescued": true
     },
     {
      "sam": 1629.183,
@@ -464,7 +469,8 @@
      "sam": 1681.229,
      "start": 1679.89,
      "end": 1682.229,
-     "score": 0.206
+     "score": 0.206,
+     "rescued": true
     },
     {
      "sam": 1710.459,
@@ -474,13 +480,13 @@
     }
    ],
    "stats": {
-    "sams_checked": 54,
+    "sams_checked": 53,
     "detected": 11,
     "line_detected": 11,
     "rejected_template": 1,
     "rescued_template": 3,
     "median_detected_score": 0.29,
-    "median_all_score": 0.056
+    "median_all_score": 0.058
    },
    "composer": "Sadarang (Niyamat Khan)",
    "sthayi": [
