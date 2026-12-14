@@ -166,7 +166,6 @@ def span_phonetic_stats(
 def classify_vocal_mode(
     st: dict[str, float],
     *,
-    is_slow: bool = False,
     bandish_score: float = 0.0,
     in_tarana: bool = False,
     allow_fast_slurred: bool = False,
@@ -210,36 +209,20 @@ def classify_vocal_mode(
             and ou <= ou_max
             and ho <= (0.28 if s_share >= 0.90 else 0.25)
         )
-        is_slow_held = (
-            ((is_slow and sync >= 1.48 and sp_r >= 0.45 and hit_s >= 0.24) or (sync >= 2.00 and sp_r >= 0.40 and hit_s >= 0.20))
-            and s_share >= 0.65
-            and ou <= 0.075
-            and ho <= 0.25
-        )
         is_dense_fast = (
-            (
-                (hit_s >= 0.55 and mp_r >= 0.75 and s_share >= 0.72 and ou <= 0.06 and ho <= 0.25)
-                or (hit_s >= 0.70 and mp_r >= 0.75 and s_share >= 0.65 and ou <= 0.07 and ho <= 0.25)
-                or (
-                    allow_fast_slurred
-                    and hit_s >= 0.45
-                    and mp_r >= 0.58
-                    and (sync >= 1.32 or s_share >= 0.72)
-                    and ou <= 0.075
-                    and ho <= 0.30
-                    and (bandish_score < 0.18 or (hit_s >= 0.80 and s_share >= 0.90 and ou <= 0.04))
-                )
+            (hit_s >= 0.55 and mp_r >= 0.75 and s_share >= 0.72 and ou <= 0.06 and ho <= 0.25)
+            or (hit_s >= 0.70 and mp_r >= 0.75 and s_share >= 0.65 and ou <= 0.07 and ho <= 0.25)
+            or (
+                allow_fast_slurred
+                and hit_s >= 0.45
+                and mp_r >= 0.58
+                and (sync >= 1.32 or s_share >= 0.72)
+                and ou <= 0.075
+                and ho <= 0.30
+                and (bandish_score < 0.18 or (hit_s >= 0.80 and s_share >= 0.90 and ou <= 0.04))
             )
         )
-        is_rep = (
-            s_share >= 0.95
-            and sp_r >= 0.70
-            and mp_r >= 0.80 * sp_r
-            and sync >= 1.25
-            and ou <= 0.11
-            and ho <= 0.25
-        )
-        if is_sync or is_slow_held or is_dense_fast or is_rep:
+        if is_sync or is_dense_fast:
             conf = min(0.98, 0.65 + 0.15 * min(1.5, max(0.0, sync - 1.20)) + 0.15 * min(1.0, hit_s / 0.8))
             return "sargam", round(conf, 3)
 

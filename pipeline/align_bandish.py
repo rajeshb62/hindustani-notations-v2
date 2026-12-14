@@ -6,8 +6,6 @@ Reads:
   data/<slug>/sam.json               (tracked Sam timestamps)
   data/<slug>/performance.json       (pitch contour for melodic mukhda verification)
   data/<slug>/work/phonetic_roll.npz (Layer-1 cached 50 Hz MMS_FA log-probabilities)
-  data/<slug>/work/utterance_roll.json (Layer-2 breath-segmented utterances)
-  data/<slug>/work/vocals.wav        (fallback only when phonetic_roll.npz is absent)
 
 Upgrades over raw Sam-window forced alignment:
   1. Instant forced alignment directly on Layer-1 `phonetic_roll.npz` (~50x faster, zero GPU).
@@ -34,27 +32,26 @@ from pathlib import Path
 
 import numpy as np
 
-from .analyze_performance import extract_contour_features, extract_phonetic_features
-from .phonetic_roll import build_phonetic_roll, load_phonetic_roll, phonetic_roll_path
+from .analyze_performance import _mukhda_line_idx, extract_contour_features, extract_phonetic_features
+from .phonetic_roll import (
+    build_phonetic_roll,
+    clean_words,
+    load_phonetic_roll,
+    phonetic_roll_path,
+    spot_phrase_on_roll,
+)
 from .run import DATA
 from .utterance_roll import classify_breath_mode, extract_utterances
 
 
-def _clean_words(text: str) -> list[str]:
-    """Normalize romanized bol text to MMS_FA lowercase ASCII word tokens."""
-    s = text.lower()
-    s = re.sub(r"[^a-z\s]", " ", s)
-    return [w for w in s.split() if w]
-
-
 def _extract_line_variants(text: str) -> list[list[str]]:
     """Return full-line word list, comma/semicolon clauses, and 3-4 word breath sub-phrases."""
-    full = _clean_words(text)
+    full = clean_words(text)
     if not full:
         return []
     variants: list[list[str]] = [full]
     parts = [p.strip() for p in re.split(r"[,;/|]+", text) if p.strip()]
-    clauses = [_clean_words(p) for p in parts] if len(parts) > 1 else [full]
+    clauses = [clean_words(p) for p in parts] if len(parts) > 1 else [full]
     for ws in clauses:
         if len(ws) >= 2 and ws not in variants:
             variants.append(ws)
@@ -73,87 +70,11 @@ def _extract_line_variants(text: str) -> list[list[str]]:
     return variants
 
 
-def _find_mukhda_line_idx(sec: dict, sthayi_raw: list) -> int:
-    """Identify which index in `sthayi` corresponds to `sec['mukhda']` (usually 0, sometimes 1)."""
-    mk_ws = set(_clean_words(sec.get("mukhda") or sec.get("spot_bol") or ""))
-    if not mk_ws or len(sthayi_raw) <= 1:
-        return 0
-    best_idx, best_ov = 0, -1.0
-    for idx, item in enumerate(sthayi_raw):
-        txt = item.get("text", "") if isinstance(item, dict) else str(item)
-        ws = set(_clean_words(txt))
-        if not ws:
-            continue
-        ov = len(mk_ws & ws) / max(1, len(mk_ws))
-        if ov > best_ov:
-            best_ov = ov
-            best_idx = idx
-    return best_idx
-
-
-def _load_roll_aligner():
-    """Lightweight MMS_FA tokenizer + forced aligner (no neural weights loaded)."""
-    import torchaudio
-
-    bundle = torchaudio.pipelines.MMS_FA
-    return bundle, None, None, bundle.get_tokenizer(), bundle.get_aligner()
-
-
-def _spot_roll_window(
-    log_probs: np.ndarray,
-    vocal_rms: np.ndarray | None,
-    fps: float,
-    t0: float,
-    t1: float,
-    words: list[str],
-    tokenizer,
-    aligner,
-) -> tuple[float, float, float, list[float]]:
-    """Run exact MMS_FA wildcard forced alignment directly on Layer-1 log_probs."""
-    T = log_probs.shape[0]
-    i0 = max(0, int(round(t0 * fps)))
-    i1 = min(T, int(round(t1 * fps)))
-    min_frames = max(12, int(round(0.35 * fps)))
-    if i1 - i0 < min_frames or not words:
+def _spot_roll(roll: dict, t0: float, t1: float, words: list[str]) -> tuple[float, float, float, list[float]]:
+    res = spot_phrase_on_roll(roll, t0, t1, words, min_rms=0.008, min_dur_s=0.35)
+    if res is None:
         return 0.0, t0, t1, []
-    if vocal_rms is not None and vocal_rms.size >= i1:
-        seg_rms = vocal_rms[i0:i1]
-        if float(np.sqrt(np.mean(seg_rms * seg_rms))) < 0.008:
-            return 0.0, t0, t1, []
-
-    import torch
-
-    lp = np.asarray(log_probs[i0:i1], dtype=np.float32)
-    # Exact match to torchaudio MMS_FA `append_star=True` (zero column in log-prob space)
-    if lp.shape[1] == 28:
-        em = torch.cat([torch.from_numpy(lp), torch.zeros((lp.shape[0], 1), dtype=torch.float32)], dim=-1)
-    else:
-        em = torch.from_numpy(lp)
-
-    toks = tokenizer(["*"] + words + ["*"])
-    n_toks = sum(len(t) for t in toks[1:-1])
-    if n_toks == 0 or em.shape[0] < n_toks + 2:
-        return 0.0, t0, t1, []
-
-    try:
-        spans = aligner(em, toks)[1:-1]
-    except Exception:
-        return 0.0, t0, t1, []
-
-    actual_t0 = i0 / fps
-    w_scores: list[float] = []
-    starts: list[float] = []
-    ends: list[float] = []
-    for sp in spans:
-        if not sp:
-            w_scores.append(0.0)
-            continue
-        w_scores.append(float(np.mean([s.score for s in sp])))
-        starts.append(actual_t0 + sp[0].start / fps)
-        ends.append(actual_t0 + sp[-1].end / fps)
-    if not starts:
-        return 0.0, actual_t0, i1 / fps, w_scores
-    return float(np.mean(w_scores)), min(starts), max(ends), w_scores
+    return res["mean_score"], res["start"], res["end"], [w["score"] for w in res["words"]]
 
 
 def _build_pitch_grid(perf: dict | None, duration: float, dt: float = 0.1) -> np.ndarray:
@@ -187,17 +108,6 @@ def _build_pitch_grid(perf: dict | None, duration: float, dt: float = 0.1) -> np
         vals = parts[0] if len(parts) == 1 else np.concatenate(parts)
         grid[idx] = float(np.median(vals))
     return grid
-
-
-def _pitch_slice(pgrid: np.ndarray, t0: float, t1: float, dt: float = 0.1) -> np.ndarray:
-    L = max(4, int(round((t1 - t0) / dt)))
-    out = np.full(L, np.nan, dtype=np.float32)
-    i0 = int(round(t0 / dt))
-    for k in range(L):
-        idx = i0 + k
-        if 0 <= idx < pgrid.size:
-            out[k] = pgrid[idx]
-    return out
 
 
 def _compute_local_cycles(sec_sams: list[float]) -> list[float]:
@@ -318,12 +228,9 @@ def _align_section_lines(
     sec: dict,
     utts: list[dict],
     occs: list[dict],
-    log_probs: np.ndarray | None,
+    roll: dict | None,
     probs: np.ndarray | None,
-    vocal_rms: np.ndarray | None,
     fps: float,
-    tokenizer,
-    aligner,
     s_start: float,
     s_end: float,
     *,
@@ -331,7 +238,7 @@ def _align_section_lines(
     rejected_windows: list[tuple[float, float]] | None = None,
 ) -> list[dict]:
     """Align every Layer-2 `bol`/`mixed` utterance against ALL Sthayi & Antara lines."""
-    if log_probs is None or not utts:
+    if roll is None or not utts:
         return []
     if sec.get("kind") == "tarana":
         return []
@@ -340,7 +247,7 @@ def _align_section_lines(
     if not sthayi_raw and sec.get("mukhda"):
         sthayi_raw = [{"text": sec["mukhda"], "dev": sec.get("devanagari", "")}]
     antara_raw = sec.get("antara") or []
-    mukhda_idx = _find_mukhda_line_idx(sec, sthayi_raw)
+    mukhda_idx = _mukhda_line_idx(sec)
 
     # Build normalized line catalog: (part, line_idx, variants)
     catalog: list[tuple[str, int, list[list[str]]]] = []
@@ -349,8 +256,8 @@ def _align_section_lines(
         vs = _extract_line_variants(txt)
         # For mukhda line, also include spot_bol (+ sam_word) if distinct
         if idx == mukhda_idx:
-            sb = _clean_words(sec.get("spot_bol") or "")
-            sw = _clean_words(sec.get("sam_word") or "")
+            sb = clean_words(sec.get("spot_bol") or "")
+            sw = clean_words(sec.get("sam_word") or "")
             if sb and sb not in vs:
                 vs.append(sb)
             if sb and sw and sw[-1] not in sb:
@@ -363,7 +270,7 @@ def _align_section_lines(
         txt = item.get("text", "") if isinstance(item, dict) else str(item)
         vs = _extract_line_variants(txt)
         if idx == 0:
-            asb = _clean_words(sec.get("antara_spot_bol") or "")
+            asb = clean_words(sec.get("antara_spot_bol") or "")
             if asb and asb not in vs:
                 vs.append(asb)
         if vs:
@@ -373,7 +280,6 @@ def _align_section_lines(
         return []
 
     sec_dur = max(1.0, s_end - s_start)
-    has_antara_lines = any(p == "antara" for p, _, _ in catalog)
     line_occs: list[dict] = []
     covered_occ_idx: set[int] = set()
 
@@ -406,9 +312,7 @@ def _align_section_lines(
         for part, lidx, variants in catalog:
             best_v = None
             for ws in variants:
-                sc, rs, re_s, w_scs = _spot_roll_window(
-                    log_probs, vocal_rms, fps, w0, w1, ws, tokenizer, aligner
-                )
+                sc, rs, re_s, w_scs = _spot_roll(roll, w0, w1, ws)
                 strong = sum(1 for x in w_scs if x >= 0.25)
                 need = max(2 if len(ws) >= 2 else 1, int(math.ceil(0.55 * len(ws))))
                 if strong < need:
@@ -471,12 +375,11 @@ def _align_section_lines(
             continue
 
         # Khayal structure guard: Antara almost never appears in the opening 12% of a long section
-        # unless the singer is already dwelling in the upper octave or scores very cleanly.
+        # unless it scores very cleanly.
         if (
             part == "antara"
             and sec_dur >= 120.0
             and ua < s_start + min(40.0, 0.12 * sec_dur)
-            and float(u.get("taar_frac", 0.0)) < 0.15
             and raw_sc < 0.48
         ):
             continue
@@ -540,59 +443,31 @@ def _align_section_lines(
 def _discover_antara_start(
     sec: dict,
     line_occs: list[dict],
-    utts: list[dict],
-    occs: list[dict],
     s_start: float,
     s_end: float,
 ) -> float | None:
-    """Automatically estimate Antara onset timestamp from Antara line hits or Taar bol onset."""
+    """Automatically estimate Antara onset timestamp from curated Antara line hits."""
     sec_dur = s_end - s_start
     if sec_dur < 50.0 or sec.get("kind") == "tarana":
         return None
     min_t = s_start + min(40.0, max(20.0, 0.12 * sec_dur))
 
-    # Case A: Antara lyrics exist -> first high-confidence Antara line match past opening Sthayi
     ant_hits = [lo for lo in line_occs if lo["part"] == "antara" and lo["start"] >= min_t and lo["score"] >= 0.37]
-    if ant_hits:
-        for i, h in enumerate(ant_hits):
-            # Prefer a hit corroborated by another Antara hit within 90s or strong score >= 0.44
-            corroborated = any(
-                0.0 < (ant_hits[j]["start"] - h["start"]) <= 90.0 for j in range(i + 1, len(ant_hits))
-            )
-            if corroborated or h["score"] >= 0.44:
-                return round(float(h["start"]), 1)
-        return round(float(ant_hits[0]["start"]), 1)
-
-    # Case B: No Antara text curated -> detect first sustained Taar-register bol arrival (not Mukhda, not fast Taan)
-    if utts:
-        min_taar_t = s_start + max(35.0, 0.15 * sec_dur)
-        taar_bols: list[dict] = []
-        for u in utts:
-            ua, ub = float(u["start"]), float(u["end"])
-            if ua < min_taar_t or ub > s_end - 10.0:
-                continue
-            if u.get("mode") not in ("bol", "mixed"):
-                continue
-            if float(u.get("taar_frac", 0.0)) < 0.28 or float(u.get("vel_c", 0.0)) >= 1950.0:
-                continue
-            # Exclude verified Mukhda occurrences
-            if any(not (ub <= float(o["start"]) or ua >= float(o["end"])) for o in occs):
-                continue
-            taar_bols.append(u)
-        for i, u in enumerate(taar_bols):
-            ua = float(u["start"])
-            # Require either a long sustained Taar bol (>= 4.5s) or a pair within 45s
-            dur_near = sum(float(v["dur"]) for v in taar_bols[i:] if float(v["start"]) - ua <= 45.0)
-            cnt_near = sum(1 for v in taar_bols[i:] if float(v["start"]) - ua <= 45.0)
-            if dur_near >= 4.5 and (cnt_near >= 2 or float(u["dur"]) >= 4.5):
-                return round(ua, 1)
-    return None
+    if not ant_hits:
+        return None
+    for i, h in enumerate(ant_hits):
+        # Prefer a hit corroborated by another Antara hit within 90s or strong score >= 0.44
+        corroborated = any(
+            0.0 < (ant_hits[j]["start"] - h["start"]) <= 90.0 for j in range(i + 1, len(ant_hits))
+        )
+        if corroborated or h["score"] >= 0.44:
+            return round(float(h["start"]), 1)
+    return round(float(ant_hits[0]["start"]), 1)
 
 
 def align_bandish(
     slug: str,
     *,
-    aligner_ctx=None,
     data_dir: Path | None = None,
 ) -> dict:
     """Align bandish mukhdas and full Sthayi/Antara lines for one recording."""
@@ -627,7 +502,6 @@ def align_bandish(
     if roll is None or "log_probs" not in roll:
         raise FileNotFoundError(f"Missing phonetic roll ({roll_path}) and vocal stem ({wav})")
     log_probs = np.asarray(roll["log_probs"], dtype=np.float32)
-    vocal_rms = np.asarray(roll["vocal_rms"], dtype=np.float32) if "vocal_rms" in roll else None
     fps = float(roll.get("fps", 50.0))
     probs = np.exp(np.clip(log_probs, -15.0, 0.0))
     duration = log_probs.shape[0] / fps
@@ -648,13 +522,8 @@ def align_bandish(
     # Layer-1 melodic contour grid (10 Hz) for 2-modality mukhda verification
     pgrid = _build_pitch_grid(perf, duration, dt=0.1)
 
-    if aligner_ctx is not None:
-        _, _, _, tokenizer, aligner = aligner_ctx
-    else:
-        _, _, _, tokenizer, aligner = _load_roll_aligner()
-
     def _spot(t0: float, t1: float, words: list[str]) -> tuple[float, float, float, list[float]]:
-        return _spot_roll_window(log_probs, vocal_rms, fps, t0, t1, words, tokenizer, aligner)
+        return _spot_roll(roll, t0, t1, words)
 
     for sec in bandish.get("sections", []):
         if sec.get("kind") in ("tarana", "chhota-khayal") and not sec.get("spot_bol"):
@@ -662,11 +531,11 @@ def align_bandish(
         s_start = float(sec.get("start", 0.0))
         s_end = float(sec.get("end", duration))
         spot_text = sec.get("spot_bol") or sec.get("mukhda") or ""
-        words = _clean_words(spot_text)
-        sam_word_tokens = _clean_words(sec.get("sam_word") or "")
+        words = clean_words(spot_text)
+        sam_word_tokens = clean_words(sec.get("sam_word") or "")
         has_extra_sam_word = bool(sam_word_tokens and sam_word_tokens[-1] not in words)
         words_with_sam = (words + sam_word_tokens) if has_extra_sam_word else words
-        ant_words = _clean_words(sec.get("antara_spot_bol") or "")
+        ant_words = clean_words(sec.get("antara_spot_bol") or "")
         ant_start = sec.get("antara_start")
         pre_s = float(sec.get("pre_sam_s", 3.5))
         post_s = float(sec.get("post_sam_s", 1.2))
@@ -925,12 +794,9 @@ def align_bandish(
             sec,
             utts,
             occs,
-            log_probs,
+            roll,
             probs,
-            vocal_rms,
             fps,
-            tokenizer,
-            aligner,
             s_start,
             s_end,
             ref_phon=ref_phon,
@@ -938,7 +804,7 @@ def align_bandish(
         )
 
         # --- Pass 4: Automated Antara onset discovery ---
-        auto_ant = _discover_antara_start(sec, line_occs, utts, occs, s_start, s_end)
+        auto_ant = _discover_antara_start(sec, line_occs, s_start, s_end)
         if sec.get("antara_start") is None and auto_ant is not None:
             sec["antara_start"] = auto_ant
             sec["antara_start_source"] = "auto"
@@ -975,9 +841,8 @@ def main() -> None:
     if not slugs:
         ap.error("Provide one or more recording slugs or --all")
 
-    ctx = _load_roll_aligner()
     for slug in slugs:
-        out = align_bandish(slug, aligner_ctx=ctx)
+        out = align_bandish(slug)
         print(f"=== {slug} bandish alignment ===", flush=True)
         for sec in out.get("sections", []):
             st = sec.get("stats", {})
