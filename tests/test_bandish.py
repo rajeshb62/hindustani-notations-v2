@@ -253,6 +253,55 @@ class TestAlignBandishSynthetic(unittest.TestCase):
             self.assertAlmostEqual(sec["stats"]["antara_start_auto"], 83.8, places=1)
             self.assertEqual(out_dry["sections"][0]["occurrences"], sec["occurrences"])
 
+    def test_align_bandish_applies_verified_and_rejected_corrections(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            d = self._build_fixture(root)
+            # Add an extra missed Sam at 90.0 and 100.0 (antara), plus reject detected Sam 20.0
+            sams = [{"t": t} for t in [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 90.0, 100.0]]
+            (d / "sam.json").write_text(json.dumps({"sams": sams}))
+            corr = json.loads((d / "corrections.json").read_text())
+            corr["mukhda_verified"] = [
+                {"sam": 10.0, "part": "sthayi", "note": "already detected -> no duplicate"},
+                {"sam": 90.0, "part": "sthayi", "note": "ear-verified missed mukhda"},
+                {"sam": 100.0, "part": "antara", "note": "ear-verified antara on sam"},
+            ]
+            corr["mukhda_rejected"] = [{"sam": 20.0, "note": "false positive override"}]
+            (d / "corrections.json").write_text(json.dumps(corr))
+
+            def fake_spot(_roll, t0, t1, words, **_kw):
+                if words == ["man", "samaj", "bavare"]:
+                    for anchor_t, sc in [(10.0, 0.55), (20.0, 0.52), (30.0, 0.50), (40.0, 0.48)]:
+                        if t0 <= anchor_t <= t1:
+                            return {
+                                "mean_score": sc,
+                                "start": anchor_t - 2.0,
+                                "end": anchor_t + 0.3,
+                                "words": [{"word": w, "score": sc} for w in words],
+                            }
+                return None
+
+            with mock.patch("pipeline.align_bandish.spot_phrase_on_roll", side_effect=fake_spot):
+                out = align_bandish("demo", data_dir=root, write=True)
+
+            sec = out["sections"][0]
+            occs = sec["occurrences"]
+            occ_sams = [o["sam"] for o in occs]
+            # 20.0 rejected; 10.0 not duplicated; 90.0 and 100.0 injected in chronological order
+            self.assertEqual(occ_sams, [10.0, 30.0, 40.0, 90.0, 100.0])
+            self.assertEqual(sec["stats"]["verified_added"], 2)
+            o90 = next(o for o in occs if o["sam"] == 90.0)
+            o100 = next(o for o in occs if o["sam"] == 100.0)
+            self.assertTrue(o90.get("verified"))
+            self.assertNotIn("part", o90)
+            self.assertTrue(o100.get("verified"))
+            self.assertEqual(o100.get("part"), "antara")
+            # Line occurrences reflect verified antara Sam cleanly
+            ant_lines = [lo for lo in sec["line_occurrences"] if lo.get("sam") == 100.0]
+            self.assertEqual(len(ant_lines), 1)
+            self.assertEqual(ant_lines[0]["part"], "antara")
+            self.assertEqual(ant_lines[0]["line_idx"], 0)
+
 
 class TestCatalogBandishInvariants(unittest.TestCase):
     def test_all_catalog_bandish_files_have_valid_sorted_disjoint_alignments(self):

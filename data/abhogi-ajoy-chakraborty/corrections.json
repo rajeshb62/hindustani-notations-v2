@@ -1,46 +1,288 @@
 {
- "note": "Curated by hand from listening feedback (feedback.json) and direct audio verification.",
- "no_voice": [
-  {
-   "start": 29.52,
-   "end": 33.55,
-   "why": "listener: no voice, background instruments only"
-  },
-  {
-   "start": 453.1,
-   "end": 457.85,
-   "why": "listener: no vocals, background instruments only"
-  },
-  {
-   "start": 773.65,
-   "end": 779.1,
-   "why": "listener: all background instruments, no singing"
-  },
-  {
-   "start": 1536.65,
-   "end": 1540.96,
-   "why": "verified by ear: harmonium solo between vocal phrases"
-  },
-  {
-   "start": 1800.2,
-   "end": 1839.95,
-   "why": "listener: tanpura (and tabla from 1829.6) only, no voice until vocal onset at 1839.95"
-  },
-  {
-   "start": 2001.6,
-   "end": 2006.0,
-   "why": "listener: tanpura and tabla only, no voice until vocal onset at 2006.0"
-  },
-  {
-   "start": 2279.55,
-   "end": 2340.4,
-   "why": "verified by ear: spoken Hindi/English introduction and lyrics recitation before Jhaptaal Sadra"
-  },
-  {
-   "start": 2537.5,
-   "end": 2541.2,
-   "why": "verified by ear: spoken Hindi remark before Dhrupad-style bol-baant"
-  }
- ],
- "drop_notes": []
+  "note": "Curated by hand from listening feedback (feedback.json) and direct audio verification.",
+  "no_voice": [
+    {
+      "start": 29.52,
+      "end": 33.55,
+      "why": "listener: no voice, background instruments only"
+    },
+    {
+      "start": 453.1,
+      "end": 457.85,
+      "why": "listener: no vocals, background instruments only"
+    },
+    {
+      "start": 773.65,
+      "end": 779.1,
+      "why": "listener: all background instruments, no singing"
+    },
+    {
+      "start": 1536.65,
+      "end": 1540.96,
+      "why": "verified by ear: harmonium solo between vocal phrases"
+    },
+    {
+      "start": 1800.2,
+      "end": 1839.95,
+      "why": "listener: tanpura (and tabla from 1829.6) only, no voice until vocal onset at 1839.95"
+    },
+    {
+      "start": 2001.6,
+      "end": 2006.0,
+      "why": "listener: tanpura and tabla only, no voice until vocal onset at 2006.0"
+    },
+    {
+      "start": 2279.55,
+      "end": 2340.4,
+      "why": "verified by ear: spoken Hindi/English introduction and lyrics recitation before Jhaptaal Sadra"
+    },
+    {
+      "start": 2537.5,
+      "end": 2541.2,
+      "why": "verified by ear: spoken Hindi remark before Dhrupad-style bol-baant"
+    }
+  ],
+  "drop_notes": [],
+  "mukhda_verified": [
+    {
+      "sam": 250.325,
+      "part": "sthayi",
+      "note": "Clear Kaase kahun sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 381.257,
+      "part": "sthayi",
+      "note": "Clear Kaase kahun sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 643.621,
+      "part": "sthayi",
+      "note": "Clear Kaase kahun sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 831.59,
+      "part": "sthayi",
+      "note": "Kaase kahun sthayi mukhda resolving onto Sam"
+    },
+    {
+      "sam": 1020.878,
+      "part": "sthayi",
+      "note": "Ornamented Kaase kahun sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 1082.181,
+      "part": "sthayi",
+      "note": "Clear Kaase kahun sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 1203.276,
+      "part": "sthayi",
+      "note": "High phrase into Kaase kahun sthayi mukhda"
+    },
+    {
+      "sam": 1321.459,
+      "part": "sthayi",
+      "note": "Upper-octave Kaase kahun sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 1381.156,
+      "part": "sthayi",
+      "note": "Man ki bipataa into Kaase kahun mukhda"
+    },
+    {
+      "sam": 1439.798,
+      "part": "antara",
+      "note": "Chaahun jo sudhe antara mukhda onto Sam"
+    },
+    {
+      "sam": 1670.594,
+      "part": "antara",
+      "note": "Chaahun jo sudhe antara mukhda onto Sam"
+    },
+    {
+      "sam": 1726.84,
+      "part": "antara",
+      "note": "Chaahun jo sudhe antara mukhda onto Sam"
+    },
+    {
+      "sam": 1783.361,
+      "part": "sthayi",
+      "note": "Alap into Kaase kahun sthayi mukhda"
+    },
+    {
+      "sam": 2352.59,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2399.069,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2405.43,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2411.833,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2418.128,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2424.383,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2456.145,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2505.518,
+      "part": "sthayi",
+      "note": "Fast Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2517.482,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2535.396,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2564.994,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2582.993,
+      "part": "sthayi",
+      "note": "Fast repeated Pinaakdhar Shankar sthayi mukhda"
+    },
+    {
+      "sam": 2600.79,
+      "part": "sthayi",
+      "note": "Sargam taan into Pinaakdhar Shankar mukhda"
+    },
+    {
+      "sam": 2612.732,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2665.948,
+      "part": "sthayi",
+      "note": "Sargam taan resolving into Pinaakdhar Shankar"
+    },
+    {
+      "sam": 2695.1,
+      "part": "sthayi",
+      "note": "Upper-octave Pinaakdhar Shankar sthayi mukhda"
+    },
+    {
+      "sam": 2700.909,
+      "part": "sthayi",
+      "note": "Upper-octave Pinaakdhar Shankar sthayi mukhda"
+    },
+    {
+      "sam": 2723.849,
+      "part": "sthayi",
+      "note": "Upper-octave Pinaakdhar sthayi mukhda cuing Sam"
+    },
+    {
+      "sam": 2741.008,
+      "part": "sthayi",
+      "note": "Sargam tihai into Pinaakdhar Shankar mukhda"
+    },
+    {
+      "sam": 2746.716,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar Shankar sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2821.11,
+      "part": "sthayi",
+      "note": "Clear Pinaakdhar sthayi mukhda cuing Sam"
+    }
+  ],
+  "mukhda_rejected": [
+    {
+      "sam": 2385.985,
+      "note": "Non-mukhda sthayi words gandhamaal gale biraaje"
+    },
+    {
+      "sam": 2392.531,
+      "note": "Non-mukhda sthayi words gandhamaal gale biraaje"
+    },
+    {
+      "sam": 2468.531,
+      "note": "Non-mukhda words gandhamaal without mukhda"
+    },
+    {
+      "sam": 2474.698,
+      "note": "Non-mukhda words gale biraaje gandhamaal"
+    },
+    {
+      "sam": 2480.899,
+      "note": "Non-mukhda words gale biraaje jataajoot"
+    },
+    {
+      "sam": 2487.098,
+      "note": "Second sthayi line jataajoot sheesh sohe"
+    },
+    {
+      "sam": 2624.673,
+      "note": "Non-mukhda slow alap on gandhamaal"
+    },
+    {
+      "sam": 2630.659,
+      "note": "Non-mukhda sustained elaboration on maal"
+    },
+    {
+      "sam": 2636.568,
+      "note": "Non-mukhda words gale biraaje without mukhda"
+    },
+    {
+      "sam": 2642.526,
+      "note": "Biraaje alap; pinaakdhar begins on Sam without resolution"
+    },
+    {
+      "sam": 2660.115,
+      "note": "Continuous fast sargam taan through Sam"
+    },
+    {
+      "sam": 2758.155,
+      "note": "Second sthayi line jataajoot sheesh, not mukhda"
+    },
+    {
+      "sam": 2763.899,
+      "note": "Second sthayi line sheesh sohe, not mukhda"
+    },
+    {
+      "sam": 2769.649,
+      "note": "Sustained high-register vocal on sheesh"
+    },
+    {
+      "sam": 2775.382,
+      "note": "Sustained high vowel elaboration on sheesh"
+    },
+    {
+      "sam": 2781.159,
+      "note": "Long sustained high-Sa vowel, no mukhda"
+    },
+    {
+      "sam": 2787.105,
+      "note": "Sustained high-Sa alap descending, no mukhda"
+    }
+  ]
 }

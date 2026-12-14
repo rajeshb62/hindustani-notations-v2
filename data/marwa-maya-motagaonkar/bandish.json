@@ -15,6 +15,13 @@
    "min_score": 0.26,
    "occurrences": [
     {
+     "sam": 170.92,
+     "start": 166.373,
+     "end": 171.92,
+     "score": 0.117,
+     "verified": true
+    },
+    {
      "sam": 242.031,
      "start": 238.85,
      "end": 243.031,
@@ -82,6 +89,13 @@
      "score": 0.268
     },
     {
+     "sam": 1091.634,
+     "start": 1087.087,
+     "end": 1092.634,
+     "score": 0.07,
+     "verified": true
+    },
+    {
      "sam": 1165.892,
      "start": 1159.85,
      "end": 1166.892,
@@ -122,6 +136,54 @@
      "start": 1601.57,
      "end": 1606.186,
      "score": 0.469
+    },
+    {
+     "sam": 1676.651,
+     "start": 1672.104,
+     "end": 1677.651,
+     "score": 0.098,
+     "verified": true,
+     "part": "antara"
+    },
+    {
+     "sam": 1748.727,
+     "start": 1744.18,
+     "end": 1749.727,
+     "score": 0.094,
+     "verified": true,
+     "part": "antara"
+    },
+    {
+     "sam": 1820.784,
+     "start": 1816.237,
+     "end": 1821.784,
+     "score": 0.109,
+     "verified": true,
+     "part": "antara"
+    },
+    {
+     "sam": 1892.86,
+     "start": 1888.313,
+     "end": 1893.86,
+     "score": 0.102,
+     "verified": true,
+     "part": "antara"
+    },
+    {
+     "sam": 1963.666,
+     "start": 1959.119,
+     "end": 1964.666,
+     "score": 0.134,
+     "verified": true,
+     "part": "antara"
+    },
+    {
+     "sam": 2034.697,
+     "start": 2030.15,
+     "end": 2035.697,
+     "score": 0.107,
+     "verified": true,
+     "part": "antara"
     },
     {
      "sam": 2105.826,
@@ -179,6 +241,13 @@
      "score": 0.496
     },
     {
+     "sam": 2640.886,
+     "start": 2636.339,
+     "end": 2641.886,
+     "score": 0.08,
+     "verified": true
+    },
+    {
      "sam": 2694.747,
      "start": 2692.39,
      "end": 2695.747,
@@ -193,11 +262,12 @@
    ],
    "stats": {
     "sams_checked": 38,
-    "detected": 29,
-    "line_detected": 29,
+    "detected": 38,
+    "line_detected": 38,
     "rejected_template": 0,
     "rescued_template": 2,
-    "median_detected_score": 0.401,
+    "verified_added": 9,
+    "median_detected_score": 0.335,
     "median_all_score": 0.335
    },
    "composer": "Traditional",
@@ -211,6 +281,14 @@
    "meaning": "You are the sovereign of sovereigns — a solemn twilight invocation in the austere mood of Raga Marwa.",
    "antara_start": null,
    "line_occurrences": [
+    {
+     "start": 166.373,
+     "end": 171.92,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.117,
+     "sam": 170.92
+    },
     {
      "start": 238.85,
      "end": 243.031,
@@ -300,6 +378,14 @@
      "sam": 1018.737
     },
     {
+     "start": 1087.087,
+     "end": 1092.634,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.07,
+     "sam": 1091.634
+    },
+    {
      "start": 1159.85,
      "end": 1166.892,
      "part": "sthayi",
@@ -354,6 +440,54 @@
      "line_idx": 0,
      "score": 0.469,
      "sam": 1605.186
+    },
+    {
+     "start": 1672.104,
+     "end": 1677.651,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.098,
+     "sam": 1676.651
+    },
+    {
+     "start": 1744.18,
+     "end": 1749.727,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.094,
+     "sam": 1748.727
+    },
+    {
+     "start": 1816.237,
+     "end": 1821.784,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.109,
+     "sam": 1820.784
+    },
+    {
+     "start": 1888.313,
+     "end": 1893.86,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.102,
+     "sam": 1892.86
+    },
+    {
+     "start": 1959.119,
+     "end": 1964.666,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.134,
+     "sam": 1963.666
+    },
+    {
+     "start": 2030.15,
+     "end": 2035.697,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.107,
+     "sam": 2034.697
     },
     {
      "start": 2100.11,
@@ -428,6 +562,14 @@
      "sam": 2585.317
     },
     {
+     "start": 2636.339,
+     "end": 2641.886,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.08,
+     "sam": 2640.886
+    },
+    {
      "start": 2692.39,
      "end": 2695.747,
      "part": "sthayi",
@@ -475,6 +617,20 @@
      "score": 0.397
     },
     {
+     "sam": 2763.635,
+     "start": 2761.747,
+     "end": 2764.635,
+     "score": 0.048,
+     "verified": true
+    },
+    {
+     "sam": 2769.752,
+     "start": 2767.864,
+     "end": 2770.752,
+     "score": 0.106,
+     "verified": true
+    },
+    {
      "sam": 2775.779,
      "start": 2773.81,
      "end": 2776.779,
@@ -513,6 +669,22 @@
      "line_idx": 0,
      "score": 0.397,
      "sam": 2757.493
+    },
+    {
+     "start": 2761.747,
+     "end": 2764.635,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.048,
+     "sam": 2763.635
+    },
+    {
+     "start": 2767.864,
+     "end": 2770.752,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.106,
+     "sam": 2769.752
     },
     {
      "start": 2773.81,
@@ -557,11 +729,12 @@
    ],
    "stats": {
     "sams_checked": 10,
-    "detected": 6,
-    "line_detected": 6,
+    "detected": 8,
+    "line_detected": 8,
     "rejected_template": 0,
     "rescued_template": 0,
-    "median_detected_score": 0.27,
+    "verified_added": 2,
+    "median_detected_score": 0.259,
     "median_all_score": 0.23
    }
   }

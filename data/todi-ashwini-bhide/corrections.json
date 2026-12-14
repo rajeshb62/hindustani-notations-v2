@@ -77,5 +77,160 @@
       ],
       "why": "3-fold 'begun gun ga' closing tihai (8-matra half-cycle period) ending drut Teentaal chhota khayal onto Sam at 28:30.48 before Tarana"
     }
+  ],
+  "mukhda_verified": [
+    {
+      "sam": 98.159,
+      "part": "sthayi",
+      "note": "slow stretched mere man yaa onto Sam"
+    },
+    {
+      "sam": 353.507,
+      "part": "sthayi",
+      "note": "clear mere man yaa onto Sam"
+    },
+    {
+      "sam": 439.746,
+      "part": "sthayi",
+      "note": "clear mere man yaa onto Sam"
+    },
+    {
+      "sam": 483.168,
+      "part": "sthayi",
+      "note": "mere man yaa onto Sam"
+    },
+    {
+      "sam": 653.594,
+      "part": "sthayi",
+      "note": "clear mere man yaa onto Sam"
+    },
+    {
+      "sam": 822.71,
+      "part": "sthayi",
+      "note": "ornate taan into mere man yaa"
+    },
+    {
+      "sam": 864.33,
+      "part": "sthayi",
+      "note": "gamak bol-taan into mere man yaa"
+    },
+    {
+      "sam": 948.48,
+      "part": "sthayi",
+      "note": "ornamented mere man, mere man yaa"
+    },
+    {
+      "sam": 1279.744,
+      "part": "sthayi",
+      "note": "fast bol-taan into mere man yaa"
+    },
+    {
+      "sam": 1491.645,
+      "part": "sthayi",
+      "note": "high phrase into begun gun gaayiye"
+    },
+    {
+      "sam": 1525.919,
+      "part": "sthayi",
+      "note": "taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1530.785,
+      "part": "sthayi",
+      "note": "fast bol/taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1585.44,
+      "part": "sthayi",
+      "note": "bridge into begun gun gaayiye"
+    },
+    {
+      "sam": 1595.184,
+      "part": "sthayi",
+      "note": "taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1604.955,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1609.794,
+      "part": "sthayi",
+      "note": "taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1614.602,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1619.361,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1624.248,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1662.853,
+      "part": "sthayi",
+      "note": "taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1666.446,
+      "part": "sthayi",
+      "note": "fast begun gun gaayiye"
+    },
+    {
+      "sam": 1673.836,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1688.649,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1696.003,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1699.656,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1703.296,
+      "part": "sthayi",
+      "note": "fast taan into begun gun gaayiye"
+    },
+    {
+      "sam": 1706.809,
+      "part": "sthayi",
+      "note": "fast repeated begun gun gaayiye"
+    }
+  ],
+  "mukhda_rejected": [
+    {
+      "sam": 139.247,
+      "note": "pure slow aakar alap vowel glide, no words"
+    },
+    {
+      "sam": 224.812,
+      "note": "pure aakar alap with harmonium, no words"
+    },
+    {
+      "sam": 310.478,
+      "note": "taar saptak aakar alap, no words"
+    },
+    {
+      "sam": 396.757,
+      "note": "sustained aakar meend onto Sam, no words"
+    }
   ]
 }

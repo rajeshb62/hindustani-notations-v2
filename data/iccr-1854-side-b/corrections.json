@@ -1,37 +1,645 @@
 {
- "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
- "no_voice": [
-  {
-   "start": 380.4,
-   "end": 388.03,
-   "feedback": "background music only here- tanpura tabla notes"
-  },
-  {
-   "start": 1204.32,
-   "end": 1208.16,
-   "feedback": "no singing at all in this stretch, just bg instruments"
-  },
-  {
-   "start": 1208.2,
-   "end": 1217.02,
-   "feedback": "spoken words in this stretch only. there is no singing"
-  }
- ],
- "drop_notes": [
-  {
-   "start": 144.5,
-   "end": 145.1,
-   "labels": [
-    "M+"
-   ],
-   "feedback": "there is a stray M+ note in 2:24 around that i dont think is coming from voice"
-  }
- ],
- "sahitya": [
-  {
-   "start": 13.0,
-   "end": 17.0,
-   "feedback": "0:13-0:16 no sargam in this section sung by singer"
-  }
- ]
+  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+  "no_voice": [
+    {
+      "start": 380.4,
+      "end": 388.03,
+      "feedback": "background music only here- tanpura tabla notes"
+    },
+    {
+      "start": 1204.32,
+      "end": 1208.16,
+      "feedback": "no singing at all in this stretch, just bg instruments"
+    },
+    {
+      "start": 1208.2,
+      "end": 1217.02,
+      "feedback": "spoken words in this stretch only. there is no singing"
+    }
+  ],
+  "drop_notes": [
+    {
+      "start": 144.5,
+      "end": 145.1,
+      "labels": [
+        "M+"
+      ],
+      "feedback": "there is a stray M+ note in 2:24 around that i dont think is coming from voice"
+    }
+  ],
+  "sahitya": [
+    {
+      "start": 13.0,
+      "end": 17.0,
+      "feedback": "0:13-0:16 no sargam in this section sung by singer"
+    }
+  ],
+  "mukhda_verified": [
+    {
+      "sam": 5.739,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' at opening"
+    },
+    {
+      "sam": 9.08,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 19.442,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 29.954,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 33.347,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 40.252,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 43.579,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 47.005,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 61.119,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 81.564,
+      "part": "sthayi",
+      "note": "Aakar taan resolving into 'nind na aave'"
+    },
+    {
+      "sam": 85.031,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 88.469,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 98.587,
+      "part": "sthayi",
+      "note": "Aakar taan resolving into 'nind na aave'"
+    },
+    {
+      "sam": 102.043,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 105.443,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 115.713,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe jug si'"
+    },
+    {
+      "sam": 119.209,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe jug si'"
+    },
+    {
+      "sam": 122.651,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe' onto Sam"
+    },
+    {
+      "sam": 126.147,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe jug si'"
+    },
+    {
+      "sam": 133.142,
+      "part": "sthayi",
+      "note": "Return to sthayi mukhda 'nind na aave'"
+    },
+    {
+      "sam": 136.663,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 140.108,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 160.615,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 164.085,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 167.512,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' onto Sam"
+    },
+    {
+      "sam": 174.422,
+      "part": "sthayi",
+      "note": "Bol-taan resolving into 'nind na aave'"
+    },
+    {
+      "sam": 177.926,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 181.38,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 184.684,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 215.546,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe' onto Sam"
+    },
+    {
+      "sam": 222.48,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe' onto Sam"
+    },
+    {
+      "sam": 235.784,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe' onto Sam"
+    },
+    {
+      "sam": 268.302,
+      "part": "antara",
+      "note": "Antara 'ghadi pal chhin mohe' onto Sam"
+    },
+    {
+      "sam": 275.181,
+      "part": "antara",
+      "note": "Taan resolving into antara 'ghadi pal chhin mohe'"
+    },
+    {
+      "sam": 285.201,
+      "part": "antara",
+      "note": "Taan resolving into antara 'ghadi pal chhin mohe'"
+    },
+    {
+      "sam": 295.318,
+      "part": "antara",
+      "note": "Taan resolving into antara 'ghadi pal chhin mohe'"
+    },
+    {
+      "sam": 308.877,
+      "part": "sthayi",
+      "note": "Return to sthayi mukhda 'nind na aave'"
+    },
+    {
+      "sam": 322.313,
+      "part": "sthayi",
+      "note": "Aakar taan resolving into 'nind na aave'"
+    },
+    {
+      "sam": 332.439,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 335.856,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 352.534,
+      "part": "sthayi",
+      "note": "Fast taan resolving into 'nind na aave'"
+    },
+    {
+      "sam": 355.927,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 359.321,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aave' onto Sam"
+    },
+    {
+      "sam": 362.627,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'nind na aa' before taan"
+    },
+    {
+      "sam": 369.217,
+      "part": "sthayi",
+      "note": "Fast taan resolving into 'nind na aa'"
+    },
+    {
+      "sam": 557.959,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 593.184,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 605.231,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 640.986,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 659.27,
+      "part": "sthayi",
+      "note": "Bol-baant resolving into 'malaniyaa gund laa'"
+    },
+    {
+      "sam": 728.653,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 741.378,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 920.919,
+      "part": "sthayi",
+      "note": "Aakar resolving into 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 952.068,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 1006.317,
+      "part": "sthayi",
+      "note": "Bol-baant resolving into 'malaniyaa gund laa'"
+    },
+    {
+      "sam": 1050.295,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 1054.57,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 1126.949,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 1176.027,
+      "part": "sthayi",
+      "note": "Sthayi mukhda 'e ri malaniyaa gund laa'"
+    },
+    {
+      "sam": 1233.44,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1243.74,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1254.072,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1266.828,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1269.373,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1282.14,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1284.686,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1389.769,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1402.621,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1410.069,
+      "part": "sthayi",
+      "note": "vocal 'tori preet jaa-' resolving onto Sam"
+    },
+    {
+      "sam": 1438.349,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1440.96,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    },
+    {
+      "sam": 1451.387,
+      "part": "sthayi",
+      "note": "clear 'balmaa tori preet jaani' onto Sam"
+    }
+  ],
+  "mukhda_rejected": [
+    {
+      "sam": 12.497,
+      "note": "Harmonium interlude then vowel start, no mukhda"
+    },
+    {
+      "sam": 26.473,
+      "note": "Second sthayi line 'kaise pare ab chain'"
+    },
+    {
+      "sam": 36.789,
+      "note": "Pure aakar vowel onto Sam, no mukhda words"
+    },
+    {
+      "sam": 57.713,
+      "note": "Second sthayi line 'kaise pare ab chain'"
+    },
+    {
+      "sam": 71.502,
+      "note": "Tabla-harmonium solo then aakar taan start"
+    },
+    {
+      "sam": 91.881,
+      "note": "Harmonium-tabla solo after previous mukhda tail"
+    },
+    {
+      "sam": 95.26,
+      "note": "Instrumental then fast aakar taan through Sam"
+    },
+    {
+      "sam": 108.845,
+      "note": "Harmonium-tabla solo after previous Sam tail"
+    },
+    {
+      "sam": 112.281,
+      "note": "Incomplete antara start 'ghadi pal', no resolution"
+    },
+    {
+      "sam": 143.531,
+      "note": "Harmonium-tabla interlude, no vocal mukhda"
+    },
+    {
+      "sam": 146.952,
+      "note": "Fast aakar taan through Sam, no words"
+    },
+    {
+      "sam": 153.733,
+      "note": "Continuous fast aakar taan through Sam"
+    },
+    {
+      "sam": 188.063,
+      "note": "Harmonium-tabla solo after previous Sam tail"
+    },
+    {
+      "sam": 205.178,
+      "note": "Aakar taan then harmonium-tabla, no words"
+    },
+    {
+      "sam": 225.851,
+      "note": "Incomplete bol-baant fragment 'chhin mo' across Sam"
+    },
+    {
+      "sam": 271.719,
+      "note": "Partial antara breaks into aakar taan through Sam"
+    },
+    {
+      "sam": 278.553,
+      "note": "Instrumental then aakar taan start, no mukhda"
+    },
+    {
+      "sam": 281.852,
+      "note": "Continuous fast aakar taan through Sam"
+    },
+    {
+      "sam": 315.668,
+      "note": "Instrumental then fast aakar taan through Sam"
+    },
+    {
+      "sam": 329.088,
+      "note": "Second sthayi line 'kaise pare ab chain'"
+    },
+    {
+      "sam": 339.194,
+      "note": "Harmonium-tabla solo after previous Sam tail"
+    },
+    {
+      "sam": 342.519,
+      "note": "Continuous fast aakar taan through Sam"
+    },
+    {
+      "sam": 345.849,
+      "note": "Continuous fast aakar taan through Sam"
+    },
+    {
+      "sam": 540.347,
+      "note": "Second sthayi line 'phoolan ke harwaa'"
+    },
+    {
+      "sam": 671.253,
+      "note": "Pure tabla and harmonium solo, no vocal"
+    },
+    {
+      "sam": 722.266,
+      "note": "Bol-baant 'malaniyaa gund' without 'laa' on Sam"
+    },
+    {
+      "sam": 760.233,
+      "note": "Slow bol-alap 'malaniyaa', no 'gund laa'"
+    },
+    {
+      "sam": 778.622,
+      "note": "Pure aakar alap through Sam, no words"
+    },
+    {
+      "sam": 815.981,
+      "note": "Slow bol-alap 'malaniyaa', no 'gund laa'"
+    },
+    {
+      "sam": 896.645,
+      "note": "Pure tabla and harmonium solo, no vocal"
+    },
+    {
+      "sam": 902.624,
+      "note": "Instrumental then pure aakar alap, no words"
+    },
+    {
+      "sam": 914.781,
+      "note": "Pure aakar improvisation through Sam, no words"
+    },
+    {
+      "sam": 927.4,
+      "note": "Instrumental then aakar taan start, no words"
+    },
+    {
+      "sam": 972.394,
+      "note": "Partial mukhda breaks into aakar taan at Sam"
+    },
+    {
+      "sam": 1059.144,
+      "note": "Partial 'malaniyaa' breaks into aakar taan"
+    },
+    {
+      "sam": 1063.792,
+      "note": "Partial 'malaniyaa' breaks into aakar taan"
+    },
+    {
+      "sam": 1082.329,
+      "note": "Harmonium-tabla solo after previous Sam tail"
+    },
+    {
+      "sam": 1091.257,
+      "note": "Instrumental then pure aakar alap, no words"
+    },
+    {
+      "sam": 1095.439,
+      "note": "Pure aakar alap through Sam, no words"
+    },
+    {
+      "sam": 1104.366,
+      "note": "Instrumental then pure aakar alap, no words"
+    },
+    {
+      "sam": 1189.408,
+      "note": "Second sthayi line then repeated 'malaniyaa', no 'laa'"
+    },
+    {
+      "sam": 1217.859,
+      "note": "tabla/tanpura intro at Sam; vocal enters after"
+    },
+    {
+      "sam": 1225.617,
+      "note": "sthayi second line 'laaj aayi', not mukhda"
+    },
+    {
+      "sam": 1228.217,
+      "note": "sthayi second line 'laaj aayi' then aakar"
+    },
+    {
+      "sam": 1230.799,
+      "note": "aakar taan at Sam; mukhda starts after"
+    },
+    {
+      "sam": 1246.363,
+      "note": "sthayi second line 'roko na najar mope'"
+    },
+    {
+      "sam": 1256.6,
+      "note": "tabla and harmonium only through Sam"
+    },
+    {
+      "sam": 1259.172,
+      "note": "tabla/harmonium at Sam; mukhda starts after"
+    },
+    {
+      "sam": 1271.938,
+      "note": "harmonium/tabla at Sam, followed by aakar"
+    },
+    {
+      "sam": 1274.489,
+      "note": "continuous aakar taan through Sam"
+    },
+    {
+      "sam": 1277.004,
+      "note": "aakar taan at Sam; mukhda starts after"
+    },
+    {
+      "sam": 1287.2,
+      "note": "fast aakar taan at Sam; mukhda after"
+    },
+    {
+      "sam": 1294.918,
+      "note": "sthayi second line 'roko na najar mope'"
+    },
+    {
+      "sam": 1351.077,
+      "note": "fast continuous aakar taan through Sam"
+    },
+    {
+      "sam": 1394.866,
+      "note": "sthayi second line 'roko na najar mope'"
+    },
+    {
+      "sam": 1405.179,
+      "note": "harmonium lahara and tabla solo, no vocal"
+    },
+    {
+      "sam": 1407.544,
+      "note": "tabla solo at Sam; vocal enters after"
+    },
+    {
+      "sam": 1422.867,
+      "note": "harmonium and tabla dominant; no clear vocal"
+    },
+    {
+      "sam": 1425.46,
+      "note": "'balmaa' cut off by fast aakar taan"
+    },
+    {
+      "sam": 1435.7,
+      "note": "aakar taan at Sam; mukhda starts after"
+    },
+    {
+      "sam": 1454.156,
+      "note": "closing tihai repeating 'balmaa', not mukhda"
+    }
+  ]
 }
