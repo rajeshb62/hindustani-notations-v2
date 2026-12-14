@@ -1,65 +1,369 @@
 {
- "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
- "no_voice": [
-  {
-   "start": 537.05,
-   "end": 539.14,
-   "feedback": "there is no voice here only bg instruments- likely sarangi"
-  },
-  {
-   "start": 542.16,
-   "end": 543.75,
-   "feedback": "no singing here only bg instruments"
-  },
-  {
-   "start": 621.77,
-   "end": 624.05,
-   "feedback": "no singing maybe clearing of throat at N note towards the middle of this section (when N note is transcribed)"
-  },
-  {
-   "start": 625.84,
-   "end": 627.15,
-   "feedback": "no singing (sarangi bleed through 627.15s before vocal re-entry at 627.17s)"
-  },
-  {
-   "start": 628.72,
-   "end": 629.68,
-   "feedback": "no singing (sarangi bleed after 628.68s S ending before vocal re-entry at 629.84s)"
-  },
-  {
-   "start": 1100.53,
-   "end": 1116.8,
-   "feedback": "only background instrument no voice (except last about a second)"
-  },
-  {
-   "start": 1168.23,
-   "end": 1179.49,
-   "feedback": "all music here no singing, bg instrument- sarangi?"
-  },
-  {
-   "start": 1180.03,
-   "end": 1181.79,
-   "feedback": "there is no singing in this stretch"
-  },
-  {
-   "start": 1245.57,
-   "end": 1247.49,
-   "feedback": "there is no singing in this stretch at all only bg instruments (sarangi?)"
-  },
-  {
-   "start": 1713.07,
-   "end": 1714.43,
-   "feedback": "there is no singing in this stretch at all"
-  }
- ],
- "drop_notes": [
-  {
-   "start": 715.8,
-   "end": 715.9,
-   "labels": [
-    "M"
-   ],
-   "feedback": "atleast one note i found that was from sarangi the M after the d before the first pause"
-  }
- ]
+  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+  "no_voice": [
+    {
+      "start": 537.05,
+      "end": 539.14,
+      "feedback": "there is no voice here only bg instruments- likely sarangi"
+    },
+    {
+      "start": 542.16,
+      "end": 543.75,
+      "feedback": "no singing here only bg instruments"
+    },
+    {
+      "start": 621.77,
+      "end": 624.05,
+      "feedback": "no singing maybe clearing of throat at N note towards the middle of this section (when N note is transcribed)"
+    },
+    {
+      "start": 625.84,
+      "end": 627.15,
+      "feedback": "no singing (sarangi bleed through 627.15s before vocal re-entry at 627.17s)"
+    },
+    {
+      "start": 628.72,
+      "end": 629.68,
+      "feedback": "no singing (sarangi bleed after 628.68s S ending before vocal re-entry at 629.84s)"
+    },
+    {
+      "start": 1100.53,
+      "end": 1116.8,
+      "feedback": "only background instrument no voice (except last about a second)"
+    },
+    {
+      "start": 1168.23,
+      "end": 1179.49,
+      "feedback": "all music here no singing, bg instrument- sarangi?"
+    },
+    {
+      "start": 1180.03,
+      "end": 1181.79,
+      "feedback": "there is no singing in this stretch"
+    },
+    {
+      "start": 1245.57,
+      "end": 1247.49,
+      "feedback": "there is no singing in this stretch at all only bg instruments (sarangi?)"
+    },
+    {
+      "start": 1713.07,
+      "end": 1714.43,
+      "feedback": "there is no singing in this stretch at all"
+    }
+  ],
+  "drop_notes": [
+    {
+      "start": 715.8,
+      "end": 715.9,
+      "labels": [
+        "M"
+      ],
+      "feedback": "atleast one note i found that was from sarangi the M after the d before the first pause"
+    }
+  ],
+  "mukhda_verified": [
+    {
+      "sam": 117.795,
+      "part": "sthayi",
+      "note": "slow allah jaane resolving on sam"
+    },
+    {
+      "sam": 125.952,
+      "part": "sthayi",
+      "note": "slow maula jaane resolving on sam"
+    },
+    {
+      "sam": 206.498,
+      "part": "sthayi",
+      "note": "ornamented allah jaane on sam"
+    },
+    {
+      "sam": 425.24,
+      "part": "sthayi",
+      "note": "upper octave allah jaane on sam"
+    },
+    {
+      "sam": 457.03,
+      "part": "sthayi",
+      "note": "upper octave allah jaane maula jaane"
+    },
+    {
+      "sam": 566.557,
+      "part": "sthayi",
+      "note": "sargam into allah jaane maula jaane"
+    },
+    {
+      "sam": 582.184,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 643.82,
+      "part": "sthayi",
+      "note": "taan into allah jaane maula jaane"
+    },
+    {
+      "sam": 751.958,
+      "part": "sthayi",
+      "note": "sargam into allah jaane maula jaane"
+    },
+    {
+      "sam": 861.725,
+      "part": "sthayi",
+      "note": "upper octave maula jaane on sam"
+    },
+    {
+      "sam": 945.295,
+      "part": "sthayi",
+      "note": "upper octave maula ja tihai on sam"
+    },
+    {
+      "sam": 1034.756,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1201.753,
+      "part": "sthayi",
+      "note": "sargam into allah jaane maula jaane"
+    },
+    {
+      "sam": 1244.23,
+      "part": "sthayi",
+      "note": "sargam into allah jaane maula jaane"
+    },
+    {
+      "sam": 1251.08,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1257.983,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1346.848,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1376.243,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1417.768,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1445.28,
+      "part": "sthayi",
+      "note": "allah jaane maula jaane into taan"
+    },
+    {
+      "sam": 1468.014,
+      "part": "sthayi",
+      "note": "allah jaane maula jaane into taan"
+    },
+    {
+      "sam": 1504.196,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1581.191,
+      "part": "sthayi",
+      "note": "sargam into allah jaane maula jaane"
+    },
+    {
+      "sam": 1603.778,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1612.562,
+      "part": "sthayi",
+      "note": "taan into allah jaane maula jaane"
+    },
+    {
+      "sam": 1642.234,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1646.475,
+      "part": "sthayi",
+      "note": "allah jaane maula jaane into taan"
+    },
+    {
+      "sam": 1684.123,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1696.425,
+      "part": "sthayi",
+      "note": "sargam into allah jaane maula jaane"
+    },
+    {
+      "sam": 1778.059,
+      "part": "sthayi",
+      "note": "taan into allah jaane maula jaane"
+    },
+    {
+      "sam": 1782.149,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    },
+    {
+      "sam": 1786.315,
+      "part": "sthayi",
+      "note": "clear allah jaane maula jaane"
+    }
+  ],
+  "mukhda_rejected": [
+    {
+      "sam": 337.511,
+      "note": "pure sargam passage through sam"
+    },
+    {
+      "sam": 370.186,
+      "note": "stretched vowel alap no mukhda"
+    },
+    {
+      "sam": 535.619,
+      "note": "pure sargam taan through sam"
+    },
+    {
+      "sam": 636.328,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 674.918,
+      "note": "bol-alap jaane maula not mukhda resolution"
+    },
+    {
+      "sam": 783.513,
+      "note": "aakar taan resolving on high sa"
+    },
+    {
+      "sam": 791.401,
+      "note": "sustained allah then aakar no mukhda"
+    },
+    {
+      "sam": 806.958,
+      "note": "bol-alap landing on maula not mukhda"
+    },
+    {
+      "sam": 838.472,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 869.459,
+      "note": "pure aakar meend through sam"
+    },
+    {
+      "sam": 922.458,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 983.106,
+      "note": "upper register nabi vistar not mukhda"
+    },
+    {
+      "sam": 990.0,
+      "note": "gamak aakar vistar no mukhda"
+    },
+    {
+      "sam": 1187.363,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1223.016,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1264.372,
+      "note": "non-mukhda words nabi ali through sam"
+    },
+    {
+      "sam": 1285.359,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1326.508,
+      "note": "sthayi line 2 hasan hussain chain jiye"
+    },
+    {
+      "sam": 1380.949,
+      "note": "tabla then rapid sargam taan"
+    },
+    {
+      "sam": 1449.862,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1458.928,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1463.436,
+      "note": "fast aakar taan through sam"
+    },
+    {
+      "sam": 1481.614,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1532.192,
+      "note": "pure aakar phrase through sam"
+    },
+    {
+      "sam": 1550.296,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1554.699,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1559.128,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1563.559,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1567.913,
+      "note": "fast sargam taan through sam"
+    },
+    {
+      "sam": 1608.198,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1671.588,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1692.277,
+      "note": "fast sargam tihai through sam"
+    },
+    {
+      "sam": 1720.284,
+      "note": "single syllable then fast sargam taan"
+    },
+    {
+      "sam": 1761.649,
+      "note": "pure aakar taan through sam"
+    },
+    {
+      "sam": 1765.745,
+      "note": "pure aakar taan through sam"
+    }
+  ]
 }

@@ -253,6 +253,84 @@ class TestAlignBandishSynthetic(unittest.TestCase):
             self.assertAlmostEqual(sec["stats"]["antara_start_auto"], 83.8, places=1)
             self.assertEqual(out_dry["sections"][0]["occurrences"], sec["occurrences"])
 
+    def test_align_bandish_applies_verified_and_rejected_corrections(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            d = self._build_fixture(root)
+            # Add missed Sams at 90.0, 92.0 (close to 90.0), 100.0 (antara); reject detected Sam 20.0 & 60.0
+            sams = [{"t": t} for t in [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 90.0, 92.0, 100.0]]
+            (d / "sam.json").write_text(json.dumps({"sams": sams}))
+            corr = json.loads((d / "corrections.json").read_text())
+            corr["mukhda_verified"] = [
+                {"sam": 10.0, "part": "sthayi", "note": "already detected -> marks verified without duplicating"},
+                {"sam": 20.0, "part": "sthayi", "note": "conflicts with rejected -> rejected wins"},
+                {"sam": 70.0, "part": "sthayi", "note": "inside no_voice -> skipped"},
+                {"sam": 90.0, "part": "sthayi", "note": "ear-verified missed mukhda"},
+                {"sam": 92.0, "part": "sthayi", "note": "close adjacent verified mukhda -> both survive in line_occurrences"},
+                {"sam": 100.0, "part": "antara", "note": "ear-verified antara on sam"},
+            ]
+            corr["mukhda_rejected"] = [
+                {"sam": 20.0, "note": "false positive override"},
+                {"sam": 60.0, "note": "rejected sam must also block standalone mukhda line match"},
+            ]
+            (d / "corrections.json").write_text(json.dumps(corr))
+
+            def fake_spot(_roll, t0, t1, words, **_kw):
+                if words == ["man", "samaj", "bavare"]:
+                    for anchor_t, sc in [
+                        (10.0, 0.55),
+                        (20.0, 0.52),
+                        (30.0, 0.50),
+                        (40.0, 0.48),
+                        (60.0, 0.60),  # strong standalone score at rejected Sam -> must be suppressed
+                    ]:
+                        if t0 <= anchor_t <= t1:
+                            return {
+                                "mean_score": sc,
+                                "start": anchor_t - 2.0,
+                                "end": anchor_t + 0.3,
+                                "words": [{"word": w, "score": sc} for w in words],
+                            }
+                return None
+
+            with mock.patch("pipeline.align_bandish.spot_phrase_on_roll", side_effect=fake_spot):
+                out = align_bandish("demo", data_dir=root, write=True)
+
+            sec = out["sections"][0]
+            occs = sec["occurrences"]
+            occ_sams = [o["sam"] for o in occs]
+            # 20.0 & 60.0 rejected; 70.0 in no_voice; 10.0 marked verified without dup; 90, 92, 100 injected
+            self.assertEqual(occ_sams, [10.0, 30.0, 40.0, 90.0, 92.0, 100.0])
+            self.assertEqual(sec["stats"]["verified_added"], 3)
+            o10 = next(o for o in occs if o["sam"] == 10.0)
+            o90 = next(o for o in occs if o["sam"] == 90.0)
+            o100 = next(o for o in occs if o["sam"] == 100.0)
+            self.assertTrue(o10.get("verified"))
+            self.assertTrue(o90.get("verified"))
+            self.assertNotIn("part", o90)
+            self.assertTrue(o100.get("verified"))
+            self.assertEqual(o100.get("part"), "antara")
+            # Rejected Sam 60.0 must not spawn a standalone sthayi mukhda line_occurrence
+            self.assertFalse(any(lo["start"] <= 60.0 <= lo["end"] for lo in sec["line_occurrences"]))
+            # Every occurrence Sam (including close pair 90.0 & 92.0) survives in line_occurrences
+            lo_sams = {lo.get("sam") for lo in sec["line_occurrences"] if "sam" in lo}
+            self.assertEqual(lo_sams, set(occ_sams))
+            # Line occurrences reflect verified antara Sam cleanly
+            ant_lines = [lo for lo in sec["line_occurrences"] if lo.get("sam") == 100.0]
+            self.assertEqual(len(ant_lines), 1)
+            self.assertEqual(ant_lines[0]["part"], "antara")
+            self.assertEqual(ant_lines[0]["line_idx"], 0)
+
+            # Section without antara lines must NOT emit an antara-tagged occurrence
+            bobj = json.loads((d / "bandish.json").read_text())
+            bobj["sections"][0]["antara"] = []
+            (d / "bandish.json").write_text(json.dumps(bobj))
+            with mock.patch("pipeline.align_bandish.spot_phrase_on_roll", side_effect=fake_spot):
+                out_no_ant = align_bandish("demo", data_dir=root, write=False)
+            occ_sams_no_ant = [o["sam"] for o in out_no_ant["sections"][0]["occurrences"]]
+            self.assertNotIn(100.0, occ_sams_no_ant)
+            self.assertTrue(all(o.get("part") != "antara" for o in out_no_ant["sections"][0]["occurrences"]))
+
 
 class TestCatalogBandishInvariants(unittest.TestCase):
     def test_all_catalog_bandish_files_have_valid_sorted_disjoint_alignments(self):
@@ -274,6 +352,8 @@ class TestCatalogBandishInvariants(unittest.TestCase):
                     self.assertLessEqual(o["sam"], s_end, f"{bp.parent.name}[{si}] sam > end")
                     if pre_s >= post_s:
                         self.assertLessEqual(o["start"], o["sam"], f"{bp.parent.name}[{si}] start > sam")
+                    if o.get("part") == "antara":
+                        self.assertTrue(sec.get("antara"), f"{bp.parent.name}[{si}] antara occ without antara lines")
                     self.assertGreater(o["sam"], prev_sam, f"{bp.parent.name}[{si}]")
                     prev_sam = o["sam"]
 
@@ -286,6 +366,42 @@ class TestCatalogBandishInvariants(unittest.TestCase):
                     self.assertIsInstance(lo["line_idx"], int)
                     self.assertGreaterEqual(lo["line_idx"], 0)
                     prev_end = lo["end"]
+                if sec.get("kind") != "tarana":
+                    lo_sams = {round(float(lo["sam"]), 2) for lo in loccs if "sam" in lo}
+                    for o in occs:
+                        self.assertIn(
+                            round(float(o["sam"]), 2),
+                            lo_sams,
+                            f"{bp.parent.name}[{si}] occurrence sam={o['sam']} missing from line_occurrences",
+                        )
+
+    def test_mukhda_corrections_match_tracked_sams_and_disjoint(self):
+        for cp in sorted(DATA_DIR.glob("*/corrections.json")):
+            corr = json.loads(cp.read_text())
+            ver = corr.get("mukhda_verified") or []
+            rej = corr.get("mukhda_rejected") or []
+            if not ver and not rej:
+                continue
+            sp = cp.parent / "sam.json"
+            self.assertTrue(sp.is_file(), f"missing sam.json for {cp.parent.name}")
+            sams = [float(s["t"]) for s in json.loads(sp.read_text()).get("sams", [])]
+            no_voice = [(float(r["start"]), float(r["end"])) for r in corr.get("no_voice", [])]
+            ver_sams = [float(v["sam"]) for v in ver]
+            rej_sams = [float(r["sam"]) for r in rej]
+            for t in ver_sams + rej_sams:
+                self.assertTrue(
+                    any(abs(t - s) <= 0.35 for s in sams),
+                    f"{cp.parent.name}: mukhda correction sam={t} has no tracked Sam within 0.35s",
+                )
+                self.assertFalse(
+                    any(a <= t <= b for a, b in no_voice),
+                    f"{cp.parent.name}: mukhda correction sam={t} falls inside no_voice",
+                )
+            for vt in ver_sams:
+                self.assertFalse(
+                    any(abs(vt - rt) <= 0.35 for rt in rej_sams),
+                    f"{cp.parent.name}: sam={vt} appears in both mukhda_verified and mukhda_rejected",
+                )
 
     def test_ear_verified_bandish_upgrades_present(self):
         abhogi = json.loads((DATA_DIR / "abhogi-ajoy-chakraborty" / "bandish.json").read_text())

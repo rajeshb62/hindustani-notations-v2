@@ -1,33 +1,100 @@
 {
- "no_voice": [
-  {
-   "start": 1099.67,
-   "end": 1100.84,
-   "feedback": "there is no singing in this stretch only bg instruments"
-  },
-  {
-   "start": 1276.49,
-   "end": 1277.21,
-   "feedback": "no singing in this stretch only bg instruments"
-  },
-  {
-   "start": 2704.78,
-   "end": 2705.34,
-   "feedback": "there is only bg instruments in this stretch no singing"
-  }
- ],
- "sahitya": [
-  {
-   "start": 2790.0,
-   "end": 2796.0,
-   "feedback": "46:31-46:35 chhota khayal: no sargam here, bandish words (listener, 2026-12-03)"
-  }
- ],
- "voice_in_accompaniment": [
-  {
-   "start": 1586.94,
-   "end": 1591.79,
-   "feedback": "there is full singing in this stretch- no pauses. the singer sings continoulsly through this entire period no gaps."
-  }
- ]
+  "no_voice": [
+    {
+      "start": 1099.67,
+      "end": 1100.84,
+      "feedback": "there is no singing in this stretch only bg instruments"
+    },
+    {
+      "start": 1276.49,
+      "end": 1277.21,
+      "feedback": "no singing in this stretch only bg instruments"
+    },
+    {
+      "start": 2704.78,
+      "end": 2705.34,
+      "feedback": "there is only bg instruments in this stretch no singing"
+    }
+  ],
+  "sahitya": [
+    {
+      "start": 2790.0,
+      "end": 2796.0,
+      "feedback": "46:31-46:35 chhota khayal: no sargam here, bandish words (listener, 2026-12-03)"
+    }
+  ],
+  "voice_in_accompaniment": [
+    {
+      "start": 1586.94,
+      "end": 1591.79,
+      "feedback": "there is full singing in this stretch- no pauses. the singer sings continoulsly through this entire period no gaps."
+    }
+  ],
+  "mukhda_verified": [
+    {
+      "sam": 170.92,
+      "part": "sthayi",
+      "note": "Clear ke tum raaja sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 1091.634,
+      "part": "sthayi",
+      "note": "Clear Raajan ke tum raaja sthayi mukhda"
+    },
+    {
+      "sam": 1676.651,
+      "part": "antara",
+      "note": "Tumhari kripaa antara mukhda resolving onto Sam"
+    },
+    {
+      "sam": 1748.727,
+      "part": "antara",
+      "note": "Tumhari kripaa antara mukhda resolving onto Sam"
+    },
+    {
+      "sam": 1820.784,
+      "part": "antara",
+      "note": "Tumhari kripaa antara mukhda resolving onto Sam"
+    },
+    {
+      "sam": 1892.86,
+      "part": "antara",
+      "note": "Tumhari kripaa antara mukhda resolving onto Sam"
+    },
+    {
+      "sam": 1963.666,
+      "part": "antara",
+      "note": "Tumhari kripaa antara mukhda resolving onto Sam"
+    },
+    {
+      "sam": 2034.697,
+      "part": "antara",
+      "note": "Tumhari kripaa antara mukhda resolving onto Sam"
+    },
+    {
+      "sam": 2640.886,
+      "part": "sthayi",
+      "note": "Taan into clear Raajan ke tum raaja mukhda"
+    },
+    {
+      "sam": 2763.635,
+      "part": "sthayi",
+      "note": "Clear Ghar naahe aaye sthayi mukhda onto Sam"
+    },
+    {
+      "sam": 2769.752,
+      "part": "sthayi",
+      "note": "Clear Ghar naahe aaye sthayi mukhda onto Sam"
+    }
+  ],
+  "mukhda_rejected": [
+    {
+      "sam": 2800.313,
+      "note": "Instrumental harmonium and tabla only, no vocal"
+    },
+    {
+      "sam": 2806.172,
+      "note": "Pure instrumental harmonium and tabla, no vocal"
+    }
+  ]
 }

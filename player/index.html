@@ -3407,40 +3407,48 @@ function drawBandish(t){
     renderSahitya(drawerSec, '');
     return;
   }
-  const key = `${sec.start}|${sec.mukhda}|${sec.sam_word||''}|${sec.devanagari||''}`;
-  if(key !== bandishRenderedKey){
-    bandishRenderedKey = key;
-    el.textContent = '';
-    const text = sec.mukhda;
-    const sw = sec.sam_word || '';
-    const idxSw = sw ? text.toLowerCase().lastIndexOf(sw.toLowerCase()) : -1;
-    if(idxSw >= 0){
-      if(idxSw > 0) el.appendChild(document.createTextNode(text.slice(0, idxSw)));
-      const sp = document.createElement('span');
-      sp.className = 'sam-w';
-      sp.textContent = text.slice(idxSw, idxSw + sw.length);
-      el.appendChild(sp);
-      if(idxSw + sw.length < text.length) el.appendChild(document.createTextNode(text.slice(idxSw + sw.length)));
-    } else {
-      el.appendChild(document.createTextNode(text));
-    }
-    if(sec.devanagari){
-      const dv = document.createElement('span');
-      dv.className = 'dev';
-      dv.textContent = sec.devanagari;
-      el.appendChild(dv);
-    }
-  }
-  el.classList.add('present');
   let activeOcc = null;
   const occs = sec.occurrences || [];
   for(const o of occs){
     if(t >= o.start && t <= o.end){ activeOcc = o; break; }
   }
-  el.classList.toggle('active', !!activeOcc);
-  const hit = !!activeOcc && t >= activeOcc.sam - 0.03 && t <= activeOcc.sam + 1.05;
+  const hasAntara = !!(sec.antara && sec.antara.length);
+  const isAntPart = !!(activeOcc && activeOcc.part === 'antara');
+  const showAntText = isAntPart && hasAntara;
+  const dispText = showAntText ? (sec.antara[0].text || sec.mukhda) : sec.mukhda;
+  const dispDev = showAntText ? (sec.antara[0].dev || '') : (sec.devanagari || '');
+  const dispSw = showAntText ? '' : (sec.sam_word || '');
+  const key = `${sec.start}|${showAntText ? 'A' : 'S'}|${dispText}|${dispSw}|${dispDev}`;
+  if(key !== bandishRenderedKey){
+    bandishRenderedKey = key;
+    el.textContent = '';
+    const idxSw = dispSw ? dispText.toLowerCase().lastIndexOf(dispSw.toLowerCase()) : -1;
+    if(idxSw >= 0){
+      if(idxSw > 0) el.appendChild(document.createTextNode(dispText.slice(0, idxSw)));
+      const sp = document.createElement('span');
+      sp.className = 'sam-w';
+      sp.textContent = dispText.slice(idxSw, idxSw + dispSw.length);
+      el.appendChild(sp);
+      if(idxSw + dispSw.length < dispText.length) el.appendChild(document.createTextNode(dispText.slice(idxSw + dispSw.length)));
+    } else {
+      el.appendChild(document.createTextNode(dispText));
+    }
+    if(dispDev){
+      const dv = document.createElement('span');
+      dv.className = 'dev';
+      dv.textContent = dispDev;
+      el.appendChild(dv);
+    }
+  }
+  el.classList.add('present');
+  const showActive = !!activeOcc && (!isAntPart || hasAntara);
+  el.classList.toggle('active', showActive);
+  const hit = showActive && t >= activeOcc.sam - 0.03 && t <= activeOcc.sam + 1.05;
   el.classList.toggle('sam-hit', hit);
-  const inAntara = !!(sec.antara && sec.antara.length && typeof sec.antara_start === 'number' && t >= sec.antara_start && !activeOcc);
+  const inAntara = hasAntara && (
+    showAntText ||
+    (typeof sec.antara_start === 'number' && t >= sec.antara_start && !activeOcc)
+  );
   renderSahitya(drawerSec, inAntara ? 'antara' : 'sthayi');
 }
 

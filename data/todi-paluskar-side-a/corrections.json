@@ -238,5 +238,366 @@
       ],
       "feedback": "spurious FCPE consonant-release dip between N and S' in sargam"
     }
+  ],
+  "mukhda_verified": [
+    {
+      "sam": 482.544,
+      "part": "sthayi",
+      "note": "Sthayi mukhda more Raam resolving on Sam"
+    },
+    {
+      "sam": 781.32,
+      "part": "sthayi",
+      "note": "Fast taan into ab more Raam mukhda"
+    },
+    {
+      "sam": 1041.032,
+      "part": "sthayi",
+      "note": "Fast bol-taan resolving ab more Raam"
+    },
+    {
+      "sam": 1102.357,
+      "part": "sthayi",
+      "note": "Fast taan resolving ab more Raam"
+    },
+    {
+      "sam": 1122.255,
+      "part": "sthayi",
+      "note": "Repeated ab into ab more Raam mukhda"
+    },
+    {
+      "sam": 1159.963,
+      "part": "sthayi",
+      "note": "Completes opening guni jan mein gaaje"
+    },
+    {
+      "sam": 1173.87,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1201.517,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1204.918,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1211.627,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1238.26,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1248.007,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1251.296,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1303.159,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1318.5,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1321.6,
+      "part": "sthayi",
+      "note": "Ornamented sthayi mukhda guni jan gaaje"
+    },
+    {
+      "sam": 1324.676,
+      "part": "sthayi",
+      "note": "Ornamented sthayi mukhda guni jan gaaje"
+    },
+    {
+      "sam": 1327.819,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1334.023,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1367.574,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1391.292,
+      "part": "sthayi",
+      "note": "Fast taan into guni jan gaaje mukhda"
+    },
+    {
+      "sam": 1463.541,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1477.727,
+      "part": "sthayi",
+      "note": "Bol-baant guni jan mein gaaje resolving Sam"
+    },
+    {
+      "sam": 1522.58,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1601.948,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1604.539,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan mein gaaje"
+    },
+    {
+      "sam": 1682.209,
+      "part": "sthayi",
+      "note": "Repeated guni into guni jan mein gaaje"
+    },
+    {
+      "sam": 1690.02,
+      "part": "sthayi",
+      "note": "Clear sthayi mukhda guni jan gaaje"
+    },
+    {
+      "sam": 1692.644,
+      "part": "sthayi",
+      "note": "Sthayi mukhda guni jan mein gaa on Sam"
+    }
+  ],
+  "mukhda_rejected": [
+    {
+      "sam": 239.454,
+      "note": "Pure aakar and alap without mukhda words"
+    },
+    {
+      "sam": 434.597,
+      "note": "Pure aakar alap with sarangi, no words"
+    },
+    {
+      "sam": 530.736,
+      "note": "High register pure aakar alap, no words"
+    },
+    {
+      "sam": 623.308,
+      "note": "High register sustained aakar alap, no words"
+    },
+    {
+      "sam": 691.405,
+      "note": "Upper register bol-alap on Raam, not mukhda"
+    },
+    {
+      "sam": 736.257,
+      "note": "Sustained aakar and hummed alap, no mukhda"
+    },
+    {
+      "sam": 803.511,
+      "note": "Upper register bol-alap Raama re Raam"
+    },
+    {
+      "sam": 849.0,
+      "note": "High register sustained bol-alap on Raam"
+    },
+    {
+      "sam": 871.208,
+      "note": "High register bol-taan phrase, not mukhda"
+    },
+    {
+      "sam": 933.157,
+      "note": "Upper register meend and bol-alap on Raam"
+    },
+    {
+      "sam": 1156.504,
+      "note": "Holds guni jan across Sam without gaaje"
+    },
+    {
+      "sam": 1224.989,
+      "note": "Second sthayi phrase bajaawe pag baaje"
+    },
+    {
+      "sam": 1254.566,
+      "note": "Instrumental tabla and sarangi only on Sam"
+    },
+    {
+      "sam": 1270.61,
+      "note": "Starts mukhda then switches to sargam"
+    },
+    {
+      "sam": 1280.449,
+      "note": "Non-mukhda words followed by sargam"
+    },
+    {
+      "sam": 1290.336,
+      "note": "Pure sargam phrase sa re ga ma"
+    },
+    {
+      "sam": 1309.347,
+      "note": "Instrumental sarangi and tabla across Sam"
+    },
+    {
+      "sam": 1346.413,
+      "note": "Instrumental then slow bol-alap on guni"
+    },
+    {
+      "sam": 1358.774,
+      "note": "Slow bol-alap vowels without gaaje on Sam"
+    },
+    {
+      "sam": 1397.192,
+      "note": "Pure aakar taan through Sam"
+    },
+    {
+      "sam": 1408.796,
+      "note": "Pure aakar taan through Sam"
+    },
+    {
+      "sam": 1411.645,
+      "note": "Continuous pure aakar taan through Sam"
+    },
+    {
+      "sam": 1420.283,
+      "note": "Continuous pure aakar taan through Sam"
+    },
+    {
+      "sam": 1440.54,
+      "note": "Non-mukhda phrase bajaawe across Sam"
+    },
+    {
+      "sam": 1454.96,
+      "note": "Continuous pure aakar taan through Sam"
+    },
+    {
+      "sam": 1471.943,
+      "note": "Instrumental before Sam, enters on gaaje"
+    },
+    {
+      "sam": 1483.347,
+      "note": "Bol-baant bajaawe pag baaje, not mukhda"
+    },
+    {
+      "sam": 1500.22,
+      "note": "Sustained vowel on gaa across Sam"
+    },
+    {
+      "sam": 1503.032,
+      "note": "Sustained vowel and meend across Sam"
+    },
+    {
+      "sam": 1505.836,
+      "note": "Sustained meend and vowel across Sam"
+    },
+    {
+      "sam": 1511.469,
+      "note": "Aakar and meend without mukhda words"
+    },
+    {
+      "sam": 1519.778,
+      "note": "Aakar taan directly to gaaje without mukhda"
+    },
+    {
+      "sam": 1528.202,
+      "note": "Instrumental then aakar taan through Sam"
+    },
+    {
+      "sam": 1536.427,
+      "note": "Continuous fast aakar taan through Sam"
+    },
+    {
+      "sam": 1550.065,
+      "note": "Starts guni jan then aakar taan on Sam"
+    },
+    {
+      "sam": 1574.674,
+      "note": "Sustained vowel on gaa without mukhda"
+    },
+    {
+      "sam": 1582.92,
+      "note": "Slow bol-alap repeating gaaje without mukhda"
+    },
+    {
+      "sam": 1596.6,
+      "note": "Rhythmic repetition of gaaje without mukhda"
+    },
+    {
+      "sam": 1599.309,
+      "note": "Tihai repeating gaaje without mukhda words"
+    },
+    {
+      "sam": 1607.24,
+      "note": "Instrumental then sargam ma ma ma dha"
+    },
+    {
+      "sam": 1609.96,
+      "note": "Pure sargam phrase ma ma ma dha"
+    },
+    {
+      "sam": 1612.66,
+      "note": "Sargam phrase into antara kahaawe"
+    },
+    {
+      "sam": 1620.928,
+      "note": "Pure sargam phrase sa re ga ma"
+    },
+    {
+      "sam": 1623.7,
+      "note": "Pure sargam phrase ma dha ni sa"
+    },
+    {
+      "sam": 1631.892,
+      "note": "Aakar taan directly to gaaje without mukhda"
+    },
+    {
+      "sam": 1642.41,
+      "note": "Aakar taan directly to gaaje without mukhda"
+    },
+    {
+      "sam": 1647.746,
+      "note": "Starts guni then fast taan through Sam"
+    },
+    {
+      "sam": 1658.335,
+      "note": "Second sthayi phrase bajaawe pag baaje"
+    },
+    {
+      "sam": 1669.088,
+      "note": "Starts guni jan then fast taan on Sam"
+    },
+    {
+      "sam": 1674.305,
+      "note": "Starts guni then fast aakar taan on Sam"
+    },
+    {
+      "sam": 1695.236,
+      "note": "Tihai repeating gaaje without mukhda words"
+    },
+    {
+      "sam": 1700.52,
+      "note": "Second sthayi phrase bajaawe pag baaje"
+    },
+    {
+      "sam": 1710.997,
+      "note": "Closing tihai repeating gaaje, no mukhda"
+    }
   ]
 }
