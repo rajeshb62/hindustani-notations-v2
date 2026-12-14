@@ -12,12 +12,6 @@ feedback.json (only entries that clearly say what is there):
   Sa' between Pa's that coincides with a tabla stroke). Removed after
   transcription and audited in removed_notes with reason "listener".
 - voice_in_accompaniment: ranges where the listener hears the singer right
-
-Note: macro phase (`alap`/`vistar`/`sargam`/`taan`/`taar`) and `tihai`
-detection in `pipeline.analyze_performance` are now 100% automated from the
-three acoustic rolls (pitch contour + phonetic roll + rhythm roll) and never
-read manual phase/tihai overrides (`sahitya`/`sargam`/`tihai`) from
-`corrections.json`.
   through, but the vocal stem has gaps because the separator put the voice in
   no_vocals.wav (a very low voice sitting on the tanpura's mandra Sa: Yaman
   5:56-6:00 is digital silence in vocals.wav). Inside these ranges only, gaps in
@@ -28,6 +22,11 @@ read manual phase/tihai overrides (`sahitya`/`sargam`/`tihai`) from
   50 cents) on both sides is held at that pitch, at low confidence: the listener
   heard the note held through it. Never done automatically: elsewhere the
   tanpura drone would be read as singing.
+
+Note: macro phase (`alap`/`vistar`/`sargam`/`taan`/`taar`) and `tihai`
+detection in `pipeline.analyze_performance` are automated from the acoustic
+rolls and never read manual phase/tihai overrides (`sahitya`/`sargam`/`tihai`)
+from `corrections.json`.
 """
 
 from __future__ import annotations
