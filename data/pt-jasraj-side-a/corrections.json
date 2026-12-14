@@ -1,703 +1,82 @@
 {
-  "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
-  "no_voice": [
-    {
-      "start": 621.57,
-      "end": 622.33,
-      "feedback": "there is no singing in this stretch at all only bg instruments"
-    },
-    {
-      "start": 934.02,
-      "end": 938.0,
-      "feedback": "instruments only, at about 15:38 singing starts"
-    },
-    {
-      "start": 1038.28,
-      "end": 1040.91,
-      "feedback": "there is only bg instruments in this stretch (after S' ending at 1038.26s)"
-    },
-    {
-      "start": 1083.63,
-      "end": 1084.32,
-      "feedback": "no singing in this stretch"
-    },
-    {
-      "start": 1100.09,
-      "end": 1101.04,
-      "feedback": "there is no singing in this stretch only bg instruments"
-    },
-    {
-      "start": 1399.81,
-      "end": 1403.93,
-      "feedback": "no voice in this stretch"
-    },
-    {
-      "start": 1494.67,
-      "end": 1517.97,
-      "feedback": "no singing in this stretch. bg instruments and may be a couple of times of clearing throats"
-    },
-    {
-      "start": 1585.44,
-      "end": 1590.54,
-      "feedback": "after like 1 second of singing, the rest of duration is bg instrument"
-    },
-    {
-      "start": 1693.33,
-      "end": 1694.65,
-      "feedback": "no singing"
-    },
-    {
-      "start": 1736.2,
-      "end": 1737.12,
-      "feedback": "'shabhash' or kya baat hai' cant tell which, but only spoken words in this stretch"
-    },
-    {
-      "start": 1743.76,
-      "end": 1744.26,
-      "feedback": "this piece less than a second here (after last pause within this period) is spoken 'aah' not sung performance"
-    },
-    {
-      "start": 1964.97,
-      "end": 1974.43,
-      "feedback": "all instrument in this stretch (harmonium?)"
-    }
-  ],
-  "drop_notes": [
-    {
-      "start": 1055.63,
-      "end": 1056.79,
-      "labels": [
-        "M+'"
-      ],
-      "feedback": "this M+* i think is not from voice probably bg instruments"
-    }
-  ],
-  "sahitya": [
-    {
-      "start": 1132.54,
-      "end": 1139.34,
-      "feedback": "there is no swar singing by singer in this stretch. so no sargam phase here"
-    }
-  ],
-  "mukhda_verified": [
-    {
-      "sam": 128.84,
-      "part": "sthayi",
-      "note": "clear 'brij banwaari' resolving onto Sam"
-    },
-    {
-      "sam": 159.456,
-      "part": "sthayi",
-      "note": "clear 'brij banwaari' resolving onto Sam"
-    },
-    {
-      "sam": 179.09,
-      "part": "sthayi",
-      "note": "'banwaari' onto Sam then 'chhailaa mohe'"
-    },
-    {
-      "sam": 189.36,
-      "part": "sthayi",
-      "note": "'banwaari' onto Sam then 'chhailaa mohe'"
-    },
-    {
-      "sam": 229.798,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 249.372,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 269.165,
-      "part": "sthayi",
-      "note": "'banwaari' onto Sam then 'chhailaa mohe'"
-    },
-    {
-      "sam": 318.749,
-      "part": "antara",
-      "note": "'angari pakar moro poncho pakaryo' onto Sam"
-    },
-    {
-      "sam": 328.68,
-      "part": "antara",
-      "note": "'pakaryo, moro poncho pakaryo' onto Sam"
-    },
-    {
-      "sam": 358.03,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 367.975,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 457.943,
-      "part": "antara",
-      "note": "antara v2 '...raajaa chhali' onto Sam"
-    },
-    {
-      "sam": 486.808,
-      "part": "sthayi",
-      "note": "clear 'brij banwaari' onto Sam then aakar"
-    },
-    {
-      "sam": 503.84,
-      "part": "sthayi",
-      "note": "bol-tihai 'brij banwaari' resolving onto Sam"
-    },
-    {
-      "sam": 529.324,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 546.199,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 562.972,
-      "part": "sthayi",
-      "note": "clear 'banwaari, brij banwaari' onto Sam"
-    },
-    {
-      "sam": 571.52,
-      "part": "sthayi",
-      "note": "clear 'brij banwaari' onto Sam then aakar"
-    },
-    {
-      "sam": 596.927,
-      "part": "sthayi",
-      "note": "'banwaari' onto Sam then antara starts"
-    },
-    {
-      "sam": 646.178,
-      "part": "antara",
-      "note": "'poncho pakaryo' onto Sam then aakar taan"
-    },
-    {
-      "sam": 662.4,
-      "part": "antara",
-      "note": "aakar taan resolving into 'moro poncho pakaryo'"
-    },
-    {
-      "sam": 679.04,
-      "part": "antara",
-      "note": "antara 'pakaryo... poncho' resolving onto Sam"
-    },
-    {
-      "sam": 695.24,
-      "part": "antara",
-      "note": "full 'angari pakar moro poncho pakaryo'"
-    },
-    {
-      "sam": 719.76,
-      "part": "antara",
-      "note": "aakar taan resolving into 'angari pakar... pakaryo'"
-    },
-    {
-      "sam": 760.0,
-      "part": "antara",
-      "note": "'moro poncho pakaryo' onto Sam then aakar"
-    },
-    {
-      "sam": 775.808,
-      "part": "antara",
-      "note": "aakar taan resolving into 'angari pakar... pakaryo'"
-    },
-    {
-      "sam": 784.039,
-      "part": "antara",
-      "note": "full 'angari pakar moro poncho pakaryo'"
-    },
-    {
-      "sam": 800.181,
-      "part": "antara",
-      "note": "bol-taan 'angari pakar moro poncho' onto Sam"
-    },
-    {
-      "sam": 816.412,
-      "part": "antara",
-      "note": "'moro poncho pakaryo, aiso dheeth anaari'"
-    },
-    {
-      "sam": 832.854,
-      "part": "antara",
-      "note": "'aiso dheeth anaari' onto Sam then sthayi"
-    },
-    {
-      "sam": 849.277,
-      "part": "sthayi",
-      "note": "'banwaari' resolving onto Sam then sargam"
-    },
-    {
-      "sam": 922.382,
-      "part": "antara",
-      "note": "antara v2 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 930.24,
-      "part": "antara",
-      "note": "antara v2 'bali raajaa chhali' then sargam"
-    },
-    {
-      "sam": 952.737,
-      "part": "antara",
-      "note": "antara v2 'bali raajaa chhali' then aakar"
-    },
-    {
-      "sam": 960.467,
-      "part": "antara",
-      "note": "taan resolving into 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 975.917,
-      "part": "antara",
-      "note": "taan resolving into 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 991.084,
-      "part": "antara",
-      "note": "sargam into 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 998.716,
-      "part": "antara",
-      "note": "taan resolving into 'raajaa chhali, huye baawan'"
-    },
-    {
-      "sam": 1006.35,
-      "part": "antara",
-      "note": "antara v2 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 1021.714,
-      "part": "antara",
-      "note": "antara v2 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 1029.4,
-      "part": "antara",
-      "note": "antara v2 'huye baawan bali raajaa chhali'"
-    },
-    {
-      "sam": 1060.662,
-      "part": "antara",
-      "note": "antara v2 'huye baawan... chhali' into 'aiso dheeth'"
-    },
-    {
-      "sam": 2230.438,
-      "part": "antara",
-      "note": "antara 'atapat pechan' resolving onto Sam"
-    },
-    {
-      "sam": 2245.63,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2250.76,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2266.336,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2271.613,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2312.111,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag' onto Sam"
-    },
-    {
-      "sam": 2317.153,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2327.235,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2347.401,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2362.8,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag' onto Sam"
-    },
-    {
-      "sam": 2372.605,
-      "part": "antara",
-      "note": "taan resolving to 'pechan paag biraajat'"
-    },
-    {
-      "sam": 2377.671,
-      "part": "antara",
-      "note": "ornamented antara 'paag biraajat' onto Sam"
-    },
-    {
-      "sam": 2387.508,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag' before taan"
-    },
-    {
-      "sam": 2397.557,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2407.366,
-      "part": "antara",
-      "note": "ornamented 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2417.39,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2447.434,
-      "part": "antara",
-      "note": "fast bol-taan 'pechan paag biraajat'"
-    },
-    {
-      "sam": 2457.478,
-      "part": "antara",
-      "note": "antara 'atapat pechan paag' onto Sam"
-    },
-    {
-      "sam": 2467.551,
-      "part": "antara",
-      "note": "sargam into 'atapat pechan paag biraajat'"
-    },
-    {
-      "sam": 2507.041,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2522.043,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2526.938,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2531.885,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2536.94,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2556.409,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2566.205,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2571.28,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2581.362,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2586.36,
-      "part": "antara",
-      "note": "antara 'chaal chalat alsaani' onto Sam"
-    },
-    {
-      "sam": 2591.36,
-      "part": "antara",
-      "note": "antara mudra line 'dheeraj priya tihaare'"
-    },
-    {
-      "sam": 2621.299,
-      "part": "antara",
-      "note": "antara mudra line 'dheeraj priya tihaare'"
-    }
-  ],
-  "mukhda_rejected": [
-    {
-      "sam": 97.643,
-      "note": "unaccompanied alap/bol before bandish starts"
-    },
-    {
-      "sam": 199.551,
-      "note": "sthayi second phrase 'chhailaa mohe... roke'"
-    },
-    {
-      "sam": 209.791,
-      "note": "sthayi second phrase 'chhailaa mohe... roke'"
-    },
-    {
-      "sam": 219.727,
-      "note": "sthayi second phrase 'chhailaa mohe... roke'"
-    },
-    {
-      "sam": 278.999,
-      "note": "sthayi second phrase 'chhailaa mohe... roke'"
-    },
-    {
-      "sam": 348.015,
-      "note": "only trailing '-aa-ri' vowel before 'chhailaa mohe'"
-    },
-    {
-      "sam": 495.444,
-      "note": "fast aakar taan interrupting 'brij ban-' at Sam"
-    },
-    {
-      "sam": 537.798,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 554.56,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 605.387,
-      "note": "sustained high-Sa vowel through Sam; antara after"
-    },
-    {
-      "sam": 629.929,
-      "note": "continuous fast sargam taan through Sam"
-    },
-    {
-      "sam": 687.16,
-      "note": "sustained aakar through Sam; antara only at end"
-    },
-    {
-      "sam": 703.374,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 711.507,
-      "note": "aakar taan through Sam; brief unfinished antara"
-    },
-    {
-      "sam": 727.911,
-      "note": "fast sargam taan through Sam after 'poncho'"
-    },
-    {
-      "sam": 736.023,
-      "note": "sargam phrases through Sam"
-    },
-    {
-      "sam": 751.963,
-      "note": "sargam tihai onto Sam; antara starts after"
-    },
-    {
-      "sam": 767.91,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 841.167,
-      "note": "sthayi second phrase 'chhailaa mohe... roke'"
-    },
-    {
-      "sam": 857.787,
-      "note": "slow sargam phrases through Sam"
-    },
-    {
-      "sam": 968.241,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 983.538,
-      "note": "continuous fast sargam taan through Sam"
-    },
-    {
-      "sam": 1044.888,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 1184.022,
-      "note": "bol-alap on ga-ma, no rut gamaayi"
-    },
-    {
-      "sam": 1246.139,
-      "note": "sthayi line 2 'beer ghar naa aayi'"
-    },
-    {
-      "sam": 1261.605,
-      "note": "suhaani bol-alap, no rut gamaayi resolution"
-    },
-    {
-      "sam": 1308.0,
-      "note": "sthayi line 2 'e nanadiyaa', not mukhda"
-    },
-    {
-      "sam": 1551.199,
-      "note": "repeated vowel/rut bol-alap, no gamaayi"
-    },
-    {
-      "sam": 1580.261,
-      "note": "non-mukhda phrase 'man bhar ma', incomplete rut"
-    },
-    {
-      "sam": 1651.797,
-      "note": "aakar/bol-alap on ma vowel, no words"
-    },
-    {
-      "sam": 1708.803,
-      "note": "pure aakar alap meend, no mukhda words"
-    },
-    {
-      "sam": 1722.898,
-      "note": "ornamented aakar/alap, no mukhda words"
-    },
-    {
-      "sam": 1751.248,
-      "note": "prolonged bol-alap on 'rut' only"
-    },
-    {
-      "sam": 1877.892,
-      "note": "different bandish 'lage re nainaa'"
-    },
-    {
-      "sam": 1938.509,
-      "note": "different bandish 'lage re nainaa'"
-    },
-    {
-      "sam": 1954.578,
-      "note": "different bandish 'lage re nainaa'"
-    },
-    {
-      "sam": 1987.98,
-      "note": "different bandish 'lage re nainaa'"
-    },
-    {
-      "sam": 2040.72,
-      "note": "different bandish 'nehaa lagaa', audience applause"
-    },
-    {
-      "sam": 2074.258,
-      "note": "different bandish 'lage re nainaa'"
-    },
-    {
-      "sam": 2090.966,
-      "note": "different bandish 'lage re nainaa'"
-    },
-    {
-      "sam": 2199.255,
-      "note": "sthayi line 2 'batiyaan bolat tutraane'"
-    },
-    {
-      "sam": 2209.682,
-      "note": "sthayi line 2 'batiyaan bolat tutraane'"
-    },
-    {
-      "sam": 2214.9,
-      "note": "bol-alap on 'tutraane', not mukhda"
-    },
-    {
-      "sam": 2276.792,
-      "note": "previous tail, harmonium, sargam start"
-    },
-    {
-      "sam": 2281.791,
-      "note": "fast sargam 'ma pa ni dha'"
-    },
-    {
-      "sam": 2286.904,
-      "note": "sustained sargam notes 'ni re'"
-    },
-    {
-      "sam": 2291.998,
-      "note": "sargam phrases 're ni re ni'"
-    },
-    {
-      "sam": 2301.978,
-      "note": "rhythmic sargam 'ma pa ni'"
-    },
-    {
-      "sam": 2307.006,
-      "note": "sargam 'ma pa ni dha' through Sam"
-    },
-    {
-      "sam": 2337.357,
-      "note": "stops mid-'atapat pechan', harmonium on Sam"
-    },
-    {
-      "sam": 2342.388,
-      "note": "early 'atapat pechan', harmonium on Sam"
-    },
-    {
-      "sam": 2367.65,
-      "note": "fast aakar/gamak taan on 'paa'"
-    },
-    {
-      "sam": 2382.637,
-      "note": "continuous gamak aakar taan through Sam"
-    },
-    {
-      "sam": 2392.477,
-      "note": "continuous aakar taan and sargam"
-    },
-    {
-      "sam": 2412.35,
-      "note": "previous tail then continuous aakar taan"
-    },
-    {
-      "sam": 2427.485,
-      "note": "aakar taan on 'paa' vowel"
-    },
-    {
-      "sam": 2432.435,
-      "note": "continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 2472.61,
-      "note": "previous tail then harmonium/tabla solo"
-    },
-    {
-      "sam": 2487.246,
-      "note": "previous tail then fast sargam taan"
-    },
-    {
-      "sam": 2517.08,
-      "note": "bol-taan vowels 'le le', no words"
-    },
-    {
-      "sam": 2551.606,
-      "note": "stops after 'chaal chalat', harmonium on Sam"
-    },
-    {
-      "sam": 2654.101,
-      "note": "fast sargam taan through Sam"
-    },
-    {
-      "sam": 2678.387,
-      "note": "continuous fast aakar taan through Sam"
-    }
-  ]
+ "note": "Curated by hand from this recording's listening feedback (feedback.json). no_voice: no singer in the range, all pitch dropped. drop_notes: remove the named notes in the range.",
+ "no_voice": [
+  {
+   "start": 621.57,
+   "end": 622.33,
+   "feedback": "there is no singing in this stretch at all only bg instruments"
+  },
+  {
+   "start": 934.02,
+   "end": 938.0,
+   "feedback": "instruments only, at about 15:38 singing starts"
+  },
+  {
+   "start": 1038.28,
+   "end": 1040.91,
+   "feedback": "there is only bg instruments in this stretch (after S' ending at 1038.26s)"
+  },
+  {
+   "start": 1083.63,
+   "end": 1084.32,
+   "feedback": "no singing in this stretch"
+  },
+  {
+   "start": 1100.09,
+   "end": 1101.04,
+   "feedback": "there is no singing in this stretch only bg instruments"
+  },
+  {
+   "start": 1399.81,
+   "end": 1403.93,
+   "feedback": "no voice in this stretch"
+  },
+  {
+   "start": 1494.67,
+   "end": 1517.97,
+   "feedback": "no singing in this stretch. bg instruments and may be a couple of times of clearing throats"
+  },
+  {
+   "start": 1585.44,
+   "end": 1590.54,
+   "feedback": "after like 1 second of singing, the rest of duration is bg instrument"
+  },
+  {
+   "start": 1693.33,
+   "end": 1694.65,
+   "feedback": "no singing"
+  },
+  {
+   "start": 1736.2,
+   "end": 1737.12,
+   "feedback": "'shabhash' or kya baat hai' cant tell which, but only spoken words in this stretch"
+  },
+  {
+   "start": 1743.76,
+   "end": 1744.26,
+   "feedback": "this piece less than a second here (after last pause within this period) is spoken 'aah' not sung performance"
+  },
+  {
+   "start": 1964.97,
+   "end": 1974.43,
+   "feedback": "all instrument in this stretch (harmonium?)"
+  }
+ ],
+ "drop_notes": [
+  {
+   "start": 1055.63,
+   "end": 1056.79,
+   "labels": [
+    "M+'"
+   ],
+   "feedback": "this M+* i think is not from voice probably bg instruments"
+  }
+ ],
+ "sahitya": [
+  {
+   "start": 1132.54,
+   "end": 1139.34,
+   "feedback": "there is no swar singing by singer in this stretch. so no sargam phase here"
+  }
+ ]
 }
