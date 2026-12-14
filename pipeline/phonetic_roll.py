@@ -3,7 +3,8 @@
 
 Runs torchaudio's multilingual MMS_FA acoustic model once across the entire vocal stem
 (work/vocals.wav) in overlapping 12-second chunks and stores frame-level (~50 Hz)
-character log-probabilities, vocal loudness, and phonetic activity.
+character log-probabilities, vocal loudness, phonetic activity, and continuous
+utterance spans.
 
 Downstream Sam auditing, mukhda discovery, and bandish alignment operate directly
 on this cached roll in milliseconds (no audio re-reading or neural-net re-runs):
@@ -75,6 +76,36 @@ def _read_16k_mono(wav_path: Path, target_sr: int = 16000) -> tuple[np.ndarray, 
         if sr != target_sr:
             y = torchaudio.functional.resample(torch.from_numpy(y), sr, target_sr).numpy()
         return y.astype(np.float32), dur
+
+
+def _extract_utterances(
+    vocal_rms: np.ndarray,
+    speech_act: np.ndarray,
+    fps: float,
+    *,
+    min_gap_s: float = 0.35,
+    min_dur_s: float = 0.25,
+) -> np.ndarray:
+    """Segment continuous vocal utterance intervals [start_s, end_s]."""
+    n = len(vocal_rms)
+    if n < 5:
+        return np.zeros((0, 2), dtype=np.float32)
+    # Active when vocal RMS is well above noise floor or phonetic non-blank is active
+    ref = float(np.percentile(vocal_rms, 90)) + 1e-6
+    active = (vocal_rms >= 0.08 * ref) | ((vocal_rms >= 0.03 * ref) & (speech_act >= 0.25))
+    # Close short intra-phrase gaps (< min_gap_s)
+    gap_n = max(1, int(round(min_gap_s * fps)))
+    closed = ndi.binary_closing(active, structure=np.ones(gap_n, dtype=bool))
+    # Find runs
+    pad = np.concatenate([[False], closed, [False]])
+    starts = np.where(~pad[:-1] & pad[1:])[0]
+    ends = np.where(pad[:-1] & ~pad[1:])[0]
+    rows = []
+    for s, e in zip(starts, ends):
+        t0, t1 = s / fps, e / fps
+        if t1 - t0 >= min_dur_s:
+            rows.append((round(t0, 3), round(t1, 3)))
+    return np.array(rows, dtype=np.float32) if rows else np.zeros((0, 2), dtype=np.float32)
 
 
 def build_phonetic_roll(
@@ -170,6 +201,7 @@ def build_phonetic_roll(
     # Non-blank phonetic activity
     p_blank = np.exp(np.clip(log_probs[:, 0].astype(np.float32), -20.0, 0.0))
     speech_act = np.clip(1.0 - p_blank, 0.0, 1.0).astype(np.float32)
+    utterances = _extract_utterances(vocal_rms, speech_act, fps)
 
     payload = {
         "wav_mtime": np.float64(stat.st_mtime),
@@ -180,6 +212,7 @@ def build_phonetic_roll(
         "log_probs": log_probs,
         "vocal_rms": vocal_rms,
         "speech_act": speech_act,
+        "utterances": utterances,
     }
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -188,21 +221,10 @@ def build_phonetic_roll(
     return {k: (float(v) if np.ndim(v) == 0 else v) for k, v in payload.items()}
 
 
-def phonetic_roll_path(rec_dir: Path) -> Path:
-    """Resolve phonetic_roll.npz alongside the real vocals.wav so worktrees share one cache."""
-    local = rec_dir / "work" / "phonetic_roll.npz"
-    if local.is_file() and not local.is_symlink():
-        return local
-    wav = rec_dir / "work" / "vocals.wav"
-    if wav.is_symlink():
-        return wav.resolve().parent / "phonetic_roll.npz"
-    return local
-
-
 def load_phonetic_roll(slug: str, *, force: bool = False, model_ctx: tuple | None = None) -> dict:
     d = DATA / slug
     return build_phonetic_roll(
-        d / "work" / "vocals.wav", phonetic_roll_path(d), force=force, model_ctx=model_ctx
+        d / "work" / "vocals.wav", d / "work" / "phonetic_roll.npz", force=force, model_ctx=model_ctx
     )
 
 
@@ -213,59 +235,56 @@ def spot_phrase_on_roll(
     words: list[str],
     *,
     min_rms: float = 0.005,
-    min_dur_s: float = 0.0,
 ) -> dict | None:
     """Run exact MMS_FA forced alignment with '*' padding directly on the cached phonetic roll."""
     import torch
 
     fps = float(roll["fps"])
     lp = roll["log_probs"]
-    rms = roll.get("vocal_rms")
+    rms = roll["vocal_rms"]
     n_tot = lp.shape[0]
     i0 = max(0, int(round(t0 * fps)))
     i1 = min(n_tot, int(round(t1 * fps)))
-    min_frames = max(12, int(round(min_dur_s * fps)), len("".join(words)) + 4 if min_dur_s <= 0.0 else 0)
-    if i1 - i0 < min_frames or not words:
+    if i1 - i0 < max(12, len("".join(words)) + 4) or not words:
         return None
-    if rms is not None and rms.size >= i1:
-        seg_rms = rms[i0:i1].astype(np.float64)
-        if float(np.sqrt(np.mean(seg_rms * seg_rms))) < min_rms:
-            return None
+    if float(np.sqrt(np.mean(rms[i0:i1].astype(np.float64) ** 2))) < min_rms:
+        return None
 
     tok, al = _get_tokenizer_aligner()
-    seg = np.asarray(lp[i0:i1], dtype=np.float32)
+    seg = lp[i0:i1].astype(np.float32)
     # Append wildcard '*' column of zeros (bit-identical to MMS_FA with_star=True)
-    if seg.shape[1] == 28:
-        em = torch.cat([torch.from_numpy(seg), torch.zeros((seg.shape[0], 1), dtype=torch.float32)], dim=-1)
-    else:
-        em = torch.from_numpy(seg)
+    em = torch.from_numpy(np.hstack([seg, np.zeros((seg.shape[0], 1), dtype=np.float32)]))
     toks = tok(["*"] + words + ["*"])
-    n_toks = sum(len(t) for t in toks[1:-1])
-    if n_toks == 0 or em.shape[0] < n_toks + 2:
-        return None
-    try:
-        spans = al(em, toks)[1:-1]
-    except Exception:
-        return None
+    spans = al(em, toks)[1:-1]
 
     actual_t0 = i0 / fps
     word_rows = []
     for w, sp in zip(words, spans):
         if not sp:
-            word_rows.append({"word": w, "score": 0.0, "start": None, "end": None})
+            word_rows.append({"word": w, "score": 0.0, "start": None, "end": None, "chars": []})
             continue
+        chars = [
+            {
+                "c": ch,
+                "start": round(actual_t0 + s.start / fps, 3),
+                "end": round(actual_t0 + s.end / fps, 3),
+                "score": round(float(s.score), 3),
+            }
+            for ch, s in zip(w, sp)
+        ]
         word_rows.append({
             "word": w,
-            "score": float(np.mean([s.score for s in sp])),
-            "start": actual_t0 + sp[0].start / fps,
-            "end": actual_t0 + sp[-1].end / fps,
+            "score": round(float(np.mean([s.score for s in sp])), 3),
+            "start": round(actual_t0 + sp[0].start / fps, 3),
+            "end": round(actual_t0 + sp[-1].end / fps, 3),
+            "chars": chars,
         })
     valid_starts = [r["start"] for r in word_rows if r["start"] is not None]
     valid_ends = [r["end"] for r in word_rows if r["end"] is not None]
     if not valid_starts:
         return None
     return {
-        "mean_score": float(np.mean([r["score"] for r in word_rows])),
+        "mean_score": round(float(np.mean([r["score"] for r in word_rows])), 3),
         "start": min(valid_starts),
         "end": max(valid_ends),
         "words": word_rows,
@@ -452,7 +471,8 @@ def main() -> int:
         p = DATA / slug / "work" / "phonetic_roll.npz"
         mb = p.stat().st_size / (1024 * 1024) if p.exists() else 0.0
         print(
-            f"=== {slug}: dur={roll['dur']:.1f}s · {roll['log_probs'].shape} @ {roll['fps']:.1f} Hz · {mb:.2f} MB ===",
+            f"=== {slug}: dur={roll['dur']:.1f}s · {roll['log_probs'].shape} @ {roll['fps']:.1f} Hz · "
+            f"{len(roll['utterances'])} utterances · {mb:.2f} MB ===",
             flush=True,
         )
     return 0

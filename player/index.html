@@ -72,17 +72,12 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #cents{margin-top:3px;font-size:.54rem;letter-spacing:.02em;color:var(--dim);opacity:.7;min-height:1em}
 #cents.bad{color:#e07a7a}
 
-/* Quiet macro performance phase whisper (Alap / Vistar / Bol-Alap / Bandish / Sargam / Sargam Taan / Taan / Bol-Taan / Gamak Taan / Taar Saptak) */
+/* Quiet macro performance phase whisper (Alap / Vistar / Sargam / Taan / Taar Saptak) */
 #phase-line{position:absolute;left:50%;top:14px;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:clamp(.92rem,1.5vw,1.08rem);letter-spacing:.08em;color:rgba(212,192,158,.54);text-shadow:0 2px 14px rgba(8,7,15,.82);opacity:0;transition:opacity .95s ease,color .95s ease;white-space:nowrap}
 #phase-line.on{opacity:1}
 #phase-line.t-vistar{color:rgba(212,192,158,.28)}
-#phase-line.t-bol_alap{color:rgba(226,208,176,.46)}
-#phase-line.t-bandish{color:rgba(236,226,206,.56)}
 #phase-line.t-sargam{color:rgba(196,232,210,.62)}
-#phase-line.t-sargam_taan{color:rgba(208,240,214,.74)}
 #phase-line.t-taan{color:rgba(244,212,172,.62)}
-#phase-line.t-bol_taan{color:rgba(246,204,162,.68)}
-#phase-line.t-gamak_taan{color:rgba(252,196,138,.74)}
 #phase-line.t-taar{color:rgba(255,224,158,.68)}
 #phase-line .taal-w{opacity:.72;margin-left:.15em}
 
@@ -94,8 +89,6 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #bandish-line .sam-w{transition:color .35s ease,text-shadow .35s ease}
 #bandish-line.active .sam-w{color:rgba(255,222,158,.96)}
 #bandish-line.sam-hit .sam-w{color:#ffe4a3;text-shadow:0 0 14px rgba(255,216,130,.72),0 0 28px rgba(255,190,96,.34);transition:color .08s ease,text-shadow .08s ease}
-#bandish-line.antara{color:rgba(252,232,196,.90)}
-#bandish-line .part-tag{font-style:normal;font-size:.58em;letter-spacing:.12em;text-transform:uppercase;margin-right:9px;opacity:.58;vertical-align:1px}
 #bandish-line .dev{display:inline-block;margin-left:10px;font-style:normal;font-size:.72em;letter-spacing:.02em;opacity:.46}
 
 /* ---- Collapsible Canvas pitch roll (hidden by default; expandable on demand) ---- */
@@ -195,10 +188,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #sahitya-panel .sh-part{padding:6px 10px;border-left:2px solid rgba(255,255,255,.10);border-radius:2px;transition:border-color .45s ease,background .45s ease,opacity .45s ease;opacity:.62}
 #sahitya-panel .sh-part.cur{border-left-color:var(--amber);background:rgba(255,210,122,.05);opacity:1}
 #sahitya-panel .sh-tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-#sahitya-panel .sh-line-wrap{padding:2px 6px;margin:0 -6px 2px;border-radius:4px;transition:background .35s ease}
-#sahitya-panel .sh-line-wrap.cur{background:rgba(255,214,132,.11)}
-#sahitya-panel .sh-line-wrap.cur .sh-line{color:#ffe4a8}
-#sahitya-panel .sh-line{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;line-height:1.38;color:rgba(244,236,226,.94);transition:color .35s ease}
+#sahitya-panel .sh-line{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;line-height:1.38;color:rgba(244,236,226,.94)}
 #sahitya-panel .sh-dev{font-family:'EB Garamond',Georgia,serif;font-style:normal;font-size:.86rem;color:rgba(212,192,158,.66);margin-bottom:4px}
 #sahitya-panel .sh-mean{margin-top:8px;font-size:.74rem;line-height:1.45;color:rgba(236,228,220,.64);border-top:1px solid rgba(255,255,255,.06);padding-top:7px}
 #sahitya-panel .sh-note{font-size:.7rem;color:var(--dim);font-style:italic}
@@ -1735,23 +1725,11 @@ function drawAmbientBg(t){
   // Sample macro phase (shapes river current, bubbles, flow filaments & surface brightness)
   const activePhase = (exprData && Array.isArray(exprData.phases)) ? findActiveInterval(exprData.phases, t) : null;
   const pType = activePhase ? activePhase.type : 'vistar';
-  const isTaanLike = pType === 'taan' || pType === 'bol_taan' || pType === 'gamak_taan' || pType === 'sargam_taan';
-  const isSargamLike = pType === 'sargam' || pType === 'sargam_taan';
-  const targetFlow = !playing ? 0.22 : (
-    pType === 'alap' ? 0.34 :
-    pType === 'gamak_taan' ? 2.25 :
-    pType === 'taan' ? 2.15 :
-    pType === 'bol_taan' ? 2.05 :
-    pType === 'sargam_taan' ? 1.95 :
-    pType === 'sargam' ? 1.15 :
-    pType === 'taar' ? 0.95 :
-    pType === 'bandish' ? 0.80 :
-    pType === 'bol_alap' ? 0.76 : 0.72
-  );
+  const targetFlow = !playing ? 0.22 : (pType === 'alap' ? 0.34 : pType === 'taan' ? 2.15 : pType === 'sargam' ? 1.15 : pType === 'taar' ? 0.95 : 0.72);
   const phaseRate = Math.min(1, dt * 1.1);
   amb.phaseFlow += (targetFlow - amb.phaseFlow) * phaseRate;
-  amb.sargamMix += (((playing && isSargamLike) ? 1 : 0) - amb.sargamMix) * phaseRate;
-  amb.taanMix += (((playing && isTaanLike) ? 1 : 0) - amb.taanMix) * phaseRate;
+  amb.sargamMix += (((playing && pType === 'sargam') ? 1 : 0) - amb.sargamMix) * phaseRate;
+  amb.taanMix += (((playing && pType === 'taan') ? 1 : 0) - amb.taanMix) * phaseRate;
   amb.taarMix += (((playing && pType === 'taar') ? 1 : 0) - amb.taarMix) * phaseRate;
   amb.flowPos += amb.phaseFlow * dt * 0.045;
 
@@ -3313,7 +3291,7 @@ function toggleSahitya(){
   if(btn){ btn.classList.toggle('on', on); btn.classList.toggle('ghost', !on); }
 }
 
-function renderSahitya(sec, activePart, activeLineIdx = -1){
+function renderSahitya(sec, activePart){
   const panel = $('sahitya-panel'), btn = $('sahitya');
   if(!panel || !btn) return;
   if(!sec){
@@ -3357,21 +3335,17 @@ function renderSahitya(sec, activePart, activeLineIdx = -1){
       tag.textContent = title;
       box.appendChild(tag);
       if(lines && lines.length){
-        lines.forEach((ln, idx) => {
-          const wrap = document.createElement('div');
-          wrap.className = 'sh-line-wrap';
-          wrap.dataset.lineIdx = String(idx);
+        lines.forEach(ln => {
           const l1 = document.createElement('div');
           l1.className = 'sh-line';
           l1.textContent = ln.text || '';
-          wrap.appendChild(l1);
+          box.appendChild(l1);
           if(ln.dev){
             const l2 = document.createElement('div');
             l2.className = 'sh-dev';
             l2.textContent = ln.dev;
-            wrap.appendChild(l2);
+            box.appendChild(l2);
           }
-          box.appendChild(wrap);
         });
       } else if(emptyNote){
         const nt = document.createElement('div');
@@ -3406,15 +3380,10 @@ function renderSahitya(sec, activePart, activeLineIdx = -1){
       panel.appendChild(mn);
     }
   }
-  const activeKey = `${activePart}|${activeLineIdx}`;
-  if(activeKey !== sahityaActivePart){
-    sahityaActivePart = activeKey;
+  if(activePart !== sahityaActivePart){
+    sahityaActivePart = activePart;
     panel.querySelectorAll('.sh-part').forEach(p => {
-      const isPart = p.dataset.part === activePart;
-      p.classList.toggle('cur', isPart);
-      p.querySelectorAll('.sh-line-wrap').forEach(w => {
-        w.classList.toggle('cur', isPart && activeLineIdx >= 0 && Number(w.dataset.lineIdx) === activeLineIdx);
-      });
+      p.classList.toggle('cur', p.dataset.part === activePart);
     });
   }
 }
@@ -3424,7 +3393,7 @@ function drawBandish(t){
   if(!el) return;
   if(!bandishSections.length){
     el.className = '';
-    renderSahitya(null, '', -1);
+    renderSahitya(null, '');
     return;
   }
   let sec = null;
@@ -3434,98 +3403,45 @@ function drawBandish(t){
   // Keep Sahitya pill populated with nearest upcoming/first section even during intro Alap
   const drawerSec = sec || bandishSections[0];
   if(!sec || !sec.mukhda){
-    el.classList.remove('present', 'active', 'sam-hit', 'antara');
-    renderSahitya(drawerSec, '', -1);
+    el.classList.remove('present', 'active', 'sam-hit');
+    renderSahitya(drawerSec, '');
     return;
   }
-
+  const key = `${sec.start}|${sec.mukhda}|${sec.sam_word||''}|${sec.devanagari||''}`;
+  if(key !== bandishRenderedKey){
+    bandishRenderedKey = key;
+    el.textContent = '';
+    const text = sec.mukhda;
+    const sw = sec.sam_word || '';
+    const idxSw = sw ? text.toLowerCase().lastIndexOf(sw.toLowerCase()) : -1;
+    if(idxSw >= 0){
+      if(idxSw > 0) el.appendChild(document.createTextNode(text.slice(0, idxSw)));
+      const sp = document.createElement('span');
+      sp.className = 'sam-w';
+      sp.textContent = text.slice(idxSw, idxSw + sw.length);
+      el.appendChild(sp);
+      if(idxSw + sw.length < text.length) el.appendChild(document.createTextNode(text.slice(idxSw + sw.length)));
+    } else {
+      el.appendChild(document.createTextNode(text));
+    }
+    if(sec.devanagari){
+      const dv = document.createElement('span');
+      dv.className = 'dev';
+      dv.textContent = sec.devanagari;
+      el.appendChild(dv);
+    }
+  }
+  el.classList.add('present');
   let activeOcc = null;
   const occs = sec.occurrences || [];
   for(const o of occs){
     if(t >= o.start && t <= o.end){ activeOcc = o; break; }
   }
-  const activeLine = Array.isArray(sec.line_occurrences) && sec.line_occurrences.length
-    ? findActiveInterval(sec.line_occurrences, t)
-    : null;
-
-  // Choose display line: live aligned Sthayi/Antara line when active, else Mukhda refrain
-  const sthayiLines = (sec.sthayi && sec.sthayi.length)
-    ? sec.sthayi
-    : [{text: sec.mukhda || '', dev: sec.devanagari || ''}];
-  const antaraLines = sec.antara || [];
-  let dispText = sec.mukhda;
-  let dispDev = sec.devanagari || '';
-  let dispSamWord = sec.sam_word || '';
-  let dispPartTag = '';
-  let isAntaraActive = false;
-
-  const isAntaraOcc = !!(activeOcc && activeOcc.part === 'antara');
-  if((activeLine && (!activeOcc || activeLine.part === 'antara')) || isAntaraOcc){
-    const part = activeLine ? activeLine.part : 'antara';
-    const lidx = activeLine ? activeLine.line_idx : 0;
-    const pool = part === 'antara' ? antaraLines : sthayiLines;
-    const ln = pool[lidx];
-    if(ln && ln.text){
-      dispText = ln.text;
-      dispDev = ln.dev || '';
-      isAntaraActive = part === 'antara';
-      if(isAntaraActive){
-        dispSamWord = (activeOcc || (activeLine && typeof activeLine.sam === 'number')) ? (sec.antara_sam_word || '') : '';
-        dispPartTag = 'Antara';
-      } else if(dispText.toLowerCase() !== (sec.mukhda || '').toLowerCase()){
-        dispSamWord = '';
-      }
-    }
-  }
-
-  const key = `${sec.start}|${dispPartTag}|${dispText}|${dispSamWord}|${dispDev}`;
-  if(key !== bandishRenderedKey){
-    bandishRenderedKey = key;
-    el.textContent = '';
-    if(dispPartTag){
-      const tg = document.createElement('span');
-      tg.className = 'part-tag';
-      tg.textContent = dispPartTag;
-      el.appendChild(tg);
-    }
-    const idxSw = dispSamWord ? dispText.toLowerCase().lastIndexOf(dispSamWord.toLowerCase()) : -1;
-    if(idxSw >= 0){
-      if(idxSw > 0) el.appendChild(document.createTextNode(dispText.slice(0, idxSw)));
-      const sp = document.createElement('span');
-      sp.className = 'sam-w';
-      sp.textContent = dispText.slice(idxSw, idxSw + dispSamWord.length);
-      el.appendChild(sp);
-      if(idxSw + dispSamWord.length < dispText.length) el.appendChild(document.createTextNode(dispText.slice(idxSw + dispSamWord.length)));
-    } else {
-      el.appendChild(document.createTextNode(dispText));
-    }
-    if(dispDev){
-      const dv = document.createElement('span');
-      dv.className = 'dev';
-      dv.textContent = dispDev;
-      el.appendChild(dv);
-    }
-  }
-  el.classList.add('present');
-  const isActive = !!(activeOcc || activeLine);
-  el.classList.toggle('active', isActive);
-  el.classList.toggle('antara', isAntaraActive);
-  const samRef = activeOcc ? activeOcc.sam : (activeLine && typeof activeLine.sam === 'number' ? activeLine.sam : null);
-  const hit = samRef !== null && t >= samRef - 0.03 && t <= samRef + 1.05;
+  el.classList.toggle('active', !!activeOcc);
+  const hit = !!activeOcc && t >= activeOcc.sam - 0.03 && t <= activeOcc.sam + 1.05;
   el.classList.toggle('sam-hit', hit);
-
-  let shPart = 'sthayi';
-  let shLineIdx = -1;
-  if(activeLine){
-    shPart = activeLine.part === 'antara' ? 'antara' : 'sthayi';
-    shLineIdx = typeof activeLine.line_idx === 'number' ? activeLine.line_idx : -1;
-  } else if(activeOcc){
-    shPart = 'sthayi';
-    shLineIdx = 0;
-  } else if(sec.antara && sec.antara.length && typeof sec.antara_start === 'number' && t >= sec.antara_start){
-    shPart = 'antara';
-  }
-  renderSahitya(drawerSec, shPart, shLineIdx);
+  const inAntara = !!(sec.antara && sec.antara.length && typeof sec.antara_start === 'number' && t >= sec.antara_start && !activeOcc);
+  renderSahitya(drawerSec, inAntara ? 'antara' : 'sthayi');
 }
 
 function findActiveInterval(arr, t){

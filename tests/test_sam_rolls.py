@@ -18,6 +18,7 @@ from pipeline.audit_sam import (
     compare_against_existing,
 )
 from pipeline.phonetic_roll import (
+    _extract_utterances,
     clean_words,
     scan_section_for_phrase,
 )
@@ -92,8 +93,20 @@ class TestRhythmRoll(unittest.TestCase):
 
 
 class TestPhoneticRollHelpers(unittest.TestCase):
-    def test_clean_words(self):
+    def test_clean_words_and_utterances(self):
         self.assertEqual(clean_words("E karam karo, kripal!"), ["e", "karam", "karo", "kripal"])
+        fps = 50.0
+        rms = np.zeros(500, dtype=np.float32)  # 10 s
+        act = np.zeros(500, dtype=np.float32)
+        rms[50:150] = 0.5   # 1.0 - 3.0 s
+        rms[160:220] = 0.5  # 3.2 - 4.4 s (0.2s gap < 0.35s -> merges with first)
+        rms[350:420] = 0.5  # 7.0 - 8.4 s (separate utterance)
+        utts = _extract_utterances(rms, act, fps)
+        self.assertEqual(len(utts), 2)
+        self.assertAlmostEqual(float(utts[0, 0]), 1.0, delta=0.05)
+        self.assertAlmostEqual(float(utts[0, 1]), 4.4, delta=0.05)
+        self.assertAlmostEqual(float(utts[1, 0]), 7.0, delta=0.05)
+        self.assertAlmostEqual(float(utts[1, 1]), 8.4, delta=0.05)
 
     def test_scan_empty_words_returns_empty(self):
         dummy = {"fps": 50.0, "log_probs": np.zeros((100, 28), dtype=np.float16), "vocal_rms": np.zeros(100, dtype=np.float32)}

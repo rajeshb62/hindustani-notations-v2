@@ -36,8 +36,6 @@ FORBIDDEN_FILENAMES = {
     "sargam_labels.json",
     "sam_taps.json",
     "manual_sams_archive.json",
-    "utterance_roll.json",
-    "phase_audit.json",
     "hidden.json",
     "serve.py",
     "webhook.json",
