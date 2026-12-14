@@ -32,7 +32,7 @@ from .raga import ANDOLIT, PAKADS
 from .rhythm_roll import KIND_DHA_DHIN, load_rhythm_roll
 from .run import DATA
 from .track_sam import TAAL_BAYAN_PROFILE
-from .utterance_roll import extract_utterances
+from .utterance_roll import classify_vocal_mode, extract_utterances
 
 # Map MMS_FA consonant letters to matching Hindustani swara classes
 SARGAM_CHAR_TO_SWARAS: dict[str, set[str]] = {
@@ -1387,60 +1387,52 @@ def detect_phases(
             a_mean = float(np.mean(vowel_a[plo:phi]))
             c_mean = float(np.mean(cons_rate[plo:phi]))
 
-            # Primary signal: sustained pitch-synchronized swara-consonant match
-            # Genuine Sargam has BOTH elevated sync_ratio AND real matched density,
-            # with sargam consonants dominating non-sargam consonants (s_share >= 0.60
-            # unless matched swara pulse rate is very high >= 1.05/s).
-            # Slow vilambit Sargam holds swaras longer (lower pulses/s) but has crisp
-            # pitch-sync (>=1.48), s_share >= 0.65, and clean vowels (ou <= 0.06).
+            # Unified vocal-mode classification (same rules as breath classifier & specialization)
+            w_st = {
+                "sync": sync_ratio,
+                "hit_s": hit_rate,
+                "sp_r": sp_rate,
+                "op_r": op_w / w,
+                "mp_r": mp_rate,
+                "s_share": s_share,
+                "m_rate": m_rate,
+                "cons_s": c_mean,
+                "vowel_a": a_mean,
+                "ou": ou_mean,
+                "ho": ho_mean,
+            }
+            w_mode, _ = classify_vocal_mode(w_st, is_slow=(is_vilambit or tr < 6.0))
+            breath_sarg_ok = (
+                float(utt_sargam[t]) >= 1.60
+                and float(utt_bol_guard[t]) < 1.0
+                and sync_ratio >= 1.35
+                and sp_rate >= 0.40
+                and (hit_rate >= 0.20 or mp_rate >= 0.40)
+                and (ou_mean <= 0.15 if s_share >= 0.95 else ou_mean <= 0.13)
+            )
+            is_sarg = (w_mode == "sargam") or breath_sarg_ok
+
             sync_ev = 0.0
-            l2_sarg_ok = (
-                (float(utt_sargam[t]) >= 2.00 and sync_ratio >= 1.80 and ou_mean <= 0.05)
-                or (float(utt_sargam[t]) >= 1.60 and s_share >= 0.95 and sync_ratio >= 1.35 and ou_mean <= 0.15)
-                or (float(utt_sargam[t]) >= 1.65 and float(utt_bol_guard[t]) < 1.0 and s_share >= 0.65 and sync_ratio >= 1.35 and ou_mean <= 0.13)
-            )
-            s_share_ok = (s_share >= 0.60) or (mp_rate >= 1.05) or l2_sarg_ok
-            has_density = (
-                ((sp_rate >= 0.70) and (hit_rate >= 0.36 or mp_rate >= 0.65) and s_share_ok and ou_mean <= 0.20)
-                or (l2_sarg_ok and (sp_rate >= 0.40) and (hit_rate >= 0.20 or mp_rate >= 0.40))
-            )
-            has_slow_sargam = (
-                (is_vilambit or tr < 6.0)
-                and sp_rate >= 0.45
-                and hit_rate >= 0.24
-                and sync_ratio >= 1.48
-                and s_share >= 0.65
-                and ou_mean <= 0.06
-                and ho_mean <= 0.24
-            )
-            if (sync_ratio >= 1.35 and has_density) or has_slow_sargam:
+            if is_sarg:
                 sync_ev = (
-                    2.8 * min(2.4, sync_ratio - 1.25)
+                    2.8 * min(2.4, max(0.1, sync_ratio - 1.25))
                     + 2.4 * min(1.6, hit_rate / max(0.32, 1.3 * rec_p75_hit))
                 )
-            elif sync_ratio < 1.18 or not (has_density or has_slow_sargam):
-                # Insufficient synchronized swara articulation -> reject stray bandish words
+            elif sync_ratio < 1.18 or w_mode in ("bol", "aakaar"):
                 sync_ev = -2.4
 
-            # Secondary corroboration: discrete pulse match + Sargam phonotactics
             pulse_ev = 0.0
-            if sp_rate >= 0.85 and s_share >= 0.62 and mp_rate >= 0.65 and m_rate >= 0.34:
+            if is_sarg and sp_rate >= 0.85 and s_share >= 0.62 and mp_rate >= 0.65 and m_rate >= 0.34:
                 pulse_ev = 1.4 * min(1.6, mp_rate) + 1.3 * (m_rate - 0.30)
 
-            # Phonotactic penalties (bandish lyrics have o/u vowels, non-sargam consonants & low s_share)
             pen_ou = 8.0 * max(0.0, ou_mean - 0.075) + 18.0 * max(0.0, ou_mean - 0.19)
             pen_ho = 4.5 * max(0.0, ho_mean - 0.25)
             pen_sh = 5.0 * max(0.0, 0.58 - s_share) if mp_rate < 1.05 else 0.0
-            # Local mukhda / bandish word penalty (only on exact word seconds)
             pen_word = 4.2 if words_mask[t] else 0.0
+            pen_aakaar = 2.2 if (w_mode == "aakaar") else 0.0
+            cv_bonus = 0.45 if (is_sarg and 0.14 <= a_mean <= 0.52 and ou_mean <= 0.06 and ho_mean <= 0.22) else 0.0
 
-            # Pure aakaar penalty (no consonants at all)
-            pen_aakaar = 2.2 if (hit_rate < 0.16 and sp_rate < 0.45 and c_mean < 1.0) else 0.0
-            cv_bonus = 0.45 if (0.14 <= a_mean <= 0.52 and ou_mean <= 0.06 and ho_mean <= 0.22 and has_density) else 0.0
-
-            # Layer-2 phrase-level Sargam boost & Bandish-utterance seam guard
             l2_term = float(utt_sargam[t]) - float(utt_bol_guard[t])
-
             sargam_sc = -1.7 + sync_ev + pulse_ev + cv_bonus + l2_term - pen_ou - pen_ho - pen_sh - pen_word - pen_aakaar
         else:
             # Lightweight fallback for synthetic unit tests using legacy 4-key phonetic dicts
@@ -1671,9 +1663,10 @@ def specialize_phases(
         ou = float(np.mean(ou_v[a:b]))
         ho = float(np.mean(hard_oth[a:b]))
         return {
-            "vc": vc, "tr": tr, "span": span, "pls": pls, "op_r": op_r,
-            "mp_r": mp_r, "s_sh": s_sh, "hit": hit, "sync": sync,
-            "cr": cr, "ou": ou, "ho": ho,
+            "vc": vc, "tr": tr, "span": span, "pls": pls, "sp_r": sp_s / d, "op_r": op_r,
+            "mp_r": mp_r, "s_sh": s_sh, "s_share": s_sh, "m_rate": (mp_r * d) / max(1.0, sp_s),
+            "hit": hit, "hit_s": hit, "sync": sync,
+            "cr": cr, "cons_s": cr, "vowel_a": 0.25, "ou": ou, "ho": ho,
         }
 
     out: list[dict] = []
@@ -1716,32 +1709,20 @@ def specialize_phases(
                 })
                 continue
 
-            # 2. Fast / slurred Sargam Taan rescue: a high-velocity taan whose consonants are
-            #    strongly pitch-synchronized with sung swaras (even when rapid/elderly slurring
-            #    shifts voicing Ga->k, Dha->t, Pa->b, Sa->c) is Sargam Taan, NOT Bol-Taan.
+            # 2. Unified vocal-mode classification on fast taan: Sargam Taan vs Bol-Taan vs Aakaar Taan
             if has_roll and not in_tarana:
                 m = _phase_metrics(a, b)
                 bw_m = float(np.mean(bw_score[max(0, a) : min(n_sec, b)]))
                 v_win = voiced_s[max(0, a) : min(n_sec, b)] >= 0.25
-                if has_l2 and np.any(v_win):
-                    l2_sarg_frac = float(np.mean(utt_sargam[max(0, a) : min(n_sec, b)][v_win] >= 1.50))
-                else:
-                    l2_sarg_frac = 0.0
+                l2_sarg_frac = (
+                    float(np.mean(utt_sargam[max(0, a) : min(n_sec, b)][v_win] >= 1.50))
+                    if (has_l2 and np.any(v_win))
+                    else 0.0
+                )
+                t_mode, _ = classify_vocal_mode(m, bandish_score=bw_m, allow_fast_slurred=True)
                 is_fast_sargam = (
-                    (
-                        m["hit"] >= 0.45
-                        and m["mp_r"] >= 0.58
-                        and m["ou"] <= 0.075
-                        and m["ho"] <= 0.30
-                        and (m["sync"] >= 1.32 or m["s_sh"] >= 0.72)
-                        and (bw_m < 0.18 or (m["hit"] >= 0.80 and m["s_sh"] >= 0.90 and m["ou"] <= 0.04))
-                    )
-                    or (
-                        l2_sarg_frac >= 0.70
-                        and bw_m < 0.18
-                        and m["ou"] <= 0.085
-                        and m["ho"] <= 0.30
-                    )
+                    t_mode == "sargam"
+                    or (l2_sarg_frac >= 0.70 and bw_m < 0.18 and m["ou"] <= 0.085 and m["ho"] <= 0.30)
                 )
                 if is_fast_sargam and dur >= PHASE_MIN_DUR["sargam_taan"]:
                     spec_conf = min(
@@ -1759,17 +1740,9 @@ def specialize_phases(
                     })
                     continue
 
-                # 3. Bol-Taan: rapid wide run sung with bandish lyrics (high consonants + bandish phonotactics)
                 if dur >= PHASE_MIN_DUR["bol_taan"]:
                     l2_bt_frac = float(np.mean(utt_bol_taan[max(0, a) : min(n_sec, b)] >= 0.74)) if has_l2 else 0.0
-                    has_bandish_phon = (
-                        (m["ou"] >= 0.085)
-                        or (m["ho"] >= 0.24)
-                        or (m["op_r"] >= 0.55)
-                        or (bw_m >= 0.18)
-                        or (l2_bt_frac >= 0.65)
-                    )
-                    if ((m["pls"] >= 1.25 and m["cr"] >= 2.00) or (l2_bt_frac >= 0.70 and m["cr"] >= 1.85)) and has_bandish_phon:
+                    if (t_mode == "bol" and m["pls"] >= 1.25 and m["cr"] >= 2.00) or (l2_bt_frac >= 0.70 and m["cr"] >= 1.85):
                         spec_conf = min(
                             0.98,
                             0.68
