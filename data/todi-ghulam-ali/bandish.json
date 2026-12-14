@@ -89,7 +89,7 @@
     {
      "sam": 158.126,
      "start": 154.48,
-     "end": 159.06,
+     "end": 159.126,
      "score": 0.447
     },
     {
@@ -139,12 +139,6 @@
      "start": 310.15,
      "end": 314.32,
      "score": 0.445
-    },
-    {
-     "sam": 321.757,
-     "start": 319.83,
-     "end": 322.93,
-     "score": 0.339
     },
     {
      "sam": 329.706,
@@ -219,6 +213,12 @@
      "score": 0.609
     },
     {
+     "sam": 512.301,
+     "start": 509.81,
+     "end": 513.301,
+     "score": 0.441
+    },
+    {
      "sam": 527.87,
      "start": 524.15,
      "end": 529.85,
@@ -233,7 +233,7 @@
     {
      "sam": 597.696,
      "start": 596.85,
-     "end": 599.83,
+     "end": 598.04,
      "score": 0.311
     },
     {
@@ -247,6 +247,12 @@
      "start": 616.15,
      "end": 621.984,
      "score": 0.343
+    },
+    {
+     "sam": 643.82,
+     "start": 640.87,
+     "end": 644.82,
+     "score": 0.117
     },
     {
      "sam": 659.509,
@@ -279,10 +285,22 @@
      "score": 0.492
     },
     {
+     "sam": 736.514,
+     "start": 735.71,
+     "end": 736.96,
+     "score": 0.272
+    },
+    {
      "sam": 759.798,
      "start": 756.59,
      "end": 760.798,
      "score": 0.283
+    },
+    {
+     "sam": 767.836,
+     "start": 762.27,
+     "end": 768.87,
+     "score": 0.444
     },
     {
      "sam": 814.872,
@@ -301,6 +319,12 @@
      "start": 880.99,
      "end": 886.156,
      "score": 0.338
+    },
+    {
+     "sam": 892.471,
+     "start": 889.11,
+     "end": 893.471,
+     "score": 0.202
     },
     {
      "sam": 914.824,
@@ -327,6 +351,12 @@
      "score": 0.569
     },
     {
+     "sam": 1034.756,
+     "start": 1031.806,
+     "end": 1035.756,
+     "score": 0.108
+    },
+    {
      "sam": 1042.332,
      "start": 1041.63,
      "end": 1044.15,
@@ -347,7 +377,7 @@
     {
      "sam": 1063.356,
      "start": 1060.2,
-     "end": 1065.33,
+     "end": 1063.72,
      "score": 0.44
     },
     {
@@ -407,12 +437,12 @@
    ],
    "stats": {
     "sams_checked": 166,
-    "detected": 65,
-    "line_detected": 66,
+    "detected": 70,
+    "line_detected": 71,
     "rejected_template": 3,
-    "rescued_template": 14,
-    "median_detected_score": 0.335,
-    "median_all_score": 0.184,
+    "rescued_template": 17,
+    "median_detected_score": 0.324,
+    "median_all_score": 0.192,
     "antara_start_auto": 260.7
    },
    "composer": "Traditional (Patiala Gharana)",
@@ -537,7 +567,7 @@
     },
     {
      "start": 154.48,
-     "end": 159.06,
+     "end": 159.126,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.447,
@@ -613,14 +643,6 @@
      "line_idx": 0,
      "score": 0.445,
      "sam": 313.624
-    },
-    {
-     "start": 319.83,
-     "end": 322.93,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.339,
-     "sam": 321.757
     },
     {
      "start": 325.49,
@@ -719,6 +741,14 @@
      "sam": 496.715
     },
     {
+     "start": 509.81,
+     "end": 513.301,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.441,
+     "sam": 512.301
+    },
+    {
      "start": 524.15,
      "end": 529.85,
      "part": "sthayi",
@@ -736,7 +766,7 @@
     },
     {
      "start": 596.85,
-     "end": 599.83,
+     "end": 598.04,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.311,
@@ -757,6 +787,14 @@
      "line_idx": 0,
      "score": 0.343,
      "sam": 620.984
+    },
+    {
+     "start": 640.87,
+     "end": 644.82,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.117,
+     "sam": 643.82
     },
     {
      "start": 654.62,
@@ -799,12 +837,28 @@
      "sam": 721.172
     },
     {
+     "start": 735.71,
+     "end": 736.96,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.272,
+     "sam": 736.514
+    },
+    {
      "start": 756.59,
      "end": 760.798,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.283,
      "sam": 759.798
+    },
+    {
+     "start": 762.27,
+     "end": 768.87,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.444,
+     "sam": 767.836
     },
     {
      "start": 813.54,
@@ -829,6 +883,14 @@
      "line_idx": 0,
      "score": 0.338,
      "sam": 885.156
+    },
+    {
+     "start": 889.11,
+     "end": 893.471,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.202,
+     "sam": 892.471
     },
     {
      "start": 909.51,
@@ -863,6 +925,14 @@
      "sam": 997.389
     },
     {
+     "start": 1031.806,
+     "end": 1035.756,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.108,
+     "sam": 1034.756
+    },
+    {
      "start": 1039.76,
      "end": 1044.15,
      "part": "sthayi",
@@ -888,7 +958,7 @@
     },
     {
      "start": 1060.2,
-     "end": 1065.33,
+     "end": 1063.72,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.44,
@@ -982,12 +1052,6 @@
    "min_score": 0.26,
    "occurrences": [
     {
-     "sam": 1305.087,
-     "start": 1305.0,
-     "end": 1305.54,
-     "score": 0.286
-    },
-    {
      "sam": 1315.874,
      "start": 1315.13,
      "end": 1317.19,
@@ -1078,6 +1142,12 @@
      "score": 0.273
     },
     {
+     "sam": 1590.222,
+     "start": 1587.29,
+     "end": 1591.222,
+     "score": 0.407
+    },
+    {
      "sam": 1616.929,
      "start": 1616.33,
      "end": 1617.93,
@@ -1106,11 +1176,10 @@
     "sams_checked": 111,
     "detected": 20,
     "line_detected": 20,
-    "rejected_template": 3,
+    "rejected_template": 6,
     "rescued_template": 0,
-    "median_detected_score": 0.333,
-    "median_all_score": 0.075,
-    "antara_start_auto": 1420.1
+    "median_detected_score": 0.367,
+    "median_all_score": 0.108
    },
    "composer": "Traditional (Patiala Gharana)",
    "sthayi": [
@@ -1136,14 +1205,6 @@
    "meaning": "Drut Teentaal culmination on the same devotional refrain, accelerating into sargam and cascading taans.",
    "antara_start": 1511.0,
    "line_occurrences": [
-    {
-     "start": 1305.0,
-     "end": 1305.54,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.286,
-     "sam": 1305.087
-    },
     {
      "start": 1315.13,
      "end": 1317.19,
@@ -1263,6 +1324,14 @@
      "line_idx": 0,
      "score": 0.273,
      "sam": 1541.413
+    },
+    {
+     "start": 1587.29,
+     "end": 1591.222,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.407,
+     "sam": 1590.222
     },
     {
      "start": 1616.33,

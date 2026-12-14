@@ -148,8 +148,7 @@
     "rejected_template": 0,
     "rescued_template": 6,
     "median_detected_score": 0.413,
-    "median_all_score": 0.26,
-    "antara_start_auto": 305.0
+    "median_all_score": 0.26
    },
    "composer": "Traditional (Jaipur-Atrauli)",
    "sthayi": [
@@ -403,7 +402,7 @@
     {
      "sam": 1476.587,
      "start": 1475.0,
-     "end": 1477.04,
+     "end": 1477.587,
      "score": 0.385
     },
     {
@@ -443,10 +442,22 @@
      "score": 0.356
     },
     {
+     "sam": 1595.184,
+     "start": 1592.434,
+     "end": 1596.04,
+     "score": 0.081
+    },
+    {
      "sam": 1600.052,
      "start": 1597.302,
      "end": 1601.052,
      "score": 0.229
+    },
+    {
+     "sam": 1629.183,
+     "start": 1626.433,
+     "end": 1630.183,
+     "score": 0.232
     },
     {
      "sam": 1666.446,
@@ -469,13 +480,12 @@
    ],
    "stats": {
     "sams_checked": 54,
-    "detected": 11,
-    "line_detected": 12,
+    "detected": 13,
+    "line_detected": 14,
     "rejected_template": 0,
-    "rescued_template": 4,
-    "median_detected_score": 0.29,
-    "median_all_score": 0.06,
-    "antara_start_auto": 1516.6
+    "rescued_template": 6,
+    "median_detected_score": 0.282,
+    "median_all_score": 0.06
    },
    "composer": "Sadarang (Niyamat Khan)",
    "sthayi": [
@@ -503,7 +513,7 @@
    "line_occurrences": [
     {
      "start": 1475.0,
-     "end": 1477.04,
+     "end": 1477.587,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.385,
@@ -565,12 +575,28 @@
      "sam": 1550.392
     },
     {
+     "start": 1592.434,
+     "end": 1596.04,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.081,
+     "sam": 1595.184
+    },
+    {
      "start": 1597.302,
      "end": 1601.052,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.229,
      "sam": 1600.052
+    },
+    {
+     "start": 1626.433,
+     "end": 1630.183,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.232,
+     "sam": 1629.183
     },
     {
      "start": 1664.364,

@@ -6,7 +6,7 @@ Reads:
   data/<slug>/sam.json               (tracked Sam timestamps)
   data/<slug>/performance.json       (pitch contour for melodic mukhda verification)
   data/<slug>/work/phonetic_roll.npz (Layer-1 cached 50 Hz MMS_FA log-probabilities)
-  data/<slug>/work/utterance_roll.json (Layer-2 breath-segmented utterances & bol clusters)
+  data/<slug>/work/utterance_roll.json (Layer-2 breath-segmented utterances)
   data/<slug>/work/vocals.wav        (fallback only when phonetic_roll.npz is absent)
 
 Upgrades over raw Sam-window forced alignment:
@@ -33,10 +33,11 @@ import re
 from pathlib import Path
 
 import numpy as np
-import soundfile as sf
 
-from .phonetic_roll import build_phonetic_roll, load_phonetic_roll
+from .analyze_performance import extract_contour_features, extract_phonetic_features
+from .phonetic_roll import build_phonetic_roll, load_phonetic_roll, phonetic_roll_path
 from .run import DATA
+from .utterance_roll import classify_breath_mode, extract_utterances
 
 
 def _clean_words(text: str) -> list[str]:
@@ -98,24 +99,6 @@ def _load_roll_aligner():
     return bundle, None, None, bundle.get_tokenizer(), bundle.get_aligner()
 
 
-def _load_aligner():
-    """Full MMS_FA neural aligner context (fallback when phonetic_roll.npz is missing)."""
-    import torch
-    import torchaudio
-
-    bundle = torchaudio.pipelines.MMS_FA
-    device = torch.device(
-        "cuda"
-        if torch.cuda.is_available()
-        else "mps"
-        if torch.backends.mps.is_available()
-        else "cpu"
-    )
-    model = bundle.get_model(with_star=True).to(device)
-    model.eval()
-    return bundle, device, model, bundle.get_tokenizer(), bundle.get_aligner()
-
-
 def _spot_roll_window(
     log_probs: np.ndarray,
     vocal_rms: np.ndarray | None,
@@ -173,74 +156,36 @@ def _spot_roll_window(
     return float(np.mean(w_scores)), min(starts), max(ends), w_scores
 
 
-def _spot_window(
-    wav_path: Path,
-    t0: float,
-    t1: float,
-    words: list[str],
-    bundle,
-    device,
-    model,
-    tokenizer,
-    aligner,
-    info_sr: int,
-    info_frames: int,
-) -> tuple[float, float, float, list[float]]:
-    """Legacy fallback: run MMS_FA directly on vocals.wav slice [t0, t1]."""
-    i0 = max(0, int(round(t0 * info_sr)))
-    i1 = min(info_frames, int(round(t1 * info_sr)))
-    if i1 - i0 < int(0.35 * info_sr) or not words:
-        return 0.0, t0, t1, []
-    y, _ = sf.read(wav_path, start=i0, stop=i1, dtype="float32")
-    if y.ndim > 1:
-        y = y.mean(axis=1)
-    if float(np.sqrt(np.mean(y * y))) < 0.008:
-        return 0.0, t0, t1, []
-    import torch
-    import torchaudio
-
-    wf = torch.from_numpy(y).unsqueeze(0)
-    if info_sr != bundle.sample_rate:
-        wf = torchaudio.functional.resample(wf, info_sr, bundle.sample_rate)
-    with torch.inference_mode():
-        emission, _ = model(wf.to(device))
-        emission = emission[0].cpu()
-    toks = tokenizer(["*"] + words + ["*"])
-    spans = aligner(emission, toks)[1:-1]
-    actual_t0 = i0 / info_sr
-    actual_dur = (i1 - i0) / info_sr
-    ratio = actual_dur / max(1, emission.shape[0])
-    w_scores: list[float] = []
-    starts: list[float] = []
-    ends: list[float] = []
-    for sp in spans:
-        if not sp:
-            w_scores.append(0.0)
-            continue
-        w_scores.append(float(np.mean([s.score for s in sp])))
-        starts.append(actual_t0 + sp[0].start * ratio)
-        ends.append(actual_t0 + sp[-1].end * ratio)
-    if not starts:
-        return 0.0, actual_t0, actual_t0 + actual_dur, w_scores
-    return float(np.mean(w_scores)), min(starts), max(ends), w_scores
-
-
 def _build_pitch_grid(perf: dict | None, duration: float, dt: float = 0.1) -> np.ndarray:
-    """Sample performance.json pitch contour onto a uniform dt-second grid (NaN unvoiced)."""
+    """Downsample performance.json pitch contour onto a uniform dt-second grid via bin median (NaN unvoiced)."""
     n = max(10, int(math.ceil(duration / dt)) + 5)
     grid = np.full(n, np.nan, dtype=np.float32)
     if not perf:
         return grid
     contour = perf.get("contour") or {}
     runs = contour.get("runs") or []
-    step = float(contour.get("step", 0.01))
-    stride = max(1, int(round(dt / max(1e-4, step))))
-    for t0, arr in runs:
+    step = max(1e-4, float(contour.get("step", 0.01)))
+    buckets: dict[int, list[np.ndarray]] = {}
+    for t0_raw, arr in runs:
         a = np.asarray(arr, dtype=np.float32)
-        for k in range(0, a.size, stride):
-            idx = int(round((float(t0) + k * step) / dt))
-            if 0 <= idx < n:
-                grid[idx] = a[k]
+        if a.size == 0:
+            continue
+        ts = float(t0_raw) + np.arange(a.size, dtype=np.float64) * step
+        idxs = np.floor(ts / dt + 0.5).astype(np.int64)
+        valid = (idxs >= 0) & (idxs < n) & np.isfinite(a)
+        if not np.any(valid):
+            continue
+        idxs_v = idxs[valid]
+        a_v = a[valid]
+        # Runs are monotonic in time, so split on bin boundaries in O(len(a))
+        splits = np.flatnonzero(np.diff(idxs_v)) + 1
+        starts = np.concatenate(([0], splits))
+        ends = np.concatenate((splits, [idxs_v.size]))
+        for s0, s1 in zip(starts, ends):
+            buckets.setdefault(int(idxs_v[s0]), []).append(a_v[s0:s1])
+    for idx, parts in buckets.items():
+        vals = parts[0] if len(parts) == 1 else np.concatenate(parts)
+        grid[idx] = float(np.median(vals))
     return grid
 
 
@@ -321,7 +266,14 @@ def _phon_profile(probs: np.ndarray | None, fps: float, t0: float, t1: float, n_
     return (v / nrm) if nrm > 1e-6 else None
 
 
-def _l2_window_is_non_bol(utts: list[dict], t0: float, t1: float) -> bool:
+def _l2_window_is_non_bol(
+    utts: list[dict],
+    t0: float,
+    t1: float,
+    pf: dict[str, np.ndarray] | None = None,
+    tarana_spans: list[tuple[float, float]] | None = None,
+    t_sam: float | None = None,
+) -> bool:
     """Return True if Layer-2 utterances strongly identify [t0, t1] as Sargam or Aakaar."""
     if not utts:
         return False
@@ -341,7 +293,14 @@ def _l2_window_is_non_bol(utts: list[dict], t0: float, t1: float) -> bool:
         conf = float(u.get("mode_conf", 0.5))
         if mode in ("sargam", "aakaar") and conf >= 0.72:
             non_bol_ov += ov
-    return tot_ov >= 0.6 and (non_bol_ov / tot_ov) >= 0.68
+    if not (tot_ov >= 0.6 and (non_bol_ov / tot_ov) >= 0.68):
+        return False
+    # Guard against unbroken Sargam -> Mukhda breaths: if the Sam cadence itself is bol/mixed, don't block.
+    if pf is not None and t_sam is not None:
+        cm, cc, _ = classify_breath_mode(t_sam - 2.5, t_sam + 0.5, pf, tarana_spans or [], None)
+        if not (cm in ("sargam", "aakaar") and cc >= 0.72):
+            return False
+    return True
 
 
 def _overlapping_utts(utts: list[dict], t0: float, t1: float) -> list[dict]:
@@ -659,53 +618,43 @@ def align_bandish(
 
     # Layer-1 phonetic roll (cached 50 Hz MMS_FA log_probs -> instant alignment)
     roll = None
-    roll_path = d / "work" / "phonetic_roll.npz"
+    roll_path = phonetic_roll_path(d)
     if roll_path.exists():
         roll = load_phonetic_roll(slug) if data_dir is None else build_phonetic_roll(wav, roll_path)
     elif wav.exists() and data_dir is None:
         roll = load_phonetic_roll(slug)
 
-    log_probs: np.ndarray | None = None
-    vocal_rms: np.ndarray | None = None
-    probs: np.ndarray | None = None
-    fps = 50.0
-    if roll is not None and "log_probs" in roll:
-        log_probs = np.asarray(roll["log_probs"], dtype=np.float32)
-        vocal_rms = np.asarray(roll["vocal_rms"], dtype=np.float32) if "vocal_rms" in roll else None
-        fps = float(roll.get("fps", 50.0))
-        probs = np.exp(np.clip(log_probs, -15.0, 0.0))
-        duration = log_probs.shape[0] / fps
-    elif wav.exists():
-        info = sf.info(wav)
-        duration = float(info.duration)
-    else:
-        raise FileNotFoundError(f"Missing both {roll_path} and {wav}")
+    if roll is None or "log_probs" not in roll:
+        raise FileNotFoundError(f"Missing phonetic roll ({roll_path}) and vocal stem ({wav})")
+    log_probs = np.asarray(roll["log_probs"], dtype=np.float32)
+    vocal_rms = np.asarray(roll["vocal_rms"], dtype=np.float32) if "vocal_rms" in roll else None
+    fps = float(roll.get("fps", 50.0))
+    probs = np.exp(np.clip(log_probs, -15.0, 0.0))
+    duration = log_probs.shape[0] / fps
 
-    # Layer-2 breath-segmented utterances & bol clusters
-    utt_path = d / "work" / "utterance_roll.json"
+    # Compute breath-segmented utterances in memory (no disk cache or circular build order)
     utts: list[dict] = []
-    if utt_path.exists():
-        utts = json.loads(utt_path.read_text()).get("utterances", [])
+    pf_u: dict[str, np.ndarray] | None = None
+    tarana_spans = [
+        (float(s.get("start", 0.0)), float(s.get("end", duration)))
+        for s in bandish.get("sections", [])
+        if s.get("kind") == "tarana"
+    ]
+    if perf is not None:
+        cf_u = extract_contour_features(perf, duration, phonetic_fps=fps)
+        pf_u = extract_phonetic_features(roll, cf_u["sw_gi_grid"], duration)
+        utts = extract_utterances(perf, roll, pf_u, sams, duration, tarana_spans=tarana_spans)
 
     # Layer-1 melodic contour grid (10 Hz) for 2-modality mukhda verification
     pgrid = _build_pitch_grid(perf, duration, dt=0.1)
 
     if aligner_ctx is not None:
-        bundle, device, model, tokenizer, aligner = aligner_ctx
-    elif log_probs is not None:
-        bundle, device, model, tokenizer, aligner = _load_roll_aligner()
+        _, _, _, tokenizer, aligner = aligner_ctx
     else:
-        bundle, device, model, tokenizer, aligner = _load_aligner()
-
-    wav_info = sf.info(wav) if (log_probs is None and wav.exists()) else None
+        _, _, _, tokenizer, aligner = _load_roll_aligner()
 
     def _spot(t0: float, t1: float, words: list[str]) -> tuple[float, float, float, list[float]]:
-        if log_probs is not None:
-            return _spot_roll_window(log_probs, vocal_rms, fps, t0, t1, words, tokenizer, aligner)
-        assert wav_info is not None and model is not None
-        return _spot_window(
-            wav, t0, t1, words, bundle, device, model, tokenizer, aligner, wav_info.samplerate, wav_info.frames
-        )
+        return _spot_roll_window(log_probs, vocal_rms, fps, t0, t1, words, tokenizer, aligner)
 
     for sec in bandish.get("sections", []):
         if sec.get("kind") in ("tarana", "chhota-khayal") and not sec.get("spot_bol"):
@@ -734,11 +683,16 @@ def align_bandish(
                 all_scores.append(0.0)
                 continue
             w0, w1 = t_sam - pre_s, t_sam + post_s
-            if _l2_window_is_non_bol(utts, w0, w1):
-                all_scores.append(0.0)
-                continue
+            is_non_bol = _l2_window_is_non_bol(utts, w0, w1, pf_u, tarana_spans, t_sam=t_sam)
+            cad_aakaar = False
+            if is_non_bol and pf_u is not None:
+                cm, cc, _ = classify_breath_mode(t_sam - 2.5, t_sam + 0.5, pf_u, tarana_spans, None)
+                cad_aakaar = (cm == "aakaar" and cc >= 0.72)
 
             sc, ws, we, w_scores = _spot(w0, w1, words)
+            if is_non_bol and (cad_aakaar or sc < max(min_score, 0.36)):
+                all_scores.append(0.0)
+                continue
             # Check Sam-word alignment when `sam_word` was omitted from `spot_bol`
             sam_w_sc = None
             if has_extra_sam_word and sc >= min_score - 0.08:
@@ -761,7 +715,6 @@ def align_bandish(
             need_strong = max(1, (len(best_words) + 1) // 2)
             # Keep all non-sargam/non-aakaar Sam windows for Pass-2 template verification & melodic lock
             ov_u = _overlapping_utts(utts, max(w0, best_ws - 0.2), min(w1, best_we + 0.2))
-            clusters = {int(u["cluster"]) for u in ov_u if u.get("cluster") is not None}
             raw_cands.append(
                 {
                     "sam": t_sam,
@@ -773,7 +726,6 @@ def align_bandish(
                     "need_strong": need_strong,
                     "sam_w_sc": sam_w_sc,
                     "is_ant_spot": is_ant_spot,
-                    "clusters": clusters,
                     "ov_utts": ov_u,
                 }
             )
@@ -815,7 +767,6 @@ def align_bandish(
         n_core = max(4, int(round((core_pre + core_post) / 0.1)))
         anchor_cyc = float(np.median([a["cyc"] for a in anchors])) if anchors else 5.0
         ref_phon: np.ndarray | None = None
-        mukhda_cluster_counts: dict[int, int] = {}
         if len(anchors) >= 3:
             p_stack = [
                 _pitch_slice_scaled(
@@ -846,16 +797,6 @@ def align_bandish(
                 nrm = float(np.linalg.norm(rph))
                 if nrm > 1e-6:
                     ref_phon = rph / nrm
-            for c in anchors:
-                for cid in c["clusters"]:
-                    mukhda_cluster_counts[cid] = mukhda_cluster_counts.get(cid, 0) + 1
-        # Also track clusters that contain at least one raw-verified Mukhda (handles clusters
-        # whose verified members weren't in the top-8 score anchors, e.g. melodic variations).
-        passed_mukhda_clusters: set[int] = set()
-        for c in raw_cands:
-            if not c["is_ant_spot"] and c["score"] >= min_score and c["strong"] >= c["need_strong"]:
-                passed_mukhda_clusters.update(c["clusters"])
-        mukhda_clusters = {cid for cid, cnt in mukhda_cluster_counts.items() if cnt >= 2}
 
         occs: list[dict] = []
         rejected_windows: list[tuple[float, float]] = []
@@ -882,8 +823,6 @@ def align_bandish(
                 vph = _phon_profile(probs, fps, c["ws"], max(c["we"], c["ws"] + 0.45))
                 ph_cos = float(np.dot(vph, ref_phon)) if vph is not None else 0.0
 
-            in_mukhda_cl = bool(c["clusters"] & mukhda_clusters)
-
             if passed_raw:
                 # Reject borderline forced-aligner collisions (e.g. unrelated Antara/bol-alap near Sam)
                 # when BOTH melodic & phrase-warped phonetic templates disagree with the section's mukhda.
@@ -897,7 +836,7 @@ def align_bandish(
                         and p_mae > 220.0
                         and ph_cos < 0.68
                     )
-                    if (disagrees_both or very_low_phon or sam_word_miss) and not in_mukhda_cl:
+                    if disagrees_both or very_low_phon or sam_word_miss:
                         rejected_tpl += 1
                         rejected_windows.append((c["ws"] - 0.2, max(c["we"], t_sam + 0.5)))
                         continue
@@ -913,21 +852,16 @@ def align_bandish(
                         and ph_cos >= 0.68
                         and ((185.0 - p_mae) / 55.0 + (ph_cos - 0.68) / 0.12) >= 1.0
                     )
-                    strong_cl = (in_mukhda_cl and ph_cos >= 0.66) or (
-                        bool(c["clusters"] & passed_mukhda_clusters) and ph_cos >= 0.78
-                    )
                 elif sc >= max(0.12, min_score - 0.14):
                     # Soft legato Mukhda (sc 0.12..0.18): require tight lock on BOTH pitch & phonetics
                     strong_2mod = ref_pitch is not None and p_mae <= 165.0 and ph_cos >= 0.82
-                    strong_cl = False
                 else:
                     strong_2mod = False
-                    strong_cl = False
 
                 # Sub-semitone cycle-normalized core melodic Mukhda lock (catches fast/accelerating
                 # Drut cadences where tabla/bleed blanks out MMS_FA consonants while CREPE locks onto
                 # the Mukhda tune within <= 80c alone, or <= 95c when corroborated by bol/phonetics).
-                if not (strong_2mod or strong_cl) and ref_pitch_core is not None:
+                if not strong_2mod and ref_pitch_core is not None:
                     n_ref_c = int(np.isfinite(ref_pitch_core).sum())
                     mae_c = 999.0
                     for sh in jitter_shifts:
@@ -948,7 +882,7 @@ def align_bandish(
                         strong_2mod = True
                         rescued_melodic_only = True
 
-                if not (strong_2mod or strong_cl):
+                if not strong_2mod:
                     continue
                 rescued_tpl += 1
                 if rescued_melodic_only:

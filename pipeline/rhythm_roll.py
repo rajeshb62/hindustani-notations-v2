@@ -272,9 +272,20 @@ def build_rhythm_roll(
     return {k: (float(v) if np.ndim(v) == 0 else v) for k, v in payload.items()}
 
 
+def rhythm_roll_path(rec_dir: Path) -> Path:
+    """Resolve rhythm_roll.npz alongside the real no_vocals.wav so worktrees share one cache."""
+    local = rec_dir / "work" / "rhythm_roll.npz"
+    if local.is_file() and not local.is_symlink():
+        return local
+    wav = rec_dir / "work" / "no_vocals.wav"
+    if wav.is_symlink():
+        return wav.resolve().parent / "rhythm_roll.npz"
+    return local
+
+
 def load_rhythm_roll(slug: str, *, force: bool = False) -> dict:
     d = DATA / slug
-    return build_rhythm_roll(d / "work" / "no_vocals.wav", d / "work" / "rhythm_roll.npz", force=force)
+    return build_rhythm_roll(d / "work" / "no_vocals.wav", rhythm_roll_path(d), force=force)
 
 
 def main() -> int:

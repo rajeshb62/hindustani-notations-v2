@@ -16,6 +16,12 @@
    "min_score": 0.26,
    "occurrences": [
     {
+     "sam": 17.446,
+     "start": 13.31,
+     "end": 18.446,
+     "score": 0.296
+    },
+    {
      "sam": 24.612,
      "start": 21.55,
      "end": 26.45,
@@ -66,12 +72,12 @@
    ],
    "stats": {
     "sams_checked": 66,
-    "detected": 8,
-    "line_detected": 9,
+    "detected": 9,
+    "line_detected": 10,
     "rejected_template": 0,
     "rescued_template": 1,
-    "median_detected_score": 0.305,
-    "median_all_score": 0.098,
+    "median_detected_score": 0.296,
+    "median_all_score": 0.104,
     "antara_start_auto": 319.7
    },
    "composer": "Manrang (Ustad Bhupat Khan)",
@@ -98,6 +104,14 @@
    "meaning": "Come friend, even if my pride is humbled, let it be — at least I shall behold my beloved; youth is like water cupped in palms, fleeting before you know it.",
    "antara_start": 162.0,
    "line_occurrences": [
+    {
+     "start": 13.31,
+     "end": 18.446,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.296,
+     "sam": 17.446
+    },
     {
      "start": 21.55,
      "end": 26.45,
@@ -192,12 +206,6 @@
      "score": 0.39
     },
     {
-     "sam": 409.62,
-     "start": 407.11,
-     "end": 410.07,
-     "score": 0.25
-    },
-    {
      "sam": 418.48,
      "start": 416.83,
      "end": 418.93,
@@ -216,6 +224,12 @@
      "score": 0.399
     },
     {
+     "sam": 688.315,
+     "start": 686.63,
+     "end": 689.57,
+     "score": 0.242
+    },
+    {
      "sam": 691.36,
      "start": 688.75,
      "end": 692.36,
@@ -228,10 +242,10 @@
      "score": 0.276
     },
     {
-     "sam": 763.542,
-     "start": 762.91,
-     "end": 763.99,
-     "score": 0.251
+     "sam": 697.26,
+     "start": 695.13,
+     "end": 697.71,
+     "score": 0.167
     },
     {
      "sam": 803.632,
@@ -249,12 +263,12 @@
    "stats": {
     "sams_checked": 170,
     "detected": 10,
-    "line_detected": 12,
+    "line_detected": 13,
     "rejected_template": 0,
-    "rescued_template": 1,
+    "rescued_template": 2,
     "median_detected_score": 0.278,
-    "median_all_score": 0.026,
-    "antara_start_auto": 688.5
+    "median_all_score": 0.018,
+    "antara_start_auto": 689.0
    },
    "composer": "Attributed to Miyan Tansen",
    "sthayi": [
@@ -290,11 +304,10 @@
     },
     {
      "start": 404.0,
-     "end": 410.07,
+     "end": 406.53,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.458,
-     "sam": 409.62
+     "score": 0.458
     },
     {
      "start": 416.83,
@@ -328,7 +341,15 @@
      "sam": 439.3
     },
     {
-     "start": 688.5,
+     "start": 686.63,
+     "end": 689.035,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.242,
+     "sam": 688.315
+    },
+    {
+     "start": 689.035,
      "end": 689.975,
      "part": "antara",
      "line_idx": 1,
@@ -344,19 +365,19 @@
     },
     {
      "start": 693.09,
-     "end": 695.49,
+     "end": 695.31,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.276,
      "sam": 694.398
     },
     {
-     "start": 762.91,
-     "end": 763.99,
+     "start": 695.31,
+     "end": 697.71,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.251,
-     "sam": 763.542
+     "score": 0.167,
+     "sam": 697.26
     },
     {
      "start": 801.13,
@@ -502,12 +523,11 @@
    "stats": {
     "sams_checked": 52,
     "detected": 18,
-    "line_detected": 40,
+    "line_detected": 39,
     "rejected_template": 5,
     "rescued_template": 0,
     "median_detected_score": 0.345,
-    "median_all_score": 0.252,
-    "antara_start_auto": 1234.4
+    "median_all_score": 0.252
    },
    "composer": "Traditional (Mewati Gharana)",
    "sthayi": [
@@ -743,13 +763,6 @@
      "line_idx": 0,
      "score": 0.442,
      "sam": 2143.583
-    },
-    {
-     "start": 2158.45,
-     "end": 2162.01,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.509
     },
     {
      "start": 2234.65,
