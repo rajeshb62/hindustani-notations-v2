@@ -906,80 +906,30 @@ def detect_tihais(
     env_step: float,
     sams: list[float] | list[dict],
     duration: float,
-    *,
-    phonetic_roll: dict | None = None,
-    rhythm_roll: dict | None = None,
 ) -> list[dict]:
-    """Detect 3-fold melodic, bol (phonetic), and rhythmic tihais resolving onto Sam
-    or a mukhda pickup before Sam — 100% automated, zero manual overrides."""
-    if not sams:
+    """Detect 3-fold melodic tihais resolving onto Sam from the pitch contour."""
+    if not sams or not contour or not contour.get("runs"):
         return []
-    sam_pairs: list[tuple[float, float]] = []
-    for s in sams:
-        if isinstance(s, dict):
-            sam_pairs.append((float(s["t"]), float(s.get("cycle_s") or 0.0)))
-        else:
-            sam_pairs.append((float(s), 0.0))
+    sam_ts = [float(s["t"]) if isinstance(s, dict) else float(s) for s in sams]
 
     fps = 20.0
     n_grid = int(math.ceil(duration * fps)) + 2
-
-    # 1. Pitch contour grid @ 20 Hz
-    has_pitch = bool(contour and contour.get("runs"))
     pitch = np.full(n_grid, np.nan, dtype=np.float32)
-    if has_pitch:
-        c_step = max(1e-4, float(contour.get("step", 0.01)))
-        dt_g = 1.0 / fps
-        for t0_raw, arr in contour["runs"]:
-            a = np.asarray(arr, dtype=np.float32)
-            if a.size == 0:
-                continue
-            t0 = float(t0_raw)
-            t1 = t0 + (a.size - 1) * c_step
-            i0 = max(0, int(math.ceil((t0 - 0.5 * c_step) / dt_g)))
-            i1 = min(n_grid - 1, int(math.floor((t1 + 0.5 * c_step) / dt_g)))
-            if i1 < i0:
-                continue
-            t_bins = np.arange(i0, i1 + 1, dtype=np.float64) * dt_g
-            k = np.clip(np.round((t_bins - t0) / c_step).astype(int), 0, a.size - 1)
-            pitch[i0 : i1 + 1] = a[k]
-
-    # 2. Phonetic posterior matrix @ 20 Hz (for bol tihais like 'maula jaane x3', 'begun gun ga x3', 'kaise x3')
-    phon_mat: np.ndarray | None = None
-    phon_act: np.ndarray | None = None
-    if phonetic_roll and "log_probs" in phonetic_roll:
-        lp = np.asarray(phonetic_roll["log_probs"], dtype=np.float32)
-        p_fps = float(phonetic_roll.get("fps", 50.0))
-        if lp.ndim == 2 and lp.shape[0] >= 20:
-            p_nb = 1.0 - np.exp(np.clip(lp[:, 0], -10.0, 0.0))
-            act = np.clip((p_nb - 0.10) / 0.30, 0.0, 1.0)
-            pr = np.exp(np.clip(lp[:, 1:], -12.0, 0.0)) * act[:, None]
-            sig_f = max(1.0, 0.05 * p_fps)
-            pr = ndi.gaussian_filter1d(pr, sigma=sig_f, axis=0)
-            # Max-pool activity across each 20 Hz bin so 1-2 frame CTC consonant spikes aren't aliased away
-            act_p = ndi.maximum_filter1d(act, size=max(3, int(round(p_fps / fps)) + 1))
-            # Resample onto uniform 20 Hz grid and subtract 16 s local baseline so shared
-            # bol energy across the 3 pulses is preserved (unlike 3-pulse mean subtraction).
-            t_grid = np.arange(n_grid, dtype=np.float64) / fps
-            src_idx = np.clip(np.round(t_grid * p_fps).astype(np.int32), 0, lp.shape[0] - 1)
-            pm_raw = pr[src_idx].astype(np.float32)
-            base_w = min(pm_raw.shape[0], max(40, int(round(16.0 * fps))))
-            pm_base = ndi.uniform_filter1d(pm_raw, size=base_w, axis=0, mode="nearest")
-            phon_mat = (pm_raw - pm_base).astype(np.float32)
-            phon_act = act_p[src_idx].astype(np.float32)
-
-    # 3. Rhythm stroke-flux curve @ 20 Hz (for tabla/rhythmic corroboration)
-    rhy_vec: np.ndarray | None = None
-    if rhythm_roll and "dha_score" in rhythm_roll and "dayan_flux" in rhythm_roll:
-        r_fps = float(rhythm_roll.get("fps", 100.0))
-        rc = (
-            np.asarray(rhythm_roll["dha_score"], dtype=np.float32)
-            + 0.5 * np.asarray(rhythm_roll["dayan_flux"], dtype=np.float32)
-        )
-        rc = ndi.gaussian_filter1d(rc, sigma=max(1.0, 0.04 * r_fps))
-        t_grid = np.arange(n_grid, dtype=np.float64) / fps
-        r_idx = np.clip(np.round(t_grid * r_fps).astype(np.int32), 0, rc.size - 1)
-        rhy_vec = rc[r_idx].astype(np.float32)
+    c_step = max(1e-4, float(contour.get("step", 0.01)))
+    dt_g = 1.0 / fps
+    for t0_raw, arr in contour["runs"]:
+        a = np.asarray(arr, dtype=np.float32)
+        if a.size == 0:
+            continue
+        t0 = float(t0_raw)
+        t1 = t0 + (a.size - 1) * c_step
+        i0 = max(0, int(math.ceil((t0 - 0.5 * c_step) / dt_g)))
+        i1 = min(n_grid - 1, int(math.floor((t1 + 0.5 * c_step) / dt_g)))
+        if i1 < i0:
+            continue
+        t_bins = np.arange(i0, i1 + 1, dtype=np.float64) * dt_g
+        k = np.clip(np.round((t_bins - t0) / c_step).astype(int), 0, a.size - 1)
+        pitch[i0 : i1 + 1] = a[k]
 
     def _pitch_corr(s1: np.ndarray, s2: np.ndarray) -> float:
         valid = np.isfinite(s1) & np.isfinite(s2)
@@ -988,7 +938,6 @@ def detect_tihais(
         v1, v2 = s1[valid], s2[valid]
         if float(np.std(v1)) < 65.0 or float(np.std(v2)) < 65.0:
             return 0.0
-        # Reject monotonic glides/ramps split into 3 pieces (same slope, shifting pitch register!)
         if abs(float(np.mean(v1)) - float(np.mean(v2))) > 140.0:
             return 0.0
         a = v1 - np.mean(v1)
@@ -998,160 +947,44 @@ def detect_tihais(
             return 0.0
         return float(np.dot(a, b) / (na * nb))
 
-    def _phon_3fold(i0: int, i1: int, i2: int, Lc: int) -> tuple[float, float, float, float]:
-        if phon_mat is None or phon_act is None or i0 < 0 or i2 + Lc >= n_grid or Lc < 8:
-            return 0.0, 0.0, 0.0, 0.0
-        # Require peak phonetic activity in every pulse (handles Damdar tihais with rests!)
-        if min(
-            float(phon_act[i0 : i0 + Lc].max()),
-            float(phon_act[i1 : i1 + Lc].max()),
-            float(phon_act[i2 : i2 + Lc].max()),
-        ) < 0.32:
-            return 0.0, 0.0, 0.0, 0.0
-        if min(
-            int((phon_act[i0 : i0 + Lc] > 0.14).sum()),
-            int((phon_act[i1 : i1 + Lc] > 0.14).sum()),
-            int((phon_act[i2 : i2 + Lc] > 0.14).sum()),
-        ) < 2:
-            return 0.0, 0.0, 0.0, 0.0
-        m1 = phon_mat[i0 : i0 + Lc].ravel()
-        m2 = phon_mat[i1 : i1 + Lc].ravel()
-        m3 = phon_mat[i2 : i2 + Lc].ravel()
-        n1, n2, n3 = float(np.linalg.norm(m1)), float(np.linalg.norm(m2)), float(np.linalg.norm(m3))
-        if min(n1, n2, n3) < 0.010 * math.sqrt(Lc):
-            return 0.0, 0.0, 0.0, 0.0
-        # Energy balance across the 3 pulses
-        n_mean = (n1 + n2 + n3) / 3.0
-        if min(n1, n2, n3) < 0.38 * n_mean:
-            return 0.0, 0.0, 0.0, 0.0
-        c12 = float(np.dot(m1, m2) / (n1 * n2))
-        c23 = float(np.dot(m2, m3) / (n2 * n3))
-        c13 = float(np.dot(m1, m3) / (n1 * n3))
-        return min(c12, c23, c13), c12, c23, c13
-
-    def _rhy_3fold(i0: int, i1: int, i2: int, i3: int) -> float:
-        if rhy_vec is None:
-            return 0.0
-        r1 = rhy_vec[i0:i1] - float(np.mean(rhy_vec[i0:i1]))
-        r2 = rhy_vec[i1:i2] - float(np.mean(rhy_vec[i1:i2]))
-        r3 = rhy_vec[i2:i3] - float(np.mean(rhy_vec[i2:i3]))
-        n1, n2, n3 = float(np.linalg.norm(r1)), float(np.linalg.norm(r2)), float(np.linalg.norm(r3))
-        if min(n1, n2, n3) < 1e-3:
-            return 0.0
-        return min(
-            float(np.dot(r1, r2) / (n1 * n2)),
-            float(np.dot(r2, r3) / (n2 * n3)),
-            float(np.dot(r1, r3) / (n1 * n3)),
-        )
-
     out: list[dict] = []
-    for t_sam, cyc_s in sam_pairs:
+    for t_sam in sam_ts:
         if t_sam < 6.0:
             continue
         best = None
-        # Direct Sam landings (+0.15s, -0.15s) plus mukhda-pickup landings for slow/madhya cycles
-        end_offsets: list[tuple[float, bool]] = [(0.15, False)]
-        if phon_mat is not None:
-            end_offsets.append((-0.15, False))
-            if cyc_s >= 14.0:
-                for pre in (-1.0, -1.4, -1.8, -2.2):
-                    end_offsets.append((pre, True))
-
-        for off_s, is_pickup in end_offsets:
-            t3_end = t_sam + off_s
-            p_max_ms = 2800 if is_pickup else 4050
-            for p_ms in range(650, p_max_ms, 50):
-                P = p_ms / 1000.0
-                L = int(round(P * fps))
-                if L < 10:
-                    continue
-                i3 = int(round(t3_end * fps))
-                i0 = i3 - 3 * L
-                i1 = i0 + L
-                i2 = i1 + L
-                if i0 < 0 or i3 >= n_grid:
-                    continue
-                t0 = i0 / fps
-
-                # Pitch 3-fold correlation (canonical direct Sam landing only)
-                p_score = 0.0
-                p12 = p23 = p13 = 0.0
-                if has_pitch and not is_pickup and off_s > 0.0:
-                    p12 = _pitch_corr(pitch[i0:i1], pitch[i1:i2])
-                    if p12 >= 0.25:
-                        p23 = _pitch_corr(pitch[i1:i2], pitch[i2:i3])
-                        if p23 >= 0.25:
-                            p13 = _pitch_corr(pitch[i0:i1], pitch[i2:i3])
-                            p_score = min(p12, p23, p13)
-
-                # Phonetic 3-fold correlation: check both full-period and 78%-trimmed phrase
-                # (since pulse 3 lands on Sam with no trailing dam/rest!)
-                ph_score = 0.0
-                ph_t0 = t0
-                if phon_mat is not None:
-                    sc_full, _, _, _ = _phon_3fold(i0, i1, i2, L)
-                    ph_score = sc_full
-                    Lc = max(10, int(round(0.78 * L)))
-                    j2 = i3 - Lc
-                    j1 = j2 - L
-                    j0 = j1 - L
-                    sc_trim, _, _, _ = _phon_3fold(j0, j1, j2, Lc)
-                    if sc_trim > ph_score:
-                        ph_score = sc_trim
-                        ph_t0 = j0 / fps
-
-                # Decision criteria (strict on pickup landings to avoid false positives)
-                ok = False
-                mods: list[str] = []
-                comb = 0.0
-                use_t0 = t0
-                if not is_pickup:
-                    if p12 >= 0.72 and p23 >= 0.72 and p13 >= 0.65:
-                        ok = True
-                        mods.append("pitch")
-                        comb = max(comb, p_score)
-                    if ph_score >= 0.49 or (ph_score >= 0.44 and p_score >= 0.30):
-                        ok = True
-                        mods.append("phonetic")
-                        if ph_score >= comb:
-                            use_t0 = ph_t0
-                        comb = max(comb, ph_score)
-                    if not ok and p_score >= 0.45 and ph_score >= 0.38:
-                        r_sc = _rhy_3fold(i0, i1, i2, i3)
-                        fuse = 0.55 * p_score + 0.55 * ph_score + 0.15 * max(0.0, r_sc)
-                        if fuse >= 0.66:
-                            ok = True
-                            mods = ["pitch", "phonetic"] + (["rhythm"] if r_sc >= 0.45 else [])
-                            comb = min(1.0, fuse)
-                else:
-                    # Vilambit/madhya mukhda-pickup bol tihai (e.g. 'kaise x3' into pickup -> Sam)
-                    if ph_score >= 0.46 or (ph_score >= 0.42 and p_score >= 0.35):
-                        ok = True
-                        mods = ["phonetic"] + (["pitch"] if p_score >= 0.35 else [])
-                        comb = max(ph_score, 0.5 * (ph_score + p_score))
-                        use_t0 = ph_t0
-
-                if ok:
-                    if rhy_vec is not None and "rhythm" not in mods:
-                        if _rhy_3fold(i0, i1, i2, i3) >= 0.50:
-                            mods.append("rhythm")
-                    # Slight preference for direct Sam landing over pickup when scores tie
-                    rank = comb + (0.04 if not is_pickup else 0.0)
-                    t_end_cand = max(t3_end, t_sam + 0.15) if is_pickup else max(t3_end, t_sam + 0.15)
-                    if best is None or rank > best[0]:
-                        best = (rank, comb, P, use_t0, t_end_cand, mods)
+        t3_end = t_sam + 0.15
+        i3 = int(round(t3_end * fps))
+        for p_ms in range(650, 4050, 50):
+            P = p_ms / 1000.0
+            L = int(round(P * fps))
+            i0 = i3 - 3 * L
+            if L < 10 or i0 < 0 or i3 >= n_grid:
+                continue
+            i1, i2 = i0 + L, i0 + 2 * L
+            p12 = _pitch_corr(pitch[i0:i1], pitch[i1:i2])
+            if p12 < 0.72:
+                continue
+            p23 = _pitch_corr(pitch[i1:i2], pitch[i2:i3])
+            if p23 < 0.72:
+                continue
+            p13 = _pitch_corr(pitch[i0:i1], pitch[i2:i3])
+            if p13 < 0.65:
+                continue
+            score = min(p12, p23, p13)
+            if best is None or score > best[0]:
+                best = (score, P, i0 / fps)
 
         if best is not None:
-            _, score, P, t0, t_end, mods = best
+            score, P, t0 = best
             if not out or t0 >= out[-1]["end"] - 0.5:
                 out.append({
                     "start": round(t0, 2),
-                    "end": round(t_end, 2),
+                    "end": round(t3_end, 2),
                     "sam": round(t_sam, 3),
                     "period_s": round(P, 2),
                     "pulses": [round(t0, 2), round(t0 + P, 2), round(t0 + 2.0 * P, 2)],
                     "score": round(score, 3),
-                    "modalities": mods,
+                    "modalities": ["pitch"],
                 })
     return out
 
@@ -1868,87 +1701,6 @@ def specialize_phases(
                 })
                 continue
 
-            # Carve sustained Sargam Taan peaks (>= 4s) inside longer Sargam runs whose calmer
-            # opening/closing bookends dilute the whole-block velocity average.
-            if dur >= 10.0:
-                lo_s = max(0, a)
-                hi_s = min(n_sec, b)
-                slen = hi_s - lo_s
-                fast_mask = np.zeros(slen, dtype=bool)
-                for k in range(slen):
-                    t = lo_s + k
-                    if voiced_s[t] < 0.25:
-                        continue
-                    w0 = max(lo_s, t - 2)
-                    w1 = min(hi_s, t + 3)
-                    vs = voiced_s[w0:w1]
-                    v_tot = float(np.sum(vs))
-                    if v_tot < 1.0:
-                        continue
-                    vc_l = float(np.sum(vel_c[w0:w1] * vs) / v_tot)
-                    tr_l = float(np.sum(trans_cnt[w0:w1]) / v_tot)
-                    hp = max_c[w0:w1] > -1e8
-                    sp_l = float(np.max(max_c[w0:w1][hp]) - np.min(min_c[w0:w1][hp])) if np.any(hp) else 0.0
-                    if (vc_l >= 1980.0 and tr_l >= 10.2 and sp_l >= 900.0) or (
-                        vc_l >= 2180.0 and tr_l >= 8.5 and sp_l >= 750.0
-                    ):
-                        fast_mask[k] = True
-                if slen >= 5 and np.any(fast_mask):
-                    # Bridge <= 2s breath pauses between back-to-back rapid sargam runs
-                    fast_mask = ndi.binary_closing(fast_mask, structure=np.ones(4, dtype=bool))
-                    st_spans: list[tuple[int, int, float]] = []
-                    k = 0
-                    while k < slen:
-                        if not fast_mask[k]:
-                            k += 1
-                            continue
-                        j = k
-                        while j < slen and fast_mask[j]:
-                            j += 1
-                        # Trim leading/trailing unvoiced breath seconds off the carved peak
-                        sa_k, sb_k = k, j
-                        while sa_k < sb_k and voiced_s[lo_s + sa_k] < 0.25:
-                            sa_k += 1
-                        while sb_k > sa_k and voiced_s[lo_s + sb_k - 1] < 0.25:
-                            sb_k -= 1
-                        if sb_k - sa_k >= 4:
-                            ms = _phase_metrics(lo_s + sa_k, lo_s + sb_k)
-                            v_sub = float(np.sum(voiced_s[lo_s + sa_k : lo_s + sb_k]))
-                            tr_voiced = float(np.sum(trans_cnt[lo_s + sa_k : lo_s + sb_k]) / max(1.0, v_sub))
-                            if (ms["vc"] >= 1980.0 and tr_voiced >= 10.0 and ms["span"] >= 900.0) or (
-                                ms["vc"] >= 2150.0 and ms["tr"] >= 7.2 and ms["span"] >= 750.0
-                            ):
-                                sc_st = min(
-                                    0.99,
-                                    0.72
-                                    + 0.14 * min(1.0, max(0.0, ms["vc"] - 1950.0) / 800.0)
-                                    + 0.13 * min(1.0, max(0.0, ms["span"] - 750.0) / 800.0),
-                                )
-                                st_spans.append((lo_s + sa_k, lo_s + sb_k, sc_st))
-                        k = j
-                    if st_spans:
-                        cur = float(a)
-                        for sa, sb, sc_st in st_spans:
-                            if float(sa) - cur >= 4.0:
-                                out.append({**p, "start": cur, "end": float(sa)})
-                            else:
-                                sa = int(round(cur))
-                            out.append({
-                                **p,
-                                "start": float(sa),
-                                "end": float(sb),
-                                "type": "sargam_taan",
-                                "label": PHASE_LABELS["sargam_taan"],
-                                "parent": "sargam",
-                                "conf": round(min(float(p.get("conf", 0.8)), sc_st), 3),
-                            })
-                            cur = float(sb)
-                        if float(b) - cur >= 4.0:
-                            out.append({**p, "start": cur, "end": float(b)})
-                        elif out and out[-1]["type"] == "sargam_taan":
-                            out[-1]["end"] = float(b)
-                        continue
-
         elif ptype == "taan" and dur >= PHASE_MIN_DUR["taan"]:
             # 1. Gamak Taan: sustained overlap with detected chest-resonant gamak oscillations
             g_ov = sum(max(0.0, min(p["end"], g["end"]) - max(p["start"], g["start"])) for g in gamaks)
@@ -2275,27 +2027,6 @@ def specialize_phases(
             if dur_r < min_d:
                 prev_ok = bool(cleaned) and (r["start"] - cleaned[-1]["end"]) <= 2.0
                 next_ok = (idx + 1 < len(merged)) and (merged[idx + 1]["start"] - r["end"]) <= 2.0
-                # For >=3s vistar remainders, don't bleed into sargam/bol_alap/bandish without matching evidence
-                if r["type"] == "vistar" and dur_r >= 3.0:
-                    ra_i = max(0, int(round(r["start"])))
-                    rb_i = min(n_sec, int(round(r["end"])))
-                    bal_m = float(np.mean(utt_bol_alap[ra_i:rb_i])) if rb_i > ra_i else 0.0
-                    bw_m_r = float(np.mean(bw_score[ra_i:rb_i])) if rb_i > ra_i else 0.0
-                    if prev_ok:
-                        pt = cleaned[-1]["type"]
-                        if pt in ("sargam", "sargam_taan") or (pt == "bol_alap" and bal_m < 0.35) or (pt == "bandish" and bw_m_r < 0.25):
-                            prev_ok = False
-                    if next_ok:
-                        nt = merged[idx + 1]["type"]
-                        if nt in ("sargam", "sargam_taan") or (nt == "bol_alap" and bal_m < 0.35) or (nt == "bandish" and bw_m_r < 0.25):
-                            next_ok = False
-                elif r["type"] not in ("sargam", "sargam_taan") and prev_ok and next_ok:
-                    prev_is_sarg = cleaned[-1]["type"] in ("sargam", "sargam_taan")
-                    next_is_sarg = merged[idx + 1]["type"] in ("sargam", "sargam_taan")
-                    if prev_is_sarg and not next_is_sarg:
-                        prev_ok = False
-                    elif next_is_sarg and not prev_is_sarg:
-                        next_ok = False
                 if prev_ok and (not next_ok or (cleaned[-1]["end"] - cleaned[-1]["start"]) >= (merged[idx + 1]["end"] - merged[idx + 1]["start"])):
                     cleaned[-1]["end"] = max(cleaned[-1]["end"], r["end"])
                     changed = True
@@ -2390,8 +2121,6 @@ def analyze_recording(
         env_step,
         sam_entries if sam_entries else sams,
         duration,
-        phonetic_roll=phonetic_roll,
-        rhythm_roll=rhythm_roll,
     )
 
     if events_only:
