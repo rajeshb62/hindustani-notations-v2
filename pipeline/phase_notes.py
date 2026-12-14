@@ -132,11 +132,16 @@ def phase_notes(slug: str, types: tuple[str, ...] = ("taan",)) -> tuple[dict, di
                 return sec["swaras"]
         return swaras_at[0]["swaras"] if t < swaras_at[0]["start"] else swaras_at[-1]["swaras"]
 
+    # Explicit subtype expansion so `--types taan,sargam` covers `bol_taan` and `sargam_taan`
+    # without causing e.g. `--types vistar` to accidentally clean `bandish`/`tarana`/`bol_alap`.
+    subtypes = {"taan": {"taan", "bol_taan"}, "sargam": {"sargam", "sargam_taan"}}
+    target_types = {t for req in todo for t in subtypes.get(req, {req})}
+
     sa, pos = float(perf["sa_hz"]), perf.get("swara_positions") or {}
     spans = [
         (float(p["start"]), float(p["end"]))
         for p in expr.get("phases", [])
-        if p.get("type") in todo or p.get("parent") in todo
+        if p.get("type") in target_types
     ]
     cleaned = lambda n: not n.get("raga_only") and any(a <= n["t"] < b for a, b in spans)
 

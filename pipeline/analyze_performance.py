@@ -54,6 +54,14 @@ NON_SARGAM_CONS: set[str] = set("kcbjvyzfwq")
 # Strict obstruents for Bol-Alap / Bol-Taan (excludes semivowel 'y' which MMS_FA emits on vowel glides)
 BOL_OBSTRUENTS: set[str] = set("kcbjvzfwq")
 
+# Avartan cycle cutoffs (seconds):
+# - Cycles <= DRUT_SEGMENT_MAX_CYC_S keep each avartan body atomic (Drut & fast Madhya).
+# - Cycles <= DRUT_TEMPO_MAX_CYC_S use stricter Drut tempo thresholds for Taan speed.
+DRUT_SEGMENT_MAX_CYC_S: float = 9.5
+DRUT_TEMPO_MAX_CYC_S: float = 6.5
+ALAP_GAP_MIN_S: float = 12.0
+ALAP_GAP_SILENCE_LEAD_S: float = 2.0
+
 # Clean 10-phase taxonomy: type -> (display_label, parent_core_phase, min_dur_s)
 PHASE_META: dict[str, tuple[str, str, float]] = {
     "alap":        ("Alap",        "alap",   2.5),
@@ -443,8 +451,13 @@ def _build_signal_tracks(
             a = np.asarray(arr, dtype=np.float32)
             if a.size < 2:
                 continue
-            sm = np.convolve(a, np.ones(5, dtype=np.float32) / 5.0, mode="same") if a.size >= 5 else a
-            v = np.abs(np.gradient(sm, c_step))
+            # Use nearest-edge padding so run boundaries never pull toward 0 cents
+            sm = ndi.uniform_filter1d(a, size=5, mode="nearest") if a.size >= 5 else a
+            v = np.abs(np.gradient(sm, c_step)).astype(np.float32)
+            # Exclude outer 2 frames of longer runs from velocity so F0 onset/offset transients don't skew med_vel
+            if v.size >= 7:
+                v[:2] = np.nan
+                v[-2:] = np.nan
             ts = float(t0) + np.arange(a.size, dtype=np.float64) * c_step
             idxs = np.round(ts * fps).astype(int)
             ok = (idxs >= 0) & (idxs < n)
@@ -780,27 +793,46 @@ def segment_avartan_phrases(
     elif sams:
         sec_bounds.append((max(0.0, sams[0] - 1.5), duration, {}))
 
-    # Unmetered Alap intervals (before first section and long inter-section gaps)
-    cur = 0.0
-    for s0, s1, _ in sec_bounds:
-        if s0 - cur >= 1.5:
-            for ba, bb in split_breaths(cur, s0, min_gap_s=0.55):
-                units.append({
-                    "start": ba, "end": bb, "ctx": "alap", "cyc": None, "matras": None,
-                    "anchor": None, "tarana": False,
-                })
-        cur = max(cur, s1)
-    if duration - cur >= 1.5:
-        for ba, bb in split_breaths(cur, duration, min_gap_s=0.55):
+    # Unmetered Alap intervals:
+    # - Before first taal section: opening Alap (`alap_opening`)
+    # - Between taal sections: only genuine interludes (>= ALAP_GAP_MIN_S) with >= ALAP_GAP_SILENCE_LEAD_S
+    #   pause after the preceding section end (`alap_gap`), so singing carrying past a section end is never
+    #   mislabeled as Alap.
+    # - After the last taal section: never Alap (closing continuations are left unlabeled).
+    # - No taal/sam metadata at all: `alap_unannotated` (requires slow dynamics to label Alap).
+    if not sec_bounds:
+        for ba, bb in split_breaths(0.0, duration, min_gap_s=0.55):
             units.append({
-                "start": ba, "end": bb, "ctx": "alap", "cyc": None, "matras": None,
+                "start": ba, "end": bb, "ctx": "alap_unannotated", "cyc": None, "matras": None,
                 "anchor": None, "tarana": False,
             })
+    else:
+        first_s0 = sec_bounds[0][0]
+        if first_s0 >= 1.5:
+            for ba, bb in split_breaths(0.0, first_s0, min_gap_s=0.55):
+                units.append({
+                    "start": ba, "end": bb, "ctx": "alap_opening", "cyc": None, "matras": None,
+                    "anchor": None, "tarana": False,
+                })
+        prev_s1 = sec_bounds[0][1]
+        for s0, s1, _ in sec_bounds[1:]:
+            if s0 - prev_s1 >= ALAP_GAP_MIN_S:
+                for ba, bb in split_breaths(prev_s1, s0, min_gap_s=0.55):
+                    # Require a genuine pause after the previous section ended before calling Alap
+                    if ba - prev_s1 >= ALAP_GAP_SILENCE_LEAD_S:
+                        units.append({
+                            "start": ba, "end": bb, "ctx": "alap_gap", "cyc": None, "matras": None,
+                            "anchor": None, "tarana": False,
+                        })
+            prev_s1 = max(prev_s1, s1)
 
     # Metered sections: avartan-by-avartan
     sorted_sams = sorted(float(t) for t in sams)
+    used_sams: set[int] = set()
     for s0, s1, sec in sec_bounds:
-        ss = [t for t in sorted_sams if s0 - 0.5 <= t <= s1 + 0.5]
+        ss_idx = [idx for idx, t in enumerate(sorted_sams) if idx not in used_sams and s0 - 0.5 <= t <= s1 + 0.5]
+        used_sams.update(ss_idx)
+        ss = [sorted_sams[idx] for idx in ss_idx]
         matras = int(sec["matras"]) if sec.get("matras") else None
         if len(ss) < 2:
             units.extend(carve_lines(s0, s1, "metered", None, matras))
@@ -834,7 +866,7 @@ def segment_avartan_phrases(
                 body_end = next_occ[0] if next_occ else next_sam
                 if body_end - body_start < 0.6:
                     continue
-                if cyc <= 9.5:
+                if cyc <= DRUT_SEGMENT_MAX_CYC_S:
                     # Drut / fast Madhya: avartan body is atomic unless interrupted by >=0.55s silence
                     for ba, bb in split_breaths(body_start, body_end, min_gap_s=0.55):
                         units.append({
@@ -907,14 +939,10 @@ def _classify_unit(
     if dur_u < 0.75 or vdur < 0.60 or vfrac < 0.45:
         return base
 
-    if unit["ctx"] == "alap":
-        if vdur >= 1.5:
-            base["type"], base["conf"] = "alap", 0.90
-        return base
-
     cv = tracks["c"][i0:i1][v_mask]
-    vv = tracks["vel"][i0:i1][v_mask]
-    med_vel = float(np.median(vv))
+    vv_raw = tracks["vel"][i0:i1][v_mask]
+    vv = vv_raw[np.isfinite(vv_raw)]
+    med_vel = float(np.median(vv)) if vv.size > 0 else 0.0
     span_c = float(np.percentile(cv, 95) - np.percentile(cv, 5))
     taar_s = float(np.sum(cv >= 1150.0)) / fps
     taar_frac = taar_s / max(0.1, vdur)
@@ -927,6 +955,16 @@ def _classify_unit(
         n_uniq_sw = int(np.unique(sw_sm[sw_sm >= 0]).size)
     else:
         trans_rate, n_uniq_sw = 0.0, 0
+
+    ctx = unit["ctx"]
+    if ctx == "alap_opening":
+        if vdur >= 1.5 and med_vel <= 1200.0:
+            base["type"], base["conf"] = "alap", 0.90
+        return base
+    if ctx in ("alap_gap", "alap_unannotated"):
+        if vdur >= 1.5 and med_vel <= 1050.0 and trans_rate <= 4.2:
+            base["type"], base["conf"] = "alap", 0.85
+        return base
 
     cons_rate = sc_rate = hard_rate = sarg_share = sarg_ext_share = ou_frac = a_frac = 0.0
     sync_strict = sync_ext = null_s_rate = 0.0
@@ -970,7 +1008,7 @@ def _classify_unit(
     base["med_vel"] = med_vel
     base["sc_rate"] = sc_rate
 
-    is_drut_tempo = unit["cyc"] is not None and float(unit["cyc"]) <= 6.5
+    is_drut_tempo = unit["cyc"] is not None and float(unit["cyc"]) <= DRUT_TEMPO_MAX_CYC_S
 
     # Tempo-aware sustained melodic dynamics (deliberate gray zone between slow & fast -> None)
     med_v_fast = 1550.0 if is_drut_tempo else 1400.0
@@ -1033,10 +1071,10 @@ def _classify_unit(
         if a_resc and is_sargam and sync_strict >= 2.30:
             lbl = "sargam_taan" if is_fast else "sargam"
             conf = min(0.94, 0.55 + 0.12 * sync_strict)
-        elif a_kind == "occ" and not (is_fast and a_sc < 0.32):
-            lbl, conf = "bandish", min(0.96, 0.60 + a_sc)
+        elif a_kind == "occ" and (a_sc >= 0.28 or (a_resc and not is_fast)) and not (is_fast and a_sc < 0.35):
+            lbl, conf = "bandish", min(0.95, 0.45 + a_sc)
         elif a_kind == "line" and a_sc >= 0.44 and not is_sargam and not is_fast:
-            lbl, conf = "bandish", min(0.92, 0.50 + a_sc)
+            lbl, conf = "bandish", min(0.92, 0.45 + a_sc)
 
     # 3. Unanchored phrases: classify only when confident, else stay unlabeled (None)
     if lbl is None:
@@ -1130,13 +1168,20 @@ def detect_phases(
             if prev_u["type"] == next_u["type"] and prev_u["type"] in ("taan", "bol_taan", "sargam", "sargam_taan"):
                 c["type"] = None
 
-    # Merge adjacent identical phrases across short breath pauses (<=1.6s, never over long rests)
+    # Merge immediately adjacent identical phrases across short breath pauses (<=1.6s).
+    # Never merge across an abstained (None) phrase in between.
     merged: list[dict] = []
-    for c in classified:
+    prev_merged_idx = -2
+    for ci, c in enumerate(classified):
         t_lbl = c["type"]
         if t_lbl is None:
             continue
-        if merged and merged[-1]["type"] == t_lbl and (c["start"] - merged[-1]["end"]) <= 1.6:
+        if (
+            merged
+            and prev_merged_idx == ci - 1
+            and merged[-1]["type"] == t_lbl
+            and (c["start"] - merged[-1]["end"]) <= 1.6
+        ):
             merged[-1]["end"] = round(float(c["end"]), 2)
             merged[-1]["conf"] = round(max(float(merged[-1]["conf"]), float(c["conf"])), 2)
         else:
@@ -1149,6 +1194,7 @@ def detect_phases(
                 "parent": parent,
                 "conf": round(float(c["conf"]), 2),
             })
+        prev_merged_idx = ci
 
     return [m for m in merged if (m["end"] - m["start"]) >= PHASE_META[m["type"]][2]]
 
@@ -1211,10 +1257,9 @@ def analyze_recording(
     *,
     aligner_bundle=None,
     events_only: bool = False,
-    allow_cleaned: bool = False,
+    refresh_events: bool = False,
     data_dir: Path | None = None,
 ) -> dict:
-    del allow_cleaned  # contour-based phase detection is invariant to phase_notes note cleanup
     d = (data_dir or DATA) / slug
     p_path = d / "performance.json"
     if not p_path.exists():
@@ -1240,17 +1285,36 @@ def analyze_recording(
     if (d / "bandish.json").exists():
         bandish_sections = json.loads((d / "bandish.json").read_text()).get("sections", [])
 
-    meends = detect_meends(contour)
-    andolans = detect_andolans(contour, notes, perf)
-    gamaks = detect_gamaks(contour, env_arr, env_step)
-    pakads = detect_pakads(notes, perf)
-    tihais = merge_curated_tihais(detect_tihais(contour, env_arr, env_step, sams, duration), d)
+    e_path = d / "expression.json"
+    existing_expr = json.loads(e_path.read_text()) if e_path.exists() else None
+
+    # When performance.json already has phase_notes applied, preserve existing raw-note events
+    # (pakad/andolan) unless --events-only or --refresh-events is explicitly requested.
+    reuse_events = (
+        not events_only
+        and not refresh_events
+        and bool(perf.get("phase_notes"))
+        and isinstance(existing_expr, dict)
+        and isinstance(existing_expr.get("events"), dict)
+    )
+    if reuse_events:
+        ev = existing_expr["events"]
+        meends = ev.get("meend", [])
+        andolans = ev.get("andolan", [])
+        gamaks = ev.get("gamak", [])
+        pakads = ev.get("pakad", [])
+        tihais = ev.get("tihai", [])
+    else:
+        meends = detect_meends(contour)
+        andolans = detect_andolans(contour, notes, perf)
+        gamaks = detect_gamaks(contour, env_arr, env_step)
+        pakads = detect_pakads(notes, perf)
+        tihais = merge_curated_tihais(detect_tihais(contour, env_arr, env_step, sams, duration), d)
 
     if events_only:
-        e_path = d / "expression.json"
-        if not e_path.exists():
+        if existing_expr is None:
             raise FileNotFoundError(f"Missing {e_path}; cannot run --events-only without existing phases")
-        phases = json.loads(e_path.read_text()).get("phases", [])
+        phases = existing_expr.get("phases", [])
     else:
         roll = _load_roll_for_dir(slug, d, data_dir=data_dir, model_ctx=aligner_bundle)
         if roll is not None and "dur" in roll:
@@ -1287,7 +1351,7 @@ def analyze_recording(
             },
         },
     }
-    (d / "expression.json").write_text(json.dumps(out, separators=(",", ":")))
+    e_path.write_text(json.dumps(out, separators=(",", ":")))
     return out
 
 
@@ -1300,9 +1364,9 @@ def main() -> None:
         help="Keep existing phases in expression.json and only refresh events (meend/andolan/gamak/pakad/tihai)",
     )
     ap.add_argument(
-        "--allow-cleaned",
+        "--refresh-events",
         action="store_true",
-        help="Deprecated no-op (contour-based phase detection is invariant to phase_notes cleanup)",
+        help="Recompute ornament events even when performance.json already has phase_notes applied",
     )
     args = ap.parse_args()
     if args.slug == "all":
@@ -1311,14 +1375,14 @@ def main() -> None:
             res = analyze_recording(
                 item["id"],
                 events_only=args.events_only,
-                allow_cleaned=args.allow_cleaned,
+                refresh_events=args.refresh_events,
             )
             print(f"=== {item['id']} ===", res["stats"]["phases"], flush=True)
     else:
         res = analyze_recording(
             args.slug,
             events_only=args.events_only,
-            allow_cleaned=args.allow_cleaned,
+            refresh_events=args.refresh_events,
         )
         print(f"=== {args.slug} ===", res["stats"])
 

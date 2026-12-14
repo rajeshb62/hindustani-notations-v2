@@ -1727,8 +1727,9 @@ function drawAmbientBg(t){
 
   // Sample macro phase (shapes river current, bubbles, flow filaments & surface brightness)
   const activePhase = (exprData && Array.isArray(exprData.phases)) ? findActiveInterval(exprData.phases, t) : null;
+  const rawType = activePhase ? activePhase.type : 'vistar';
   const pType = activePhase ? (activePhase.parent || activePhase.type) : 'vistar';
-  const targetFlow = !playing ? 0.22 : (pType === 'alap' ? 0.34 : pType === 'taan' ? 2.15 : pType === 'sargam' ? 1.15 : pType === 'taar' ? 0.95 : 0.72);
+  const targetFlow = !playing ? 0.22 : (rawType === 'tarana' ? 1.45 : pType === 'alap' ? 0.34 : pType === 'taan' ? 2.15 : pType === 'sargam' ? 1.15 : pType === 'taar' ? 0.95 : 0.72);
   const phaseRate = Math.min(1, dt * 1.1);
   amb.phaseFlow += (targetFlow - amb.phaseFlow) * phaseRate;
   amb.sargamMix += (((playing && pType === 'sargam') ? 1 : 0) - amb.sargamMix) * phaseRate;

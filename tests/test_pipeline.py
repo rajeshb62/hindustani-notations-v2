@@ -1651,6 +1651,156 @@ class TapPropagation(unittest.TestCase):
         self.assertTrue(any(p["type"] == "tarana" and p["start"] >= 29.0 for p in phases), phases)
         self.assertFalse(any(p["type"] in ("sargam", "sargam_taan") and p["end"] > 29.0 for p in phases), phases)
 
+    def test_contour_smoothing_has_no_zero_pad_edge_drop(self):
+        import numpy as np
+        from pipeline.analyze_performance import _build_signal_tracks
+
+        # Flat 500c and 1200c runs must stay exact at run edges (no zero-padding toward 0c)
+        perf = {
+            "raga": "yaman",
+            "contour": {"step": 0.01, "runs": [[1.0, [500.0] * 100], [3.0, [1200.0] * 100]]},
+        }
+        tr = _build_signal_tracks(perf, None, 5.0)
+        c1 = tr["c"][tr["voiced"]]
+        self.assertTrue(np.all((np.abs(c1 - 500.0) < 1e-3) | (np.abs(c1 - 1200.0) < 1e-3)), c1[:10])
+        vv = tr["vel"][np.isfinite(tr["vel"])]
+        self.assertTrue(np.all(vv < 1e-3), vv[:10])
+
+    def test_detect_phases_vistar_bol_alap_bol_taan_taan_and_alap_guards(self):
+        import numpy as np
+        from pipeline.analyze_performance import detect_phases
+
+        fps = 50.0
+        dur = 95.0
+        T = int(dur * fps)
+        labels = np.array(["-"] + list("abcdefghijklmnopqrstuvwxyz'"), dtype="<U4")
+        idx_of = {ch: i for i, ch in enumerate(labels)}
+        lp = np.full((T, len(labels)), -15.0, dtype=np.float32)
+        lp[:, 0] = 0.0
+        c_step = 0.01
+        sw_c = {"S": 0.0, "R": 200.0, "G": 400.0, "M+": 600.0, "P": 700.0, "D": 900.0, "N": 1100.0}
+
+        runs = []
+        # 2..8s: slow Vistar (gentle smooth 120c sway, open vowel 'a')
+        t1 = np.arange(600) * c_step
+        runs.append([2.0, (400.0 + 120.0 * np.sin(2.0 * np.pi * 0.25 * t1)).tolist()])
+        for f in range(int(2.2 * fps), int(7.8 * fps), 4):
+            lp[f : f + 2, 0] = -3.0
+            lp[f : f + 2, idx_of["a"]] = -0.2
+
+        # 10..16s: slow Bol-Alap (gentle sway + strong obstruents k/b/j + o/u vowels)
+        t2 = np.arange(600) * c_step
+        runs.append([10.0, (400.0 + 120.0 * np.sin(2.0 * np.pi * 0.25 * t2)).tolist()])
+        bol_seq = ["k", "o", "b", "u", "j", "c", "o"]
+        for k in range(36):
+            f = int(round((10.1 + k * 0.16) * fps))
+            ch = bol_seq[k % len(bol_seq)]
+            if f + 2 < T:
+                lp[f : f + 2, 0] = -4.0
+                lp[f : f + 2, idx_of[ch]] = -0.1
+
+        # 18..24s: fast Bol-Taan (fast wide smooth run + strong obstruents k/b/j + o/u)
+        t3 = np.arange(600) * c_step
+        runs.append([18.0, (550.0 + 500.0 * np.sin(2.0 * np.pi * 1.45 * t3)).tolist()])
+        for k in range(36):
+            f = int(round((18.1 + k * 0.16) * fps))
+            ch = bol_seq[k % len(bol_seq)]
+            if f + 2 < T:
+                lp[f : f + 2, 0] = -4.0
+                lp[f : f + 2, idx_of[ch]] = -0.1
+
+        # 26..32s: fast Aakaar Taan (open vowel 'a')
+        t4 = np.arange(600) * c_step
+        runs.append([26.0, (550.0 + 500.0 * np.sin(2.0 * np.pi * 1.45 * t4)).tolist()])
+        for f in range(int(26.2 * fps), int(31.8 * fps), 4):
+            lp[f : f + 2, 0] = -3.0
+            lp[f : f + 2, idx_of["a"]] = -0.2
+
+        # 34.3..38.5s: singing carrying 0.3s past section 1 end (34.0) -> must NOT become Alap!
+        runs.append([34.3, [400.0] * 420])
+        # 42.0..48.0s: calm interlude >=2s after section 1 end inside a 20s gap -> valid Alap!
+        runs.append([42.0, [400.0] * 600])
+        # 55..60s: Drut cycle 1 Taan, 60..65s: ambiguous gray-zone cycle (abstain), 65..70s: Drut cycle 3 Taan
+        # Adjacent-only merge must NOT bridge over the abstained 60..65s cycle!
+        t5 = np.arange(500) * c_step
+        runs.append([55.2, (550.0 + 500.0 * np.sin(2.0 * np.pi * 1.55 * t5)).tolist()])
+        runs.append([60.2, (450.0 + 180.0 * np.sin(2.0 * np.pi * 1.15 * t5)).tolist()])
+        runs.append([65.2, (550.0 + 500.0 * np.sin(2.0 * np.pi * 1.55 * t5)).tolist()])
+        for f in range(int(55.3 * fps), int(70.0 * fps), 4):
+            lp[f : f + 2, 0] = -3.0
+            lp[f : f + 2, idx_of["a"]] = -0.2
+        # 76.3..84.0s: post-final-section tail after section 2 end (76.0) -> must NEVER become Alap!
+        runs.append([76.3, [400.0] * 770])
+
+        roll = {"fps": fps, "dur": dur, "labels": labels, "log_probs": lp, "vocal_rms": np.full(T, 0.15, dtype=np.float32)}
+        perf = {"raga": "yaman", "swara_positions": sw_c, "contour": {"step": c_step, "runs": runs}}
+        taal_secs = [
+            {"start": 0.0, "end": 34.0, "matras": 12},
+            {"start": 54.0, "end": 76.0, "matras": 16},
+        ]
+        # Vilambit sams (16s cycles) in sec 1; Drut sams (5s cycles) in sec 2
+        sams = [1.0, 17.0, 33.0, 55.0, 60.0, 65.0, 70.0, 75.0]
+        phases = detect_phases(perf, sams=sams, taal_sections=taal_secs, roll=roll, duration=dur)
+
+        self.assertTrue(any(p["type"] == "vistar" and p["start"] <= 3.0 and p["end"] >= 7.0 for p in phases), phases)
+        self.assertTrue(any(p["type"] == "bol_alap" and p["start"] <= 11.0 and p["end"] >= 15.0 for p in phases), phases)
+        self.assertTrue(any(p["type"] == "bol_taan" and p["start"] <= 19.0 and p["end"] >= 23.0 for p in phases), phases)
+        self.assertTrue(any(p["type"] == "taan" and p["start"] <= 27.0 and p["end"] >= 31.0 for p in phases), phases)
+        # Immediate 0.3s continuation past section end (34.3..38.5) is NOT Alap
+        self.assertFalse(any(p["type"] == "alap" and p["start"] < 39.0 and p["end"] > 34.0 for p in phases), phases)
+        # Genuine calm interlude (42..48s) inside 20s inter-section gap IS Alap
+        self.assertTrue(any(p["type"] == "alap" and p["start"] <= 43.0 and p["end"] >= 47.0 for p in phases), phases)
+        # Post-last-section tail (76.3..84.0) is NEVER Alap
+        self.assertFalse(any(p["type"] == "alap" and p["end"] > 75.0 for p in phases), phases)
+        # Drut Taans at 55..60 and 65..70 must NOT merge across the abstained 60..65 cycle
+        drut_taans = [p for p in phases if p["type"] == "taan" and p["start"] >= 54.0]
+        self.assertEqual(len(drut_taans), 2, drut_taans)
+
+        # Unannotated recording (no taal, no sams): fast singing must NOT be labeled Alap
+        fast_only = {"raga": "yaman", "swara_positions": sw_c, "contour": {"step": c_step, "runs": [[2.0, (550.0 + 500.0 * np.sin(2.0 * np.pi * 1.45 * t4)).tolist()]]}}
+        unann = detect_phases(fast_only, sams=[], taal_sections=[], roll=None, duration=10.0)
+        self.assertEqual(unann, [])
+
+    def test_phase_notes_explicit_subtype_whitelist(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from pipeline import phase_notes as pn
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            data_dir = root / "data"
+            d = data_dir / "demo"
+            d.mkdir(parents=True)
+            (root / "player").mkdir(parents=True)
+            (root / "player" / "ragas.json").write_text(json.dumps({"bhupali": {"swaras": ["S", "R", "G", "P", "D"]}}))
+            sa = 200.0
+            hz = lambda c: sa * 2 ** (c / 1200)
+            # Notes in bol_taan (1..2s), sargam_taan (5..6s), and bandish (10..11s)
+            notes = [
+                {"t": 1.1, "dur": 0.12, "hz": hz(290), "conf": 0.9, "swara": "g", "octave": 0, "label": "g", "cents_off": 0.0},
+                {"t": 5.1, "dur": 0.12, "hz": hz(290), "conf": 0.9, "swara": "g", "octave": 0, "label": "g", "cents_off": 0.0},
+                {"t": 10.1, "dur": 0.12, "hz": hz(290), "conf": 0.9, "swara": "g", "octave": 0, "label": "g", "cents_off": 0.0},
+            ]
+            (d / "performance.json").write_text(json.dumps({
+                "raga": "bhupali", "sa_hz": sa, "notes": notes, "stats": {"note_count": 3},
+            }))
+            (d / "expression.json").write_text(json.dumps({
+                "phases": [
+                    {"start": 1.0, "end": 2.0, "type": "bol_taan", "label": "Bol-Taan", "parent": "taan"},
+                    {"start": 5.0, "end": 6.0, "type": "sargam_taan", "label": "Sargam Taan", "parent": "sargam"},
+                    {"start": 10.0, "end": 11.0, "type": "bandish", "label": "Bandish", "parent": "vistar"},
+                ]
+            }))
+            with mock.patch.object(pn, "DATA", data_dir):
+                cleaned_ts, _ = pn.phase_notes("demo", types=("taan", "sargam"))
+                # bol_taan and sargam_taan get cleaned; bandish does not
+                self.assertEqual([n.get("raga_only") for n in cleaned_ts["notes"]], [1, 1, None])
+                # `--types vistar` must NOT clean `bandish` even though bandish.parent == 'vistar'
+                cleaned_v, _ = pn.phase_notes("demo", types=("vistar",))
+                self.assertEqual([n.get("raga_only") for n in cleaned_v["notes"]], [None, None, None])
+
 
 if __name__ == "__main__":
     unittest.main()
