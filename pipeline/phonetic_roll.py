@@ -221,10 +221,21 @@ def build_phonetic_roll(
     return {k: (float(v) if np.ndim(v) == 0 else v) for k, v in payload.items()}
 
 
+def phonetic_roll_path(rec_dir: Path) -> Path:
+    """Resolve phonetic_roll.npz alongside the real vocals.wav so worktrees share one cache."""
+    local = rec_dir / "work" / "phonetic_roll.npz"
+    if local.is_file() and not local.is_symlink():
+        return local
+    wav = rec_dir / "work" / "vocals.wav"
+    if wav.is_symlink():
+        return wav.resolve().parent / "phonetic_roll.npz"
+    return local
+
+
 def load_phonetic_roll(slug: str, *, force: bool = False, model_ctx: tuple | None = None) -> dict:
     d = DATA / slug
     return build_phonetic_roll(
-        d / "work" / "vocals.wav", d / "work" / "phonetic_roll.npz", force=force, model_ctx=model_ctx
+        d / "work" / "vocals.wav", phonetic_roll_path(d), force=force, model_ctx=model_ctx
     )
 
 
@@ -235,27 +246,40 @@ def spot_phrase_on_roll(
     words: list[str],
     *,
     min_rms: float = 0.005,
+    min_dur_s: float = 0.0,
 ) -> dict | None:
     """Run exact MMS_FA forced alignment with '*' padding directly on the cached phonetic roll."""
-    import torch
-
     fps = float(roll["fps"])
     lp = roll["log_probs"]
-    rms = roll["vocal_rms"]
+    rms = roll.get("vocal_rms")
     n_tot = lp.shape[0]
     i0 = max(0, int(round(t0 * fps)))
     i1 = min(n_tot, int(round(t1 * fps)))
-    if i1 - i0 < max(12, len("".join(words)) + 4) or not words:
+    min_frames = max(12, int(round(min_dur_s * fps)), len("".join(words)) + 4 if min_dur_s <= 0.0 else 0)
+    if i1 - i0 < min_frames or not words:
         return None
-    if float(np.sqrt(np.mean(rms[i0:i1].astype(np.float64) ** 2))) < min_rms:
-        return None
+    if rms is not None and rms.size >= i1:
+        seg_rms = rms[i0:i1].astype(np.float64)
+        if float(np.sqrt(np.mean(seg_rms * seg_rms))) < min_rms:
+            return None
+
+    import torch
 
     tok, al = _get_tokenizer_aligner()
-    seg = lp[i0:i1].astype(np.float32)
+    seg = np.asarray(lp[i0:i1], dtype=np.float32)
     # Append wildcard '*' column of zeros (bit-identical to MMS_FA with_star=True)
-    em = torch.from_numpy(np.hstack([seg, np.zeros((seg.shape[0], 1), dtype=np.float32)]))
+    if seg.shape[1] == 28:
+        em = torch.from_numpy(np.hstack([seg, np.zeros((seg.shape[0], 1), dtype=np.float32)]))
+    else:
+        em = torch.from_numpy(seg)
     toks = tok(["*"] + words + ["*"])
-    spans = al(em, toks)[1:-1]
+    n_toks = sum(len(t) for t in toks[1:-1])
+    if n_toks == 0 or em.shape[0] < n_toks + 2:
+        return None
+    try:
+        spans = al(em, toks)[1:-1]
+    except Exception:
+        return None
 
     actual_t0 = i0 / fps
     word_rows = []
@@ -468,7 +492,7 @@ def main() -> int:
         model_ctx = (bundle, device, model, labels)
     for slug in args.slugs:
         roll = load_phonetic_roll(slug, force=args.force, model_ctx=model_ctx)
-        p = DATA / slug / "work" / "phonetic_roll.npz"
+        p = phonetic_roll_path(DATA / slug)
         mb = p.stat().st_size / (1024 * 1024) if p.exists() else 0.0
         print(
             f"=== {slug}: dur={roll['dur']:.1f}s · {roll['log_probs'].shape} @ {roll['fps']:.1f} Hz · "
