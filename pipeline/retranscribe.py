@@ -86,9 +86,11 @@ def retranscribe(
         raga_sections=raga_sections,
     )
     after = len(notes)
-    # Refresh expression phases on the raw notes (before phase_notes merges fast taan/sargam notes)
-    # whenever the cached phonetic grid is already available.
-    if (dest / "expression.json").exists() and (dest / "work" / "phonetic_grid.npz").exists():
+    # Refresh expression phases whenever the cached phonetic roll is already available
+    # (contour-based phase detection is invariant to phase_notes note merging).
+    from .phonetic_roll import phonetic_roll_path
+
+    if (dest / "expression.json").exists() and phonetic_roll_path(dest).exists():
         from . import analyze_performance
         analyze_performance.analyze_recording(slug)
     # A rebuild starts from raw notes; redo the phase-aware cleanup the listener approved.
