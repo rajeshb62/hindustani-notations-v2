@@ -19,6 +19,7 @@ import re
 import tempfile
 from pathlib import Path
 
+from pipeline.analyze_performance import PHASE_META
 from pipeline.fetch_audio import SOURCES
 from pipeline.publish import build, published_slugs
 from pipeline.raga import RAGAS
@@ -240,13 +241,26 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
             if not isinstance(phases, list):
                 errors.append("expression.json missing phases list")
             else:
+                prev_p1 = -1.0
                 for pi, ph in enumerate(phases):
                     p0, p1 = ph.get("start"), ph.get("end")
                     if not (_is_finite_num(p0) and _is_finite_num(p1)) or float(p0) > float(p1):
                         errors.append(f"expression.json phases[{pi}] invalid range ({p0}, {p1})")
                         break
-                    if not ph.get("type"):
-                        errors.append(f"expression.json phases[{pi}] missing type")
+                    if float(p0) < prev_p1 - 1e-6:
+                        errors.append(f"expression.json phases[{pi}] overlaps or unsorted ({p0} < {prev_p1})")
+                        break
+                    prev_p1 = float(p1)
+                    pt = ph.get("type")
+                    if pt not in PHASE_META:
+                        errors.append(f"expression.json phases[{pi}] unknown type {pt!r}")
+                        break
+                    if not ph.get("label"):
+                        errors.append(f"expression.json phases[{pi}] missing label")
+                        break
+                    parent = ph.get("parent")
+                    if parent is not None and parent != PHASE_META[pt][1]:
+                        errors.append(f"expression.json phases[{pi}] parent {parent!r} != {PHASE_META[pt][1]!r}")
                         break
         except ValueError as exc:
             errors.append(f"invalid expression.json: {exc}")
