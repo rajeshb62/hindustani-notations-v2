@@ -249,14 +249,12 @@ def _align_section_sams(
     s_start: float,
     s_end: float,
     no_voice: list[tuple[float, float]],
-    verified_sams: list[dict] | None = None,
-    rejected_sams: list[dict] | None = None,
-) -> tuple[list[dict], list[float], np.ndarray | None, list[tuple[float, float]], int, int, int]:
+) -> tuple[list[dict], list[float], np.ndarray | None, list[tuple[float, float]], int, int]:
     """Pass 1 & 2: Spot Mukhda / Antara around tracked Sams with 2-modality template verification."""
     spot_text = sec.get("spot_bol") or sec.get("mukhda") or ""
     words = phonetic_words(spot_text)
     if not words:
-        return [], [], None, [], 0, 0, 0
+        return [], [], None, [], 0, 0
     ant_words = phonetic_words(sec.get("antara_spot_bol") or "")
     ant_start = sec.get("antara_start")
     pre_s = float(sec.get("pre_sam_s", 3.5))
@@ -364,25 +362,10 @@ def _align_section_sams(
     rejected_windows: list[tuple[float, float]] = []
     rejected_tpl = 0
     rescued_tpl = 0
-    verified_added = 0
     jitter_shifts = (-0.2, -0.1, 0.0, 0.1, 0.2)
-    rej_list = [float(r["sam"]) for r in (rejected_sams or []) if "sam" in r]
-    ver_list = [v for v in (verified_sams or []) if "sam" in v]
-    has_antara = bool(sec.get("antara"))
-    score_by_sam = {round(t, 3): sc for t, sc in zip(sec_sams, all_scores)}
-
-    # Block standalone mukhda line matches over any ear-rejected Sam window
-    if rej_list:
-        for t_sam, local_cyc in zip(sec_sams, sec_cycs):
-            if any(abs(t_sam - rt) <= 0.35 for rt in rej_list):
-                pre_eff = min(pre_s, max(1.2, 0.90 * local_cyc))
-                post_eff = min(post_s, max(0.8, 0.85 * local_cyc))
-                rejected_windows.append((max(s_start, t_sam - pre_eff), min(s_end, t_sam + post_eff)))
 
     for c in cands:
         t_sam = c["sam"]
-        if any(abs(t_sam - rt) <= 0.35 for rt in rej_list):
-            continue
         sc = c["score"]
         passed_raw = sc >= min_score and c["strong"] >= c["need"]
         scale = _tempo_scale(c["cyc"], anc_cyc)
@@ -437,61 +420,7 @@ def _align_section_sams(
             entry["rescued"] = True
         occs.append(entry)
 
-    # Merge ear-verified Sam occurrences from corrections.json (idempotent, never duplicates)
-    if ver_list:
-        med_pre = (
-            float(np.median([o["sam"] - o["start"] for o in occs]))
-            if occs
-            else min(2.2, pre_s)
-        )
-        med_post = (
-            float(np.median([o["end"] - o["sam"] for o in occs]))
-            if occs
-            else min(1.0, post_s)
-        )
-        med_pre = float(np.clip(med_pre, 0.8, max(0.8, pre_s)))
-        med_post = float(np.clip(med_post, 0.4, max(0.4, post_s + 0.35)))
-        for t_sam, local_cyc in zip(sec_sams, sec_cycs):
-            if any(a <= t_sam <= b for a, b in no_voice):
-                continue
-            if any(abs(t_sam - rt) <= 0.35 for rt in rej_list):
-                continue
-            match_v = next((v for v in ver_list if abs(t_sam - float(v["sam"])) <= 0.35), None)
-            if match_v is None:
-                continue
-            want_ant = match_v.get("part") == "antara"
-            existing = next((o for o in occs if abs(t_sam - float(o["sam"])) <= 0.35), None)
-            if existing is not None:
-                existing["verified"] = True
-                if want_ant and has_antara:
-                    existing["part"] = "antara"
-                continue
-            # Do not tag or emit an antara occurrence when the section has no curated antara lines
-            if want_ant and not has_antara:
-                continue
-            pre_v = min(med_pre, max(0.8, 0.72 * local_cyc))
-            post_v = min(med_post, max(0.35, 0.22 * local_cyc))
-            o_start = max(s_start, t_sam - pre_v)
-            if pre_s >= post_s:
-                o_start = min(o_start, t_sam)
-            o_end = min(s_end, t_sam + post_v)
-            if o_end <= o_start + 0.15:
-                o_end = min(s_end, o_start + 0.5)
-            entry = {
-                "sam": round(t_sam, 3),
-                "start": round(o_start, 3),
-                "end": round(o_end, 3),
-                "score": round(float(score_by_sam.get(round(t_sam, 3), 0.0)), 3),
-                "verified": True,
-            }
-            if want_ant:
-                entry["part"] = "antara"
-            occs.append(entry)
-            verified_added += 1
-        if verified_added:
-            occs.sort(key=lambda o: o["sam"])
-
-    return occs, all_scores, ref_phon, rejected_windows, rejected_tpl, rescued_tpl, verified_added
+    return occs, all_scores, ref_phon, rejected_windows, rejected_tpl, rescued_tpl
 
 
 def _align_section_lines(
@@ -582,7 +511,7 @@ def _align_section_lines(
                 scored.append((best_v[0], part, lidx, best_v[2], best_v[3], best_v[4], best_v[1]))
 
         if ov_occ is not None:
-            occ_part = "antara" if (ov_occ.get("part") == "antara" and antara_raw) else "sthayi"
+            occ_part = "antara" if ov_occ.get("part") == "antara" else "sthayi"
             occ_lidx = 0 if occ_part == "antara" else mukhda_idx
             other_lines = [x for x in scored if not (x[1] == occ_part and x[2] == occ_lidx)]
             best_ol = max(other_lines, key=lambda x: x[0]) if other_lines else None
@@ -652,7 +581,7 @@ def _align_section_lines(
     # Guarantee every verified Sam occurrence appears in line_occurrences
     for oi, o in enumerate(occs):
         if oi not in covered_occ_idx:
-            occ_part = "antara" if (o.get("part") == "antara" and antara_raw) else "sthayi"
+            occ_part = "antara" if o.get("part") == "antara" else "sthayi"
             occ_lidx = 0 if occ_part == "antara" else mukhda_idx
             line_occs.append(
                 {
@@ -682,12 +611,7 @@ def _align_section_lines(
                 merged[-1]["sam"] = item["sam"]
         else:
             if merged and item["start"] < merged[-1]["end"]:
-                distinct_sams = (
-                    "sam" in item
-                    and "sam" in merged[-1]
-                    and abs(merged[-1]["sam"] - item["sam"]) > 1.0
-                )
-                if not distinct_sams and item["end"] <= merged[-1]["end"] + 0.1:
+                if item["end"] <= merged[-1]["end"] + 0.1:
                     # Contained overlap: keep Sam-anchored or higher-scoring entry
                     if ("sam" in item and "sam" not in merged[-1]) or (
                         ("sam" in item) == ("sam" in merged[-1]) and item["score"] > merged[-1]["score"]
@@ -698,12 +622,7 @@ def _align_section_lines(
                 hi_b = item["end"] - 0.05
                 if hi_b <= lo_b:
                     continue
-                anchor_mid = (
-                    0.5 * (merged[-1]["sam"] + item["sam"])
-                    if distinct_sams
-                    else 0.5 * (merged[-1]["end"] + item["start"])
-                )
-                mid = round(float(np.clip(anchor_mid, lo_b, hi_b)), 3)
+                mid = round(float(np.clip(0.5 * (merged[-1]["end"] + item["start"]), lo_b, hi_b)), 3)
                 merged[-1]["end"] = mid
                 item = {**item, "start": mid}
             if item["end"] > item["start"]:
@@ -758,15 +677,11 @@ def align_bandish(
 
     no_voice: list[tuple[float, float]] = []
     sargam_spans: list[tuple[float, float]] = []
-    verified_sams: list[dict] = []
-    rejected_sams: list[dict] = []
     corr_path = d / "corrections.json"
     if corr_path.exists():
         corr = json.loads(corr_path.read_text())
         no_voice = [(float(r["start"]), float(r["end"])) for r in corr.get("no_voice", [])]
         sargam_spans = [(float(r["start"]), float(r["end"])) for r in corr.get("sargam", [])]
-        verified_sams = [r for r in corr.get("mukhda_verified", []) if isinstance(r, dict) and "sam" in r]
-        rejected_sams = [r for r in corr.get("mukhda_rejected", []) if isinstance(r, dict) and "sam" in r]
 
     roll_path = phonetic_roll_path(d)
     roll = None
@@ -795,18 +710,8 @@ def align_bandish(
         s_end = float(sec.get("end", duration))
         sec_sams = [t for t in sams if s_start <= t <= s_end]
 
-        occs, all_scores, ref_phon, rejected_windows, rej_n, resc_n, ver_n = _align_section_sams(
-            sec,
-            sec_sams,
-            roll,
-            probs,
-            fps,
-            pgrid,
-            s_start,
-            s_end,
-            no_voice,
-            verified_sams=verified_sams,
-            rejected_sams=rejected_sams,
+        occs, all_scores, ref_phon, rejected_windows, rej_n, resc_n = _align_section_sams(
+            sec, sec_sams, roll, probs, fps, pgrid, s_start, s_end, no_voice
         )
         line_occs = _align_section_lines(
             sec,
@@ -833,7 +738,6 @@ def align_bandish(
             "line_detected": len(line_occs),
             "rejected_template": rej_n,
             "rescued_template": resc_n,
-            "verified_added": ver_n,
             "median_detected_score": round(float(np.median([o["score"] for o in occs])), 3) if occs else 0.0,
             "median_all_score": round(float(np.median(all_scores)), 3) if all_scores else 0.0,
         }
@@ -870,7 +774,7 @@ def main() -> int:
             print(
                 f"  {sec.get('laya', '?'):12s} · \"{sec.get('mukhda', '')}\" · "
                 f"mukhda={st.get('detected', 0)}/{st.get('sams_checked', 0)} "
-                f"(rej={st.get('rejected_template', 0)}, resc={st.get('rescued_template', 0)}, ver={st.get('verified_added', 0)}) · "
+                f"(rej={st.get('rejected_template', 0)}, resc={st.get('rescued_template', 0)}) · "
                 f"lines={st.get('line_detected', 0)} · ant={sec.get('antara_start')}",
                 flush=True,
             )

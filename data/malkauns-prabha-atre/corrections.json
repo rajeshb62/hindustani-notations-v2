@@ -1,1413 +1,461 @@
 {
-  "note": "Curated from direct audio verification and listening feedback.",
-  "no_voice": [
-    {
-      "start": 121.88,
-      "end": 125.56,
-      "feedback": "there is no singing at all in this stretch only bg instruments (harmonium?)"
-    },
-    {
-      "start": 144.95,
-      "end": 148.97,
-      "feedback": "there is no singing at all in this stretch only bg instruments (harmonium and tabla; includes straddling bleed note from 144.99s)"
-    },
-    {
-      "start": 159.6,
-      "end": 160.25,
-      "feedback": "breath/tanpura pause between phrases immediately preceding [160.54, 161.04] where vocal Ma starts"
-    },
-    {
-      "start": 316.37,
-      "end": 319.15,
-      "feedback": "no singing in this stretch at all, only bg instruments"
-    },
-    {
-      "start": 321.81,
-      "end": 323.7,
-      "feedback": "only bg instruments / tanpura in this stretch, no singing"
-    },
-    {
-      "start": 347.21,
-      "end": 348.34,
-      "feedback": "no singing at all in this stretch, only bg instruments"
-    },
-    {
-      "start": 383.97,
-      "end": 385.77,
-      "feedback": "no singing in this stretch at all, only bg instruments"
-    },
-    {
-      "start": 453.66,
-      "end": 454.04,
-      "feedback": "no singing before 454.05s vocal S onset"
-    },
-    {
-      "start": 455.37,
-      "end": 456.34,
-      "feedback": "no singing at all in this stretch, only bg instruments"
-    },
-    {
-      "start": 502.73,
-      "end": 503.39,
-      "feedback": "no singing in this stretch, only bg instruments"
-    },
-    {
-      "start": 508.44,
-      "end": 510.71,
-      "feedback": "no singing in this stretch, only bg instruments"
-    },
-    {
-      "start": 516.74,
-      "end": 517.35,
-      "feedback": "no singing in this stretch, only bg instruments (verified by ear; already clean in dual-stem VAD)"
-    },
-    {
-      "start": 549.23,
-      "end": 550.03,
-      "feedback": "no singing in this stretch, bg instruments only (verified by ear; already clean in dual-stem VAD)"
-    },
-    {
-      "start": 555.6,
-      "end": 556.45,
-      "feedback": "no singing in this stretch before 556.57s vocal entry (verified by ear; already clean in dual-stem VAD)"
-    },
-    {
-      "start": 564.57,
-      "end": 566.32,
-      "feedback": "no singing at all in this stretch, only bg instruments"
-    },
-    {
-      "start": 573.44,
-      "end": 575.13,
-      "feedback": "no singing at all in this stretch, only bg instruments/tanpura decay after 573.27s S' (extended from 574.02s)"
-    },
-    {
-      "start": 593.19,
-      "end": 594.97,
-      "feedback": "no singing in this stretch (trimmed before 594.98s vocal onset)"
-    },
-    {
-      "start": 614.67,
-      "end": 615.45,
-      "feedback": "no singing in this stretch at all, only bg instruments"
-    },
-    {
-      "start": 622.92,
-      "end": 623.59,
-      "feedback": "no singing in this stretch (vocals -15 to -28 dB below accompaniment)"
-    },
-    {
-      "start": 631.4,
-      "end": 631.97,
-      "feedback": "no singing in this stretch at all, only bg instruments"
-    },
-    {
-      "start": 636.16,
-      "end": 636.9,
-      "feedback": "no singing in this stretch at all, only bg instruments"
-    },
-    {
-      "start": 637.17,
-      "end": 639.65,
-      "feedback": "no singing in this stretch (trimmed before vocal onset at end)"
-    },
-    {
-      "start": 642.38,
-      "end": 642.86,
-      "feedback": "no singing, reverb/harmonic bleed tail and pause before 642.87s ascending vocal glide (verified by ear)"
-    },
-    {
-      "start": 659.03,
-      "end": 660.44,
-      "feedback": "no singing in this stretch, only bg instruments"
-    },
-    {
-      "start": 672.58,
-      "end": 674.01,
-      "feedback": "no singing in this stretch at all, only bg instruments"
-    },
-    {
-      "start": 690.5,
-      "end": 702.4,
-      "why": "audience applause, silence, and opening tanpura drone between Malkauns and Khamaj"
-    },
-    {
-      "start": 705.93,
-      "end": 708.2,
-      "feedback": "no singing in this stretch at all, tanpura drone only"
-    },
-    {
-      "start": 714.82,
-      "end": 720.19,
-      "feedback": "no singing in this stretch, bg instruments / tanpura only"
-    },
-    {
-      "start": 725.13,
-      "end": 730.12,
-      "feedback": "no singing in this stretch, tanpura drone only (before 730.12s vocal R)"
-    },
-    {
-      "start": 734.84,
-      "end": 736.96,
-      "feedback": "no singing in this stretch, tanpura drone only (before 736.97s vocal entry)"
-    },
-    {
-      "start": 746.81,
-      "end": 748.08,
-      "feedback": "no singing in this stretch, tanpura drone only"
-    },
-    {
-      "start": 756.93,
-      "end": 757.86,
-      "feedback": "no singing in this stretch, tanpura drone only"
-    },
-    {
-      "start": 766.66,
-      "end": 771.68,
-      "feedback": "no singing in this stretch, tanpura drone only"
-    },
-    {
-      "start": 793.03,
-      "end": 795.52,
-      "feedback": "no singing in this stretch, tanpura drone only (trimmed before 795.52s vocal R)"
-    },
-    {
-      "start": 799.9,
-      "end": 801.32,
-      "feedback": "no singing in this stretch, tanpura drone only (before 801.32s vocal entry)"
-    },
-    {
-      "start": 809.72,
-      "end": 811.27,
-      "feedback": "no singing in this stretch, tanpura drone only"
-    },
-    {
-      "start": 821.04,
-      "end": 822.15,
-      "feedback": "no singing in this stretch, solo tanpura drone only (before 822.15s vocal re-entry)"
-    },
-    {
-      "start": 830.28,
-      "end": 830.78,
-      "feedback": "no singing, solo tanpura pause between vocal phrases"
-    },
-    {
-      "start": 855.68,
-      "end": 858.91,
-      "feedback": "no singing in this stretch, harmonium/tabla interlude (before 858.94s vocal entry)"
-    },
-    {
-      "start": 865.11,
-      "end": 865.64,
-      "feedback": "no singing, bg instruments only (between 865.11s vocal M end and 865.64s vocal G entry)"
-    },
-    {
-      "start": 879.25,
-      "end": 881.94,
-      "feedback": "no singing, harmonium/tabla interlude (before 881.94s vocal entry)"
-    },
-    {
-      "start": 885.43,
-      "end": 885.65,
-      "feedback": "no singing before vocal P onset at 885.65s, bg instruments only"
-    },
-    {
-      "start": 888.66,
-      "end": 889.66,
-      "feedback": "no singing, bg instruments only (between 888.655s vocal P end and 889.66s vocal entry)"
-    },
-    {
-      "start": 893.57,
-      "end": 894.13,
-      "feedback": "no singing, bg instruments only (includes straddling 893.57-893.97s G bleed note)"
-    },
-    {
-      "start": 899.19,
-      "end": 900.05,
-      "feedback": "no singing, bg instruments only (includes straddling 899.19-899.60s S' bleed note)"
-    },
-    {
-      "start": 915.36,
-      "end": 920.07,
-      "feedback": "no singing, harmonium/tabla interlude (before 920.07s vocal entry)"
-    },
-    {
-      "start": 943.24,
-      "end": 948.18,
-      "feedback": "no singing, harmonium/tabla interlude (trimmed right before 948.19s vocal G onset)"
-    },
-    {
-      "start": 952.52,
-      "end": 953.18,
-      "feedback": "no singing, bg instruments only (before 953.23s vocal entry)"
-    },
-    {
-      "start": 970.85,
-      "end": 971.97,
-      "feedback": "no singing, bg instruments/tanpura pause before vocal re-entry"
-    },
-    {
-      "start": 977.32,
-      "end": 978.03,
-      "feedback": "no singing at stray S note (977.32-978.03s) before vocal G"
-    },
-    {
-      "start": 989.38,
-      "end": 993.5,
-      "feedback": "no singing in this stretch, bg instruments only (includes straddling 989.38-989.55s D bleed)"
-    },
-    {
-      "start": 997.39,
-      "end": 999.7,
-      "feedback": "no singing, bg instruments only (before 999.74s vocal entry)"
-    },
-    {
-      "start": 1005.49,
-      "end": 1006.27,
-      "feedback": "no singing, bg instruments only"
-    },
-    {
-      "start": 1018.7,
-      "end": 1019.62,
-      "feedback": "no singing, instruments only (includes straddling 1018.70-1018.85s S bleed)"
-    },
-    {
-      "start": 1023.25,
-      "end": 1024.12,
-      "feedback": "no singing, stray S' bleed (1023.25-1024.11s) before 1024.18s vocal entry"
-    },
-    {
-      "start": 1035.5,
-      "end": 1037.82,
-      "feedback": "no singing, bg instruments only (before 1037.82s vocal G entry)"
-    },
-    {
-      "start": 1041.71,
-      "end": 1043.25,
-      "feedback": "no singing, bg instruments only (before 1043.31s vocal entry)"
-    },
-    {
-      "start": 1054.72,
-      "end": 1057.42,
-      "feedback": "no singing, bg instruments only (before 1057.43s vocal entry)"
-    },
-    {
-      "start": 1067.95,
-      "end": 1068.51,
-      "feedback": "no singing, bg instruments only (trimmed right before 1068.51s vocal M onset)"
-    },
-    {
-      "start": 1091.2,
-      "end": 1092.76,
-      "feedback": "no singing, bg instruments only (includes straddling 1091.20-1091.85s n bleed)"
-    },
-    {
-      "start": 1096.57,
-      "end": 1098.33,
-      "feedback": "no singing, bg instruments only (before 1098.43s vocal entry)"
-    },
-    {
-      "start": 1102.99,
-      "end": 1103.67,
-      "feedback": "no singing at stray S' note (1102.99-1103.67s) before vocal entry"
-    },
-    {
-      "start": 1107.29,
-      "end": 1107.94,
-      "feedback": "no singing, harmonium Ga bleed tail after 1107.28s vocal release before 1107.94s vocal re-entry"
-    },
-    {
-      "start": 1120.71,
-      "end": 1122.17,
-      "feedback": "no singing, harmonium/tabla interlude (including straddling 1120.71-1120.86s P bleed before 1122.18s vocal re-entry)"
-    },
-    {
-      "start": 1132.98,
-      "end": 1136.7,
-      "feedback": "no singing, bg instruments/tabla/tanpura interlude (including preceding 1132.98-1133.34s bleed tail)"
-    },
-    {
-      "start": 1170.0,
-      "end": 1170.33,
-      "feedback": "no singing, tanpura jawari pause (M/S/R bleed) between 1170.00s vocal D end and 1170.33s vocal M onset"
-    },
-    {
-      "start": 1208.24,
-      "end": 1211.41,
-      "feedback": "no singing, bg instruments/tabla interlude (trimmed after 1208.24s vocal release)"
-    },
-    {
-      "start": 1215.92,
-      "end": 1224.51,
-      "feedback": "no singing, harmonium/tabla/tanpura interlude (before 1224.52s vocal entry)"
-    },
-    {
-      "start": 1229.17,
-      "end": 1230.0,
-      "feedback": "no singing, bg instruments/tanpura pause (before 1230.01s vocal G entry)"
-    },
-    {
-      "start": 1237.88,
-      "end": 1239.44,
-      "feedback": "no singing, tanpura/tabla pause (trimmed right before 1239.44s vocal S entry)"
-    },
-    {
-      "start": 1244.0,
-      "end": 1245.43,
-      "feedback": "no singing, bg instruments/tabla pause (between 1243.99s vocal end and 1245.44s vocal entry)"
-    },
-    {
-      "start": 1251.52,
-      "end": 1252.44,
-      "feedback": "no singing, solo tanpura pause between phrases (before 1252.45s vocal entry)"
-    },
-    {
-      "start": 1255.36,
-      "end": 1255.9,
-      "feedback": "no singing, solo tanpura pause between phrases (between 1255.36s vocal R end and 1255.91s vocal entry)"
-    },
-    {
-      "start": 1259.91,
-      "end": 1260.27,
-      "feedback": "no singing, brief pause between vocal phrases (trimmed before 1260.27s vocal re-entry)"
-    },
-    {
-      "start": 1266.78,
-      "end": 1267.08,
-      "feedback": "no singing, brief tanpura Sa pause between vocal phrases (before 1267.08s vocal G entry)"
-    },
-    {
-      "start": 1270.97,
-      "end": 1274.55,
-      "feedback": "no singing, harmonium/tabla interlude (between 1270.97s vocal M end and 1274.56s vocal D entry)"
-    },
-    {
-      "start": 1281.45,
-      "end": 1282.84,
-      "feedback": "no singing, harmonium/tanpura interlude (before 1282.85s vocal entry)"
-    },
-    {
-      "start": 1289.14,
-      "end": 1290.1,
-      "feedback": "no singing, solo tanpura pause (before 1290.11s vocal R entry)"
-    },
-    {
-      "start": 1304.39,
-      "end": 1304.95,
-      "feedback": "no singing, solo tanpura pause (before 1304.96s vocal entry)"
-    },
-    {
-      "start": 1362.68,
-      "end": 1363.41,
-      "feedback": "no singing, bg instruments only"
-    },
-    {
-      "start": 1366.2,
-      "end": 1367.8,
-      "feedback": "no singing, bg instruments only (covering trailing bleed before 1367.80s vocal P entry)"
-    },
-    {
-      "start": 1377.64,
-      "end": 1379.71,
-      "feedback": "no singing, tanpura pause between 1377.64s vocal S' end and 1379.72s vocal entry"
-    },
-    {
-      "start": 1392.69,
-      "end": 1394.59,
-      "feedback": "no singing, bg instruments only"
-    },
-    {
-      "start": 1398.85,
-      "end": 1399.55,
-      "feedback": "no singing, bg instruments/tanpura pause (between 1398.80s vocal G end and 1399.60s vocal G entry)"
-    },
-    {
-      "start": 1410.61,
-      "end": 1412.57,
-      "feedback": "no singing, bg instruments only (including straddling 1410.61-1410.89s G bleed)"
-    },
-    {
-      "start": 1436.78,
-      "end": 1441.81,
-      "feedback": "no singing, bg instruments/harmonium interlude (before 1441.82s vocal entry)"
-    },
-    {
-      "start": 1457.26,
-      "end": 1461.55,
-      "feedback": "no singing, bg instruments/harmonium interlude (including straddling 1457.26-1457.39s bleed)"
-    },
-    {
-      "start": 1477.54,
-      "end": 1482.17,
-      "feedback": "no singing, fast harmonium taan and tabla interlude throughout (verified by ear, including preceding 1477.54-1478.08s bleed)"
-    },
-    {
-      "start": 1508.86,
-      "end": 1510.86,
-      "feedback": "no singing, bg instruments/tabla interlude (starting right after 1508.86s vocal M end)"
-    },
-    {
-      "start": 1634.87,
-      "end": 1636.56,
-      "feedback": "spoken audience/male exclamation ('wah') during harmonium/tabla interlude, not singing (verified by ear)"
-    },
-    {
-      "start": 1673.8,
-      "end": 1677.3,
-      "why": "verified by ear: closing audience applause after final vocal phrase"
-    }
-  ],
-  "drop_notes": [],
-  "mukhda_verified": [
-    {
-      "sam": 6.761,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 9.911,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 13.195,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 58.791,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 74.785,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 93.69,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 143.895,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 174.754,
-      "part": "sthayi",
-      "note": "Sthayi mukhda 're man samajh', harmonium takes Sam"
-    },
-    {
-      "sam": 193.124,
-      "part": "sthayi",
-      "note": "Aakar resolving into 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 205.314,
-      "part": "antara",
-      "note": "Antara opening 'Hari ke charan' entering at Sam"
-    },
-    {
-      "sam": 211.743,
-      "part": "antara",
-      "note": "Antara opening 'Hari ke charan' entering at Sam"
-    },
-    {
-      "sam": 224.363,
-      "part": "antara",
-      "note": "Antara line 'param sukh paayo re' on Sam"
-    },
-    {
-      "sam": 233.717,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 239.728,
-      "part": "sthayi",
-      "note": "Sthayi mukhda 're man samajh', harmonium takes Sam"
-    },
-    {
-      "sam": 271.831,
-      "part": "sthayi",
-      "note": "Sthayi mukhda 're man samajh', harmonium takes Sam"
-    },
-    {
-      "sam": 335.853,
-      "part": "sthayi",
-      "note": "Fast taan into 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 459.242,
-      "part": "sthayi",
-      "note": "Aakar resolving into 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 462.047,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 464.923,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 587.363,
-      "part": "sthayi",
-      "note": "Aakar resolving into 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 611.728,
-      "part": "sthayi",
-      "note": "Fast taan resolving onto 'baavare' on Sam"
-    },
-    {
-      "sam": 614.396,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 681.03,
-      "part": "sthayi",
-      "note": "Sthayi mukhda tihai 'baavare baavare baavare' on Sam"
-    },
-    {
-      "sam": 683.719,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 686.382,
-      "part": "sthayi",
-      "note": "Clear Sthayi mukhda 'man samajh baavare' on Sam"
-    },
-    {
-      "sam": 688.981,
-      "part": "sthayi",
-      "note": "Final Sthayi tihai 'baavare baavare baavare' on Sam"
-    },
-    {
-      "sam": 838.953,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware repeated across Sam"
-    },
-    {
-      "sam": 841.692,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware resolving onto Sam"
-    },
-    {
-      "sam": 849.96,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware repeated across Sam"
-    },
-    {
-      "sam": 852.816,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware repeated across Sam"
-    },
-    {
-      "sam": 855.535,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 869.557,
-      "part": "sthayi",
-      "note": "kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 872.382,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 875.059,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware repeated across Sam"
-    },
-    {
-      "sam": 877.789,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 911.148,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 913.904,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 927.924,
-      "part": "sthayi",
-      "note": "kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 936.32,
-      "part": "sthayi",
-      "note": "kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 939.043,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 941.794,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 1012.001,
-      "part": "sthayi",
-      "note": "aakar alap resolving onto saanware at Sam"
-    },
-    {
-      "sam": 1023.22,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware resolving onto Sam"
-    },
-    {
-      "sam": 1028.92,
-      "part": "sthayi",
-      "note": "ornamented aai jaiyo re into saanware"
-    },
-    {
-      "sam": 1031.702,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 1034.307,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 1050.665,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 1053.337,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 1072.322,
-      "part": "sthayi",
-      "note": "kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 1080.48,
-      "part": "sthayi",
-      "note": "kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 1083.178,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 1085.808,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware repeated across Sam"
-    },
-    {
-      "sam": 1088.56,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware repeated across Sam"
-    },
-    {
-      "sam": 1115.42,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware resolving onto Sam"
-    },
-    {
-      "sam": 1118.129,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 1120.691,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware onto Sam then harmonium"
-    },
-    {
-      "sam": 1159.194,
-      "part": "antara",
-      "note": "oonchi haveli, main brij ki at Sam"
-    },
-    {
-      "sam": 1193.932,
-      "part": "antara",
-      "note": "Radha rangeeli mero naam resolving onto Sam"
-    },
-    {
-      "sam": 1201.901,
-      "part": "antara",
-      "note": "Radha rangeeli mero naam resolving onto Sam"
-    },
-    {
-      "sam": 1269.684,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware resolving onto Sam"
-    },
-    {
-      "sam": 1332.972,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo onto Sam then harmonium"
-    },
-    {
-      "sam": 1345.742,
-      "part": "sthayi",
-      "note": "kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 1350.996,
-      "part": "sthayi",
-      "note": "Jamuna kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 1356.08,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo saanware across Sam"
-    },
-    {
-      "sam": 1358.574,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo onto Sam then harmonium"
-    },
-    {
-      "sam": 1410.596,
-      "part": "sthayi",
-      "note": "saanware aai jaiyo onto Sam then harmonium"
-    },
-    {
-      "sam": 1451.664,
-      "part": "antara",
-      "note": "chain gavaayi sudh budh khoyi at Sam"
-    },
-    {
-      "sam": 1456.886,
-      "part": "antara",
-      "note": "chain gavaayi onto Sam then harmonium"
-    },
-    {
-      "sam": 1466.98,
-      "part": "antara",
-      "note": "bhayi re deewani sun murali main at Sam"
-    },
-    {
-      "sam": 1472.12,
-      "part": "antara",
-      "note": "bhayi re deewani sudh budh khoyi at Sam"
-    },
-    {
-      "sam": 1477.24,
-      "part": "antara",
-      "note": "chain gavaayi onto Sam then harmonium"
-    },
-    {
-      "sam": 1487.452,
-      "part": "antara",
-      "note": "chain gavaayi sudh budh khoyi at Sam"
-    },
-    {
-      "sam": 1492.609,
-      "part": "antara",
-      "note": "chain gavaayi dhyaan lagyo hai at Sam"
-    },
-    {
-      "sam": 1495.093,
-      "part": "antara",
-      "note": "dhyaan lagyo hai tero naam onto Sam"
-    },
-    {
-      "sam": 1502.81,
-      "part": "antara",
-      "note": "dhyaan lagyo hai tero naam onto Sam"
-    },
-    {
-      "sam": 1640.58,
-      "part": "sthayi",
-      "note": "harmonium then saanware aai jaiyo at Sam"
-    },
-    {
-      "sam": 1645.66,
-      "part": "sthayi",
-      "note": "saanware ho aai jaiyo saanware at Sam"
-    },
-    {
-      "sam": 1648.239,
-      "part": "sthayi",
-      "note": "aai jaiyo saanware resolving onto Sam"
-    },
-    {
-      "sam": 1658.417,
-      "part": "sthayi",
-      "note": "Jamuna kinare mora gaanv resolving onto Sam"
-    },
-    {
-      "sam": 1673.137,
-      "part": "sthayi",
-      "note": "final saanware aai jaiyo resolving onto Sam"
-    }
-  ],
-  "mukhda_rejected": [
-    {
-      "sam": 99.893,
-      "note": "Sargam passage (sa ga ma dha)"
-    },
-    {
-      "sam": 103.035,
-      "note": "Sargam passage (ma dha ga ma dha)"
-    },
-    {
-      "sam": 106.234,
-      "note": "Sargam passage (ga ga ma dha)"
-    },
-    {
-      "sam": 156.527,
-      "note": "Sustained bol-alap on 'maa', no mukhda"
-    },
-    {
-      "sam": 162.676,
-      "note": "Bol-alap on 'ma na aa', no mukhda"
-    },
-    {
-      "sam": 165.807,
-      "note": "Bol-alap on 'aa baa', no mukhda"
-    },
-    {
-      "sam": 168.839,
-      "note": "Bol-alap through Sam; 'man sa' starts after"
-    },
-    {
-      "sam": 177.86,
-      "note": "Bol-alap on 'ma na aa', no mukhda"
-    },
-    {
-      "sam": 183.92,
-      "note": "Bol-alap on 'aa maa', no mukhda"
-    },
-    {
-      "sam": 186.98,
-      "note": "Pure aakar improvisation through Sam"
-    },
-    {
-      "sam": 257.273,
-      "note": "Pure aakar murki/taan through Sam"
-    },
-    {
-      "sam": 260.202,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 289.38,
-      "note": "Aakar taan through Sam"
-    },
-    {
-      "sam": 292.355,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 295.216,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 298.139,
-      "note": "Fast continuous aakar taan through Sam"
-    },
-    {
-      "sam": 300.997,
-      "note": "Fast continuous aakar taan through Sam"
-    },
-    {
-      "sam": 333.042,
-      "note": "Aakar taan through Sam; 'man sam' starts after"
-    },
-    {
-      "sam": 356.297,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 359.08,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 361.92,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 364.783,
-      "note": "Aakar taan through Sam; 'man sam' starts after"
-    },
-    {
-      "sam": 373.279,
-      "note": "High-register prolonged 'baa' bol-alap, no mukhda"
-    },
-    {
-      "sam": 395.994,
-      "note": "Bol-alap / aakar through Sam"
-    },
-    {
-      "sam": 398.86,
-      "note": "Bol-alap on 'maa', no mukhda"
-    },
-    {
-      "sam": 401.73,
-      "note": "Aakar through Sam; 'man sam' starts after"
-    },
-    {
-      "sam": 407.537,
-      "note": "Only 're man' before pause, stops before Sam"
-    },
-    {
-      "sam": 413.4,
-      "note": "Pure aakar improvisation through Sam"
-    },
-    {
-      "sam": 416.34,
-      "note": "Pure aakar improvisation through Sam"
-    },
-    {
-      "sam": 419.28,
-      "note": "Pure aakar improvisation through Sam"
-    },
-    {
-      "sam": 422.08,
-      "note": "Pure aakar improvisation through Sam"
-    },
-    {
-      "sam": 453.549,
-      "note": "Fast aakar taan through Sam"
-    },
-    {
-      "sam": 478.446,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 481.18,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 486.56,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 489.211,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 491.899,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 494.542,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 497.093,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 515.839,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 518.589,
-      "note": "Continuous aakar taan through Sam"
-    },
-    {
-      "sam": 521.28,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 523.92,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 526.596,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 534.645,
-      "note": "Fast aakar taan through Sam; 'man sam' starts after"
-    },
-    {
-      "sam": 550.563,
-      "note": "High-register prolonged 'baa' bol-alap, no mukhda"
-    },
-    {
-      "sam": 561.129,
-      "note": "Sustained bol-alap on 'maa', no mukhda"
-    },
-    {
-      "sam": 566.333,
-      "note": "Pure aakar improvisation through Sam"
-    },
-    {
-      "sam": 584.666,
-      "note": "Aakar through Sam; 'man sam' starts after"
-    },
-    {
-      "sam": 595.52,
-      "note": "Instrumental pause then quiet aakar"
-    },
-    {
-      "sam": 600.956,
-      "note": "Continuous fast aakar taan through Sam"
-    },
-    {
-      "sam": 617.14,
-      "note": "Instrumental pause through Sam then aakar taan"
-    },
-    {
-      "sam": 625.158,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 627.819,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 630.487,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 633.143,
-      "note": "Pure aakar taan through Sam"
-    },
-    {
-      "sam": 651.454,
-      "note": "Aakar through Sam; 'man sam' starts after"
-    },
-    {
-      "sam": 670.161,
-      "note": "Previous 'baavare' ends, pause through Sam, then taan"
-    },
-    {
-      "sam": 847.155,
-      "note": "harmonium solo through Sam, vocal enters after"
-    },
-    {
-      "sam": 891.72,
-      "note": "harmonium then pure aakar alap"
-    },
-    {
-      "sam": 894.5,
-      "note": "pure aakar and sustained syllable"
-    },
-    {
-      "sam": 897.281,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 900.112,
-      "note": "pure aakar alap and sustained syllable"
-    },
-    {
-      "sam": 902.967,
-      "note": "slow sustained bol-alap, no mukhda"
-    },
-    {
-      "sam": 950.068,
-      "note": "harmonium then slow bol-alap on Jamuna"
-    },
-    {
-      "sam": 955.741,
-      "note": "slow bol-alap on Jamuna into aakar"
-    },
-    {
-      "sam": 958.56,
-      "note": "pure aakar alap, no mukhda words"
-    },
-    {
-      "sam": 961.411,
-      "note": "pure aakar alap through Sam"
-    },
-    {
-      "sam": 964.22,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 967.06,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 969.92,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 972.761,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 975.601,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 978.431,
-      "note": "aakar then slow bol-alap on Jamuna"
-    },
-    {
-      "sam": 1006.36,
-      "note": "pure aakar and sustained syllable"
-    },
-    {
-      "sam": 1014.777,
-      "note": "slow bol-alap stretching aai jai through Sam"
-    },
-    {
-      "sam": 1017.56,
-      "note": "slow bol-alap jaiyo re into harmonium"
-    },
-    {
-      "sam": 1047.9,
-      "note": "pure aakar through Sam, saanware next Sam"
-    },
-    {
-      "sam": 1075.047,
-      "note": "pure aakar through Sam, Jamuna at end"
-    },
-    {
-      "sam": 1077.753,
-      "note": "aakar through Sam, sthayi resolves next Sam"
-    },
-    {
-      "sam": 1096.32,
-      "note": "pure aakar alap, no mukhda words"
-    },
-    {
-      "sam": 1107.26,
-      "note": "pure aakar alap and sustained syllable"
-    },
-    {
-      "sam": 1110.0,
-      "note": "slow sustained bol-alap, no mukhda"
-    },
-    {
-      "sam": 1131.497,
-      "note": "pure high-register aakar alap, no words"
-    },
-    {
-      "sam": 1153.58,
-      "note": "harmonium solo through Sam, antara enters after"
-    },
-    {
-      "sam": 1196.59,
-      "note": "aakar melisma on naam through Sam"
-    },
-    {
-      "sam": 1199.249,
-      "note": "aakar through Sam, antara resolves next Sam"
-    },
-    {
-      "sam": 1226.86,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 1232.283,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 1235.013,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1237.722,
-      "note": "pure aakar alap through Sam"
-    },
-    {
-      "sam": 1240.415,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 1243.08,
-      "note": "slow aakar tail of Jamuna"
-    },
-    {
-      "sam": 1245.74,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 1248.4,
-      "note": "slow bol-alap Jamuna kinaare"
-    },
-    {
-      "sam": 1251.061,
-      "note": "slow bol-alap stretching kinaare"
-    },
-    {
-      "sam": 1253.726,
-      "note": "slow bol-alap stretching kinaare into aakar"
-    },
-    {
-      "sam": 1256.367,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1259.097,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1261.783,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1280.361,
-      "note": "pure high-register aakar alap through Sam"
-    },
-    {
-      "sam": 1282.982,
-      "note": "slow bol-alap stretching Jamuna"
-    },
-    {
-      "sam": 1293.72,
-      "note": "slow bol-alap stretching kinaare"
-    },
-    {
-      "sam": 1322.54,
-      "note": "harmonium then pure aakar alap"
-    },
-    {
-      "sam": 1325.195,
-      "note": "pure aakar alap/taan, no words"
-    },
-    {
-      "sam": 1327.799,
-      "note": "pure aakar alap/taan, no words"
-    },
-    {
-      "sam": 1343.156,
-      "note": "aakar through Sam, sthayi starts after Sam"
-    },
-    {
-      "sam": 1392.09,
-      "note": "sustained vowel/aakar into harmonium"
-    },
-    {
-      "sam": 1397.304,
-      "note": "sargam/bol-alap syllables, no mukhda"
-    },
-    {
-      "sam": 1399.96,
-      "note": "sargam and sustained syllable, no mukhda"
-    },
-    {
-      "sam": 1402.67,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1405.36,
-      "note": "pure aakar alap ending on syllable"
-    },
-    {
-      "sam": 1461.94,
-      "note": "harmonium solo through Sam, antara enters after"
-    },
-    {
-      "sam": 1482.347,
-      "note": "harmonium solo through Sam, antara enters after"
-    },
-    {
-      "sam": 1497.683,
-      "note": "aakar melisma on naam through Sam"
-    },
-    {
-      "sam": 1500.202,
-      "note": "aakar through Sam, antara resolves next Sam"
-    },
-    {
-      "sam": 1529.94,
-      "note": "slow high-register bol-alap on Jamuna"
-    },
-    {
-      "sam": 1535.042,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1537.715,
-      "note": "slow bol-alap stretching kinaare"
-    },
-    {
-      "sam": 1540.26,
-      "note": "slow bol-alap stretching kinaare"
-    },
-    {
-      "sam": 1542.82,
-      "note": "aakar then slow bol-alap kinaare"
-    },
-    {
-      "sam": 1545.38,
-      "note": "slow bol-alap stretching kinaare"
-    },
-    {
-      "sam": 1547.914,
-      "note": "aakar then slow bol-alap kinaare"
-    },
-    {
-      "sam": 1550.46,
-      "note": "slow bol-alap stretching kinaare into aakar"
-    },
-    {
-      "sam": 1553.02,
-      "note": "aakar then slow bol-alap kinaare"
-    },
-    {
-      "sam": 1555.6,
-      "note": "slow bol-alap stretching kinaare into aakar"
-    },
-    {
-      "sam": 1558.14,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1560.676,
-      "note": "pure aakar alap, no words"
-    },
-    {
-      "sam": 1563.26,
-      "note": "pure aakar alap, no mukhda words"
-    },
-    {
-      "sam": 1573.94,
-      "note": "harmonium solo through Sam, vocal enters after"
-    },
-    {
-      "sam": 1589.66,
-      "note": "pure aakar alap, no mukhda words"
-    },
-    {
-      "sam": 1592.234,
-      "note": "aakar and sustained syllable bol-alap"
-    },
-    {
-      "sam": 1597.34,
-      "note": "pure aakar alap, no mukhda words"
-    },
-    {
-      "sam": 1605.079,
-      "note": "harmonium then sustained syllable"
-    },
-    {
-      "sam": 1620.7,
-      "note": "pure aakar taan/alap, no words"
-    },
-    {
-      "sam": 1623.269,
-      "note": "pure aakar taan/alap, no mukhda words"
-    },
-    {
-      "sam": 1655.842,
-      "note": "harmonium through Sam, sthayi starts after Sam"
-    }
-  ]
+ "note": "Curated from direct audio verification and listening feedback.",
+ "no_voice": [
+  {
+   "start": 121.88,
+   "end": 125.56,
+   "feedback": "there is no singing at all in this stretch only bg instruments (harmonium?)"
+  },
+  {
+   "start": 144.95,
+   "end": 148.97,
+   "feedback": "there is no singing at all in this stretch only bg instruments (harmonium and tabla; includes straddling bleed note from 144.99s)"
+  },
+  {
+   "start": 159.6,
+   "end": 160.25,
+   "feedback": "breath/tanpura pause between phrases immediately preceding [160.54, 161.04] where vocal Ma starts"
+  },
+  {
+   "start": 316.37,
+   "end": 319.15,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 321.81,
+   "end": 323.7,
+   "feedback": "only bg instruments / tanpura in this stretch, no singing"
+  },
+  {
+   "start": 347.21,
+   "end": 348.34,
+   "feedback": "no singing at all in this stretch, only bg instruments"
+  },
+  {
+   "start": 383.97,
+   "end": 385.77,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 453.66,
+   "end": 454.04,
+   "feedback": "no singing before 454.05s vocal S onset"
+  },
+  {
+   "start": 455.37,
+   "end": 456.34,
+   "feedback": "no singing at all in this stretch, only bg instruments"
+  },
+  {
+   "start": 502.73,
+   "end": 503.39,
+   "feedback": "no singing in this stretch, only bg instruments"
+  },
+  {
+   "start": 508.44,
+   "end": 510.71,
+   "feedback": "no singing in this stretch, only bg instruments"
+  },
+  {
+   "start": 516.74,
+   "end": 517.35,
+   "feedback": "no singing in this stretch, only bg instruments (verified by ear; already clean in dual-stem VAD)"
+  },
+  {
+   "start": 549.23,
+   "end": 550.03,
+   "feedback": "no singing in this stretch, bg instruments only (verified by ear; already clean in dual-stem VAD)"
+  },
+  {
+   "start": 555.6,
+   "end": 556.45,
+   "feedback": "no singing in this stretch before 556.57s vocal entry (verified by ear; already clean in dual-stem VAD)"
+  },
+  {
+   "start": 564.57,
+   "end": 566.32,
+   "feedback": "no singing at all in this stretch, only bg instruments"
+  },
+  {
+   "start": 573.44,
+   "end": 575.13,
+   "feedback": "no singing at all in this stretch, only bg instruments/tanpura decay after 573.27s S' (extended from 574.02s)"
+  },
+  {
+   "start": 593.19,
+   "end": 594.97,
+   "feedback": "no singing in this stretch (trimmed before 594.98s vocal onset)"
+  },
+  {
+   "start": 614.67,
+   "end": 615.45,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 622.92,
+   "end": 623.59,
+   "feedback": "no singing in this stretch (vocals -15 to -28 dB below accompaniment)"
+  },
+  {
+   "start": 631.4,
+   "end": 631.97,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 636.16,
+   "end": 636.9,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 637.17,
+   "end": 639.65,
+   "feedback": "no singing in this stretch (trimmed before vocal onset at end)"
+  },
+  {
+   "start": 642.38,
+   "end": 642.86,
+   "feedback": "no singing, reverb/harmonic bleed tail and pause before 642.87s ascending vocal glide (verified by ear)"
+  },
+  {
+   "start": 659.03,
+   "end": 660.44,
+   "feedback": "no singing in this stretch, only bg instruments"
+  },
+  {
+   "start": 672.58,
+   "end": 674.01,
+   "feedback": "no singing in this stretch at all, only bg instruments"
+  },
+  {
+   "start": 690.5,
+   "end": 702.4,
+   "why": "audience applause, silence, and opening tanpura drone between Malkauns and Khamaj"
+  },
+  {
+   "start": 705.93,
+   "end": 708.2,
+   "feedback": "no singing in this stretch at all, tanpura drone only"
+  },
+  {
+   "start": 714.82,
+   "end": 720.19,
+   "feedback": "no singing in this stretch, bg instruments / tanpura only"
+  },
+  {
+   "start": 725.13,
+   "end": 730.12,
+   "feedback": "no singing in this stretch, tanpura drone only (before 730.12s vocal R)"
+  },
+  {
+   "start": 734.84,
+   "end": 736.96,
+   "feedback": "no singing in this stretch, tanpura drone only (before 736.97s vocal entry)"
+  },
+  {
+   "start": 746.81,
+   "end": 748.08,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 756.93,
+   "end": 757.86,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 766.66,
+   "end": 771.68,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 793.03,
+   "end": 795.52,
+   "feedback": "no singing in this stretch, tanpura drone only (trimmed before 795.52s vocal R)"
+  },
+  {
+   "start": 799.9,
+   "end": 801.32,
+   "feedback": "no singing in this stretch, tanpura drone only (before 801.32s vocal entry)"
+  },
+  {
+   "start": 809.72,
+   "end": 811.27,
+   "feedback": "no singing in this stretch, tanpura drone only"
+  },
+  {
+   "start": 821.04,
+   "end": 822.15,
+   "feedback": "no singing in this stretch, solo tanpura drone only (before 822.15s vocal re-entry)"
+  },
+  {
+   "start": 830.28,
+   "end": 830.78,
+   "feedback": "no singing, solo tanpura pause between vocal phrases"
+  },
+  {
+   "start": 855.68,
+   "end": 858.91,
+   "feedback": "no singing in this stretch, harmonium/tabla interlude (before 858.94s vocal entry)"
+  },
+  {
+   "start": 865.11,
+   "end": 865.64,
+   "feedback": "no singing, bg instruments only (between 865.11s vocal M end and 865.64s vocal G entry)"
+  },
+  {
+   "start": 879.25,
+   "end": 881.94,
+   "feedback": "no singing, harmonium/tabla interlude (before 881.94s vocal entry)"
+  },
+  {
+   "start": 885.43,
+   "end": 885.65,
+   "feedback": "no singing before vocal P onset at 885.65s, bg instruments only"
+  },
+  {
+   "start": 888.66,
+   "end": 889.66,
+   "feedback": "no singing, bg instruments only (between 888.655s vocal P end and 889.66s vocal entry)"
+  },
+  {
+   "start": 893.57,
+   "end": 894.13,
+   "feedback": "no singing, bg instruments only (includes straddling 893.57-893.97s G bleed note)"
+  },
+  {
+   "start": 899.19,
+   "end": 900.05,
+   "feedback": "no singing, bg instruments only (includes straddling 899.19-899.60s S' bleed note)"
+  },
+  {
+   "start": 915.36,
+   "end": 920.07,
+   "feedback": "no singing, harmonium/tabla interlude (before 920.07s vocal entry)"
+  },
+  {
+   "start": 943.24,
+   "end": 948.18,
+   "feedback": "no singing, harmonium/tabla interlude (trimmed right before 948.19s vocal G onset)"
+  },
+  {
+   "start": 952.52,
+   "end": 953.18,
+   "feedback": "no singing, bg instruments only (before 953.23s vocal entry)"
+  },
+  {
+   "start": 970.85,
+   "end": 971.97,
+   "feedback": "no singing, bg instruments/tanpura pause before vocal re-entry"
+  },
+  {
+   "start": 977.32,
+   "end": 978.03,
+   "feedback": "no singing at stray S note (977.32-978.03s) before vocal G"
+  },
+  {
+   "start": 989.38,
+   "end": 993.5,
+   "feedback": "no singing in this stretch, bg instruments only (includes straddling 989.38-989.55s D bleed)"
+  },
+  {
+   "start": 997.39,
+   "end": 999.7,
+   "feedback": "no singing, bg instruments only (before 999.74s vocal entry)"
+  },
+  {
+   "start": 1005.49,
+   "end": 1006.27,
+   "feedback": "no singing, bg instruments only"
+  },
+  {
+   "start": 1018.7,
+   "end": 1019.62,
+   "feedback": "no singing, instruments only (includes straddling 1018.70-1018.85s S bleed)"
+  },
+  {
+   "start": 1023.25,
+   "end": 1024.12,
+   "feedback": "no singing, stray S' bleed (1023.25-1024.11s) before 1024.18s vocal entry"
+  },
+  {
+   "start": 1035.5,
+   "end": 1037.82,
+   "feedback": "no singing, bg instruments only (before 1037.82s vocal G entry)"
+  },
+  {
+   "start": 1041.71,
+   "end": 1043.25,
+   "feedback": "no singing, bg instruments only (before 1043.31s vocal entry)"
+  },
+  {
+   "start": 1054.72,
+   "end": 1057.42,
+   "feedback": "no singing, bg instruments only (before 1057.43s vocal entry)"
+  },
+  {
+   "start": 1067.95,
+   "end": 1068.51,
+   "feedback": "no singing, bg instruments only (trimmed right before 1068.51s vocal M onset)"
+  },
+  {
+   "start": 1091.2,
+   "end": 1092.76,
+   "feedback": "no singing, bg instruments only (includes straddling 1091.20-1091.85s n bleed)"
+  },
+  {
+   "start": 1096.57,
+   "end": 1098.33,
+   "feedback": "no singing, bg instruments only (before 1098.43s vocal entry)"
+  },
+  {
+   "start": 1102.99,
+   "end": 1103.67,
+   "feedback": "no singing at stray S' note (1102.99-1103.67s) before vocal entry"
+  },
+  {
+   "start": 1107.29,
+   "end": 1107.94,
+   "feedback": "no singing, harmonium Ga bleed tail after 1107.28s vocal release before 1107.94s vocal re-entry"
+  },
+  {
+   "start": 1120.71,
+   "end": 1122.17,
+   "feedback": "no singing, harmonium/tabla interlude (including straddling 1120.71-1120.86s P bleed before 1122.18s vocal re-entry)"
+  },
+  {
+   "start": 1132.98,
+   "end": 1136.7,
+   "feedback": "no singing, bg instruments/tabla/tanpura interlude (including preceding 1132.98-1133.34s bleed tail)"
+  },
+  {
+   "start": 1170.0,
+   "end": 1170.33,
+   "feedback": "no singing, tanpura jawari pause (M/S/R bleed) between 1170.00s vocal D end and 1170.33s vocal M onset"
+  },
+  {
+   "start": 1208.24,
+   "end": 1211.41,
+   "feedback": "no singing, bg instruments/tabla interlude (trimmed after 1208.24s vocal release)"
+  },
+  {
+   "start": 1215.92,
+   "end": 1224.51,
+   "feedback": "no singing, harmonium/tabla/tanpura interlude (before 1224.52s vocal entry)"
+  },
+  {
+   "start": 1229.17,
+   "end": 1230.0,
+   "feedback": "no singing, bg instruments/tanpura pause (before 1230.01s vocal G entry)"
+  },
+  {
+   "start": 1237.88,
+   "end": 1239.44,
+   "feedback": "no singing, tanpura/tabla pause (trimmed right before 1239.44s vocal S entry)"
+  },
+  {
+   "start": 1244.0,
+   "end": 1245.43,
+   "feedback": "no singing, bg instruments/tabla pause (between 1243.99s vocal end and 1245.44s vocal entry)"
+  },
+  {
+   "start": 1251.52,
+   "end": 1252.44,
+   "feedback": "no singing, solo tanpura pause between phrases (before 1252.45s vocal entry)"
+  },
+  {
+   "start": 1255.36,
+   "end": 1255.9,
+   "feedback": "no singing, solo tanpura pause between phrases (between 1255.36s vocal R end and 1255.91s vocal entry)"
+  },
+  {
+   "start": 1259.91,
+   "end": 1260.27,
+   "feedback": "no singing, brief pause between vocal phrases (trimmed before 1260.27s vocal re-entry)"
+  },
+  {
+   "start": 1266.78,
+   "end": 1267.08,
+   "feedback": "no singing, brief tanpura Sa pause between vocal phrases (before 1267.08s vocal G entry)"
+  },
+  {
+   "start": 1270.97,
+   "end": 1274.55,
+   "feedback": "no singing, harmonium/tabla interlude (between 1270.97s vocal M end and 1274.56s vocal D entry)"
+  },
+  {
+   "start": 1281.45,
+   "end": 1282.84,
+   "feedback": "no singing, harmonium/tanpura interlude (before 1282.85s vocal entry)"
+  },
+  {
+   "start": 1289.14,
+   "end": 1290.1,
+   "feedback": "no singing, solo tanpura pause (before 1290.11s vocal R entry)"
+  },
+  {
+   "start": 1304.39,
+   "end": 1304.95,
+   "feedback": "no singing, solo tanpura pause (before 1304.96s vocal entry)"
+  },
+  {
+   "start": 1362.68,
+   "end": 1363.41,
+   "feedback": "no singing, bg instruments only"
+  },
+  {
+   "start": 1366.2,
+   "end": 1367.8,
+   "feedback": "no singing, bg instruments only (covering trailing bleed before 1367.80s vocal P entry)"
+  },
+  {
+   "start": 1377.64,
+   "end": 1379.71,
+   "feedback": "no singing, tanpura pause between 1377.64s vocal S' end and 1379.72s vocal entry"
+  },
+  {
+   "start": 1392.69,
+   "end": 1394.59,
+   "feedback": "no singing, bg instruments only"
+  },
+  {
+   "start": 1398.85,
+   "end": 1399.55,
+   "feedback": "no singing, bg instruments/tanpura pause (between 1398.80s vocal G end and 1399.60s vocal G entry)"
+  },
+  {
+   "start": 1410.61,
+   "end": 1412.57,
+   "feedback": "no singing, bg instruments only (including straddling 1410.61-1410.89s G bleed)"
+  },
+  {
+   "start": 1436.78,
+   "end": 1441.81,
+   "feedback": "no singing, bg instruments/harmonium interlude (before 1441.82s vocal entry)"
+  },
+  {
+   "start": 1457.26,
+   "end": 1461.55,
+   "feedback": "no singing, bg instruments/harmonium interlude (including straddling 1457.26-1457.39s bleed)"
+  },
+  {
+   "start": 1477.54,
+   "end": 1482.17,
+   "feedback": "no singing, fast harmonium taan and tabla interlude throughout (verified by ear, including preceding 1477.54-1478.08s bleed)"
+  },
+  {
+   "start": 1508.86,
+   "end": 1510.86,
+   "feedback": "no singing, bg instruments/tabla interlude (starting right after 1508.86s vocal M end)"
+  },
+  {
+   "start": 1634.87,
+   "end": 1636.56,
+   "feedback": "spoken audience/male exclamation ('wah') during harmonium/tabla interlude, not singing (verified by ear)"
+  },
+  {
+   "start": 1673.8,
+   "end": 1677.3,
+   "why": "verified by ear: closing audience applause after final vocal phrase"
+  }
+ ],
+ "drop_notes": []
 }

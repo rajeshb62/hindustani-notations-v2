@@ -1,35 +1,15 @@
 {
   "no_voice": [
-    {
-      "start": 0.0,
-      "end": 35.27,
-      "why": "announcer introducing singer, raga and accompanists: speech, not singing"
-    }
+    {"start": 0.0, "end": 35.27, "why": "announcer introducing singer, raga and accompanists: speech, not singing"}
   ],
   "drop_notes": [],
   "sahitya": [
-    {
-      "start": 847.0,
-      "end": 852.0,
-      "feedback": "14:08-14:11 not sargam (listener, 2026-12-03)"
-    },
-    {
-      "start": 1683.0,
-      "end": 1688.0,
-      "feedback": "28:04-28:07 not sargam (listener, 2026-12-03)"
-    }
+    {"start": 847.0, "end": 852.0, "feedback": "14:08-14:11 not sargam (listener, 2026-12-03)"},
+    {"start": 1683.0, "end": 1688.0, "feedback": "28:04-28:07 not sargam (listener, 2026-12-03)"}
   ],
   "voice_in_accompaniment": [
-    {
-      "start": 354.37,
-      "end": 361.07,
-      "feedback": "singer is singing in this entire stretch, low notes right through (listener, 2026-12-03)"
-    },
-    {
-      "start": 362.74,
-      "end": 365.88,
-      "feedback": "singer is singing right through this stretch, no gaps (listener, 2026-12-03)"
-    }
+    {"start": 354.37, "end": 361.07, "feedback": "singer is singing in this entire stretch, low notes right through (listener, 2026-12-03)"},
+    {"start": 362.74, "end": 365.88, "feedback": "singer is singing right through this stretch, no gaps (listener, 2026-12-03)"}
   ],
   "tihai": [
     {
@@ -37,152 +17,8 @@
       "end": 1236.52,
       "sam": 1236.368,
       "period_s": 1.48,
-      "pulses": [
-        1231.05,
-        1232.56,
-        1233.98
-      ],
+      "pulses": [1231.05, 1232.56, 1233.98],
       "why": "3-fold 'kaise' bol tihai closing vilambit Ektaal bada khayal into mukhda pickup -> Sam at 20:36.37"
-    }
-  ],
-  "mukhda_verified": [
-    {
-      "sam": 902.945,
-      "part": "antara",
-      "note": "clear antara sun ri sakhi on Sam"
-    },
-    {
-      "sam": 1002.845,
-      "part": "antara",
-      "note": "clear antara sun ri sakhi on Sam"
-    },
-    {
-      "sam": 1294.785,
-      "part": "sthayi",
-      "note": "bol-baant nind jaaye resolving on Sam"
-    },
-    {
-      "sam": 1390.421,
-      "part": "antara",
-      "note": "clear antara thaare kaaran nahaai dhoyi"
-    },
-    {
-      "sam": 1426.833,
-      "part": "antara",
-      "note": "clear antara kaun sautan sang nehaa"
-    },
-    {
-      "sam": 1610.582,
-      "part": "antara",
-      "note": "clear antara thaare kaaran nahaai dhoyi"
-    },
-    {
-      "sam": 1678.312,
-      "part": "antara",
-      "note": "clear antara motiyan maang bhari"
-    },
-    {
-      "sam": 1684.929,
-      "part": "antara",
-      "note": "clear antara kaun sautan sang nehaa"
-    }
-  ],
-  "mukhda_rejected": [
-    {
-      "sam": 327.75,
-      "note": "pure vilambit aakar alap no words"
-    },
-    {
-      "sam": 437.596,
-      "note": "brief vowel alap no mukhda words"
-    },
-    {
-      "sam": 543.647,
-      "note": "slow vowel alap no words"
-    },
-    {
-      "sam": 700.419,
-      "note": "slow vowel alap no words"
-    },
-    {
-      "sam": 752.001,
-      "note": "slow humming and vowel alap"
-    },
-    {
-      "sam": 952.932,
-      "note": "high-register vowel alap no words"
-    },
-    {
-      "sam": 1144.262,
-      "note": "fast vowel taan without mukhda words"
-    },
-    {
-      "sam": 1249.903,
-      "note": "harmonium and tabla only through Sam"
-    },
-    {
-      "sam": 1309.971,
-      "note": "sustained vowel and tabla no words"
-    },
-    {
-      "sam": 1347.286,
-      "note": "harmonium and tabla only through Sam"
-    },
-    {
-      "sam": 1361.938,
-      "note": "non-mukhda sthayi line jhanjarwa bajan"
-    },
-    {
-      "sam": 1397.826,
-      "note": "harmonium and tabla only through Sam"
-    },
-    {
-      "sam": 1510.07,
-      "note": "fast vowel taan no words"
-    },
-    {
-      "sam": 1523.6,
-      "note": "brief mori then tabla harmonium only"
-    },
-    {
-      "sam": 1570.157,
-      "note": "vowel alap and tabla no words"
-    },
-    {
-      "sam": 1617.257,
-      "note": "humming then tabla harmonium only"
-    },
-    {
-      "sam": 1630.759,
-      "note": "sustained vowel alap no words"
-    },
-    {
-      "sam": 1637.75,
-      "note": "sustained high vowel alap no words"
-    },
-    {
-      "sam": 1644.734,
-      "note": "high-Sa bol-alap on single word thaare"
-    },
-    {
-      "sam": 1730.98,
-      "note": "partial chhedo na then pause and aakar"
-    },
-    {
-      "sam": 1803.933,
-      "note": "non-mukhda sthayi line mori jhanjarwa bajan"
-    },
-    {
-      "sam": 1818.641,
-      "note": "sustained closing aakar on Sa"
-    },
-    {
-      "sam": 1823.625,
-      "note": "sustained closing aakar on Sa"
-    },
-    {
-      "sam": 1828.37,
-      "note": "sustained closing hum and tanpura"
     }
   ]
 }
