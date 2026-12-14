@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import soundfile as sf
@@ -20,7 +23,9 @@ from pipeline.audit_sam import (
 from pipeline.phonetic_roll import (
     _extract_utterances,
     clean_words,
+    phonetic_roll_path,
     scan_section_for_phrase,
+    spot_phrase_on_roll,
 )
 from pipeline.rhythm_roll import (
     KIND_DAYAN_DRY,
@@ -111,6 +116,57 @@ class TestPhoneticRollHelpers(unittest.TestCase):
     def test_scan_empty_words_returns_empty(self):
         dummy = {"fps": 50.0, "log_probs": np.zeros((100, 28), dtype=np.float16), "vocal_rms": np.zeros(100, dtype=np.float32)}
         self.assertEqual(scan_section_for_phrase(dummy, 0.0, 2.0, []), [])
+
+    def test_phonetic_roll_path_shares_symlink_dir(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            shared_work = root / "shared" / "work"
+            shared_work.mkdir(parents=True)
+            real_wav = shared_work / "vocals.wav"
+            real_wav.write_bytes(b"RIFF")
+
+            # Worktree with symlinked vocals.wav resolves cache beside real vocals.wav
+            wt_rec = root / "wt" / "rec"
+            (wt_rec / "work").mkdir(parents=True)
+            (wt_rec / "work" / "vocals.wav").symlink_to(real_wav)
+            self.assertEqual(phonetic_roll_path(wt_rec), real_wav.resolve().parent / "phonetic_roll.npz")
+
+            # Existing real local phonetic_roll.npz takes precedence over symlink target
+            local_roll = wt_rec / "work" / "phonetic_roll.npz"
+            local_roll.write_bytes(b"local")
+            self.assertEqual(phonetic_roll_path(wt_rec), local_roll)
+
+            # Non-symlinked recording uses its own local work directory
+            plain_rec = root / "plain" / "rec"
+            (plain_rec / "work").mkdir(parents=True)
+            (plain_rec / "work" / "vocals.wav").write_bytes(b"RIFF")
+            self.assertEqual(phonetic_roll_path(plain_rec), plain_rec / "work" / "phonetic_roll.npz")
+
+    def test_spot_phrase_on_roll_guards(self):
+        roll = {
+            "fps": 50.0,
+            "log_probs": np.zeros((100, 28), dtype=np.float16),
+            "vocal_rms": np.full(100, 0.1, dtype=np.float32),
+        }
+        # Early NumPy guards (run without importing torch)
+        self.assertIsNone(spot_phrase_on_roll(roll, 0.0, 2.0, []))
+        self.assertIsNone(spot_phrase_on_roll(roll, 0.0, 0.1, ["karam"]))
+        self.assertIsNone(spot_phrase_on_roll(roll, 0.0, 0.5, ["karam"], min_dur_s=1.0))
+        silent = {**roll, "vocal_rms": np.zeros(100, dtype=np.float32)}
+        self.assertIsNone(spot_phrase_on_roll(silent, 0.0, 2.0, ["karam"]))
+
+        # Post-tokenizer & aligner exception guards (works even without torch installed)
+        fake_torch = types.SimpleNamespace(from_numpy=lambda arr: arr)
+        with mock.patch.dict(sys.modules, {"torch": fake_torch}):
+            # Empty tokenized result -> None
+            with mock.patch("pipeline.phonetic_roll._get_tokenizer_aligner", return_value=(lambda ws: [[] for _ in ws], lambda em, t: [])):
+                self.assertIsNone(spot_phrase_on_roll(roll, 0.0, 2.0, ["---"]))
+            # Missing vocal_rms + aligner exception -> None (no crash)
+            no_rms = {"fps": 50.0, "log_probs": np.zeros((100, 29), dtype=np.float16)}
+            def _boom(_em, _toks):
+                raise RuntimeError("alignment failed")
+            with mock.patch("pipeline.phonetic_roll._get_tokenizer_aligner", return_value=(lambda ws: [[1, 2] for _ in ws], _boom)):
+                self.assertIsNone(spot_phrase_on_roll(no_rms, 0.0, 2.0, ["karam"]))
 
 
 class TestAuditSam(unittest.TestCase):
