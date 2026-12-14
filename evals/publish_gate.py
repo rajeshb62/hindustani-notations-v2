@@ -215,6 +215,15 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
                         o0, o1 = occ.get("start"), occ.get("end")
                         if o0 is not None and o1 is not None and float(o0) > float(o1):
                             errors.append(f"bandish.json sections[{si}].occurrences[{oi}] start > end")
+                    for li, locc in enumerate(sec.get("line_occurrences") or []):
+                        l0, l1 = locc.get("start"), locc.get("end")
+                        if l0 is not None and l1 is not None and float(l0) > float(l1):
+                            errors.append(f"bandish.json sections[{si}].line_occurrences[{li}] start > end")
+                        if locc.get("part") not in ("sthayi", "antara"):
+                            errors.append(f"bandish.json sections[{si}].line_occurrences[{li}] invalid part")
+                        lidx = locc.get("line_idx")
+                        if not isinstance(lidx, int) or lidx < 0:
+                            errors.append(f"bandish.json sections[{si}].line_occurrences[{li}] invalid line_idx")
         except ValueError as exc:
             errors.append(f"invalid bandish.json: {exc}")
 
