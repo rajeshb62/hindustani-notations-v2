@@ -1024,7 +1024,7 @@ class DynamicsAndGlide(unittest.TestCase):
         gamaks = detect_gamaks(contour, env_arr, 0.02)
         self.assertTrue(any(9.8 <= g["start"] <= 10.5 for g in gamaks), gamaks)
 
-        tihais = detect_tihais(contour, env_arr, 0.02, [20.0], 24.0)
+        tihais = detect_tihais(contour, [20.0], 24.0)
         self.assertEqual(len(tihais), 1, tihais)
         self.assertAlmostEqual(tihais[0]["period_s"], 1.5, delta=0.1)
 
@@ -1107,12 +1107,10 @@ class DynamicsAndGlide(unittest.TestCase):
         import numpy as np
         from pipeline.analyze_performance import (
             detect_phases,
-            detect_tihais,
             extract_contour_features,
             extract_phonetic_features,
             extract_rhythm_features,
         )
-        from pipeline.rhythm_roll import KIND_DHA_DHIN
 
         # 1. Pitch-synchronized slow Sargam (3.5 notes/s) vs unsynchronized bandish words
         dur = 50.0
@@ -1154,24 +1152,11 @@ class DynamicsAndGlide(unittest.TestCase):
 
         perf = {"raga": "todi", "swara_positions": sw_c, "contour": {"step": c_step, "runs": [[0.0, c_arr.tolist()]]}}
         pr = {"log_probs": lp, "fps": fps, "labels": labels, "vocal_rms": np.full(T, 0.1, dtype=np.float32)}
-        # Rhythm roll: silent tabla 0-10s (Alap), steady resonant Dha strokes 10-50s (metered)
-        rfps = 100.0
-        n_r = int(dur * rfps)
-        dha_sc = np.zeros(n_r, dtype=np.float32)
-        dha_sc[int(10 * rfps) :] = 0.6
-        st_t = np.arange(10.5, 49.5, 1.0, dtype=np.float64)
-        rr = {
-            "fps": rfps,
-            "dha_score": dha_sc,
-            "dayan_flux": dha_sc,
-            "perc_energy": dha_sc,
-            "stroke_t": st_t,
-            "stroke_kind": np.full(st_t.size, KIND_DHA_DHIN, dtype=np.int8),
-        }
+        # Tracked Sams start at 11s -> 0-9s is unmetered Alap, 9-50s is metered
         sams = [{"t": float(t), "cycle_s": 10.0, "taal": "jhaptaal"} for t in (11.0, 21.0, 31.0, 41.0)]
         cf = extract_contour_features(perf, dur, phonetic_fps=fps)
-        pf = extract_phonetic_features(pr, cf["sw_gi_grid"], dur, sams=[s["t"] for s in sams])
-        rf = extract_rhythm_features(rr, sams, [], dur)
+        pf = extract_phonetic_features(pr, cf["sw_gi_grid"], dur)
+        rf = extract_rhythm_features(sams, [], dur)
         phases = detect_phases(perf, sams, [], pf, dur, rhythm=rf, contour_feat=cf)
 
         self.assertTrue(any(p["type"] == "alap" and p["end"] <= 12.0 for p in phases), phases)
@@ -1808,9 +1793,9 @@ class TapPropagation(unittest.TestCase):
         from pipeline.align_bandish import (
             _discover_antara_start,
             _extract_line_variants,
-            _find_mukhda_line_idx,
             _l2_window_is_non_bol,
         )
+        from pipeline.analyze_performance import _mukhda_line_idx
 
         # Sliding breath-sized sub-phrases for long lines
         vs = _extract_line_variants("Allah ke saamne jab jaaoge, tab poochhenge ye baat")
@@ -1826,7 +1811,7 @@ class TapPropagation(unittest.TestCase):
                 {"text": "Maan ghate to kaa ghat jaaye, pi ke darshan paaiye"},
             ],
         }
-        self.assertEqual(_find_mukhda_line_idx(sec, sec["sthayi"]), 1)
+        self.assertEqual(_mukhda_line_idx(sec), 1)
 
         # Layer-2 Sargam/Aakaar guard rejects pure sargam/aakaar windows, allows bol windows
         utts = [
@@ -1842,13 +1827,12 @@ class TapPropagation(unittest.TestCase):
             {"start": 210.0, "end": 215.0, "part": "antara", "line_idx": 0, "score": 0.42},
             {"start": 240.0, "end": 245.0, "part": "antara", "line_idx": 1, "score": 0.45},
         ]
-        self.assertAlmostEqual(_discover_antara_start(sec, line_occs, [], [], 0.0, 500.0), 210.0)
+        self.assertAlmostEqual(_discover_antara_start(sec, line_occs, 0.0, 500.0), 210.0)
 
     def test_align_bandish_cycle_normalized_melodic_template(self):
         import numpy as np
         from pipeline.align_bandish import (
             _compute_local_cycles,
-            _pitch_slice,
             _pitch_slice_scaled,
             _tempo_scale,
         )
@@ -1872,13 +1856,13 @@ class TapPropagation(unittest.TestCase):
             vals = np.linspace(0.0, 700.0, 36)
             for t, v in zip(ts, vals):
                 pgrid[int(round(t / dt))] = v
-        # At scale=1.0, scaled slice reproduces _pitch_slice bit-for-bit
-        ref_fix = _pitch_slice(pgrid, 10.0 - 2.8, 10.0 + 0.8)
+        # At scale=1.0, scaled slice reproduces direct grid slice bit-for-bit
+        ref_fix = pgrid[72:108]
         ref_scl = _pitch_slice_scaled(pgrid, 10.0, 2.8, 0.8, 1.0, 36)
         self.assertTrue(np.allclose(ref_fix, ref_scl, equal_nan=True))
         # Fast cycle at scale=0.70 locks closely onto anchor template (far tighter than unscaled)
         fast_scl = _pitch_slice_scaled(pgrid, 40.0, 2.8, 0.8, 0.70, 36)
-        fast_fix = _pitch_slice(pgrid, 40.0 - 2.8, 40.0 + 0.8)
+        fast_fix = _pitch_slice_scaled(pgrid, 40.0, 2.8, 0.8, 1.0, 36)
         v_s = np.isfinite(ref_scl) & np.isfinite(fast_scl)
         v_f = np.isfinite(ref_fix) & np.isfinite(fast_fix)
         self.assertLess(float(np.mean(np.abs(fast_scl[v_s] - ref_scl[v_s]))), 25.0)
@@ -1979,13 +1963,10 @@ class TapPropagation(unittest.TestCase):
         self.assertGreaterEqual(float(up["utt_bol_guard"][11]), 3.0)
         self.assertGreaterEqual(float(up["utt_bol_guard"][21]), 2.0)
 
-        # 2. 3s leading/trailing remainders, per-second tarana_mask, cross-boundary Mukhda,
-        #    and voiced-only l2_sarg_frac inside a taan with 2s silence
-        n_sec = 70
-        voiced_s = np.full(n_sec, 0.95, dtype=np.float32)
-        voiced_s[52:54] = 0.0  # 2s breath silence inside 9s taan (50..59)
+        # 2. Per-second tarana_mask allows carving a pre-tarana Mukhda inside a vistar whose tail enters a tarana
+        n_sec = 45
         cf = {
-            "voiced_s": voiced_s,
+            "voiced_s": np.full(n_sec, 0.95, dtype=np.float32),
             "vel_c": np.full(n_sec, 900.0, dtype=np.float32),
             "trans_cnt": np.full(n_sec, 5.0, dtype=np.float32),
             "min_c": np.zeros(n_sec, dtype=np.float32),
@@ -2001,46 +1982,12 @@ class TapPropagation(unittest.TestCase):
             "cons_rate": np.full(n_sec, 2.5, dtype=np.float32),
             "ou_vowel_frac": np.full(n_sec, 0.04, dtype=np.float32),
             "hard_other_frac": np.full(n_sec, 0.25, dtype=np.float32),
-            "mukhda_sim": np.zeros(n_sec, dtype=np.float32),
         }
-        utt_sarg = np.zeros(n_sec, dtype=np.float32)
-        utt_sarg[54:59] = 1.75  # 5/7 voiced = 71.4% >= 70%, while 5/9 total = 55.6%
-        priors = {
-            "has_l2": np.array(1, dtype=np.int8),
-            "utt_edge": np.zeros(n_sec, dtype=bool),
-            "utt_sargam": utt_sarg,
-            "utt_bol_guard": np.zeros(n_sec, dtype=np.float32),
-            "utt_bol_alap": np.zeros(n_sec, dtype=np.float32),
-            "utt_bol_taan": np.zeros(n_sec, dtype=np.float32),
-        }
-        coarse = [
-            {"start": 0.0, "end": 5.0, "type": "taan", "label": "Taan", "conf": 0.8},
-            # 3s leading (5..8) + 4s bandish (8..12) + 3s trailing (12..15)
-            {"start": 5.0, "end": 15.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
-            {"start": 15.0, "end": 22.0, "type": "taan", "label": "Taan", "conf": 0.8},
-            # Pre-tarana Mukhda (23..27) inside vistar (22..38) whose tail crosses tarana (31..40)
-            {"start": 22.0, "end": 38.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
-            # Cross-boundary Mukhda (43..46) split between vistar (38..45) and taan (45..50)
-            {"start": 38.0, "end": 45.0, "type": "vistar", "label": "Vistar", "conf": 0.85},
-            {"start": 45.0, "end": 50.0, "type": "taan", "label": "Taan", "conf": 0.8},
-            # Taan with 2s silence + 5s L2 sargam -> sargam_taan (not bol_taan)
-            {"start": 50.0, "end": 59.0, "type": "taan", "label": "Taan", "conf": 0.75},
-        ]
-        bw = [(8.0, 12.0, 0.45), (23.0, 27.0, 0.40), (43.0, 46.0, 0.42)]
+        coarse = [{"start": 20.0, "end": 40.0, "type": "vistar", "label": "Vistar", "conf": 0.85}]
         spec = specialize_phases(
-            coarse, cf, ph, [], utterance_priors=priors, bandish_words=bw, tarana_ranges=[(31.0, 40.0)]
+            coarse, cf, ph, [], bandish_words=[(23.0, 27.0, 0.40)], tarana_ranges=[(31.0, 40.0)]
         )
-        # No 3s gap at 5..8 or 12..15
-        covered = np.zeros(n_sec, dtype=bool)
-        for p in spec:
-            covered[int(p["start"]) : int(p["end"])] = True
-        self.assertTrue(bool(np.all(covered[5:15])), spec)
-        # Pre-tarana Mukhda 23..27 carved despite tarana starting at 31
         self.assertTrue(any(p["type"] == "bandish" and p["start"] <= 23.0 and p["end"] >= 27.0 for p in spec), spec)
-        # Cross-boundary Mukhda 43..46 carved cleanly
-        self.assertTrue(any(p["type"] == "bandish" and p["start"] <= 43.0 and p["end"] >= 46.0 for p in spec), spec)
-        # Voiced-only l2_sarg_frac promotes 50..59 to sargam_taan, not bol_taan
-        self.assertTrue(any(p["type"] == "sargam_taan" and p["start"] == 50.0 and p["end"] == 59.0 for p in spec), spec)
 
     def test_build_pitch_grid_half_bin_alignment(self):
         import numpy as np
@@ -2064,11 +2011,7 @@ class TapPropagation(unittest.TestCase):
         import json, tempfile
         from pathlib import Path
         import numpy as np
-        from pipeline.analyze_performance import (
-            bandish_word_ranges,
-            mid_cycle_mukhda_ranges,
-            specialize_phases,
-        )
+        from pipeline.analyze_performance import bandish_word_ranges, specialize_phases
 
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)
@@ -2086,9 +2029,9 @@ class TapPropagation(unittest.TestCase):
                             {"start": 45.0, "end": 49.0, "sam": 48.0, "score": 0.45},
                         ],
                         "line_occurrences": [
-                            # Mid-cycle sthayi[0] (sam=None) -> NOT bandish (goes to mid_cycle_mukhda_ranges)
+                            # Mid-cycle sthayi[0] (sam=None) -> NOT bandish
                             {"start": 5.0, "end": 10.0, "part": "sthayi", "line_idx": 0, "score": 0.55},
-                            # Mid-cycle sthayi[0] fast run -> NOT bandish (bol_taan)
+                            # Mid-cycle sthayi[0] fast run -> NOT bandish
                             {"start": 16.0, "end": 21.0, "part": "sthayi", "line_idx": 0, "score": 0.48},
                             # Non-mukhda sthayi[1] -> stays bandish
                             {"start": 30.0, "end": 35.0, "part": "sthayi", "line_idx": 1, "score": 0.65},
@@ -2100,8 +2043,6 @@ class TapPropagation(unittest.TestCase):
             }
             (d / "bandish.json").write_text(json.dumps(bandish))
             bw, _ = bandish_word_ranges(d)
-            mm = mid_cycle_mukhda_ranges(d)
-            self.assertEqual(len(mm), 2)
             # Only sthayi[1] (30..35) and Sam-anchored Mukhda (45..49) enter bandish_word_ranges
             self.assertFalse(any(a <= 7.0 <= b for a, b, _ in bw))
             self.assertFalse(any(a <= 18.0 <= b for a, b, _ in bw))
@@ -2109,11 +2050,9 @@ class TapPropagation(unittest.TestCase):
             self.assertTrue(any(a <= 47.0 <= b for a, b, _ in bw))
 
             n_sec = 60
-            vel = np.full(n_sec, 900.0, dtype=np.float32)
-            vel[16:21] = 2400.0
             cf = {
                 "voiced_s": np.full(n_sec, 0.95, dtype=np.float32),
-                "vel_c": vel,
+                "vel_c": np.full(n_sec, 900.0, dtype=np.float32),
                 "trans_cnt": np.full(n_sec, 4.0, dtype=np.float32),
                 "min_c": np.zeros(n_sec, dtype=np.float32),
                 "max_c": np.full(n_sec, 1000.0, dtype=np.float32),
@@ -2125,12 +2064,10 @@ class TapPropagation(unittest.TestCase):
                 "cons_rate": np.full(n_sec, 2.0, dtype=np.float32),
                 "ou_vowel_frac": np.zeros(n_sec, dtype=np.float32),
                 "hard_other_frac": np.zeros(n_sec, dtype=np.float32),
-                "mukhda_sim": np.zeros(n_sec, dtype=np.float32),
             }
             coarse = [{"start": 0.0, "end": 60.0, "type": "vistar", "label": "Vistar", "conf": 0.9}]
-            spec = specialize_phases(coarse, cf, ph, [], bandish_words=bw, mid_mukhda_words=mm)
-            self.assertTrue(any(p["type"] == "bol_alap" and p["start"] == 5.0 and p["end"] == 10.0 for p in spec), spec)
-            self.assertTrue(any(p["type"] == "bol_taan" and p["start"] == 16.0 and p["end"] == 21.0 for p in spec), spec)
+            spec = specialize_phases(coarse, cf, ph, [], bandish_words=bw)
+            self.assertFalse(any(p["type"] == "bandish" and p["start"] < 25.0 for p in spec), spec)
             self.assertTrue(any(p["type"] == "bandish" and p["start"] == 30.0 and p["end"] == 35.0 for p in spec), spec)
             self.assertTrue(any(p["type"] == "bandish" and p["start"] == 45.0 and p["end"] == 49.0 for p in spec), spec)
 
