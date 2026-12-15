@@ -4,7 +4,7 @@
   {
    "laya": "ati-vilambit",
    "taal": "ektaal",
-   "start": 160,
+   "start": 155,
    "end": 2753,
    "mukhda": "Raajan ke tum raaja",
    "sam_word": "raaja",
@@ -124,6 +124,48 @@
      "score": 0.469
     },
     {
+     "sam": 1676.651,
+     "start": 1671.07,
+     "end": 1677.651,
+     "score": 0.321,
+     "part": "antara"
+    },
+    {
+     "sam": 1748.727,
+     "start": 1743.29,
+     "end": 1749.727,
+     "score": 0.54,
+     "part": "antara"
+    },
+    {
+     "sam": 1820.784,
+     "start": 1814.81,
+     "end": 1821.784,
+     "score": 0.375,
+     "part": "antara"
+    },
+    {
+     "sam": 1892.86,
+     "start": 1886.73,
+     "end": 1893.86,
+     "score": 0.24,
+     "part": "antara"
+    },
+    {
+     "sam": 1963.666,
+     "start": 1958.19,
+     "end": 1964.666,
+     "score": 0.277,
+     "part": "antara"
+    },
+    {
+     "sam": 2034.697,
+     "start": 2028.97,
+     "end": 2035.697,
+     "score": 0.342,
+     "part": "antara"
+    },
+    {
      "sam": 2105.826,
      "start": 2100.11,
      "end": 2106.826,
@@ -193,23 +235,40 @@
    ],
    "stats": {
     "sams_checked": 38,
-    "detected": 29,
-    "line_detected": 29,
+    "detected": 35,
+    "line_detected": 35,
     "rejected_template": 0,
     "rescued_template": 2,
-    "median_detected_score": 0.401,
-    "median_all_score": 0.335
+    "median_detected_score": 0.375,
+    "median_all_score": 0.367,
+    "antara_start_auto": 1743.3
    },
    "composer": "Traditional",
    "sthayi": [
     {
      "text": "Raajan ke tum raaja",
      "dev": "राजन के तुम राजा"
+    },
+    {
+     "text": "Sakal jagat ke swaami, kariyo kirapaa mope",
+     "dev": "सकल जगत के स्वामी, करियो किरपा मोपे"
     }
    ],
-   "antara": [],
-   "meaning": "You are the sovereign of sovereigns — a solemn twilight invocation in the austere mood of Raga Marwa.",
-   "antara_start": null,
+   "antara": [
+    {
+     "text": "Tumari kripaa ho",
+     "dev": "तुमरी कृपा हो"
+    },
+    {
+     "text": "Karataa naiyyaa mori paar",
+     "dev": "करता नैया मोरी पार"
+    }
+   ],
+   "antara_spot_bol": "tumari kripa",
+   "antara_sam_word": "kripaa",
+   "meaning": "You are the sovereign of sovereigns, Lord of the entire universe — bestow Your grace upon me; through Your mercy, ferry my boat across to the farther shore.",
+   "antara_start": 1667.0,
+   "antara_end": 2099.0,
    "line_occurrences": [
     {
      "start": 238.85,
@@ -356,6 +415,54 @@
      "sam": 1605.186
     },
     {
+     "start": 1671.07,
+     "end": 1677.651,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.321,
+     "sam": 1676.651
+    },
+    {
+     "start": 1743.29,
+     "end": 1749.727,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.54,
+     "sam": 1748.727
+    },
+    {
+     "start": 1814.81,
+     "end": 1821.784,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.375,
+     "sam": 1820.784
+    },
+    {
+     "start": 1886.73,
+     "end": 1893.86,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.24,
+     "sam": 1892.86
+    },
+    {
+     "start": 1958.19,
+     "end": 1964.666,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.277,
+     "sam": 1963.666
+    },
+    {
+     "start": 2028.97,
+     "end": 2035.697,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.342,
+     "sam": 2034.697
+    },
+    {
      "start": 2100.11,
      "end": 2106.826,
      "part": "sthayi",
@@ -458,7 +565,7 @@
     }
    ],
    "antara": [],
-   "sam_word": "balmaa",
+   "sam_word": "aaye",
    "devanagari": "घर नाहे आये बलमा",
    "spot_bol": "gar nahe",
    "pre_sam_s": 2.4,

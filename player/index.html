@@ -3411,12 +3411,32 @@ function drawBandish(t){
     renderSahitya(drawerSec, '');
     return;
   }
-  const key = `${sec.start}|${sec.mukhda}|${sec.sam_word||''}|${sec.devanagari||''}`;
+  let activeOcc = null;
+  const occs = sec.occurrences || [];
+  for(const o of occs){
+    if(t >= o.start && t <= o.end){ activeOcc = o; break; }
+  }
+  const hasAntara = !!(sec.antara && sec.antara.length);
+  const inAntaraSpan = !!(
+    hasAntara
+    && typeof sec.antara_start === 'number'
+    && t >= sec.antara_start
+    && (typeof sec.antara_end !== 'number' || t <= sec.antara_end)
+  );
+  const isAntaraOcc = !!(activeOcc && activeOcc.part === 'antara');
+  const useAntaraLine = !!(
+    hasAntara && sec.antara[0] && sec.antara[0].text
+    && (isAntaraOcc || (typeof sec.antara_end === 'number' && inAntaraSpan && sec.antara_spot_bol && !activeOcc))
+  );
+  const lineText = useAntaraLine ? sec.antara[0].text : sec.mukhda;
+  const lineSamWord = useAntaraLine ? (sec.antara_sam_word || '') : (sec.sam_word || '');
+  const lineDev = useAntaraLine ? (sec.antara[0].dev || '') : (sec.devanagari || '');
+  const key = `${sec.start}|${lineText}|${lineSamWord}|${lineDev}`;
   if(key !== bandishRenderedKey){
     bandishRenderedKey = key;
     el.textContent = '';
-    const text = sec.mukhda;
-    const sw = sec.sam_word || '';
+    const text = lineText;
+    const sw = lineSamWord;
     const idxSw = sw ? text.toLowerCase().lastIndexOf(sw.toLowerCase()) : -1;
     if(idxSw >= 0){
       if(idxSw > 0) el.appendChild(document.createTextNode(text.slice(0, idxSw)));
@@ -3428,23 +3448,18 @@ function drawBandish(t){
     } else {
       el.appendChild(document.createTextNode(text));
     }
-    if(sec.devanagari){
+    if(lineDev){
       const dv = document.createElement('span');
       dv.className = 'dev';
-      dv.textContent = sec.devanagari;
+      dv.textContent = lineDev;
       el.appendChild(dv);
     }
   }
   el.classList.add('present');
-  let activeOcc = null;
-  const occs = sec.occurrences || [];
-  for(const o of occs){
-    if(t >= o.start && t <= o.end){ activeOcc = o; break; }
-  }
   el.classList.toggle('active', !!activeOcc);
   const hit = !!activeOcc && t >= activeOcc.sam - 0.03 && t <= activeOcc.sam + 1.05;
   el.classList.toggle('sam-hit', hit);
-  const inAntara = !!(sec.antara && sec.antara.length && typeof sec.antara_start === 'number' && t >= sec.antara_start && !activeOcc);
+  const inAntara = !!(hasAntara && (isAntaraOcc || (inAntaraSpan && !activeOcc)));
   renderSahitya(drawerSec, inAntara ? 'antara' : 'sthayi');
 }
 

@@ -293,7 +293,16 @@ class TestCatalogBandishInvariants(unittest.TestCase):
         self.assertGreaterEqual(len(abhogi["sections"][1]["antara"]), 2)
 
         marwa = json.loads((DATA_DIR / "marwa-maya-motagaonkar" / "bandish.json").read_text())
+        self.assertEqual(len(marwa["sections"][0]["sthayi"]), 2)
+        self.assertEqual(len(marwa["sections"][0]["antara"]), 2)
+        self.assertEqual(marwa["sections"][0]["antara_start"], 1667.0)
+        self.assertEqual(marwa["sections"][0]["antara_end"], 2099.0)
+        self.assertEqual(marwa["sections"][0]["antara_sam_word"], "kripaa")
+        marwa_ant_occs = [o for o in marwa["sections"][0]["occurrences"] if o.get("part") == "antara"]
+        self.assertEqual(len(marwa_ant_occs), 6)
+        self.assertTrue(all(1667.0 <= o["sam"] <= 2099.0 for o in marwa_ant_occs))
         self.assertEqual(marwa["sections"][1]["mukhda"], "Ghar naahe aaye balmaa")
+        self.assertEqual(marwa["sections"][1]["sam_word"], "aaye")
         self.assertGreaterEqual(len(marwa["sections"][1]["occurrences"]), 5)
 
         malkauns = json.loads((DATA_DIR / "malkauns-prabha-atre" / "bandish.json").read_text())

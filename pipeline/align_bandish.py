@@ -257,6 +257,7 @@ def _align_section_sams(
         return [], [], None, [], 0, 0
     ant_words = phonetic_words(sec.get("antara_spot_bol") or "")
     ant_start = sec.get("antara_start")
+    ant_end = sec.get("antara_end")
     pre_s = float(sec.get("pre_sam_s", 3.5))
     post_s = float(sec.get("post_sam_s", 1.2))
     # Phonetic-roll log-probs (12 s chunk context) sit ~0.03 below tight-crop WAV scores
@@ -284,7 +285,11 @@ def _align_section_sams(
         best_words = words
         is_ant = False
 
-        if ant_words and (ant_start is None or t_sam >= float(ant_start) - 18.0):
+        if (
+            ant_words
+            and (ant_start is None or t_sam >= float(ant_start) - 18.0)
+            and (ant_end is None or t_sam <= float(ant_end) + 18.0)
+        ):
             ares = spot_phrase_on_roll(roll, w0, w1, ant_words, min_rms=0.006, min_dur_s=0.35)
             if ares is not None and float(ares["mean_score"]) > sc:
                 astrong = sum(1 for w in ares["words"] if float(w["score"]) >= 0.22)
