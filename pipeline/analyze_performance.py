@@ -781,18 +781,64 @@ def merge_curated_tihais(detected: list[dict], d: Path) -> list[dict]:
     return sorted(kept + curated, key=lambda x: x["start"])
 
 
+ALL_PHASE_TYPES = (
+    "alap",
+    "vistar",
+    "bol_alap",
+    "bandish",
+    "tarana",
+    "taar",
+    "sargam",
+    "sargam_taan",
+    "taan",
+    "bol_taan",
+)
+EAR_AUDIT_SOURCES = ("ear-audit", "ear-audit-phases")
+
+
 def analyze_recording(
     slug: str,
     *,
     aligner_bundle=None,
     events_only: bool = False,
     allow_cleaned: bool = False,
+    force: bool = False,
     data_dir: Path | None = None,
 ) -> dict:
     d = (data_dir or DATA) / slug
     p_path = d / "performance.json"
     if not p_path.exists():
         raise FileNotFoundError(f"Missing {p_path}")
+    e_path = d / "expression.json"
+    existing_expr = None
+    if e_path.exists():
+        try:
+            loaded = json.loads(e_path.read_text())
+            if isinstance(loaded, dict):
+                existing_expr = loaded
+        except (ValueError, OSError):
+            if events_only:
+                raise
+    existing_source = existing_expr.get("source") if isinstance(existing_expr, dict) else None
+    if not force and existing_source in EAR_AUDIT_SOURCES:
+        if not events_only:
+            return existing_expr
+        if existing_source == "ear-audit":
+            events = dict(existing_expr.get("events") or {})
+            orig_tihais = list(events.get("tihai") or [])
+            merged_tihais = merge_curated_tihais(list(orig_tihais), d)
+            if merged_tihais == orig_tihais:
+                return existing_expr
+            events["tihai"] = merged_tihais
+            updated = dict(existing_expr)
+            updated["events"] = events
+            stats = dict(updated.get("stats") or {})
+            ev_stats = dict(stats.get("events") or {})
+            ev_stats["tihai"] = len(merged_tihais)
+            stats["events"] = ev_stats
+            updated["stats"] = stats
+            e_path.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n")
+            return updated
     perf = json.loads(p_path.read_text())
     if not events_only and not allow_cleaned and perf.get("phase_notes"):
         types = ", ".join(perf["phase_notes"].get("types") or [])
@@ -848,26 +894,28 @@ def analyze_recording(
     pakads = detect_pakads(notes, perf)
     tihais = merge_curated_tihais(detect_tihais(contour, env_arr, env_step, sams, duration), d)
 
-    out = {
+    out: dict = {
         "schema": "hindustani-expression-v1",
         "slug": slug,
-        "phases": phases,
+    }
+    if events_only and existing_source in EAR_AUDIT_SOURCES:
+        out["source"] = "ear-audit-phases"
+    out["phases"] = phases
+    out["events"] = {
+        "meend": meends,
+        "andolan": andolans,
+        "gamak": gamaks,
+        "pakad": pakads,
+        "tihai": tihais,
+    }
+    out["stats"] = {
+        "phases": {k: sum(1 for p in phases if p["type"] == k) for k in ALL_PHASE_TYPES},
         "events": {
-            "meend": meends,
-            "andolan": andolans,
-            "gamak": gamaks,
-            "pakad": pakads,
-            "tihai": tihais,
-        },
-        "stats": {
-            "phases": {k: sum(1 for p in phases if p["type"] == k) for k in ("alap", "vistar", "sargam", "taan", "taar")},
-            "events": {
-                "meend": len(meends),
-                "andolan": len(andolans),
-                "gamak": len(gamaks),
-                "pakad": len(pakads),
-                "tihai": len(tihais),
-            },
+            "meend": len(meends),
+            "andolan": len(andolans),
+            "gamak": len(gamaks),
+            "pakad": len(pakads),
+            "tihai": len(tihais),
         },
     }
     (d / "expression.json").write_text(json.dumps(out, separators=(",", ":")))
@@ -880,12 +928,17 @@ def main() -> None:
     ap.add_argument(
         "--events-only",
         action="store_true",
-        help="Keep existing phases in expression.json and only refresh events (meend/andolan/gamak/pakad/tihai)",
+        help="Keep existing phases in expression.json and only refresh events (on ear-audit tracks without --force, preserves audited events and merges curated tihais)",
     )
     ap.add_argument(
         "--allow-cleaned",
         action="store_true",
         help="Allow full phase re-detection even when performance.json already has phase_notes applied",
+    )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite an ear-audited expression.json (source='ear-audit') with automated output",
     )
     args = ap.parse_args()
     if args.slug == "all":
@@ -908,15 +961,19 @@ def main() -> None:
                 aligner_bundle=shared,
                 events_only=args.events_only,
                 allow_cleaned=args.allow_cleaned,
+                force=args.force,
             )
-            print(f"=== {item['id']} ===", res["stats"], flush=True)
+            note = " (preserved ear-audit, nothing written)" if (not args.force and not args.events_only and res.get("source") in EAR_AUDIT_SOURCES) else ""
+            print(f"=== {item['id']} ==={note}", res["stats"], flush=True)
     else:
         res = analyze_recording(
             args.slug,
             events_only=args.events_only,
             allow_cleaned=args.allow_cleaned,
+            force=args.force,
         )
-        print(f"=== {args.slug} ===", res["stats"])
+        note = " (preserved ear-audit, nothing written)" if (not args.force and not args.events_only and res.get("source") in EAR_AUDIT_SOURCES) else ""
+        print(f"=== {args.slug} ==={note}", res["stats"])
 
 
 if __name__ == "__main__":
