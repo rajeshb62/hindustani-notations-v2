@@ -228,6 +228,8 @@ class TestPublishGateBandishValidation(unittest.TestCase):
                             "antara_start": 80,
                             "antara_end": 50,
                             "antara_ranges": [[50, 80, 0]],
+                            "occurrences": [{"start": 10, "end": 12}],
+                            "line_occurrences": [],
                         }
                     ]
                 },
@@ -238,6 +240,8 @@ class TestPublishGateBandishValidation(unittest.TestCase):
             self.assertIn("antara bounds without antara lines", joined)
             self.assertIn("antara_start >= antara_end", joined)
             self.assertIn("antara_ranges without antara lines", joined)
+            self.assertIn("contains deprecated key 'occurrences'", joined)
+            self.assertIn("contains deprecated key 'line_occurrences'", joined)
 
     def test_publish_gate_warns_when_bandish_has_no_expression_bandish_phases(self):
         with tempfile.TemporaryDirectory() as tmp:

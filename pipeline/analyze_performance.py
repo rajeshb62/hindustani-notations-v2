@@ -721,8 +721,7 @@ def detect_phases(
 
 def sahitya_ranges(d: Path) -> list[tuple[float, float]]:
     """Where words are sung: ear-audited bandish/tarana phases (expression.json),
-    tarana sections or legacy spotted lines (bandish.json), plus listener-marked
-    ranges (corrections.json "sahitya")."""
+    tarana sections (bandish.json), plus listener-marked ranges (corrections.json "sahitya")."""
     out: list[tuple[float, float]] = []
     ep = d / "expression.json"
     if ep.exists():
@@ -738,7 +737,6 @@ def sahitya_ranges(d: Path) -> list[tuple[float, float]]:
         for sec in json.loads(bp.read_text()).get("sections", []):
             if sec.get("kind") == "tarana":
                 out.append((float(sec["start"]), float(sec["end"])))
-            out.extend((float(o["start"]), float(o["end"])) for o in sec.get("occurrences", []))
     cp = d / "corrections.json"
     if cp.exists():
         out.extend((float(c["start"]), float(c["end"])) for c in json.loads(cp.read_text()).get("sahitya", []))
