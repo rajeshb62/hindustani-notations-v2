@@ -1,0 +1,2830 @@
+{
+  "slug": "malkauns-prabha-atre",
+  "title": "Malkauns & Khamaj — Dr. Prabha Atre",
+  "sections": [
+    {
+      "raga": "malkauns",
+      "range_s": [
+        0.0,
+        690.0
+      ]
+    },
+    {
+      "raga": "khamaj",
+      "range_s": [
+        700.0,
+        1677.0
+      ]
+    }
+  ],
+  "source": "Full 27:57 ear-audited macro + micro ground truth (Malkauns + Manjh Khamaj, Dr. Prabha Atre)",
+  "phases": [
+    {
+      "start": 4.59,
+      "end": 13.98,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x3"
+    },
+    {
+      "start": 17.52,
+      "end": 27.06,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x3"
+    },
+    {
+      "start": 30.57,
+      "end": 40.11,
+      "type": "bandish",
+      "heard": "Full Sthayi: 'Man samajh baavare / Do din ka rehnaa re / Man samajh baavare'"
+    },
+    {
+      "start": 43.82,
+      "end": 59.52,
+      "type": "bandish",
+      "heard": "Full Sthayi: 'Man samajh baavare / Do din ka rehnaa re / Man samajh baavare' x3"
+    },
+    {
+      "start": 66.28,
+      "end": 69.34,
+      "type": "sargam",
+      "heard": "Sargam: 'Sa ga Ma dha ni dha ni Ma dha ga Ma'"
+    },
+    {
+      "start": 69.34,
+      "end": 75.48,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x2"
+    },
+    {
+      "start": 81.71,
+      "end": 88.43,
+      "type": "sargam",
+      "heard": "Sargam: 'Sa ga Ma dha ni Sa' dhaaa, ga Ma ni dha, Ma dha ga Ma Ma'"
+    },
+    {
+      "start": 88.43,
+      "end": 94.07,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x2"
+    },
+    {
+      "start": 97.29,
+      "end": 113.5,
+      "type": "sargam",
+      "heard": "Extended Sargam + 3-part Sargam Tihai ('Sa ga Ma dha... dha ga Ma dhaaa... Ma Ma Sa ga Sa ga')"
+    },
+    {
+      "start": 113.5,
+      "end": 119.55,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x2"
+    },
+    {
+      "start": 126.06,
+      "end": 143.78,
+      "type": "bandish",
+      "heard": "Full Sthayi: 'Man samajh baavare' x2 / 'Do din ka rehnaa re' / 'Man samajh baavare' x3"
+    },
+    {
+      "start": 154.92,
+      "end": 169.71,
+      "type": "bol_alap",
+      "heard": "Slow expressive stretched Bol-Alap on 'Ma... na... ma... na... baa... va... re...'"
+    },
+    {
+      "start": 169.71,
+      "end": 173.77,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare, man samajh...'"
+    },
+    {
+      "start": 176.15,
+      "end": 181.82,
+      "type": "bol_alap",
+      "heard": "Expressive Bol-Alap 'Ma... naa...' ascending and gliding down to Sam"
+    },
+    {
+      "start": 182.5,
+      "end": 191.0,
+      "type": "taan",
+      "heard": "Aakaar takeoff accelerating into fast cascading aakaar taan into mukhda"
+    },
+    {
+      "start": 191.0,
+      "end": 198.15,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x2 + 'Man samajh'"
+    },
+    {
+      "start": 205.37,
+      "end": 210.06,
+      "type": "bandish",
+      "heard": "Antara line 1: 'Hari ke charan chit laao re'"
+    },
+    {
+      "start": 211.76,
+      "end": 238.96,
+      "type": "bandish",
+      "heard": "Full Antara ('Hari ke charan chit laao re' x2, 'Param sukh paayo re' x2) -> Sthayi ('Do din ka rehnaa re', 'Man samajh baavare' x2 + 'Man samajh')"
+    },
+    {
+      "start": 247.0,
+      "end": 248.15,
+      "type": "taan",
+      "heard": "Brief brisk descending high-register aakaar taan flourish"
+    },
+    {
+      "start": 249.33,
+      "end": 252.16,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare'"
+    },
+    {
+      "start": 255.35,
+      "end": 257.31,
+      "type": "taan",
+      "heard": "Short rippled gamak/aakaar taan run"
+    },
+    {
+      "start": 258.71,
+      "end": 266.87,
+      "type": "taan",
+      "heard": "Continuous blazing fast aakaar taan soaring into Taar Saptak into mukhda"
+    },
+    {
+      "start": 266.87,
+      "end": 270.84,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare, man samajh'"
+    },
+    {
+      "start": 275.8,
+      "end": 284.37,
+      "type": "taan",
+      "heard": "Continuous fast aakaar taan soaring to Taar Saptak into mukhda"
+    },
+    {
+      "start": 284.37,
+      "end": 286.95,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare'"
+    },
+    {
+      "start": 287.92,
+      "end": 289.59,
+      "type": "taan",
+      "heard": "Short brisk gamak/aakaar taan burst"
+    },
+    {
+      "start": 290.32,
+      "end": 293.62,
+      "type": "taan",
+      "heard": "Fast gamak/aakaar taan run"
+    },
+    {
+      "start": 294.82,
+      "end": 304.69,
+      "type": "taan",
+      "heard": "Long relentless fast gamak/aakaar taan into mukhda"
+    },
+    {
+      "start": 304.69,
+      "end": 305.99,
+      "type": "bandish",
+      "heard": "Partial Sthayi mukhda 'Man samajh'"
+    },
+    {
+      "start": 319.6,
+      "end": 321.31,
+      "type": "taan",
+      "heard": "Short piercing high-register Taar Saptak aakaar taan burst"
+    },
+    {
+      "start": 323.93,
+      "end": 333.78,
+      "type": "taan",
+      "heard": "Virtuosic continuous fast aakaar taan from high Taar Saptak into mukhda"
+    },
+    {
+      "start": 333.78,
+      "end": 339.2,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x2"
+    },
+    {
+      "start": 348.48,
+      "end": 350.96,
+      "type": "taan",
+      "heard": "Short fast gamak/aakaar taan run"
+    },
+    {
+      "start": 352.38,
+      "end": 353.5,
+      "type": "vistar",
+      "heard": "Brief unhurried sustained aakaar note with gentle meend"
+    },
+    {
+      "start": 354.27,
+      "end": 365.46,
+      "type": "taan",
+      "heard": "Accelerating fast gamak/aakaar taan cascading into mukhda"
+    },
+    {
+      "start": 365.46,
+      "end": 366.95,
+      "type": "bandish",
+      "heard": "Partial Sthayi mukhda 'Man samajh'"
+    },
+    {
+      "start": 368.18,
+      "end": 370.91,
+      "type": "bol_alap",
+      "heard": "Slow expressive stretched 'maa... naa...' climbing to upper Sa"
+    },
+    {
+      "start": 372.43,
+      "end": 383.48,
+      "type": "taar",
+      "heard": "Sustained radiant Taar Saptak dwelling (~8s above S') with lyrical release"
+    },
+    {
+      "start": 385.98,
+      "end": 396.34,
+      "type": "vistar",
+      "heard": "Unhurried descending aakaar vistar from Taar peak down through middle octave"
+    },
+    {
+      "start": 397.08,
+      "end": 402.48,
+      "type": "bol_alap",
+      "heard": "Slow expressive stretched 'maa---' with gentle meends into mukhda"
+    },
+    {
+      "start": 402.48,
+      "end": 406.08,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare man'"
+    },
+    {
+      "start": 408.58,
+      "end": 411.97,
+      "type": "vistar",
+      "heard": "Lyrical arching aakaar vistar gliding to upper Sa'/ga' and settling"
+    },
+    {
+      "start": 412.56,
+      "end": 425.72,
+      "type": "taan",
+      "heard": "Continuous accelerating cascading aakaar/gamak taan into mukhda"
+    },
+    {
+      "start": 425.72,
+      "end": 428.33,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare'"
+    },
+    {
+      "start": 437.36,
+      "end": 442.92,
+      "type": "taan",
+      "heard": "Fiery fast gamak aakaar taan soaring high into mukhda"
+    },
+    {
+      "start": 442.92,
+      "end": 445.34,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare'"
+    },
+    {
+      "start": 449.07,
+      "end": 453.26,
+      "type": "taan",
+      "heard": "Blazing fast high-register aakaar taan"
+    },
+    {
+      "start": 454.08,
+      "end": 454.78,
+      "type": "taan",
+      "heard": "Brief crisp rhythmic aakaar turn/flourish"
+    },
+    {
+      "start": 456.46,
+      "end": 465.62,
+      "type": "bandish",
+      "heard": "Triple Sthayi mukhda tihai 'Man samajh baavare' x3"
+    },
+    {
+      "start": 477.21,
+      "end": 478.59,
+      "type": "taan",
+      "heard": "Short fast low-register gamak/murki aakaar motif"
+    },
+    {
+      "start": 480.23,
+      "end": 487.72,
+      "type": "taan",
+      "heard": "Continuous rapid cascading aakaar taan"
+    },
+    {
+      "start": 489.19,
+      "end": 500.45,
+      "type": "taan",
+      "heard": "Extended blazing-fast cascading aakaar taan (>11s) into mukhda"
+    },
+    {
+      "start": 500.45,
+      "end": 502.7,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare'"
+    },
+    {
+      "start": 514.48,
+      "end": 516.37,
+      "type": "taan",
+      "heard": "Short crisp fast aakaar taan burst"
+    },
+    {
+      "start": 517.67,
+      "end": 535.4,
+      "type": "taan",
+      "heard": "Continuous fast cascading aakaar taan driving unbroken into mukhda"
+    },
+    {
+      "start": 535.4,
+      "end": 537.99,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baa...'"
+    },
+    {
+      "start": 540.94,
+      "end": 543.56,
+      "type": "taan",
+      "heard": "Crisp fast descending aakaar taan burst"
+    },
+    {
+      "start": 546.17,
+      "end": 548.89,
+      "type": "vistar",
+      "heard": "Unhurried expressive aakaar glide ascending to Taar Sa and settling"
+    },
+    {
+      "start": 550.24,
+      "end": 555.42,
+      "type": "bol_alap",
+      "heard": "Slow expressive stretched Bol-Alap on 'Baa...va...'"
+    },
+    {
+      "start": 556.57,
+      "end": 564.4,
+      "type": "bol_alap",
+      "heard": "Slow expressive stretched Bol-Alap on 'Baa...va...re...'"
+    },
+    {
+      "start": 566.43,
+      "end": 573.27,
+      "type": "taar",
+      "heard": "Aakaar ascent building into sustained radiant held Taar Sa (>3s hold)"
+    },
+    {
+      "start": 575.16,
+      "end": 585.42,
+      "type": "taar",
+      "heard": "Radiant sustained Taar Sa soaring to Taar ga with smooth descent into mukhda"
+    },
+    {
+      "start": 585.42,
+      "end": 591.07,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baavare' x2"
+    },
+    {
+      "start": 591.07,
+      "end": 592.33,
+      "type": "taan",
+      "heard": "Brief brisk rippling aakaar taan flourish after 'baavare'"
+    },
+    {
+      "start": 595.1,
+      "end": 596.61,
+      "type": "taan",
+      "heard": "Short brisk aakaar taan pickup motif"
+    },
+    {
+      "start": 597.78,
+      "end": 604.26,
+      "type": "taan",
+      "heard": "Fast continuous cascading aakaar taan"
+    },
+    {
+      "start": 604.8,
+      "end": 610.0,
+      "type": "taan",
+      "heard": "Continuation of blazing fast cascading aakaar taan into 'Baavare'"
+    },
+    {
+      "start": 610.0,
+      "end": 614.41,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Baavare, man samajh baavare'"
+    },
+    {
+      "start": 615.68,
+      "end": 618.08,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 619.9,
+      "end": 622.65,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 625.05,
+      "end": 627.49,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 628.26,
+      "end": 631.08,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 632.25,
+      "end": 636.0,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 639.81,
+      "end": 642.35,
+      "type": "taar",
+      "heard": "Sustained ringing aakaar Taar Sa dwell before climactic high taan"
+    },
+    {
+      "start": 642.86,
+      "end": 652.13,
+      "type": "taan",
+      "heard": "Soaring fast cascading aakaar taan peaking in high Taar Saptak into mukhda"
+    },
+    {
+      "start": 652.13,
+      "end": 654.11,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Man samajh baav...'"
+    },
+    {
+      "start": 657.32,
+      "end": 658.72,
+      "type": "taan",
+      "heard": "Blistering fast stratospheric aakaar taan burst"
+    },
+    {
+      "start": 660.44,
+      "end": 663.02,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 664.24,
+      "end": 667.52,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Baavare, man samajh baavare'"
+    },
+    {
+      "start": 670.7,
+      "end": 672.58,
+      "type": "taan",
+      "heard": "Fast cascading aakaar taan burst"
+    },
+    {
+      "start": 674.36,
+      "end": 678.17,
+      "type": "taan",
+      "heard": "Stratospheric fast cascading aakaar taan"
+    },
+    {
+      "start": 678.79,
+      "end": 689.02,
+      "type": "bandish",
+      "heard": "Closing Sthayi mukhda cadence & final 3-stroke 'baavare' tihai before applause"
+    },
+    {
+      "start": 702.44,
+      "end": 705.44,
+      "type": "alap",
+      "heard": "Unmetered solo vocal alap opening phrase on aakaar sweeping up to upper Sa (1207c)"
+    },
+    {
+      "start": 708.23,
+      "end": 714.69,
+      "type": "alap",
+      "heard": "Unmetered solo vocal alap on slow sustained aakaar in mid-upper register (Ni/Dha descending)"
+    },
+    {
+      "start": 720.39,
+      "end": 725.11,
+      "type": "alap",
+      "heard": "Unmetered solo vocal alap on aakaar exploring madhya saptak (Ga-Ma-Pa)"
+    },
+    {
+      "start": 730.12,
+      "end": 734.84,
+      "type": "alap",
+      "heard": "Unmetered solo vocal alap on aakaar gliding upward toward Dha/Ni"
+    },
+    {
+      "start": 736.96,
+      "end": 766.66,
+      "type": "alap",
+      "heard": "Four breath-connected unmetered solo alap phrases touching upper Sa and descending"
+    },
+    {
+      "start": 771.86,
+      "end": 792.84,
+      "type": "alap",
+      "heard": "Three breath-connected unmetered solo alap phrases peaking in Taar Saptak (Taar Ga 1634c) and descending"
+    },
+    {
+      "start": 795.52,
+      "end": 834.8,
+      "type": "alap",
+      "heard": "Concluding unmetered solo alap weaving aakaar with free-rhythm previews of 'Jamuna kinare mora gaanv' and 'Saanware aai jaiyo'"
+    },
+    {
+      "start": 834.8,
+      "end": 843.14,
+      "type": "bandish",
+      "heard": "Metered Drut Keherwa mukhda pickup 'saanware' cuing tabla entry on 'aai jaiyo', continuing 'saanware aai jaiyo' x2"
+    },
+    {
+      "start": 847.22,
+      "end": 855.46,
+      "type": "bandish",
+      "heard": "Mukhda return 'aai jaiyo saanware' x3 across Sams 849.96-855.53"
+    },
+    {
+      "start": 858.94,
+      "end": 865.11,
+      "type": "vistar",
+      "heard": "Expressive open-vowel aakaar improvisation over Drut Keherwa with gentle murkis"
+    },
+    {
+      "start": 865.64,
+      "end": 879.1,
+      "type": "bandish",
+      "heard": "Complete Sthayi and Mukhda statement: 'Jamuna kinare mora gaanv, saanware aai jaiyo' x3"
+    },
+    {
+      "start": 881.94,
+      "end": 888.66,
+      "type": "bol_alap",
+      "heard": "Two expressive bol-banaav statements stretching 'Jamunaa...' over the taal"
+    },
+    {
+      "start": 889.66,
+      "end": 893.57,
+      "type": "vistar",
+      "heard": "Expressive open-vowel aakaar phrase inside taal rising to upper Sa (1218c) and curving down"
+    },
+    {
+      "start": 894.27,
+      "end": 905.6,
+      "type": "bol_alap",
+      "heard": "Two expressive bol-banaav phrases stretching 'Saanware...' with melismatic extension resolving on '...re'"
+    },
+    {
+      "start": 905.6,
+      "end": 915.17,
+      "type": "bandish",
+      "heard": "Four metered Mukhda cycles: 'saanware aai jaiyo, saanware ho aai jaiyo saanware'"
+    },
+    {
+      "start": 920.08,
+      "end": 924.05,
+      "type": "vistar",
+      "heard": "Sustained expressive open-vowel 'Ho... oo...' vocalise leading into Sthayi return"
+    },
+    {
+      "start": 924.05,
+      "end": 943.08,
+      "type": "bandish",
+      "heard": "Sthayi return 'Jamuna kinare mora gaanv' (with ornamented 'gaanv' melisma) + full Sthayi+Mukhda 'Jamuna kinare mora gaanv, saanware aai jaiyo'"
+    },
+    {
+      "start": 948.18,
+      "end": 955.89,
+      "type": "bol_alap",
+      "heard": "Slow expressive bol-banaav stretching 'Jamunaa...' twice"
+    },
+    {
+      "start": 956.47,
+      "end": 961.96,
+      "type": "vistar",
+      "heard": "Pure open-vowel aakaar slow descent in lower/middle register"
+    },
+    {
+      "start": 962.57,
+      "end": 983.9,
+      "type": "bol_alap",
+      "heard": "Four progressive expressive bol-banaav phrases on 'Jamunaa...' rising to upper Sa and descending into mukhda"
+    },
+    {
+      "start": 983.9,
+      "end": 989.37,
+      "type": "bandish",
+      "heard": "Rhythmic mukhda return 'saanware aai jaiyo, saanware aai jaiyo'"
+    },
+    {
+      "start": 993.79,
+      "end": 997.13,
+      "type": "bol_alap",
+      "heard": "Slow expressive bol-banaav call on 'Saanware...'"
+    },
+    {
+      "start": 999.73,
+      "end": 1030.3,
+      "type": "bol_alap",
+      "heard": "Extended bol-banaav sequence stretching 'Saan...aaa...' and 'Saanware aai jaiyo re / aai jaiyo saanware'"
+    },
+    {
+      "start": 1030.3,
+      "end": 1035.48,
+      "type": "bandish",
+      "heard": "Rhythmic mukhda return 'saanware aai jaiyo, saanware aai jaiyo'"
+    },
+    {
+      "start": 1037.82,
+      "end": 1041.71,
+      "type": "bol_alap",
+      "heard": "Slow expressive rising bol-banaav on 'Saanware...'"
+    },
+    {
+      "start": 1043.31,
+      "end": 1049.2,
+      "type": "vistar",
+      "heard": "Pure open-vowel aakaar expressive elaboration descending into mukhda"
+    },
+    {
+      "start": 1049.2,
+      "end": 1054.57,
+      "type": "bandish",
+      "heard": "Rhythmic mukhda return 'saanware aai jaiyo, saanware aai jaiyo'"
+    },
+    {
+      "start": 1057.45,
+      "end": 1067.95,
+      "type": "vistar",
+      "heard": "Sustained expressive open-vowel elaboration ('Oooo... Aaaa...')"
+    },
+    {
+      "start": 1068.51,
+      "end": 1091.16,
+      "type": "bandish",
+      "heard": "Full Sthayi restatement: 'Jamuna kinare mora gaanv' x2 + 'saanware aai jaiyo' x4"
+    },
+    {
+      "start": 1092.91,
+      "end": 1111.75,
+      "type": "bol_alap",
+      "heard": "Four expressive bol-banaav calls on 'Saanware...' briefly arching to upper Ga"
+    },
+    {
+      "start": 1111.75,
+      "end": 1120.65,
+      "type": "bandish",
+      "heard": "Rhythmic mukhda return 'saanware aai jaiyo' across 4 Sams"
+    },
+    {
+      "start": 1122.18,
+      "end": 1132.98,
+      "type": "taar",
+      "heard": "Sustained radiant Taar Saptak open-vowel aakaar (4.72s >= S', max 1529c) heralding Antara"
+    },
+    {
+      "start": 1137.05,
+      "end": 1151.04,
+      "type": "bandish",
+      "heard": "Antara 1 statement: 'Jamuna kinare mori oonchi haveli' x2 + 'Jamuna kinare mori'"
+    },
+    {
+      "start": 1153.88,
+      "end": 1208.24,
+      "type": "bandish",
+      "heard": "Antara 1 full continuation: 'Jamuna kinare mori oonchi haveli', 'Main Brij ki gopikaa naveli' x4, 'Raadhaa rangeeli mero naam' x2 -> Sthayi Mukhda 'Saanware aai jaiyo, Saanware'"
+    },
+    {
+      "start": 1224.52,
+      "end": 1255.36,
+      "type": "bol_alap",
+      "heard": "Slow expressive bol-banaav stretching 'Jamuna' (4 phrases) and 'kinaa(re)' (2 phrases)"
+    },
+    {
+      "start": 1255.9,
+      "end": 1266.89,
+      "type": "vistar",
+      "heard": "Expressive open-vowel aakaar rising to Taar Sa and cascading smoothly into Mukhda"
+    },
+    {
+      "start": 1266.89,
+      "end": 1270.97,
+      "type": "bandish",
+      "heard": "Sthayi Mukhda return ('Saanware aai jaiyo, Saanware')"
+    },
+    {
+      "start": 1274.55,
+      "end": 1296.25,
+      "type": "bol_alap",
+      "heard": "Bol-banaav cycle on 'Jamuna' (with brief high extension) and 'Jamuna kinaaare' leading into Mukhda"
+    },
+    {
+      "start": 1296.25,
+      "end": 1300.27,
+      "type": "bandish",
+      "heard": "Sthayi Mukhda return ('Saanware aai jaiyo, Saanware')"
+    },
+    {
+      "start": 1304.95,
+      "end": 1318.56,
+      "type": "taar",
+      "heard": "Uninterrupted 'Jamunaaaa...' ascending to and dwelling radiantly in Taar Saptak (8.29s >= S')"
+    },
+    {
+      "start": 1321.47,
+      "end": 1330.23,
+      "type": "vistar",
+      "heard": "Lyrical open-vowel aakaar touching Taar Sa and meandering expressively into Mukhda"
+    },
+    {
+      "start": 1330.23,
+      "end": 1332.91,
+      "type": "bandish",
+      "heard": "Sthayi Mukhda return ('Saanware aai jaiyo, Saan...')"
+    },
+    {
+      "start": 1339.91,
+      "end": 1358.56,
+      "type": "bandish",
+      "heard": "Vocal pickup into full Sthayi restatement: 'Jamuna kinare mora gaanv' x2 + 'Saanware aai jaiyo' x2"
+    },
+    {
+      "start": 1367.81,
+      "end": 1392.32,
+      "type": "taar",
+      "heard": "Three-phrase Taar Saptak climax on 'Aai jaiyoooo...' soaring to Taar Ga and resolving down"
+    },
+    {
+      "start": 1395.04,
+      "end": 1407.89,
+      "type": "bol_alap",
+      "heard": "Two soulful Madhya Saptak bol-banaav phrases stretching 'Saanware' into Mukhda"
+    },
+    {
+      "start": 1407.89,
+      "end": 1410.61,
+      "type": "bandish",
+      "heard": "Sthayi Mukhda return ('Saanware aai jaiyo')"
+    },
+    {
+      "start": 1416.43,
+      "end": 1419.91,
+      "type": "vistar",
+      "heard": "Slow sustained open-vowel aakaar ('Aaaaa...') in Madhya Saptak"
+    },
+    {
+      "start": 1421.17,
+      "end": 1436.44,
+      "type": "bandish",
+      "heard": "Antara 2 opening statement: 'Sun murali main bhayi re deewani' x3"
+    },
+    {
+      "start": 1441.81,
+      "end": 1457.05,
+      "type": "bandish",
+      "heard": "Antara 2 couplet: 'Sun murali main bhayi re deewani' + 'Sudh budh khoyi chain gavaayi' x2"
+    },
+    {
+      "start": 1462.29,
+      "end": 1477.27,
+      "type": "bol_alap",
+      "heard": "Expressive bol-banaav variations on Antara 2 ('Sun murali...' x2, 'Sudh budh khoyi chain gavaayi')"
+    },
+    {
+      "start": 1482.62,
+      "end": 1500.06,
+      "type": "bol_alap",
+      "heard": "Continued Antara 2 bol-banaav ('Sudh budh khoyi chain gavaayi' x2, 'Dhyaan lagyo hai tero naam...' with extended melisma)"
+    },
+    {
+      "start": 1500.56,
+      "end": 1508.86,
+      "type": "bandish",
+      "heard": "Antara 2 closing line 'Dhyaan lagyo hai tero naam' resolving into Sthayi Mukhda 'Saanware aai jaiyo saanware'"
+    },
+    {
+      "start": 1526.12,
+      "end": 1565.65,
+      "type": "bol_alap",
+      "heard": "Slow soulful Sthayi bol-banaav stretching 'Jamuna' and 'kinaare' across 7 phrases leading into Mukhda"
+    },
+    {
+      "start": 1565.65,
+      "end": 1569.64,
+      "type": "bandish",
+      "heard": "Sthayi Mukhda return: 'Saanware aai jaiyo saanware'"
+    },
+    {
+      "start": 1574.9,
+      "end": 1590.88,
+      "type": "taar",
+      "heard": "Radiant Taar Saptak climax across three soaring phrases ('Aai jaiyo...', 'Saaa...', 'Saaa-anware...', 5.72s >= S')"
+    },
+    {
+      "start": 1592.07,
+      "end": 1602.39,
+      "type": "bol_alap",
+      "heard": "Tender plaintive bol-banaav stretching 'Saanware' across two descending phrases"
+    },
+    {
+      "start": 1605.7,
+      "end": 1613.57,
+      "type": "bol_alap",
+      "heard": "Soft echoing bol-banaav calls on 'Saanware' in upper-middle register"
+    },
+    {
+      "start": 1615.32,
+      "end": 1625.65,
+      "type": "vistar",
+      "heard": "Sweeping open-vowel aakaar elaboration soaring to Taar Ma (1685c) and descending into Mukhda"
+    },
+    {
+      "start": 1625.65,
+      "end": 1629.66,
+      "type": "bandish",
+      "heard": "Sthayi Mukhda return: 'Saanware aai jaiyo saanware'"
+    },
+    {
+      "start": 1640.78,
+      "end": 1673.8,
+      "type": "bandish",
+      "heard": "Closing Sthayi/Mukhda finale after laggi interlude: 'Saanware aai jaiyo...' + 'Jamuna kinaare mora gaanv' + tapering closing cadence before applause"
+    }
+  ],
+  "events": {
+    "meend": [
+      {
+        "start": 18.57,
+        "end": 18.91,
+        "dir": "down",
+        "span_c": 490,
+        "note": "Soft downward glide M->S in hushed 2nd Sthayi"
+      },
+      {
+        "start": 22.92,
+        "end": 23.3,
+        "dir": "up",
+        "span_c": 499,
+        "note": "Expressive upward glide M->n on 'baavare'"
+      },
+      {
+        "start": 36.05,
+        "end": 36.38,
+        "dir": "up",
+        "span_c": 530,
+        "note": "Expressive upward sweep M->n on 'reh-naa'"
+      },
+      {
+        "start": 49.15,
+        "end": 49.45,
+        "dir": "up",
+        "span_c": 525,
+        "note": "Expressive upward sweep M->n on 'reh-naa'"
+      },
+      {
+        "start": 52.09,
+        "end": 52.61,
+        "dir": "up",
+        "span_c": 688,
+        "note": "Wide expressive upward sweep g->n on 'baavare'"
+      },
+      {
+        "start": 55.25,
+        "end": 56.19,
+        "dir": "up",
+        "span_c": 700,
+        "note": "Lush 0.94s continuous upward meend g->n on 'baavare'"
+      },
+      {
+        "start": 83.16,
+        "end": 83.93,
+        "dir": "down",
+        "span_c": 389,
+        "note": "Gorgeous 0.77s liquid downward meend S'->d in Sargam 2"
+      },
+      {
+        "start": 86.1,
+        "end": 86.61,
+        "dir": "down",
+        "span_c": 351,
+        "note": "Smooth 0.51s downward meend d->M in Sargam 2"
+      },
+      {
+        "start": 134.26,
+        "end": 134.65,
+        "dir": "up",
+        "span_c": 585,
+        "note": "Expressive upward sweep on 'reh-naa'"
+      },
+      {
+        "start": 138.45,
+        "end": 138.84,
+        "dir": "down",
+        "span_c": 348,
+        "note": "Smooth downward vocal glide d->M releasing 'baavare'"
+      },
+      {
+        "start": 140.08,
+        "end": 140.51,
+        "dir": "up",
+        "span_c": 491,
+        "note": "Continuous upward glide S->M across 'baa-va-'"
+      },
+      {
+        "start": 155.96,
+        "end": 156.29,
+        "dir": "up",
+        "span_c": 449,
+        "note": "Liquid upward glide g->d opening Bol-Alap"
+      },
+      {
+        "start": 156.75,
+        "end": 157.4,
+        "dir": "up",
+        "span_c": 316,
+        "note": "Slow liquid Bol-Alap upward meend M->d into andolan"
+      },
+      {
+        "start": 160.45,
+        "end": 160.97,
+        "dir": "up",
+        "span_c": 494,
+        "note": "Lush liquid upward meend g->d into komal dha"
+      },
+      {
+        "start": 162.97,
+        "end": 163.45,
+        "dir": "down",
+        "span_c": 332,
+        "note": "Smooth downward meend d->M releasing andolan"
+      },
+      {
+        "start": 167.39,
+        "end": 168.48,
+        "dir": "down",
+        "span_c": 323,
+        "note": "Textbook 1.09s slow liquid downward meend g->S in Bol-Alap"
+      },
+      {
+        "start": 168.7,
+        "end": 169.05,
+        "dir": "up",
+        "span_c": 496,
+        "note": "Smooth upward Bol-Alap return glide S->M"
+      },
+      {
+        "start": 171.55,
+        "end": 172.03,
+        "dir": "up",
+        "span_c": 683,
+        "note": "Wide expressive upward sweep g->n on 'baavare'"
+      },
+      {
+        "start": 177.44,
+        "end": 177.8,
+        "dir": "up",
+        "span_c": 363,
+        "note": "Soaring liquid upward meend d->S' in Bol-Alap"
+      },
+      {
+        "start": 180.14,
+        "end": 180.53,
+        "dir": "down",
+        "span_c": 448,
+        "note": "Liquid downward glide d->g resolving Bol-Alap toward Sam"
+      },
+      {
+        "start": 215.82,
+        "end": 216.3,
+        "dir": "up",
+        "span_c": 374,
+        "note": "Silky continuous upward glide d->S' on Antara 're'"
+      },
+      {
+        "start": 223.99,
+        "end": 224.59,
+        "dir": "up",
+        "span_c": 538,
+        "note": "Smooth expressive upward glide g->d on 'paayo re' (1st)"
+      },
+      {
+        "start": 227.51,
+        "end": 227.83,
+        "dir": "up",
+        "span_c": 455,
+        "note": "Brisk unbroken upward glide M->n on 'paayo re' (2nd)"
+      },
+      {
+        "start": 230.46,
+        "end": 231.01,
+        "dir": "up",
+        "span_c": 761,
+        "note": "Dramatic sweeping upward glide g->n on 'rehnaa re'"
+      },
+      {
+        "start": 251.1,
+        "end": 251.56,
+        "dir": "up",
+        "span_c": 649,
+        "note": "Stretched expressive upward sweep g->n on 'baavare'"
+      },
+      {
+        "start": 338.29,
+        "end": 338.81,
+        "dir": "up",
+        "span_c": 705,
+        "note": "Sweeping expressive upward glide g->n on closing 'baavare'"
+      },
+      {
+        "start": 369.66,
+        "end": 370.02,
+        "dir": "up",
+        "span_c": 391,
+        "note": "Smooth expressive upward glide on 'naa...' to upper Sa"
+      },
+      {
+        "start": 373.04,
+        "end": 373.38,
+        "dir": "up",
+        "span_c": 373,
+        "note": "Expressive upward glide launching sustained Taar Sa"
+      },
+      {
+        "start": 381.06,
+        "end": 381.68,
+        "dir": "down",
+        "span_c": 549,
+        "note": "Long liquid downward glide releasing Taar Saptak dwell"
+      },
+      {
+        "start": 386.37,
+        "end": 386.65,
+        "dir": "up",
+        "span_c": 411,
+        "note": "Graceful upward portamento opening high vistar arch"
+      },
+      {
+        "start": 387.58,
+        "end": 388.22,
+        "dir": "down",
+        "span_c": 351,
+        "note": "Smooth descending glide S'->d into komal dha andolan"
+      },
+      {
+        "start": 390.74,
+        "end": 391.12,
+        "dir": "up",
+        "span_c": 412,
+        "note": "Tender upward sighing meend M->d in mid-vistar"
+      },
+      {
+        "start": 394.79,
+        "end": 395.54,
+        "dir": "down",
+        "span_c": 511,
+        "note": "Slow liquid downward glide M->S closing vistar"
+      },
+      {
+        "start": 397.11,
+        "end": 397.44,
+        "dir": "up",
+        "span_c": 488,
+        "note": "Expressive upward scoop opening stretched 'maa---'"
+      },
+      {
+        "start": 399.81,
+        "end": 400.53,
+        "dir": "down",
+        "span_c": 642,
+        "note": "Wide sweeping downward meend in stretched 'maa---'"
+      },
+      {
+        "start": 401.9,
+        "end": 402.55,
+        "dir": "down",
+        "span_c": 305,
+        "note": "Smooth descending glide g->S settling into mukhda"
+      },
+      {
+        "start": 410.98,
+        "end": 411.57,
+        "dir": "down",
+        "span_c": 300,
+        "note": "Smooth downward glide closing arching vistar"
+      },
+      {
+        "start": 414.29,
+        "end": 415.0,
+        "dir": "down",
+        "span_c": 520,
+        "note": "Smooth downward swoop before gamak"
+      },
+      {
+        "start": 458.9,
+        "end": 459.4,
+        "dir": "up",
+        "span_c": 450,
+        "note": "Expressive upward glide on '-re' closing 1st mukhda"
+      },
+      {
+        "start": 461.72,
+        "end": 462.18,
+        "dir": "up",
+        "span_c": 529,
+        "note": "Expressive upward glide on '-re' closing 2nd mukhda"
+      },
+      {
+        "start": 464.6,
+        "end": 465.06,
+        "dir": "up",
+        "span_c": 680,
+        "note": "Wide sweeping upward glide on '-re' closing 3rd mukhda"
+      },
+      {
+        "start": 547.08,
+        "end": 547.38,
+        "dir": "up",
+        "span_c": 387,
+        "note": "Smooth Kirana ascending glide d->n->S' in vistar"
+      },
+      {
+        "start": 557.34,
+        "end": 557.63,
+        "dir": "up",
+        "span_c": 394,
+        "note": "Smooth ascending glide d->n->S' on Bol-Alap 'Baa...'"
+      },
+      {
+        "start": 558.93,
+        "end": 560.04,
+        "dir": "down",
+        "span_c": 949,
+        "note": "Sweeping 1.1s liquid descending cascade S'->g in Bol-Alap"
+      },
+      {
+        "start": 561.11,
+        "end": 561.75,
+        "dir": "up",
+        "span_c": 361,
+        "note": "Smooth liquid ascending glide M->d on Bol-Alap 'va...'"
+      },
+      {
+        "start": 562.25,
+        "end": 562.52,
+        "dir": "up",
+        "span_c": 535,
+        "note": "Expressive liquid upward swoop M->n on Bol-Alap 're...'"
+      },
+      {
+        "start": 567.28,
+        "end": 567.61,
+        "dir": "up",
+        "span_c": 340,
+        "note": "Smooth ascending glide d->n->S' in Taar Sa ascent"
+      },
+      {
+        "start": 568.57,
+        "end": 569.05,
+        "dir": "down",
+        "span_c": 326,
+        "note": "Silken sighing descending glide S'->d before held Taar Sa"
+      },
+      {
+        "start": 575.8,
+        "end": 576.11,
+        "dir": "up",
+        "span_c": 350,
+        "note": "Liquid ascending scoop d->n->S' into sustained Taar Sa"
+      },
+      {
+        "start": 580.5,
+        "end": 581.25,
+        "dir": "down",
+        "span_c": 391,
+        "note": "Languid continuous descending glide S'->d off Taar Sa hold"
+      },
+      {
+        "start": 582.58,
+        "end": 583.57,
+        "dir": "down",
+        "span_c": 582,
+        "note": "Gorgeous slow descending glide d->g settling into mukhda"
+      },
+      {
+        "start": 640.56,
+        "end": 640.86,
+        "dir": "up",
+        "span_c": 358,
+        "note": "Smooth ascending glide d->n->S' into Taar Sa dwell"
+      },
+      {
+        "start": 645.05,
+        "end": 645.56,
+        "dir": "down",
+        "span_c": 355,
+        "note": "Expressive lyrical descending glide S'->d"
+      },
+      {
+        "start": 645.85,
+        "end": 646.2,
+        "dir": "up",
+        "span_c": 368,
+        "note": "Smooth ascending rebound glide d->n->S'"
+      },
+      {
+        "start": 648.58,
+        "end": 649.0,
+        "dir": "down",
+        "span_c": 552,
+        "note": "Continuous liquid descending glide d->g toward mukhda"
+      },
+      {
+        "start": 650.61,
+        "end": 650.98,
+        "dir": "down",
+        "span_c": 484,
+        "note": "Matching liquid descending glide d->g into mukhda approach"
+      },
+      {
+        "start": 702.87,
+        "end": 703.21,
+        "dir": "up",
+        "span_c": 472,
+        "note": "Smooth upward alap glide sweeping into sustained Taar Sa"
+      },
+      {
+        "start": 708.26,
+        "end": 709.03,
+        "dir": "up",
+        "span_c": 466,
+        "note": "Lush slow liquid upward glide rising into komal Ni"
+      },
+      {
+        "start": 712.1,
+        "end": 713.2,
+        "dir": "down",
+        "span_c": 400,
+        "note": "Smooth expressive downward glide settling from Dha/Pa onto Ga"
+      },
+      {
+        "start": 721.83,
+        "end": 722.39,
+        "dir": "down",
+        "span_c": 306,
+        "note": "Tender downward liquid glide curving from Pa/Dha down to Ga"
+      },
+      {
+        "start": 730.62,
+        "end": 730.94,
+        "dir": "up",
+        "span_c": 442,
+        "note": "Clear upward glide inside ascending G-M-P-D-N-S alap phrase"
+      },
+      {
+        "start": 736.99,
+        "end": 737.54,
+        "dir": "up",
+        "span_c": 589,
+        "note": "Wide sweeping upward meend soaring cleanly to upper Sa"
+      },
+      {
+        "start": 739.46,
+        "end": 739.79,
+        "dir": "down",
+        "span_c": 309,
+        "note": "Smooth downward glide descending from Taar Sa through komal Ni"
+      },
+      {
+        "start": 740.59,
+        "end": 741.51,
+        "dir": "down",
+        "span_c": 587,
+        "note": "Extended 0.92s textbook liquid downward meend from komal Ni/Dha to Ga"
+      },
+      {
+        "start": 744.7,
+        "end": 745.08,
+        "dir": "up",
+        "span_c": 477,
+        "note": "Expressive upward sweep launching next breath-connected alap phrase"
+      },
+      {
+        "start": 752.02,
+        "end": 752.31,
+        "dir": "down",
+        "span_c": 421,
+        "note": "Smooth descending aakaar glide from upper register down to Pa/Dha"
+      },
+      {
+        "start": 753.38,
+        "end": 753.86,
+        "dir": "down",
+        "span_c": 297,
+        "note": "Tender downward liquid glide continuing descent toward Ga"
+      },
+      {
+        "start": 759.14,
+        "end": 759.59,
+        "dir": "down",
+        "span_c": 536,
+        "note": "Deep lush downward meend across a fourth into concluding alap cadence"
+      },
+      {
+        "start": 772.1,
+        "end": 773.1,
+        "dir": "up",
+        "span_c": 500,
+        "note": "Sweeping upward glide launching Taar Saptak alap block toward Taar Sa/Ga"
+      },
+      {
+        "start": 775.4,
+        "end": 776.4,
+        "dir": "down",
+        "span_c": 400,
+        "note": "Smooth liquid downward glide from Taar Ga/Re back to Taar Sa/Ni"
+      },
+      {
+        "start": 785.62,
+        "end": 786.3,
+        "dir": "up",
+        "span_c": 304,
+        "note": "Slow expressive 0.68s upward glide rising through madhya saptak"
+      },
+      {
+        "start": 788.68,
+        "end": 789.09,
+        "dir": "up",
+        "span_c": 326,
+        "note": "Smooth upward glide rising toward komal Ni / Taar Sa"
+      },
+      {
+        "start": 790.08,
+        "end": 790.44,
+        "dir": "up",
+        "span_c": 527,
+        "note": "Wide sweeping upward glide into Taar register before descending"
+      },
+      {
+        "start": 795.59,
+        "end": 796.03,
+        "dir": "up",
+        "span_c": 313,
+        "note": "Smooth upward glide opening concluding alap block"
+      },
+      {
+        "start": 797.19,
+        "end": 797.5,
+        "dir": "up",
+        "span_c": 431,
+        "note": "Audible upward meend sweeping to upper Sa"
+      },
+      {
+        "start": 802.7,
+        "end": 803.22,
+        "dir": "up",
+        "span_c": 290,
+        "note": "Expressive upward vocal glide stretching vowel in free-rhythm 'kinaare'"
+      },
+      {
+        "start": 806.08,
+        "end": 806.52,
+        "dir": "up",
+        "span_c": 591,
+        "note": "Wide upward liquid glide curving up on 'mora gaanv'"
+      },
+      {
+        "start": 807.2,
+        "end": 808.1,
+        "dir": "down",
+        "span_c": 450,
+        "note": "Tender descending liquid glide resolving 'gaanv' in free-rhythm sthayi"
+      },
+      {
+        "start": 818.88,
+        "end": 820.09,
+        "dir": "up",
+        "span_c": 288,
+        "note": "Long 1.21s slow continuous upward aakaar glide bridging into 2nd sthayi preview"
+      },
+      {
+        "start": 822.36,
+        "end": 822.81,
+        "dir": "up",
+        "span_c": 562,
+        "note": "Sweeping free-rhythm upward glide on 'Jamunaa'"
+      },
+      {
+        "start": 825.3,
+        "end": 825.71,
+        "dir": "up",
+        "span_c": 452,
+        "note": "Expressive upward glide stretching 'kinaare' in free rhythm"
+      },
+      {
+        "start": 826.83,
+        "end": 827.42,
+        "dir": "up",
+        "span_c": 512,
+        "note": "Liquid upward vocal glide arching into 'gaanv'"
+      },
+      {
+        "start": 829.13,
+        "end": 829.69,
+        "dir": "down",
+        "span_c": 587,
+        "note": "Deep expressive downward liquid glide curving down on 'gaanv'"
+      },
+      {
+        "start": 864.51,
+        "end": 864.91,
+        "dir": "down",
+        "span_c": 389,
+        "note": "Smooth downward open-vowel glide closing aakaar vistar into Sthayi"
+      },
+      {
+        "start": 870.0,
+        "end": 870.8,
+        "dir": "down",
+        "span_c": 400,
+        "note": "Expressive downward glide resolving 'gaanv' in 1st metered Sthayi"
+      },
+      {
+        "start": 882.21,
+        "end": 882.64,
+        "dir": "up",
+        "span_c": 439,
+        "note": "Expressive bol-banaav upward glide stretching 1st 'Jamunaa...'"
+      },
+      {
+        "start": 885.5,
+        "end": 886.1,
+        "dir": "up",
+        "span_c": 450,
+        "note": "Sweeping bol-banaav upward glide on 2nd 'Jamunaa...'"
+      },
+      {
+        "start": 891.6,
+        "end": 892.4,
+        "dir": "down",
+        "span_c": 450,
+        "note": "Smooth downward aakaar glide descending from Taar Sa in vistar"
+      },
+      {
+        "start": 894.72,
+        "end": 895.06,
+        "dir": "up",
+        "span_c": 509,
+        "note": "Sweeping expressive upward bol-banaav glide opening 'Saaaaanware...'"
+      },
+      {
+        "start": 900.36,
+        "end": 900.82,
+        "dir": "up",
+        "span_c": 574,
+        "note": "Wide expressive upward vocal glide inside 2nd 'Saanware...' melisma"
+      },
+      {
+        "start": 901.58,
+        "end": 901.96,
+        "dir": "down",
+        "span_c": 283,
+        "note": "Smooth downward liquid glide curving down inside 'Saanware...' melisma"
+      },
+      {
+        "start": 903.95,
+        "end": 904.71,
+        "dir": "up",
+        "span_c": 291,
+        "note": "Slow tender 0.76s upward liquid glide arching into '...re' before mukhda"
+      },
+      {
+        "start": 912.17,
+        "end": 912.51,
+        "dir": "up",
+        "span_c": 495,
+        "note": "Expressive upward vocal glide on exclamation 'Ho...' inside mukhda cycle"
+      },
+      {
+        "start": 920.2,
+        "end": 921.0,
+        "dir": "up",
+        "span_c": 400,
+        "note": "Smooth upward glide launching sustained 'Ho... oo...' vocalise"
+      },
+      {
+        "start": 922.67,
+        "end": 923.0,
+        "dir": "down",
+        "span_c": 304,
+        "note": "Smooth downward glide curving down inside 'Ho... oo...' vocalise"
+      },
+      {
+        "start": 928.81,
+        "end": 929.15,
+        "dir": "down",
+        "span_c": 389,
+        "note": "Expressive downward liquid glide on ornamented 'gaanv' melisma"
+      },
+      {
+        "start": 954.43,
+        "end": 954.93,
+        "dir": "down",
+        "span_c": 528,
+        "note": "Tender continuous downward liquid meend (G->N.) on 2nd 'Jamunaa...'"
+      },
+      {
+        "start": 958.21,
+        "end": 958.71,
+        "dir": "down",
+        "span_c": 289,
+        "note": "Smooth continuous downward glide (M->R) in pure lower/middle aakaar"
+      },
+      {
+        "start": 967.39,
+        "end": 968.34,
+        "dir": "up",
+        "span_c": 561,
+        "note": "Long expressive upward liquid meend (G->n, 0.95s) on 2nd 'Jamunaa...'"
+      },
+      {
+        "start": 969.24,
+        "end": 969.61,
+        "dir": "up",
+        "span_c": 549,
+        "note": "Audible upward liquid sweep (G->D/n) on open-vowel tail of 2nd 'Jamunaa...'"
+      },
+      {
+        "start": 972.01,
+        "end": 972.99,
+        "dir": "up",
+        "span_c": 883,
+        "note": "Dramatic ~1s soaring upward meend (S->D) launching 3rd 'Jamunaa...'"
+      },
+      {
+        "start": 974.77,
+        "end": 975.46,
+        "dir": "down",
+        "span_c": 893,
+        "note": "Breathtaking cascading downward liquid meend closing 3rd 'Jamunaa...'"
+      },
+      {
+        "start": 979.59,
+        "end": 980.01,
+        "dir": "up",
+        "span_c": 509,
+        "note": "Soaring upward meend (P->S') to Taar Sa on 4th 'Jamunaa...'"
+      },
+      {
+        "start": 981.07,
+        "end": 981.56,
+        "dir": "up",
+        "span_c": 293,
+        "note": "Smooth continuous open-vowel upward meend (P->n) in upper arch"
+      },
+      {
+        "start": 994.59,
+        "end": 995.12,
+        "dir": "down",
+        "span_c": 311,
+        "note": "Expressive continuous downward glide on sustained 'Saaaaan...' call"
+      },
+      {
+        "start": 1006.97,
+        "end": 1007.27,
+        "dir": "up",
+        "span_c": 447,
+        "note": "Expressive open-vowel upward sweep launching 2nd extended 'Saaaa...' call"
+      },
+      {
+        "start": 1008.3,
+        "end": 1008.6,
+        "dir": "down",
+        "span_c": 442,
+        "note": "Smooth continuous downward glide (S'->P) on open vowel 'aaa...'"
+      },
+      {
+        "start": 1015.05,
+        "end": 1015.4,
+        "dir": "up",
+        "span_c": 391,
+        "note": "Expressive upward portamento (M->D) into held '-reeee' of 'Saanware'"
+      },
+      {
+        "start": 1024.22,
+        "end": 1024.77,
+        "dir": "up",
+        "span_c": 598,
+        "note": "Dramatic soaring upward meend (G->D/n) launching 'Saanware aai jaiyo re'"
+      },
+      {
+        "start": 1026.9,
+        "end": 1027.23,
+        "dir": "down",
+        "span_c": 472,
+        "note": "Expressive downward glide (S'->P) cascading from upper peak into 'jaiyo'"
+      },
+      {
+        "start": 1044.82,
+        "end": 1045.14,
+        "dir": "down",
+        "span_c": 459,
+        "note": "Clean continuous downward glide (S'->P) on open-vowel aakaar vistar"
+      },
+      {
+        "start": 1067.35,
+        "end": 1067.91,
+        "dir": "down",
+        "span_c": 413,
+        "note": "Smooth downward glide (D->M) closing sustained 'Oooo... Aaaa...' vistar"
+      },
+      {
+        "start": 1070.94,
+        "end": 1071.75,
+        "dir": "up",
+        "span_c": 382,
+        "note": "Long expressive continuous upward meend (G->D, 0.81s) into 1st 'gaaaanv...'"
+      },
+      {
+        "start": 1073.06,
+        "end": 1073.42,
+        "dir": "down",
+        "span_c": 450,
+        "note": "Smooth downward glide (D->M) on stretched vowel melisma of 'gaaaanv...'"
+      },
+      {
+        "start": 1078.94,
+        "end": 1079.49,
+        "dir": "up",
+        "span_c": 561,
+        "note": "Expressive soaring upward meend (G->n, 0.55s) on 2nd 'gaaaanv...'"
+      },
+      {
+        "start": 1088.12,
+        "end": 1088.64,
+        "dir": "up",
+        "span_c": 565,
+        "note": "Expressive soaring upward meend (M->N) on exclamation 'hooo' into Sam"
+      },
+      {
+        "start": 1093.02,
+        "end": 1093.31,
+        "dir": "up",
+        "span_c": 416,
+        "note": "Expressive soaring upward scoop (M->D) launching 1st 'Saanware...' call"
+      },
+      {
+        "start": 1094.5,
+        "end": 1095.0,
+        "dir": "down",
+        "span_c": 350,
+        "note": "Smooth downward glide from upper register on sustained 'Saaaaan...'"
+      },
+      {
+        "start": 1108.07,
+        "end": 1108.55,
+        "dir": "up",
+        "span_c": 567,
+        "note": "Dramatic soaring upward meend (G->n) on 4th 'Saanware...' call"
+      },
+      {
+        "start": 1108.75,
+        "end": 1109.15,
+        "dir": "down",
+        "span_c": 475,
+        "note": "Smooth continuous downward liquid meend (S'->P) completing soaring arch"
+      },
+      {
+        "start": 1110.03,
+        "end": 1110.47,
+        "dir": "down",
+        "span_c": 459,
+        "note": "Silky continuous downward liquid meend (P->R) descending before mukhda"
+      },
+      {
+        "start": 1128.92,
+        "end": 1129.92,
+        "dir": "down",
+        "span_c": 850,
+        "note": "Majestic 1s Taar Saptak cascading downward liquid meend (S'->G)"
+      },
+      {
+        "start": 1196.74,
+        "end": 1197.06,
+        "dir": "down",
+        "span_c": 432,
+        "note": "Smooth continuous D->P->M descent on sustained vowel of 'naaaam'"
+      },
+      {
+        "start": 1256.41,
+        "end": 1256.75,
+        "dir": "up",
+        "span_c": 493,
+        "note": "Smooth rising G->D glide opening open-vowel aakaar vistar"
+      },
+      {
+        "start": 1258.26,
+        "end": 1258.62,
+        "dir": "up",
+        "span_c": 809,
+        "note": "Wide liquid ascending aakaar sweep R->n leading into P-D-M-G-R-S pakad"
+      },
+      {
+        "start": 1264.42,
+        "end": 1264.95,
+        "dir": "up",
+        "span_c": 332,
+        "note": "Slow silky P->D->n glide during expressive aakaar vistar"
+      },
+      {
+        "start": 1278.1,
+        "end": 1278.48,
+        "dir": "up",
+        "span_c": 812,
+        "note": "Dramatic uninterrupted soaring glide D->M' into Taar Saptak"
+      },
+      {
+        "start": 1279.09,
+        "end": 1279.46,
+        "dir": "down",
+        "span_c": 482,
+        "note": "Expressive descending glide from Taar Ga/Re down to komal Ni"
+      },
+      {
+        "start": 1284.99,
+        "end": 1285.42,
+        "dir": "up",
+        "span_c": 594,
+        "note": "Continuous rising glide P->D->N->S' crowning 'Jamunaaaa...' pakad"
+      },
+      {
+        "start": 1286.95,
+        "end": 1287.35,
+        "dir": "down",
+        "span_c": 527,
+        "note": "Silky open-vowel descent S'->P coming down from Taar Sa"
+      },
+      {
+        "start": 1291.04,
+        "end": 1291.34,
+        "dir": "down",
+        "span_c": 312,
+        "note": "Smooth continuous n->D->P glide on 'Jamunaa...'"
+      },
+      {
+        "start": 1293.51,
+        "end": 1293.75,
+        "dir": "down",
+        "span_c": 401,
+        "note": "Liquid downward P->M->G glide on sustained 'kinaaaa...'"
+      },
+      {
+        "start": 1294.78,
+        "end": 1295.33,
+        "dir": "up",
+        "span_c": 299,
+        "note": "Very slow silky continuous R->G->M upward glide on 'kinaaa-reee...'"
+      },
+      {
+        "start": 1314.72,
+        "end": 1315.49,
+        "dir": "down",
+        "span_c": 703,
+        "note": "Showpiece 0.77s liquid cascade S'->M descending from Taar Sa sustain"
+      },
+      {
+        "start": 1315.68,
+        "end": 1316.04,
+        "dir": "up",
+        "span_c": 465,
+        "note": "Smooth open-vowel rebound swell P->N after Taar Sa cascade"
+      },
+      {
+        "start": 1321.54,
+        "end": 1321.82,
+        "dir": "up",
+        "span_c": 386,
+        "note": "Liquid ascending M+->P->D->n opening lyrical aakaar vistar"
+      },
+      {
+        "start": 1325.23,
+        "end": 1325.56,
+        "dir": "up",
+        "span_c": 467,
+        "note": "Silky open-vowel upward glide G->D during aakaar elaboration"
+      },
+      {
+        "start": 1329.4,
+        "end": 1330.0,
+        "dir": "down",
+        "span_c": 570,
+        "note": "Long continuous descending aakaar glide D->G flowing into Mukhda"
+      },
+      {
+        "start": 1345.94,
+        "end": 1346.23,
+        "dir": "down",
+        "span_c": 403,
+        "note": "Smooth D->P->M descending glide within sustained 'gaaaaanv' melisma"
+      },
+      {
+        "start": 1368.48,
+        "end": 1368.75,
+        "dir": "up",
+        "span_c": 450,
+        "note": "Uninterrupted upward glide P->S' launching Taar Saptak climax"
+      },
+      {
+        "start": 1374.2,
+        "end": 1374.78,
+        "dir": "down",
+        "span_c": 409,
+        "note": "Sublime slow liquid descent R'->n after 5-second Taar Sa sustain"
+      },
+      {
+        "start": 1383.84,
+        "end": 1384.27,
+        "dir": "up",
+        "span_c": 421,
+        "note": "Expressive rising glide D/n->R' out of komal Ni toward Taar Ga"
+      },
+      {
+        "start": 1390.24,
+        "end": 1390.53,
+        "dir": "down",
+        "span_c": 429,
+        "note": "Smooth continuous R'->D descent from 3rd Taar Saptak climax phrase"
+      },
+      {
+        "start": 1395.16,
+        "end": 1395.48,
+        "dir": "down",
+        "span_c": 289,
+        "note": "Ultra-smooth n->D->P glide opening Madhya 'Saanware' bol-banaav"
+      },
+      {
+        "start": 1401.41,
+        "end": 1401.76,
+        "dir": "down",
+        "span_c": 511,
+        "note": "Textbook continuous liquid descent G->N. on sustained 'Saanwareeee...'"
+      },
+      {
+        "start": 1403.01,
+        "end": 1403.58,
+        "dir": "up",
+        "span_c": 648,
+        "note": "Wide soulful upward glide G->N stretching 'Saanwareeee...'"
+      },
+      {
+        "start": 1404.36,
+        "end": 1404.72,
+        "dir": "down",
+        "span_c": 518,
+        "note": "Smooth liquid descent D->G resolving arched 'Saanwareeee...' phrase"
+      },
+      {
+        "start": 1423.4,
+        "end": 1423.91,
+        "dir": "down",
+        "span_c": 752,
+        "note": "Expressive downward glide Taar Sa->Ga on 'main' (Antara 2 #1)"
+      },
+      {
+        "start": 1428.62,
+        "end": 1429.09,
+        "dir": "down",
+        "span_c": 703,
+        "note": "Expressive downward glide Taar Sa->Ga on 'main' (Antara 2 #2)"
+      },
+      {
+        "start": 1433.82,
+        "end": 1434.21,
+        "dir": "down",
+        "span_c": 566,
+        "note": "Smooth downward glide Taar Sa->Pa/Ma on 'main' (Antara 2 #3)"
+      },
+      {
+        "start": 1443.76,
+        "end": 1444.39,
+        "dir": "down",
+        "span_c": 760,
+        "note": "Lush 0.63s downward glide Taar Sa->Ga on 'main' (Antara 2 couplet)"
+      },
+      {
+        "start": 1448.97,
+        "end": 1449.34,
+        "dir": "down",
+        "span_c": 537,
+        "note": "Smooth expressive downward glide Taar Sa->Pa on 'khoyi'"
+      },
+      {
+        "start": 1464.35,
+        "end": 1464.77,
+        "dir": "down",
+        "span_c": 600,
+        "note": "Clear downward glide Taar Sa->Ma/Pa on 'main' (bol-banaav #1)"
+      },
+      {
+        "start": 1469.44,
+        "end": 1469.88,
+        "dir": "down",
+        "span_c": 629,
+        "note": "Clear downward glide Taar Sa->Ma on 'main' (bol-banaav #2)"
+      },
+      {
+        "start": 1489.88,
+        "end": 1490.23,
+        "dir": "down",
+        "span_c": 488,
+        "note": "Expressive downward glide Taar Sa->Ma on 'khoyi'"
+      },
+      {
+        "start": 1492.9,
+        "end": 1493.37,
+        "dir": "up",
+        "span_c": 634,
+        "note": "Sweeping continuous upward glide Ga->Dha on single syllable 'Dhyaan'"
+      },
+      {
+        "start": 1497.83,
+        "end": 1498.17,
+        "dir": "down",
+        "span_c": 423,
+        "note": "Liquid downward glide Dha->Ma inside extended melisma on 'naam'"
+      },
+      {
+        "start": 1536.41,
+        "end": 1537.08,
+        "dir": "down",
+        "span_c": 437,
+        "note": "Slow 0.67s liquid downward glide Ga->Sa on 'Jamuna...'"
+      },
+      {
+        "start": 1538.53,
+        "end": 1538.84,
+        "dir": "up",
+        "span_c": 463,
+        "note": "Smooth upward vocal pull Sa->sustained Ga on 'kinaa...'"
+      },
+      {
+        "start": 1544.21,
+        "end": 1544.84,
+        "dir": "up",
+        "span_c": 540,
+        "note": "Slow expressive 0.63s upward glide Ga->Dha on 'kinaa...'"
+      },
+      {
+        "start": 1545.63,
+        "end": 1546.27,
+        "dir": "down",
+        "span_c": 443,
+        "note": "Slow tender 0.64s downward glide Dha->Ga on 'kinaa...'"
+      },
+      {
+        "start": 1548.58,
+        "end": 1548.93,
+        "dir": "up",
+        "span_c": 340,
+        "note": "Smooth upward glide Ga->Pa on 'kinaa...'"
+      },
+      {
+        "start": 1550.17,
+        "end": 1551.14,
+        "dir": "down",
+        "span_c": 736,
+        "note": "Masterpiece 0.97s continuous downward meend Pa->Sa/Ni on 'kinaa...'"
+      },
+      {
+        "start": 1557.08,
+        "end": 1557.43,
+        "dir": "up",
+        "span_c": 515,
+        "note": "Smooth open-vowel upward return glide Ga->Dha on 'kinaa...'"
+      },
+      {
+        "start": 1564.28,
+        "end": 1564.63,
+        "dir": "down",
+        "span_c": 514,
+        "note": "Liquid downward aakaar glide n/D->Ga leading into Sthayi Mukhda"
+      },
+      {
+        "start": 1587.0,
+        "end": 1587.35,
+        "dir": "down",
+        "span_c": 432,
+        "note": "Radiant downward glide Taar Re/Sa->Dha in Taar Saptak climax"
+      },
+      {
+        "start": 1589.83,
+        "end": 1590.28,
+        "dir": "down",
+        "span_c": 520,
+        "note": "Lush descending glide Dha->Ga on '...waare'"
+      },
+      {
+        "start": 1593.25,
+        "end": 1593.58,
+        "dir": "up",
+        "span_c": 522,
+        "note": "Continuous upward glide Pa->Taar Sa on plaintive 'Saaa...' call"
+      },
+      {
+        "start": 1594.8,
+        "end": 1595.09,
+        "dir": "down",
+        "span_c": 429,
+        "note": "Smooth downward glide Taar Sa->Pa on 'Saaa...'"
+      },
+      {
+        "start": 1597.12,
+        "end": 1597.51,
+        "dir": "down",
+        "span_c": 515,
+        "note": "Expressive downward glide Dha->Ga on '...waare'"
+      },
+      {
+        "start": 1599.37,
+        "end": 1600.15,
+        "dir": "up",
+        "span_c": 761,
+        "note": "Showstopping 0.78s continuous upward meend Ga->Taar Sa on 'Saaaa...'"
+      },
+      {
+        "start": 1605.85,
+        "end": 1606.38,
+        "dir": "up",
+        "span_c": 716,
+        "note": "Stunning 0.53s liquid upward meend Ga->Taar Sa on echoing 'Saaaa...'"
+      },
+      {
+        "start": 1611.28,
+        "end": 1611.6,
+        "dir": "up",
+        "span_c": 479,
+        "note": "Expressive upward glide Pa->Taar Sa on echoing 'Saaa...'"
+      },
+      {
+        "start": 1616.07,
+        "end": 1616.46,
+        "dir": "up",
+        "span_c": 775,
+        "note": "Sweeping open-vowel aakaar glide soaring Dha->Taar Ma (1671c)"
+      },
+      {
+        "start": 1617.09,
+        "end": 1617.38,
+        "dir": "down",
+        "span_c": 428,
+        "note": "Smooth open-vowel downward glide off Taar Ga/Ma peak to Ni"
+      },
+      {
+        "start": 1623.45,
+        "end": 1623.82,
+        "dir": "down",
+        "span_c": 487,
+        "note": "Smooth open-vowel downward glide Pa->Re in descending aakaar vistar"
+      },
+      {
+        "start": 1643.74,
+        "end": 1644.37,
+        "dir": "up",
+        "span_c": 611,
+        "note": "Expressive upward glide into komal Ni on 'hooo...' in closing Sthayi"
+      },
+      {
+        "start": 1650.29,
+        "end": 1650.81,
+        "dir": "down",
+        "span_c": 568,
+        "note": "Smooth downward glide komal Ni->Ga on 'saanware'"
+      },
+      {
+        "start": 1666.64,
+        "end": 1667.12,
+        "dir": "up",
+        "span_c": 543,
+        "note": "Expressive upward glide Ma->komal Ni on 'hooo...' in closing finale"
+      }
+    ],
+    "andolan": [
+      {
+        "start": 157.42,
+        "end": 159.45,
+        "swara": "d",
+        "note": "Slow tender komal dha andolan on Bol-Alap 'Ma...na...'"
+      },
+      {
+        "start": 160.92,
+        "end": 161.72,
+        "swara": "d",
+        "note": "Delicate microtonal oscillation on komal dha after g->d meend"
+      },
+      {
+        "start": 162.35,
+        "end": 163.15,
+        "swara": "d",
+        "note": "Gentle expressive andolan cradling komal dha on 'naaa...'"
+      },
+      {
+        "start": 387.98,
+        "end": 388.78,
+        "swara": "d",
+        "note": "Tender slow microtonal oscillation cradling komal dha after S'->d meend"
+      },
+      {
+        "start": 710.48,
+        "end": 711.28,
+        "swara": "n",
+        "note": "Slow tender microtonal sway cradling komal Ni in opening solo alap"
+      },
+      {
+        "start": 722.6,
+        "end": 724.5,
+        "swara": "G",
+        "note": "Gentle deliberate slow andolan resting on shuddha Ga at close of madhya alap"
+      },
+      {
+        "start": 765.51,
+        "end": 766.56,
+        "swara": "G",
+        "note": "Languid expressive slow oscillation on shuddha Ga closing extended alap descent"
+      },
+      {
+        "start": 781.74,
+        "end": 782.79,
+        "swara": "G",
+        "note": "Slow tender microtonal cradle settling on Ga during Taar Saptak alap descent"
+      },
+      {
+        "start": 860.94,
+        "end": 861.74,
+        "swara": "n",
+        "note": "Expressive Khamaj komal-Ni sway held inside metered aakaar vistar"
+      },
+      {
+        "start": 949.18,
+        "end": 952.48,
+        "swara": "G",
+        "note": "Sustained slow tender microtonal andolan (~2.1 Hz) cradling shuddha Ga on 1st 'Jamunaa...'"
+      },
+      {
+        "start": 1000.7,
+        "end": 1002.2,
+        "swara": "n",
+        "note": "Slow tender microtonal cradle (~3.2 Hz) on sustained komal Ni during 'Saan...' call"
+      },
+      {
+        "start": 1129.65,
+        "end": 1130.79,
+        "swara": "G",
+        "note": "Slow lingering expressive andolan (~2.6 Hz) on shuddha Ga after Taar Saptak meend"
+      },
+      {
+        "start": 1581.72,
+        "end": 1582.52,
+        "swara": "n",
+        "note": "Tender slow Khamaj komal-Ni andolan (~3 Hz) right after sustained Taar Sa climax"
+      }
+    ],
+    "gamak": [
+      {
+        "start": 255.35,
+        "end": 257.31,
+        "depth_c": 588,
+        "note": "Forceful chest-resonant gamak-taan run (~7.7 waves/s)"
+      },
+      {
+        "start": 258.71,
+        "end": 261.2,
+        "depth_c": 584,
+        "note": "Heavy chest-resonant gamak takeoff launching soaring taan"
+      },
+      {
+        "start": 287.92,
+        "end": 289.59,
+        "depth_c": 524,
+        "note": "Punchy deep chest-resonant gamak burst (~6.0 waves/s)"
+      },
+      {
+        "start": 290.32,
+        "end": 293.62,
+        "depth_c": 530,
+        "note": "Forceful surging chest-resonant gamak-taan run"
+      },
+      {
+        "start": 294.82,
+        "end": 304.5,
+        "depth_c": 598,
+        "note": "Long relentless chest-resonant gamak-taan tour de force"
+      },
+      {
+        "start": 348.48,
+        "end": 350.96,
+        "depth_c": 498,
+        "note": "Deep forceful chest-resonant gamak-taan run"
+      },
+      {
+        "start": 354.27,
+        "end": 360.0,
+        "depth_c": 532,
+        "note": "Accelerating heavy chest-resonant gamak-taan"
+      },
+      {
+        "start": 362.4,
+        "end": 365.1,
+        "depth_c": 320,
+        "note": "Heavy mid-to-low-register chest-resonant gamak-taan climax into mukhda"
+      },
+      {
+        "start": 415.16,
+        "end": 416.8,
+        "depth_c": 355,
+        "note": "Deep forceful chest-resonant gamak pulses launching taan cascade"
+      },
+      {
+        "start": 421.76,
+        "end": 422.61,
+        "depth_c": 333,
+        "note": "Forceful oscillating gamak-taan peak before scalar descent"
+      },
+      {
+        "start": 437.4,
+        "end": 441.2,
+        "depth_c": 380,
+        "note": "Fiery unmistakable deep chest-resonant gamak-taan erupting upward"
+      },
+      {
+        "start": 615.68,
+        "end": 618.08,
+        "depth_c": 421,
+        "note": "Heavy forceful chest-resonant gamak-taan ascending"
+      },
+      {
+        "start": 619.9,
+        "end": 622.65,
+        "depth_c": 424,
+        "note": "Second consecutive deep chest-resonant gamak-taan"
+      },
+      {
+        "start": 628.26,
+        "end": 630.65,
+        "depth_c": 348,
+        "note": "Forceful ascending gamak-taan g->M->d->n (previously FP tihai)"
+      },
+      {
+        "start": 632.25,
+        "end": 635.75,
+        "depth_c": 375,
+        "note": "Deepest booming chest-resonant ascending gamak-taan S->g->M->d->n"
+      }
+    ],
+    "pakad": [
+      {
+        "start": 5.18,
+        "end": 6.01,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Opening mukhda 'sa-majh'"
+      },
+      {
+        "start": 18.15,
+        "end": 19.12,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Soft mukhda 'sa-majh'"
+      },
+      {
+        "start": 31.2,
+        "end": 32.12,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 48.5,
+        "end": 50.12,
+        "phrase": "M-g-M-d-n-d-M",
+        "in_mukhda": false,
+        "note": "Sthayi line 2 'ka re-ha-naa re'"
+      },
+      {
+        "start": 50.92,
+        "end": 51.74,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 54.11,
+        "end": 54.93,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (2nd)"
+      },
+      {
+        "start": 66.52,
+        "end": 68.5,
+        "phrase": "M-g-M-d-n-d-M",
+        "in_mukhda": false,
+        "note": "Sargam 1 'Sa ga Ma dha ni dha ni Ma'"
+      },
+      {
+        "start": 70.03,
+        "end": 70.87,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' after Sargam 1"
+      },
+      {
+        "start": 85.04,
+        "end": 86.75,
+        "phrase": "M-g-M-d-n-d-M",
+        "in_mukhda": false,
+        "note": "Sargam 2 'ga Ma ni dha, Ma'"
+      },
+      {
+        "start": 92.17,
+        "end": 92.98,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 114.22,
+        "end": 115.02,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' after Sargam Tihai"
+      },
+      {
+        "start": 129.85,
+        "end": 130.71,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 134.05,
+        "end": 135.55,
+        "phrase": "M-g-M-d-n-d-M",
+        "in_mukhda": false,
+        "note": "Sthayi line 2 're-ha-naa re'"
+      },
+      {
+        "start": 136.19,
+        "end": 137.0,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 142.4,
+        "end": 143.17,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 165.44,
+        "end": 168.48,
+        "phrase": "g-M-g-S",
+        "in_mukhda": false,
+        "note": "Stretched Bol-Alap g-M-g-S on 'baa...va-re'"
+      },
+      {
+        "start": 170.39,
+        "end": 171.14,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' after Bol-Alap 1"
+      },
+      {
+        "start": 191.62,
+        "end": 192.51,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (1st)"
+      },
+      {
+        "start": 194.69,
+        "end": 195.43,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (2nd)"
+      },
+      {
+        "start": 222.71,
+        "end": 223.72,
+        "phrase": "g-M-g-S",
+        "in_mukhda": false,
+        "note": "Antara line 2 'Param sukh' (1st)"
+      },
+      {
+        "start": 225.92,
+        "end": 226.71,
+        "phrase": "g-M-g-S",
+        "in_mukhda": false,
+        "note": "Antara line 2 'Param sukh' (2nd)"
+      },
+      {
+        "start": 232.27,
+        "end": 233.14,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' after Antara"
+      },
+      {
+        "start": 235.28,
+        "end": 236.07,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (2nd)"
+      },
+      {
+        "start": 238.31,
+        "end": 238.96,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Partial mukhda 'sa-majh' (3rd)"
+      },
+      {
+        "start": 249.9,
+        "end": 250.77,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 267.53,
+        "end": 268.39,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 285.02,
+        "end": 285.87,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 305.35,
+        "end": 305.99,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Partial mukhda 'sa-majh'"
+      },
+      {
+        "start": 334.52,
+        "end": 335.36,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (1st)"
+      },
+      {
+        "start": 337.36,
+        "end": 338.06,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (2nd)"
+      },
+      {
+        "start": 366.1,
+        "end": 366.85,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Partial mukhda 'sa-majh'"
+      },
+      {
+        "start": 386.63,
+        "end": 387.31,
+        "phrase": "g-M-g-S",
+        "in_mukhda": false,
+        "note": "Upper-octave g'-M'-g'-S' at peak of vistar"
+      },
+      {
+        "start": 403.23,
+        "end": 404.09,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 414.2,
+        "end": 415.2,
+        "phrase": "g-M-g-S",
+        "in_mukhda": false,
+        "note": "g-M-g-S descent opening taan before gamak"
+      },
+      {
+        "start": 426.41,
+        "end": 427.2,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 443.6,
+        "end": 444.28,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 457.8,
+        "end": 458.5,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (1st of 3)"
+      },
+      {
+        "start": 460.69,
+        "end": 461.38,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (2nd of 3)"
+      },
+      {
+        "start": 463.55,
+        "end": 464.25,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (3rd of 3)"
+      },
+      {
+        "start": 501.11,
+        "end": 501.74,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 586.05,
+        "end": 586.83,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (1st)"
+      },
+      {
+        "start": 588.75,
+        "end": 589.52,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (2nd)"
+      },
+      {
+        "start": 613.17,
+        "end": 613.72,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 642.93,
+        "end": 643.65,
+        "phrase": "d-n-S-g-M",
+        "in_mukhda": false,
+        "note": "Ascending signature d-n-S'-g'-M' launching climax"
+      },
+      {
+        "start": 652.85,
+        "end": 653.41,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 666.21,
+        "end": 666.88,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh'"
+      },
+      {
+        "start": 682.45,
+        "end": 683.15,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Mukhda 'sa-majh' (closing 1st)"
+      },
+      {
+        "start": 685.12,
+        "end": 685.84,
+        "phrase": "g-M-g-S",
+        "in_mukhda": true,
+        "note": "Final mukhda 'sa-majh' into closing tihai"
+      },
+      {
+        "start": 710.5,
+        "end": 714.65,
+        "phrase": "n-D-M-P-D-M-G",
+        "note": "Opening solo alap descending from komal Ni through classic Khamaj avaroha onto Ga"
+      },
+      {
+        "start": 720.39,
+        "end": 725.11,
+        "phrase": "G-M-P-D-M-G",
+        "note": "Madhya-saptak alap phrase tracing Manjh Khamaj signature arch onto sustained Ga"
+      },
+      {
+        "start": 730.12,
+        "end": 734.84,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Clear ascending Khamaj aroha gliding from Ga through shuddha Ni to Taar Sa"
+      },
+      {
+        "start": 739.4,
+        "end": 743.5,
+        "phrase": "n-D-M-P-D-M-G",
+        "note": "Textbook Khamaj descending pakad from Taar Sa & komal Ni via downward meend to Ga"
+      },
+      {
+        "start": 760.0,
+        "end": 766.6,
+        "phrase": "n-D-M-P-D-M-G",
+        "note": "Concluding alap descent resolving through Khamaj signature contour into andolit Ga"
+      },
+      {
+        "start": 795.52,
+        "end": 799.8,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Ascending Khamaj catch-phrase opening concluding alap block"
+      },
+      {
+        "start": 800.5,
+        "end": 809.2,
+        "phrase": "G-M-P-D-M-G / P-D-M-G-R-S",
+        "note": "First free-rhythm sthayi revelation 'Jamuna kinare mora gaanv'"
+      },
+      {
+        "start": 822.2,
+        "end": 831.2,
+        "phrase": "G-M-P-D-M-G / P-D-M-G-R-S",
+        "note": "Second free-rhythm 'Jamuna kinare mora gaanv' with sweeping Manjh Khamaj descent"
+      },
+      {
+        "start": 859.0,
+        "end": 865.1,
+        "phrase": "n-D-M-P-D-M-G",
+        "note": "Metered aakaar vistar tracing komal Ni down through Khamaj signature descent"
+      },
+      {
+        "start": 865.64,
+        "end": 871.5,
+        "phrase": "G-M-P-D-M-G / P-D-M-G-R-S",
+        "note": "First complete metered Sthayi statement 'Jamuna kinare mora gaanv'"
+      },
+      {
+        "start": 924.05,
+        "end": 929.5,
+        "phrase": "G-M-P-D-M-G / P-D-M-G-R-S",
+        "note": "Prominent Sthayi return 'Jamuna kinare mora gaanv' after 'Ho...' vocalise"
+      },
+      {
+        "start": 974.66,
+        "end": 975.73,
+        "phrase": "P-D-M-G-R-S",
+        "note": "Sweeping descending Khamaj resolution closing 3rd 'Jamunaa...' bol-banaav"
+      },
+      {
+        "start": 978.23,
+        "end": 979.69,
+        "phrase": "G-M-n-D-P",
+        "note": "Signature Khamaj bol-banaav ascent-and-curl opening 4th 'Jamunaa...'"
+      },
+      {
+        "start": 1024.23,
+        "end": 1025.83,
+        "phrase": "G-M-n-D-P",
+        "note": "Expressive 'Saanware...' bol-banaav arch through G-M-P-D-n-D-P"
+      },
+      {
+        "start": 1107.95,
+        "end": 1108.77,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Soaring textbook Khamaj ascending pakad to Taar Sa on 4th 'Saanware...' call"
+      },
+      {
+        "start": 1153.95,
+        "end": 1156.38,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Prominent Antara 1 ascending signature phrase on 'Jamuna kinare mori'"
+      },
+      {
+        "start": 1175.77,
+        "end": 1177.86,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Clear Antara 1 ascending Khamaj signature phrase on 'Jamuna kinare mori'"
+      },
+      {
+        "start": 1258.73,
+        "end": 1259.91,
+        "phrase": "P-D-M-G-R-S",
+        "note": "Clear Khamaj descending catch-phrase in open-vowel aakaar vistar"
+      },
+      {
+        "start": 1282.93,
+        "end": 1285.48,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Expressive Khamaj ascending signature phrase on 'Jamunaaaa...' to Taar Sa"
+      },
+      {
+        "start": 1323.0,
+        "end": 1324.44,
+        "phrase": "P-D-M-G-R-S",
+        "note": "Lyrical open-vowel aakaar unfolding P-D-M-G-R-S onto Re-Sa"
+      },
+      {
+        "start": 1399.6,
+        "end": 1400.9,
+        "phrase": "G-M-n-D-P",
+        "note": "Soulful Madhya Saptak bol-banaav on 'Saanware' arching G-M-n-D-P"
+      },
+      {
+        "start": 1431.59,
+        "end": 1433.58,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Exact ascending Khamaj catch-phrase on 3rd Antara 2 'Sun murali main'"
+      },
+      {
+        "start": 1462.38,
+        "end": 1464.24,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Clear ascending Khamaj catch-phrase opening Antara 2 bol-banaav"
+      },
+      {
+        "start": 1467.32,
+        "end": 1469.35,
+        "phrase": "G-M-P-D-N-S",
+        "note": "Clean ascending Khamaj pakad on 2nd Antara 2 bol-banaav 'Sun murali main'"
+      },
+      {
+        "start": 1553.88,
+        "end": 1556.45,
+        "phrase": "P-D-M-G-R-S",
+        "note": "Soulful bol-banaav descent on 'kinaare' resolving cleanly to Madhya Sa"
+      },
+      {
+        "start": 1643.16,
+        "end": 1644.94,
+        "phrase": "G-M-n-D-P",
+        "note": "Expressive closing-section Sthayi variation ('Saanware ho aai jaiyo')"
+      },
+      {
+        "start": 1665.84,
+        "end": 1668.24,
+        "phrase": "G-M-n-D-P",
+        "note": "Prominent closing finale refrain tracing G-M-n-D-P with sustained komal Ni"
+      }
+    ],
+    "tihai": [
+      {
+        "start": 101.33,
+        "end": 106.64,
+        "sam": 106.23,
+        "period_s": 2.04,
+        "pulses": [
+          101.33,
+          103.37,
+          105.31
+        ],
+        "note": "Genuine 3-part damdar Sargam Tihai resolving onto Sam 106.23"
+      },
+      {
+        "start": 685.82,
+        "end": 689.0,
+        "sam": 688.98,
+        "period_s": 1.26,
+        "pulses": [
+          685.82,
+          687.02,
+          688.34
+        ],
+        "note": "Iconic closing 3-stroke damdar tihai ('baavare, baavare, baavare!') resolving onto final Sam 688.98"
+      }
+    ]
+  }
+}

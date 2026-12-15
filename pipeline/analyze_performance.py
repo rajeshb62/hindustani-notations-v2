@@ -787,12 +787,21 @@ def analyze_recording(
     aligner_bundle=None,
     events_only: bool = False,
     allow_cleaned: bool = False,
+    force: bool = False,
     data_dir: Path | None = None,
 ) -> dict:
     d = (data_dir or DATA) / slug
     p_path = d / "performance.json"
     if not p_path.exists():
         raise FileNotFoundError(f"Missing {p_path}")
+    e_path = d / "expression.json"
+    existing_expr = json.loads(e_path.read_text()) if e_path.exists() else None
+    if (
+        not force
+        and isinstance(existing_expr, dict)
+        and existing_expr.get("source") == "ear-audit"
+    ):
+        return existing_expr
     perf = json.loads(p_path.read_text())
     if not events_only and not allow_cleaned and perf.get("phase_notes"):
         types = ", ".join(perf["phase_notes"].get("types") or [])
@@ -887,6 +896,11 @@ def main() -> None:
         action="store_true",
         help="Allow full phase re-detection even when performance.json already has phase_notes applied",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite an ear-audited expression.json (source='ear-audit') with automated output",
+    )
     args = ap.parse_args()
     if args.slug == "all":
         shared = None
@@ -908,6 +922,7 @@ def main() -> None:
                 aligner_bundle=shared,
                 events_only=args.events_only,
                 allow_cleaned=args.allow_cleaned,
+                force=args.force,
             )
             print(f"=== {item['id']} ===", res["stats"], flush=True)
     else:
@@ -915,6 +930,7 @@ def main() -> None:
             args.slug,
             events_only=args.events_only,
             allow_cleaned=args.allow_cleaned,
+            force=args.force,
         )
         print(f"=== {args.slug} ===", res["stats"])
 

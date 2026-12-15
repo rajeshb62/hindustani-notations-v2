@@ -1,0 +1,1769 @@
+{
+  "slug": "yaman-madhav-umdekar",
+  "title": "Yaman — Madhav Umdekar",
+  "sections": [
+    {
+      "raga": "yaman",
+      "range_s": [
+        0.0,
+        1831.1
+      ]
+    }
+  ],
+  "source": "Full 30:31 ear-audited macro + micro ground truth (Yaman — Madhav Umdekar)",
+  "phases": [
+    {
+      "start": 48.63,
+      "end": 89.58,
+      "type": "alap",
+      "heard": "Unaccompanied opening vocal alap in open aakaar/vowel across 3 breath phrases (48.63-57.53, 59.72-76.29, 78.78-89.58), exploring Mandra Ni/Dha/Pa, Sa, and Ga before tabla enters"
+    },
+    {
+      "start": 90.72,
+      "end": 109.3,
+      "type": "bandish",
+      "heard": "First Sthayi Mukhda ('Kahe sakhi kaise ke kariye'), bringing in tabla on Sam 1 (100.03s) on 'kariye' and resolving through 109.30s"
+    },
+    {
+      "start": 115.77,
+      "end": 165.84,
+      "type": "bandish",
+      "heard": "Sthayi Cycle 2: composed Sthayi line 2 opening ('Bhariye... din...', 115.77-148.4s) flowing into Mukhda 2 ('Kahe sakhi kaise ke kariye', 148.50-165.84s, Sam 2 at 157.41s)"
+    },
+    {
+      "start": 167.97,
+      "end": 219.99,
+      "type": "bandish",
+      "heard": "Sthayi Cycle 3: complete composed Sthayi line 2 ('Bhariye din aiso laalan ke sang', 167.97-208.5s) flowing into Mukhda 3 ('Kahe sakhi kaise ke kariye', 208.85-219.99s, Sam 3 at 214.42s)"
+    },
+    {
+      "start": 227.87,
+      "end": 237.66,
+      "type": "vistar",
+      "heard": "First post-Sthayi badhat phrase in slow open vowel/hum ('Ye/Ee... mmm...') gliding Mandra Ma+/Pa/Dha/Ni to Sa (no articulated bandish words)"
+    },
+    {
+      "start": 240.61,
+      "end": 262.0,
+      "type": "bol_alap",
+      "heard": "Slow Mandra-register bol-alap using stretched bandish words ('Saa... khi...', 240.61-248.97, then breath and stretched '-ee... -ye...', 249.99-262.00)"
+    },
+    {
+      "start": 262.8,
+      "end": 279.92,
+      "type": "bandish",
+      "heard": "Mukhda 4 ('Kahe sakhi kaise ke kariye', entering on 'Kahe sakhi' at 262.80s, 'kaise ke' at 267.3s, Sam 4 at 271.42s on 'kariye' sustained to 279.92s)"
+    },
+    {
+      "start": 285.97,
+      "end": 375.5,
+      "type": "vistar",
+      "heard": "Continuous Mandra/lower-Madhya open-vowel/nom-tom vistar ('ye... aa... saaa... aa...') across 5:00 seam through Sam 327.75s to 375.50s"
+    },
+    {
+      "start": 376.1,
+      "end": 387.98,
+      "type": "bandish",
+      "heard": "Full Sthayi Mukhda 'Kahe sakhi kaise ke kariye': 'Kahe' enters at 376.10s, 'sakhi' at 378.10s, 'kaise ke' 380.0–383.3s, landing on Sam 383.31s on 'kariye' and sustaining '-ri-yeee...' cleanly to 387.98s. Followed by 4.81s pure instrumental gap (387.98–392.79s)."
+    },
+    {
+      "start": 392.79,
+      "end": 485.45,
+      "type": "vistar",
+      "heard": "Slow lyrical vistar establishing Madhya Sa and lower Madhya register (Ni–Sa–Re–Ga) in pure open aakaar/vocalization ('ye-aa...', long sustained tonic Sa 'aa/sa... mmm...' at 408.67–418.36s and 428.41–436.88s, open vowels/humming 438.03–460.00s, long swelling open 'aa...' 460.00–471.61s, rising 'aa... aa... aa...' 473.26–485.45s). Skips mukhda at Sam 437.60s (1.15s breath). No bandish words."
+    },
+    {
+      "start": 485.85,
+      "end": 495.17,
+      "type": "bandish",
+      "heard": "Full Sthayi Mukhda 'Kahe sakhi kaise ke kariye': 'Kahe sakhi' enters at 485.85s, 'kaise ke' 488.5–490.9s, landing on Sam 490.92s on 'kariye' and sustaining '-ri-yeee...' cleanly to 495.17s. Followed by 8.40s pure instrumental gap (495.17–503.57s)."
+    },
+    {
+      "start": 503.57,
+      "end": 590.65,
+      "type": "bol_alap",
+      "heard": "Slow lyrical bol_alap on Madhya Sa–Re–Ga using heavily stretched Sthayi words ('ye... sa-khi'): ornamented murki-laden 'ye-a-a... sa-khi' (503.57–510.24s), intensely stretched 'ye... saaaaaaaaaa... khi' (511.57–523.02s, '-khi' at 521.5–523.02s), 'ye-sa... ye-sa...' + soft hum 'mmm...' + 'ye-e-e...' crossing Sam 543.65s without mukhda (524.26–544.15s), stretched 'sa... aa... khi' (546.20–560.00s, '-khi' at 558–560s), 'ye... sa-a... aa...' (560.00–581.28s), and clear 'ye-a-a... sa-a-a... khi' (582.49–590.65s) leading into the mukhda."
+    },
+    {
+      "start": 591.65,
+      "end": 601.77,
+      "type": "bandish",
+      "heard": "[Continues past 600.00s to ~601.77s in Block 3] Full Sthayi Mukhda 'Kahe sakhi kaise ke kariye': 'Kahe' enters at 591.65s, 'sakhi' at 593.10s, 'kaise ke' 594.0–596.8s, landing on Sam 596.85s on 'kariye' and sustaining '-ri-yeee...' past the 600.00s boundary. / Trailing sustained release of Sthayi mukhda ('...kariye' from Sam at 596.85s) fading out cleanly at 601.77s"
+    },
+    {
+      "start": 607.29,
+      "end": 643.8,
+      "type": "sargam",
+      "heard": "Slow vilambit sargam in Mandra/Madhya Saptak ('Ma Dha Ni Dha Ni Dha Ni Ma... Ma Dha Ni Sa Ni Sa... Dha Ni Dha Sa Re Sa Ga... Sa') with a 1.16s singer breath at 617.91–619.07s"
+    },
+    {
+      "start": 644.35,
+      "end": 655.18,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Sakhi kaise ke kariye...' (Sam on 'kariye' at 648.73s, sustained '-ye...' smoothly through 655.18s)"
+    },
+    {
+      "start": 667.24,
+      "end": 727.86,
+      "type": "bol_alap",
+      "heard": "Slow lyrical bol-alap stretching bandish words ('He sa... He sa-khi... He sa-khi... Sa-khi...') across Sam 700.42s, with only short 1.2–2.0s singer breaths"
+    },
+    {
+      "start": 731.3,
+      "end": 762.65,
+      "type": "bol_alap",
+      "heard": "Slow lyrical bol-alap ('Sa-khi... Sa-khi... sa-khi...') across Sam 752.00s, with a short 2.07s breath at 748.80–750.87s"
+    },
+    {
+      "start": 766.58,
+      "end": 797.76,
+      "type": "bol_alap",
+      "heard": "Slow lyrical bol-alap ('Sa-khi... i... sa-khi... i...') in Madhya/upper-Madhya Saptak, with a 0.97s breath at 775.66–776.63s"
+    },
+    {
+      "start": 798.69,
+      "end": 808.13,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Kahe sakhi kaise ke kariye...' (Sam on 'kariye' at 803.70s, sustained '-ye...' through 808.13s)"
+    },
+    {
+      "start": 814.03,
+      "end": 833.88,
+      "type": "bol_alap",
+      "heard": "Slow lyrical bol-alap ('He sa-khi... e he sa-khi...') climbing in upper Madhya Saptak, with a 1.03s breath at 821.97–823.00s"
+    },
+    {
+      "start": 836.92,
+      "end": 851.95,
+      "type": "bol_alap",
+      "heard": "Lyrical bol-alap ('Sa-khi... i... sa-khi... sa-khi...') with an expressive melismatic flourish on repeated 'sa-khi' (847.60–851.95s) leading straight into the mukhda (not a fast taan)"
+    },
+    {
+      "start": 852.0,
+      "end": 857.84,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'kaise ke kariye...' (Sam on 'kariye' at 853.63s, sustained '-ye...' through 857.84s)"
+    },
+    {
+      "start": 872.39,
+      "end": 884.57,
+      "type": "taar",
+      "heard": "Sustained soaring Taar Saptak lyrical climax ('He... sa-khi... i...') peaking on Taar Ga'/Re'/Sa'"
+    },
+    {
+      "start": 887.51,
+      "end": 899.57,
+      "type": "taar",
+      "heard": "Second soaring Taar Saptak lyrical climax ('Sa-khi... i...') sustaining Taar Sa' and gliding gently down to release at 899.57s; breath/silence 899.57–900.00s before Antara starts after 900s"
+    },
+    {
+      "start": 900.46,
+      "end": 907.64,
+      "type": "bandish",
+      "heard": "Antara mukhda 'Sun ri sakhi---' landing on Sam (902.95s) and sustaining 'khi---' on Taar Sa in one unbroken breath"
+    },
+    {
+      "start": 915.75,
+      "end": 933.8,
+      "type": "bol_alap",
+      "heard": "Slow lyrical Antara bol-alap on stretched 'sa-khi---' (915.75–926.25) and 'saa---' (928.78–933.80) around Ni–Sa'–Dha"
+    },
+    {
+      "start": 934.87,
+      "end": 947.84,
+      "type": "taar",
+      "heard": "Taar Saptak elaboration opening from 'sa... aa-khi---' into sustained soaring upper-register 'aa---' reaching Taar Re'/Ga'"
+    },
+    {
+      "start": 949.92,
+      "end": 969.67,
+      "type": "bol_alap",
+      "heard": "Lyrical Antara bol-alap ('ye--- he--- sa---' gliding across Sam at 952.93s, then stretched 'sa-khi--- ee---' on Pa–Dha–Ni–Sa')"
+    },
+    {
+      "start": 970.45,
+      "end": 998.06,
+      "type": "taar",
+      "heard": "Sustained soaring Taar Saptak climax ('ee---' and 'sa-khi---- eeee----' climbing to Taar Re'/Ga' before descending to set up the Antara mukhda)"
+    },
+    {
+      "start": 999.22,
+      "end": 1008.96,
+      "type": "bandish",
+      "heard": "Antara mukhda 'Sun ri sakhi---' landing on Sam (1002.85s) with sustained Taar Sa on 'khi---' in one continuous breath"
+    },
+    {
+      "start": 1011.91,
+      "end": 1055.68,
+      "type": "bandish",
+      "heard": "Full composed Antara continuation ('Ab / main kaa kahu / tose / un hi ke jaanat tum agun...') flowing seamlessly into the Sthayi mukhda 'Kahe sakhi kaise ke kari-ye---' on Sam (1052.56s)"
+    },
+    {
+      "start": 1063.63,
+      "end": 1093.41,
+      "type": "sargam",
+      "heard": "Slow-to-medium lyrical Vilambit sargam in Mandra/Madhya Saptak ('Sa Ma Dha Ni Re Ni Re Ni Sa...', 'Ma Dha Ni Re Sa Ni Dha Ni Sa...', 'Dha Ni Re Sa, Ni Ga, Ni Ga, Ni Re Ga Ga---')"
+    },
+    {
+      "start": 1094.29,
+      "end": 1103.94,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'sakhi kaise ke kari-ye---' landing on Sam (1098.44s) and sustaining 'ri-ye---' through 1103.94s"
+    },
+    {
+      "start": 1111.14,
+      "end": 1185.21,
+      "type": "bol_alap",
+      "heard": "Extended gamak-rich Mandra/Madhya bol-alap on 'kahe sakhi' ('ye ka... ye ka...', stretched 'sa-khi---', heavy gamak waves across Sam at 1144.26s, 'kahe sakhi... sakhi... ee-ee---') resolving into the Mukhda"
+    },
+    {
+      "start": 1185.21,
+      "end": 1193.1,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Kahe sakhi kaise ke kari-ye---' landing on Sam (1190.61s) and sustaining cleanly to 1193.10s"
+    },
+    {
+      "start": 1204.64,
+      "end": 1228.62,
+      "type": "sargam_taan",
+      "heard": "Rapid solfege runs (Sa-Ni-Re-Ga-Re-Sa-Ni... / Ga-Ma-Ni-Dha-Pa-Ma-Ga-Re...) with a 1.16s breath at 1211.65–1212.81 closing the Vilambit Ektaal improvisation"
+    },
+    {
+      "start": 1229.51,
+      "end": 1240.62,
+      "type": "bandish",
+      "heard": "Closing Vilambit Ektaal Mukhda: 'Kahe sakhi kaise, kaise, kaise ke ka-ri-yeeee...' landing on Ektaal Sam (1236.36) and sustaining to 1240.62"
+    },
+    {
+      "start": 1241.48,
+      "end": 1247.85,
+      "type": "bandish",
+      "heard": "Opening Madhya Teentaal Chhota Khayal Mukhda introduction ('Chhedo na nind jaaye---') launching the new section before the 22s tabla/harmonium interlude"
+    },
+    {
+      "start": 1269.99,
+      "end": 1288.12,
+      "type": "bandish",
+      "heard": "Madhya Teentaal Sthayi statements: 'Chhedo na nind jaaye mori' (Sam 1272.16), 'Chhedo na nind jaaye---' (Sam 1279.68 + sustained release), and 'Chhedo na nind jaaye' (Sam 1287.12)"
+    },
+    {
+      "start": 1288.12,
+      "end": 1300.23,
+      "type": "bol_alap",
+      "heard": "Slow melodic elaboration on Sthayi words ('nind jaaye... ye nind jaaa-ye---') across Sam 1294.79 with expressive melisma"
+    },
+    {
+      "start": 1300.23,
+      "end": 1303.44,
+      "type": "bandish",
+      "heard": "Return to Sthayi Mukhda 'Chhedo na nind jaaye' (Sam 1302.44)"
+    },
+    {
+      "start": 1303.44,
+      "end": 1315.15,
+      "type": "vistar",
+      "heard": "Calm pure-vowel ('e---') slow melodic vistar descending after 'jaaye' (1303.44–1308.04), brief 1.02s breath, then second pure-vowel vistar phrase ('e--- e--- e---', 1309.06–1315.15)"
+    },
+    {
+      "start": 1315.15,
+      "end": 1345.69,
+      "type": "bandish",
+      "heard": "Complete two-line Sthayi statement: 'Chhedo na nind jaaye mori' (Sam 1317.55), 2nd Sthayi line 'Jhaan-jhaa... Jhaanjharwaa jhanake mori' (1323–1337.65), and 'Chhedo na nind jaaa-ye---' (Sam 1339.93, sustained cadence to 1345.69)"
+    },
+    {
+      "start": 1350.74,
+      "end": 1371.47,
+      "type": "bandish",
+      "heard": "Brief decorative pickup ('e-ye-ye-ye', 1350.74–1352.37) into second complete two-line Sthayi statement: 'Chhedo na nind jaaye mori' (Sam 1354.47), 'Jhaanjharwaa jhanake mori', and 'Chhedo na nind jaaye' (Sam 1369.09)"
+    },
+    {
+      "start": 1379.42,
+      "end": 1385.86,
+      "type": "bandish",
+      "heard": "Brief decorative pickup ('e-ye-ye-ye') into pivoting Sthayi Mukhda 'Chhedo naa...' (Sam 1383.20) setting up the Antara"
+    },
+    {
+      "start": 1386.68,
+      "end": 1396.09,
+      "type": "bandish",
+      "heard": "Antara opening line 'Thaare kaaran nahaai dhoyiiii---' (Sam 1390.42, sustained 'dhoyiiii' through 1396.09)"
+    },
+    {
+      "start": 1400.89,
+      "end": 1409.19,
+      "type": "bol_alap",
+      "heard": "Word-based melodic elaboration repeating 'e-ye thaare, e-ye thaare, thaare' in rising pitches across Sam 1405.00 before delivering the full Antara"
+    },
+    {
+      "start": 1409.19,
+      "end": 1443.85,
+      "type": "bandish",
+      "heard": "Full Antara ('Thaare kaaran nahaai dhoyi, motiyan maang bhari main / Kaun sautan sang nehaa lagaaye, aaye ho garuwaa balmaa ab') resolving directly into Sthayi Mukhda 'Chhedo na nind jaaye' (Sam 1441.19)"
+    },
+    {
+      "start": 1458.48,
+      "end": 1466.59,
+      "type": "taan",
+      "heard": "Fast virtuosic pure-vowel ('e-ye-ye...') gamak taan run (no bandish words or solfege)"
+    },
+    {
+      "start": 1466.59,
+      "end": 1470.06,
+      "type": "bandish",
+      "heard": "Mukhda resolution 'Chhedo na nind jaaye' (Sam 1468.65)"
+    },
+    {
+      "start": 1477.99,
+      "end": 1492.6,
+      "type": "taan",
+      "heard": "Fast pure-vowel taan onset ('e-ye-ye...', 1477.99–1479.98), 0.83s breath, followed by two sweeping virtuosic open-aakaar taan arcs ('Aaa-a-a-a...', 1480.81–1492.60)"
+    },
+    {
+      "start": 1492.6,
+      "end": 1498.87,
+      "type": "bandish",
+      "heard": "Anticipatory 'chhedo na' (~1492.60) into full Mukhda resolution 'Chhedo na nind jaaa-ye---' (Sam 1496.06, sustained to 1498.87)"
+    },
+    {
+      "start": 1505.2,
+      "end": 1508.6,
+      "type": "taan",
+      "heard": "Fast open aakaar/ekaara taan ascending into upper octave and descending"
+    },
+    {
+      "start": 1510.84,
+      "end": 1513.03,
+      "type": "taan",
+      "heard": "Fast open aakaar descending taan run leading toward mukhda"
+    },
+    {
+      "start": 1514.53,
+      "end": 1522.59,
+      "type": "bandish",
+      "heard": "Sthayi line 'Chhedo na nind jaaye mori' (Sam on 'jaaye' 1516.94, continuing 'mori' to 1522.59)"
+    },
+    {
+      "start": 1534.44,
+      "end": 1537.96,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Chhedo na nind jaaye' (Sam 1536.39)"
+    },
+    {
+      "start": 1540.86,
+      "end": 1554.33,
+      "type": "taan",
+      "heard": "Extended fast open aakaar/ekaara taan spanning two Madhya Teentaal cycles"
+    },
+    {
+      "start": 1554.33,
+      "end": 1557.93,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Chhedo na nind jaaye' (Sam 1556.46)"
+    },
+    {
+      "start": 1559.24,
+      "end": 1568.38,
+      "type": "bandish",
+      "heard": "Antara opening line 'Thaare kaaran nahaai dhoyi' (Sam 1563.21) with sustained hold on 'dhoyi'"
+    },
+    {
+      "start": 1571.21,
+      "end": 1592.0,
+      "type": "vistar",
+      "heard": "Slow meditative Madhya-octave vowel elaboration ('yiii...') developing into gentle undulating behlaava/meend around M+-P"
+    },
+    {
+      "start": 1593.33,
+      "end": 1608.44,
+      "type": "vistar",
+      "heard": "Lyrical rhythmic Madhya-octave melodic vistar ('ye-dho-ye...' / open vowel) rising toward Antara re-entry"
+    },
+    {
+      "start": 1608.44,
+      "end": 1617.04,
+      "type": "bandish",
+      "heard": "Antara line 'Thaare kaaran nahaai dhoyi' (Sam 1610.58) with sustained ornamental hold on 'dhoyi'"
+    },
+    {
+      "start": 1621.19,
+      "end": 1633.99,
+      "type": "taar",
+      "heard": "Upper-octave ascent to Taar Sa (N-S'-R'-S') followed by long soaring sustained Taar Sa hold (1626.88–1633.99)"
+    },
+    {
+      "start": 1636.31,
+      "end": 1643.13,
+      "type": "taar",
+      "heard": "Soaring sustained high-octave hold on Taar Sa/Re ('yeeee...')"
+    },
+    {
+      "start": 1644.42,
+      "end": 1656.84,
+      "type": "taar",
+      "heard": "High-octave sustained hold on Antara word 'Thaare...' tapering down into a soft descent"
+    },
+    {
+      "start": 1658.04,
+      "end": 1663.5,
+      "type": "taar",
+      "heard": "Peak high-octave climax reaching upper Ga/Ma on 'dhoyiiii... dhoyiiii...'"
+    },
+    {
+      "start": 1663.5,
+      "end": 1668.67,
+      "type": "vistar",
+      "heard": "Soft descending humming/meend bridge returning to middle register before Antara"
+    },
+    {
+      "start": 1668.67,
+      "end": 1702.24,
+      "type": "bandish",
+      "heard": "Full unbroken Antara ('Thaare kaaran nahaai dhoyi / Motiyan maang bhari main / Kaun sautan sang nehaa lagaaye aaye ho balmaa ab') returning seamlessly to Sthayi ('Chhedo na nind jaaye mori')"
+    },
+    {
+      "start": 1723.34,
+      "end": 1729.2,
+      "type": "taan",
+      "heard": "First Drut Teentaal fast open aakaar/ekaara taan following the 21s tabla acceleration interlude"
+    },
+    {
+      "start": 1729.2,
+      "end": 1730.56,
+      "type": "bandish",
+      "heard": "Brief Sthayi mukhda catch 'Chhedo na' into Sam (1730.98)"
+    },
+    {
+      "start": 1732.72,
+      "end": 1740.02,
+      "type": "taan",
+      "heard": "Fast open aakaar taan run across Drut Teentaal cycle"
+    },
+    {
+      "start": 1740.02,
+      "end": 1741.64,
+      "type": "bandish",
+      "heard": "Brief Sthayi mukhda catch 'Chhedo na nind' into Sam (1741.79)"
+    },
+    {
+      "start": 1745.27,
+      "end": 1756.23,
+      "type": "taan",
+      "heard": "Explosive punctuated fast open aakaar/ekaara taan bursts soaring into Taar octave"
+    },
+    {
+      "start": 1756.23,
+      "end": 1760.52,
+      "type": "bandish",
+      "heard": "Sthayi mukhda 'Chhedo na nind jaaye' (Sam 1757.95) with held tail on 'jaaye'"
+    },
+    {
+      "start": 1765.01,
+      "end": 1777.01,
+      "type": "taan",
+      "heard": "Rapid-fire staccato/gamak pure open aakaar/ekaara taan across two Drut cycles (no words)"
+    },
+    {
+      "start": 1777.01,
+      "end": 1784.57,
+      "type": "bandish",
+      "heard": "Continuous double Sthayi statement 'Chhedo na nind jaaye mori / Chhedo na nind jaaye' (Sams 1778.70, 1783.67)"
+    },
+    {
+      "start": 1796.11,
+      "end": 1797.47,
+      "type": "taan",
+      "heard": "Quick 1.36s fast aakaar pickup flourish ('ye-ye-ye-ye') launching into closing bandish"
+    },
+    {
+      "start": 1797.47,
+      "end": 1818.5,
+      "type": "bandish",
+      "heard": "Closing Sthayi finale: 'Chhedo na nind jaaye mori' + Sthayi line 2 'Jhaanjharuva jhanake mori' + 3x mukhda tihai ('Chhedo na nind jaaye' x3) holding final 'jaaye' to resolution"
+    },
+    {
+      "start": 1818.5,
+      "end": 1829.92,
+      "type": "vistar",
+      "heard": "Closing sustained open-aakaar tonic Sa drone resolution fading out after tabla stops"
+    }
+  ],
+  "events": {
+    "meend": [
+      {
+        "start": 49.62,
+        "end": 50.28,
+        "dir": "down",
+        "span_c": 417,
+        "note": "Liquid downward glide in alap phrase 1 following the opening murki, settling onto the long sustained Mandra hold"
+      },
+      {
+        "start": 66.79,
+        "end": 67.66,
+        "dir": "up",
+        "span_c": 557,
+        "note": "Sweeping, continuous upward vocal glide in alap phrase 2 rising to sustained Sa"
+      },
+      {
+        "start": 82.28,
+        "end": 82.73,
+        "dir": "down",
+        "span_c": 454,
+        "note": "Textbook liquid downward meend (G -> R -> S) closing the alap N-R-G-R-S pakad"
+      },
+      {
+        "start": 94.0,
+        "end": 94.78,
+        "dir": "down",
+        "span_c": 419,
+        "note": "Smooth continuous downward glide on 'sa-khiii...' in Mukhda 1"
+      },
+      {
+        "start": 103.95,
+        "end": 104.36,
+        "dir": "down",
+        "span_c": 290,
+        "note": "Smooth downward vocal slide onto sustained '-yeee...' resolving Mukhda 1 after Sam 1"
+      },
+      {
+        "start": 116.0,
+        "end": 116.62,
+        "dir": "up",
+        "span_c": 453,
+        "note": "Unmistakable sweeping upward meend on 'Bha-aaa...' opening Sthayi Cycle 2"
+      },
+      {
+        "start": 133.75,
+        "end": 135.06,
+        "dir": "up",
+        "span_c": 318,
+        "note": "Slow, extended liquid upward glide on 'yeee...' in Sthayi Cycle 2"
+      },
+      {
+        "start": 141.15,
+        "end": 141.59,
+        "dir": "up",
+        "span_c": 517,
+        "note": "Clear sweeping upward vocal glide on 'ye-eee...' in Sthayi Cycle 2"
+      },
+      {
+        "start": 144.28,
+        "end": 144.64,
+        "dir": "down",
+        "span_c": 462,
+        "note": "Continuous liquid downward glide on 'diii-' sliding into '-naaa' in Sthayi Cycle 2"
+      },
+      {
+        "start": 149.51,
+        "end": 149.98,
+        "dir": "up",
+        "span_c": 484,
+        "note": "Smooth upward vocal sweep on '-heee' in Mukhda 2 ('Ka-he')"
+      },
+      {
+        "start": 153.19,
+        "end": 154.13,
+        "dir": "down",
+        "span_c": 536,
+        "note": "Lush, long continuous downward meend tracing P-M+-G-R-S on 'kaaa-i-se' in Mukhda 2"
+      },
+      {
+        "start": 168.06,
+        "end": 169.09,
+        "dir": "up",
+        "span_c": 460,
+        "note": "Long, sweeping upward meend on 'Bha-aaa...' opening Sthayi Cycle 3"
+      },
+      {
+        "start": 178.13,
+        "end": 178.49,
+        "dir": "up",
+        "span_c": 462,
+        "note": "Clear upward vocal glide on 'di-...' rising from pitched low start onto upper swara in Sthayi Cycle 3"
+      },
+      {
+        "start": 184.64,
+        "end": 185.24,
+        "dir": "down",
+        "span_c": 296,
+        "note": "Smooth continuous downward glide on 'ai-...' in Sthayi Cycle 3"
+      },
+      {
+        "start": 186.14,
+        "end": 186.64,
+        "dir": "up",
+        "span_c": 460,
+        "note": "Liquid upward meend on '-so-...' in Sthayi Cycle 3"
+      },
+      {
+        "start": 197.32,
+        "end": 197.7,
+        "dir": "down",
+        "span_c": 443,
+        "note": "Smooth downward vocal glide on 'ke...' immediately following the light lyrical murki"
+      },
+      {
+        "start": 204.95,
+        "end": 205.42,
+        "dir": "up",
+        "span_c": 303,
+        "note": "Smooth continuous upward glide on 'san-...' in Sthayi Cycle 3"
+      },
+      {
+        "start": 206.73,
+        "end": 207.24,
+        "dir": "down",
+        "span_c": 370,
+        "note": "Unmistakable smooth downward meend on '-gaaa...' resolving Sthayi line 2"
+      },
+      {
+        "start": 210.64,
+        "end": 211.43,
+        "dir": "down",
+        "span_c": 421,
+        "note": "Long, liquid downward meend on 'sa-khiii...' in Mukhda 3"
+      },
+      {
+        "start": 215.15,
+        "end": 215.55,
+        "dir": "down",
+        "span_c": 308,
+        "note": "Smooth downward vocal glide on 'ka-aaa...' right after Sam 3 in Mukhda 3"
+      },
+      {
+        "start": 229.18,
+        "end": 230.0,
+        "dir": "down",
+        "span_c": 384,
+        "note": "Slow, lush downward meend on 'Yeee-aaa...' in first post-Sthayi Mandra vistar phrase"
+      },
+      {
+        "start": 242.82,
+        "end": 243.64,
+        "dir": "up",
+        "span_c": 655,
+        "note": "Dramatic sweeping 655c upward meend on 'Saaa-aaaa...' in Mandra bol-alap"
+      },
+      {
+        "start": 248.13,
+        "end": 248.85,
+        "dir": "down",
+        "span_c": 294,
+        "note": "Slow liquid downward glide on '-khiii...' closing the first Mandra bol-alap phrase"
+      },
+      {
+        "start": 254.92,
+        "end": 255.46,
+        "dir": "down",
+        "span_c": 300,
+        "note": "Smooth downward glide on 'eee-mmm...' in second Mandra bol-alap phrase"
+      },
+      {
+        "start": 256.95,
+        "end": 257.62,
+        "dir": "down",
+        "span_c": 374,
+        "note": "Liquid downward meend on 'yeeee...' settling into deep Mandra register"
+      },
+      {
+        "start": 259.89,
+        "end": 260.34,
+        "dir": "up",
+        "span_c": 312,
+        "note": "Smooth continuous upward glide rising out of deep Mandra hum to close bol-alap phrase"
+      },
+      {
+        "start": 264.3,
+        "end": 264.68,
+        "dir": "up",
+        "span_c": 342,
+        "note": "Audible smooth upward glide on 'sa-khiii...' in Mukhda 4"
+      },
+      {
+        "start": 272.53,
+        "end": 272.95,
+        "dir": "down",
+        "span_c": 286,
+        "note": "Smooth downward glide on 'ka-aaa...' right after Sam 4 in Mukhda 4"
+      },
+      {
+        "start": 287.26,
+        "end": 287.81,
+        "dir": "down",
+        "span_c": 395,
+        "note": "Clear liquid downward meend on 'Yeee-aa...' in Mandra vistar phrase"
+      },
+      {
+        "start": 289.06,
+        "end": 289.78,
+        "dir": "down",
+        "span_c": 543,
+        "note": "Wide, lush 543c downward meend descending into deep Mandra register"
+      },
+      {
+        "start": 292.2,
+        "end": 292.7,
+        "dir": "down",
+        "span_c": 480,
+        "note": "Smooth liquid downward meend descending onto Mandra Pa/Ma+ to close vistar phrase"
+      },
+      {
+        "start": 307.25,
+        "end": 307.95,
+        "dir": "down",
+        "span_c": 469,
+        "note": "Smooth velvety descending glide on 'sa/aa...' into deep Mandra register"
+      },
+      {
+        "start": 317.09,
+        "end": 317.59,
+        "dir": "down",
+        "span_c": 459,
+        "note": "Clear downward liquid glide on open 'aa' before brief breath"
+      },
+      {
+        "start": 318.41,
+        "end": 319.07,
+        "dir": "up",
+        "span_c": 304,
+        "note": "Smooth ascending glide on open 'aa...' rising into sustained hold"
+      },
+      {
+        "start": 324.37,
+        "end": 324.81,
+        "dir": "down",
+        "span_c": 285,
+        "note": "Gentle continuous downward glide resolving held open 'aa...'"
+      },
+      {
+        "start": 326.62,
+        "end": 327.05,
+        "dir": "up",
+        "span_c": 538,
+        "note": "Prominent sweeping upward glide on open 'aa...' approaching Sam 327.75s"
+      },
+      {
+        "start": 335.12,
+        "end": 335.84,
+        "dir": "up",
+        "span_c": 312,
+        "note": "Smooth continuous upward glide on 'ye-aa...'"
+      },
+      {
+        "start": 340.58,
+        "end": 341.13,
+        "dir": "down",
+        "span_c": 587,
+        "note": "Bold deep descending glide plunging into low Mandra register"
+      },
+      {
+        "start": 364.83,
+        "end": 365.85,
+        "dir": "up",
+        "span_c": 654,
+        "note": "Long, wide velvety upward glide ascending out of deep Mandra on 'aa...'"
+      },
+      {
+        "start": 368.87,
+        "end": 369.26,
+        "dir": "up",
+        "span_c": 564,
+        "note": "Expressive rising vocal swoop on 'ye-aa...' climbing toward Madhya register"
+      },
+      {
+        "start": 370.31,
+        "end": 370.97,
+        "dir": "down",
+        "span_c": 376,
+        "note": "Smooth descending liquid glide on 'ee...' settling onto lower Madhya/Mandra Ni"
+      },
+      {
+        "start": 378.43,
+        "end": 379.5,
+        "dir": "up",
+        "span_c": 681,
+        "note": "Dramatic long sweeping upward glide on sustained mukhda vowel 'sa-khiiii...'"
+      },
+      {
+        "start": 393.78,
+        "end": 394.4,
+        "dir": "down",
+        "span_c": 415,
+        "note": "Lyrical descending glide on 'ye-aa...' settling onto Mandra Ni"
+      },
+      {
+        "start": 408.77,
+        "end": 409.86,
+        "dir": "up",
+        "span_c": 449,
+        "note": "Slow majestic rising glide on 'saaa...' ascending onto long tonic Madhya Sa sustain"
+      },
+      {
+        "start": 420.75,
+        "end": 421.34,
+        "dir": "down",
+        "span_c": 358,
+        "note": "Smooth descending glide settling onto held tone after opening 'ye-ye-ye' murki"
+      },
+      {
+        "start": 425.84,
+        "end": 426.33,
+        "dir": "up",
+        "span_c": 323,
+        "note": "Audible smooth upward glide arcing out of sustained open 'aa...'"
+      },
+      {
+        "start": 429.64,
+        "end": 430.66,
+        "dir": "up",
+        "span_c": 296,
+        "note": "Slow velvety ascending glide on 'saaa...' rising onto long tonic Madhya Sa hold"
+      },
+      {
+        "start": 438.38,
+        "end": 439.03,
+        "dir": "up",
+        "span_c": 526,
+        "note": "Bold sweeping upward glide on 'ye-aa...' launching post-Sam vistar"
+      },
+      {
+        "start": 440.73,
+        "end": 441.48,
+        "dir": "down",
+        "span_c": 762,
+        "note": "Wide velvety descending glide (over a fifth) on hummed 'mmm...'"
+      },
+      {
+        "start": 442.3,
+        "end": 442.78,
+        "dir": "up",
+        "span_c": 321,
+        "note": "Gentle continuous upward hummed glide arching smoothly up on 'mmm...'"
+      },
+      {
+        "start": 445.68,
+        "end": 446.26,
+        "dir": "down",
+        "span_c": 399,
+        "note": "Clear smooth descending glide from 'ye...' down onto lower sustained vowel"
+      },
+      {
+        "start": 448.4,
+        "end": 449.41,
+        "dir": "down",
+        "span_c": 305,
+        "note": "Long tender 1.0s descending glide settling smoothly into sustained 'aa...'"
+      },
+      {
+        "start": 455.44,
+        "end": 456.13,
+        "dir": "up",
+        "span_c": 338,
+        "note": "Smooth continuous ascending glide rising from low trough onto mid-phrase peak"
+      },
+      {
+        "start": 457.57,
+        "end": 458.46,
+        "dir": "up",
+        "span_c": 494,
+        "note": "Expressive wide rising glide sweeping smoothly up into sustained 'aa...'"
+      },
+      {
+        "start": 478.14,
+        "end": 478.62,
+        "dir": "down",
+        "span_c": 368,
+        "note": "Clean smooth descending glide at the tail of rising 'aa...' phrase"
+      },
+      {
+        "start": 480.52,
+        "end": 481.36,
+        "dir": "up",
+        "span_c": 377,
+        "note": "Soaring smooth ascending glide climbing onto sustained Madhya Ga"
+      },
+      {
+        "start": 484.08,
+        "end": 484.51,
+        "dir": "down",
+        "span_c": 390,
+        "note": "Clean descending cadential glide (G->R->S) resolving vistar into mukhda"
+      },
+      {
+        "start": 509.35,
+        "end": 509.94,
+        "dir": "down",
+        "span_c": 449,
+        "note": "Clear continuous descending glide on '-khi' resolving opening bol-alap phrase"
+      },
+      {
+        "start": 524.36,
+        "end": 524.93,
+        "dir": "up",
+        "span_c": 685,
+        "note": "Dramatic wide upward swoop on 'ye-' rising into 'sa...'"
+      },
+      {
+        "start": 527.02,
+        "end": 527.5,
+        "dir": "up",
+        "span_c": 494,
+        "note": "Twin expressive upward swoop on second 'ye-' rising into 'sa...'"
+      },
+      {
+        "start": 543.5,
+        "end": 544.11,
+        "dir": "down",
+        "span_c": 359,
+        "note": "Smooth descending vocal glide resolving sustained 'ye...' across Sam 543.65s"
+      },
+      {
+        "start": 546.25,
+        "end": 546.92,
+        "dir": "up",
+        "span_c": 403,
+        "note": "Clean ascending glide on 'saa...' rising onto sustained hold"
+      },
+      {
+        "start": 553.47,
+        "end": 554.42,
+        "dir": "up",
+        "span_c": 292,
+        "note": "Long tender 0.95s upward glide smoothly ascending into held 'aa...'"
+      },
+      {
+        "start": 559.39,
+        "end": 559.95,
+        "dir": "down",
+        "span_c": 360,
+        "note": "Smooth continuous descending glide resolving the tail of '-khi'"
+      },
+      {
+        "start": 571.39,
+        "end": 571.96,
+        "dir": "down",
+        "span_c": 337,
+        "note": "Smooth audible descending glide on 'saa...' settling into long 'aa...' sustain"
+      },
+      {
+        "start": 580.38,
+        "end": 580.83,
+        "dir": "down",
+        "span_c": 518,
+        "note": "Expressive descending glide resolving the long sustained 'aa...'"
+      },
+      {
+        "start": 583.95,
+        "end": 584.49,
+        "dir": "down",
+        "span_c": 515,
+        "note": "Smooth descending liquid glide in the 'ye-a-a... sa-a-a...' bol-alap cascade"
+      },
+      {
+        "start": 585.81,
+        "end": 586.19,
+        "dir": "down",
+        "span_c": 488,
+        "note": "Second crisp cascading descending glide on open 'aa...' leading toward mukhda"
+      },
+      {
+        "start": 644.76,
+        "end": 645.63,
+        "dir": "up",
+        "span_c": 657,
+        "note": "Lush continuous liquid upward meend on 'sa-khiii' opening the Sthayi mukhda"
+      },
+      {
+        "start": 652.58,
+        "end": 653.43,
+        "dir": "up",
+        "span_c": 529,
+        "note": "Smooth continuous liquid upward meend rising out of low dip on sustained mukhda '-ye-e-e---'"
+      },
+      {
+        "start": 713.45,
+        "end": 713.95,
+        "dir": "down",
+        "span_c": 492,
+        "note": "Audible continuous downward liquid glide descending out of gamak (712.55–713.45) onto resting swara on 'Sa-a-a'"
+      },
+      {
+        "start": 717.63,
+        "end": 718.32,
+        "dir": "down",
+        "span_c": 411,
+        "note": "Expressive smooth downward liquid meend on sustained '-khi-i'"
+      },
+      {
+        "start": 719.14,
+        "end": 719.85,
+        "dir": "up",
+        "span_c": 304,
+        "note": "Graceful continuous upward liquid swell gliding into sustained high '-i-i-i' across 720s"
+      },
+      {
+        "start": 724.7,
+        "end": 725.3,
+        "dir": "down",
+        "span_c": 524,
+        "note": "Clean continuous liquid downward meend releasing from the sustained upper-Madhya vowel"
+      },
+      {
+        "start": 740.76,
+        "end": 741.95,
+        "dir": "up",
+        "span_c": 305,
+        "note": "Slow silky continuous upward liquid meend swelling upward from sustained '-i-i-i'"
+      },
+      {
+        "start": 742.71,
+        "end": 743.98,
+        "dir": "down",
+        "span_c": 1203,
+        "note": "Sweeping ~octave continuous downward liquid meend plunging smoothly from upper Madhya into deep Mandra"
+      },
+      {
+        "start": 744.75,
+        "end": 746.14,
+        "dir": "up",
+        "span_c": 1480,
+        "note": "Extraordinary >octave continuous upward liquid meend soaring smoothly from deep Mandra back into upper Madhya"
+      },
+      {
+        "start": 746.94,
+        "end": 747.59,
+        "dir": "down",
+        "span_c": 477,
+        "note": "Clean continuous downward liquid meend resolving the sweeping arch before breath"
+      },
+      {
+        "start": 751.63,
+        "end": 752.28,
+        "dir": "down",
+        "span_c": 391,
+        "note": "Expressive continuous downward liquid meend on 'Sa-a-a' landing directly across Sam 752.00s"
+      },
+      {
+        "start": 753.83,
+        "end": 754.38,
+        "dir": "down",
+        "span_c": 350,
+        "note": "Smooth continuous downward liquid glide on '-khi-i' settling onto the sustained pitch"
+      },
+      {
+        "start": 768.97,
+        "end": 769.56,
+        "dir": "down",
+        "span_c": 329,
+        "note": "Smooth continuous downward liquid meend on '-khi-i' settling into the sustained Madhya hold"
+      },
+      {
+        "start": 774.77,
+        "end": 775.27,
+        "dir": "down",
+        "span_c": 394,
+        "note": "Clean downward liquid meend releasing out of the sustained vowel into breath at 775.66s"
+      },
+      {
+        "start": 777.65,
+        "end": 778.29,
+        "dir": "up",
+        "span_c": 291,
+        "note": "Silky continuous upward liquid meend swelling smoothly up on 'i---'"
+      },
+      {
+        "start": 786.05,
+        "end": 786.61,
+        "dir": "down",
+        "span_c": 398,
+        "note": "Smooth continuous downward liquid meend descending out of sustained '-khi-i'"
+      },
+      {
+        "start": 792.0,
+        "end": 792.67,
+        "dir": "down",
+        "span_c": 448,
+        "note": "Unmistakable continuous downward liquid meend descending into the soft lower hum"
+      },
+      {
+        "start": 805.44,
+        "end": 806.29,
+        "dir": "up",
+        "span_c": 759,
+        "note": "Lush continuous liquid upward meend sweeping up from low dip on sustained mukhda '-ye-e-e---'"
+      },
+      {
+        "start": 831.41,
+        "end": 832.09,
+        "dir": "down",
+        "span_c": 411,
+        "note": "Expressive continuous downward liquid meend descending from upper-Madhya sustain on '-khi-i'"
+      },
+      {
+        "start": 844.06,
+        "end": 844.55,
+        "dir": "down",
+        "span_c": 514,
+        "note": "Clean continuous downward liquid meend descending from sustained high vowel"
+      },
+      {
+        "start": 877.65,
+        "end": 878.92,
+        "dir": "up",
+        "span_c": 581,
+        "note": "Soaring slow continuous upward liquid meend gliding smoothly up onto Taar Saptak climax"
+      },
+      {
+        "start": 888.54,
+        "end": 889.01,
+        "dir": "down",
+        "span_c": 441,
+        "note": "Smooth continuous downward glide on high Taar '-khi-i'"
+      },
+      {
+        "start": 893.25,
+        "end": 893.88,
+        "dir": "down",
+        "span_c": 532,
+        "note": "Lush continuous downward liquid meend descending smoothly from sustained Taar Sa'"
+      },
+      {
+        "start": 894.73,
+        "end": 895.14,
+        "dir": "up",
+        "span_c": 501,
+        "note": "Smooth continuous upward liquid arc swelling back up on sustained vowel"
+      },
+      {
+        "start": 895.99,
+        "end": 896.86,
+        "dir": "down",
+        "span_c": 417,
+        "note": "Slow tender continuous downward liquid meend gliding gracefully down to rest at phrase close"
+      },
+      {
+        "start": 916.87,
+        "end": 917.3,
+        "dir": "down",
+        "span_c": 401,
+        "note": "Smooth continuous descending glide on sustained 'khi---' in Antara bol-alap"
+      },
+      {
+        "start": 922.07,
+        "end": 923.05,
+        "dir": "down",
+        "span_c": 873,
+        "note": "Wide liquid ~1s descending meend on stretched 'ee---' sweeping down from upper register"
+      },
+      {
+        "start": 925.42,
+        "end": 926.08,
+        "dir": "down",
+        "span_c": 325,
+        "note": "Gentle continuous 0.66s downward liquid glide closing the stretched 'ee---' phrase"
+      },
+      {
+        "start": 936.94,
+        "end": 937.33,
+        "dir": "up",
+        "span_c": 328,
+        "note": "Clean continuous upward vocal glide on open 'aa---' entering Taar elaboration"
+      },
+      {
+        "start": 940.83,
+        "end": 941.24,
+        "dir": "up",
+        "span_c": 594,
+        "note": "Soaring continuous ascending meend on open 'aa---' into Taar Re'/Ga'"
+      },
+      {
+        "start": 946.28,
+        "end": 946.81,
+        "dir": "down",
+        "span_c": 646,
+        "note": "Sweeping liquid descending meend releasing down from the Taar Saptak climax"
+      },
+      {
+        "start": 950.79,
+        "end": 951.15,
+        "dir": "down",
+        "span_c": 445,
+        "note": "Smooth downward glide on 'ye---' flowing into sustained 'he---' across Sam (952.93s)"
+      },
+      {
+        "start": 971.01,
+        "end": 971.61,
+        "dir": "down",
+        "span_c": 425,
+        "note": "Smooth 0.60s descending meend on soaring upper-register 'ee---'"
+      },
+      {
+        "start": 976.37,
+        "end": 976.82,
+        "dir": "up",
+        "span_c": 293,
+        "note": "Continuous ascending glide on sustained upper-register 'ee---'"
+      },
+      {
+        "start": 979.3,
+        "end": 979.81,
+        "dir": "up",
+        "span_c": 601,
+        "note": "Dramatic soaring ascending meend on 'ee---' climbing into Taar Re'/Ga'"
+      },
+      {
+        "start": 987.67,
+        "end": 988.21,
+        "dir": "down",
+        "span_c": 647,
+        "note": "Expressive sweeping descending meend on 'ee---' down from the Taar climax"
+      },
+      {
+        "start": 989.0,
+        "end": 989.55,
+        "dir": "down",
+        "span_c": 522,
+        "note": "Second clear liquid descending meend on 'ee---' following brief upper rebound"
+      },
+      {
+        "start": 1002.87,
+        "end": 1003.48,
+        "dir": "up",
+        "span_c": 579,
+        "note": "Unmistakable 0.61s ascending meend on 'khi---' at Sam (1002.85s) gliding smoothly onto sustained Taar Sa'"
+      },
+      {
+        "start": 1027.91,
+        "end": 1028.32,
+        "dir": "down",
+        "span_c": 562,
+        "note": "Smooth continuous descending meend on 'to---' ('to-se') in Antara continuation"
+      },
+      {
+        "start": 1040.8,
+        "end": 1041.31,
+        "dir": "down",
+        "span_c": 760,
+        "note": "Wide liquid descending meend on 'jaa---' ('jaa-nat') in Antara bandish"
+      },
+      {
+        "start": 1045.79,
+        "end": 1046.22,
+        "dir": "down",
+        "span_c": 625,
+        "note": "Smooth continuous descending meend on 'gu---' ('a-gu-na') in Antara bandish"
+      },
+      {
+        "start": 1100.07,
+        "end": 1100.44,
+        "dir": "up",
+        "span_c": 533,
+        "note": "Smooth liquid ascending glide on 'ri-ye---' rising into the sustained Sthayi mukhda vowel"
+      },
+      {
+        "start": 1159.04,
+        "end": 1159.53,
+        "dir": "down",
+        "span_c": 356,
+        "note": "Smooth 0.49s descending glide releasing off sustained 'khi---' on Madhya Ga"
+      },
+      {
+        "start": 1164.43,
+        "end": 1165.1,
+        "dir": "up",
+        "span_c": 560,
+        "note": "Long, smooth 0.67s ascending meend on 'sa-khi---' prior to the descending lyrical waves"
+      },
+      {
+        "start": 1244.3,
+        "end": 1244.8,
+        "dir": "down",
+        "span_c": 449,
+        "note": "Smooth continuous downward vocal glide on opening Madhya Teentaal Mukhda 'jaaa-ye'"
+      },
+      {
+        "start": 1245.8,
+        "end": 1246.24,
+        "dir": "up",
+        "span_c": 544,
+        "note": "Smooth continuous upward vocal glide into sustained 'yeeee---' of opening Mukhda"
+      },
+      {
+        "start": 1273.03,
+        "end": 1273.9,
+        "dir": "down",
+        "span_c": 433,
+        "note": "Slow liquid downward vocal meend on Sthayi 'jaa-yeeee'"
+      },
+      {
+        "start": 1275.49,
+        "end": 1275.88,
+        "dir": "up",
+        "span_c": 568,
+        "note": "Smooth rising vocal glide on Sthayi 'mo-riii'"
+      },
+      {
+        "start": 1283.22,
+        "end": 1283.56,
+        "dir": "down",
+        "span_c": 449,
+        "note": "Smooth pure-vowel downward curve inside post-Sam melisma on 'jaaye'"
+      },
+      {
+        "start": 1303.25,
+        "end": 1303.69,
+        "dir": "down",
+        "span_c": 372,
+        "note": "Smooth pure-vowel downward glide releasing 'jaaye' into calm vistar"
+      },
+      {
+        "start": 1304.6,
+        "end": 1304.96,
+        "dir": "up",
+        "span_c": 535,
+        "note": "Smooth continuous pure-vowel upward glide in calm vistar"
+      },
+      {
+        "start": 1318.01,
+        "end": 1318.53,
+        "dir": "down",
+        "span_c": 445,
+        "note": "Smooth downward vocal meend on Sthayi 'jaa-yeeee'"
+      },
+      {
+        "start": 1319.4,
+        "end": 1319.79,
+        "dir": "up",
+        "span_c": 533,
+        "note": "Smooth rising vocal glide on Sthayi 'mo-ri'"
+      },
+      {
+        "start": 1328.86,
+        "end": 1329.27,
+        "dir": "down",
+        "span_c": 532,
+        "note": "Smooth continuous downward pure-vowel glide releasing sustained 'Jhaan-jhaaaaa---'"
+      },
+      {
+        "start": 1331.22,
+        "end": 1331.91,
+        "dir": "up",
+        "span_c": 627,
+        "note": "Wide smooth rising vocal meend on 2nd Sthayi 'Jhaanjha-ru-waaa'"
+      },
+      {
+        "start": 1332.8,
+        "end": 1333.36,
+        "dir": "down",
+        "span_c": 542,
+        "note": "Smooth continuous downward vocal meend releasing 'waaa-aa' before 'jhanake'"
+      },
+      {
+        "start": 1340.13,
+        "end": 1340.63,
+        "dir": "down",
+        "span_c": 413,
+        "note": "Smooth downward vocal glide on Sthayi cadence 'jaa-ye'"
+      },
+      {
+        "start": 1343.48,
+        "end": 1344.55,
+        "dir": "up",
+        "span_c": 690,
+        "note": "Expansive slow 1.07s continuous upward liquid vocal meend on sustained cadence 'yeeeee---'"
+      },
+      {
+        "start": 1354.62,
+        "end": 1355.7,
+        "dir": "down",
+        "span_c": 477,
+        "note": "Slow 1.08s continuous downward liquid vocal meend on Sthayi 'jaa-yeeee'"
+      },
+      {
+        "start": 1357.21,
+        "end": 1357.8,
+        "dir": "up",
+        "span_c": 310,
+        "note": "Smooth rising vocal glide on Sthayi 'mo-riii'"
+      },
+      {
+        "start": 1369.3,
+        "end": 1369.77,
+        "dir": "down",
+        "span_c": 380,
+        "note": "Smooth downward vocal meend on Sthayi 'jaa-yeeee'"
+      },
+      {
+        "start": 1390.74,
+        "end": 1391.26,
+        "dir": "up",
+        "span_c": 501,
+        "note": "Prominent smooth upward vocal meend on Antara 'dho-yiiii---' ascending to high tar-Sa"
+      },
+      {
+        "start": 1411.25,
+        "end": 1411.86,
+        "dir": "up",
+        "span_c": 474,
+        "note": "Smooth continuous upward vocal meend on Antara 'na-haaa-i'"
+      },
+      {
+        "start": 1412.76,
+        "end": 1413.3,
+        "dir": "up",
+        "span_c": 396,
+        "note": "Smooth continuous upward vocal meend on Antara 'dho-yiiii---' climbing to high tar-Sa"
+      },
+      {
+        "start": 1427.84,
+        "end": 1428.25,
+        "dir": "up",
+        "span_c": 411,
+        "note": "Smooth rising vocal glide on Antara 'la-gaaa-ye'"
+      },
+      {
+        "start": 1441.32,
+        "end": 1441.84,
+        "dir": "down",
+        "span_c": 461,
+        "note": "Smooth downward vocal meend on Mukhda resolution 'jaa-yeeee'"
+      },
+      {
+        "start": 1468.82,
+        "end": 1469.23,
+        "dir": "down",
+        "span_c": 460,
+        "note": "Smooth downward vocal meend on post-taan Mukhda 'jaa-ye'"
+      },
+      {
+        "start": 1485.53,
+        "end": 1486.14,
+        "dir": "up",
+        "span_c": 878,
+        "note": "Dramatic sweeping upward open-aakaar vocal meend releasing first taan arc"
+      },
+      {
+        "start": 1496.24,
+        "end": 1496.66,
+        "dir": "down",
+        "span_c": 408,
+        "note": "Smooth downward vocal meend on closing Mukhda 'jaa-ye'"
+      },
+      {
+        "start": 1497.73,
+        "end": 1498.28,
+        "dir": "up",
+        "span_c": 705,
+        "note": "Soaring continuous rising vocal meend on sustained closing Mukhda 'jaa-yeeee---'"
+      },
+      {
+        "start": 1517.11,
+        "end": 1517.61,
+        "dir": "down",
+        "span_c": 492,
+        "note": "Signature smooth liquid downward glide on sustained Sthayi mukhda 'jaaa-ye' right after Sam 1516.94"
+      },
+      {
+        "start": 1519.33,
+        "end": 1520.09,
+        "dir": "up",
+        "span_c": 345,
+        "note": "Smooth deliberate rising vocal glide on sustained 'ye---' tail leading into 'mori'"
+      },
+      {
+        "start": 1536.51,
+        "end": 1536.99,
+        "dir": "down",
+        "span_c": 455,
+        "note": "Signature smooth liquid downward glide on sustained Sthayi mukhda 'jaaa-ye' right after Sam 1536.39"
+      },
+      {
+        "start": 1556.55,
+        "end": 1556.99,
+        "dir": "down",
+        "span_c": 481,
+        "note": "Signature smooth liquid downward glide on sustained Sthayi mukhda 'jaaa-ye' right after Sam 1556.46"
+      },
+      {
+        "start": 1571.74,
+        "end": 1572.18,
+        "dir": "down",
+        "span_c": 400,
+        "note": "Smooth downward vocal glide settling into meditative Madhya-octave vowel vistar ('yiii---')"
+      },
+      {
+        "start": 1589.8,
+        "end": 1591.0,
+        "dir": "down",
+        "span_c": 310,
+        "note": "Gentle lingering downward liquid sigh closing the meditative M+-P behlaava vistar (reclassified from auto gamak FP 1590.0-1590.85)"
+      },
+      {
+        "start": 1600.11,
+        "end": 1600.5,
+        "dir": "up",
+        "span_c": 540,
+        "note": "Expressive smooth upward open-vowel glide ('yeee---') in lyrical Madhya vistar"
+      },
+      {
+        "start": 1602.46,
+        "end": 1602.86,
+        "dir": "up",
+        "span_c": 362,
+        "note": "Companion smooth upward open-vowel glide ('yeee---') in lyrical Madhya vistar"
+      },
+      {
+        "start": 1642.02,
+        "end": 1642.58,
+        "dir": "down",
+        "span_c": 428,
+        "note": "Lush smooth downward glide tapering off the soaring Taar Sa/Re sustained hold ('yeeee---')"
+      },
+      {
+        "start": 1649.76,
+        "end": 1650.17,
+        "dir": "down",
+        "span_c": 520,
+        "note": "Smooth upper-register downward vocal glide on held vowel during Antara Taar descent"
+      },
+      {
+        "start": 1654.4,
+        "end": 1655.44,
+        "dir": "up",
+        "span_c": 651,
+        "note": "Long, tender hummed upward liquid meend ('hmmmm---') during soft transition"
+      },
+      {
+        "start": 1660.34,
+        "end": 1660.94,
+        "dir": "down",
+        "span_c": 616,
+        "note": "Dramatic liquid downward glide descending from peak high-octave climax on 'dhoyiiii---'"
+      },
+      {
+        "start": 1662.26,
+        "end": 1662.72,
+        "dir": "down",
+        "span_c": 690,
+        "note": "Second dramatic liquid downward glide descending from peak high-octave climax on 'dhoyiiii---'"
+      },
+      {
+        "start": 1663.9,
+        "end": 1665.6,
+        "dir": "down",
+        "span_c": 450,
+        "note": "Soft continuous hummed downward meend bridge ('hmmmm---') returning from upper to middle register (corrected from auto octave-tracking error 1663.96-1665.36 '+1629c up')"
+      },
+      {
+        "start": 1692.69,
+        "end": 1693.07,
+        "dir": "down",
+        "span_c": 495,
+        "note": "Lyrical smooth downward vocal glide on held Antara vowel 'bal-maaaa---'"
+      },
+      {
+        "start": 1758.08,
+        "end": 1758.55,
+        "dir": "down",
+        "span_c": 526,
+        "note": "Signature smooth liquid downward glide on held mukhda 'jaaa-ye' right after Sam 1757.95"
+      },
+      {
+        "start": 1799.24,
+        "end": 1799.79,
+        "dir": "down",
+        "span_c": 461,
+        "note": "Smooth downward vocal glide on stretched closing Sthayi 'jaaa-ye' right after Sam 1798.85"
+      }
+    ],
+    "andolan": [
+      {
+        "start": 80.53,
+        "end": 81.58,
+        "swara": "G",
+        "note": "Tender, slow deliberate microtonal oscillation cradling Ga in unaccompanied alap phrase 3 immediately before the downward meend to Sa"
+      },
+      {
+        "start": 1276.3,
+        "end": 1277.4,
+        "swara": "N",
+        "note": "Gentle slow deliberate microtonal oscillation cradling sustained 'mo-riii---' in Madhya Teentaal Sthayi"
+      },
+      {
+        "start": 1295.68,
+        "end": 1296.73,
+        "swara": "N",
+        "note": "Expressive slow tender andolan cradling sustained 'jaaaaa---' in Sthayi bol-alap after Sam 1294.79"
+      },
+      {
+        "start": 1313.8,
+        "end": 1315.0,
+        "swara": "R",
+        "note": "Calm, unmistakable tender slow andolan cradling Re on sustained pure-vowel vistar ('eeeee---')"
+      },
+      {
+        "start": 1324.65,
+        "end": 1326.8,
+        "swara": "G",
+        "note": "Warm, prolonged deliberate Yaman andolan cradling sustained Ga on 2nd Sthayi 'Jhaan-jhaaaaaa---'"
+      },
+      {
+        "start": 1614.3,
+        "end": 1616.5,
+        "swara": "N",
+        "note": "Slow, tender, deliberate microtonal oscillation (~1.5-2.0 Hz) cradling Nishad (N) on sustained Antara hold 'dhoyiiii...'"
+      }
+    ],
+    "gamak": [
+      {
+        "start": 697.0,
+        "end": 698.1,
+        "depth_c": 358,
+        "note": "Forceful chest-resonant rapid gamak (~6 Hz) on 'He-e-e-e' opening the bol-alap phrase before Sam 700.42s"
+      },
+      {
+        "start": 712.55,
+        "end": 713.45,
+        "depth_c": 339,
+        "note": "Heavy chest-resonant rapid gamak on 'Sa-a-a-a' launching the next bol-alap phrase"
+      },
+      {
+        "start": 733.7,
+        "end": 736.1,
+        "depth_c": 376,
+        "note": "Sustained, muscular chest-resonant gamak (~2.4s) on '-khi-i-i-i' in middle bol-alap"
+      },
+      {
+        "start": 872.45,
+        "end": 873.25,
+        "depth_c": 280,
+        "note": "MISSED: Forceful rapid vocal shake (~6 Hz) on 'He-e-e-e' launching the first soaring Taar Saptak climax"
+      },
+      {
+        "start": 1112.7,
+        "end": 1114.2,
+        "depth_c": 296,
+        "note": "Heavy chest-resonant rapid gamak (~5-6 Hz) opening the Mandra/Madhya bol-alap on 'ye---' (refined onset from auto 1113.34)"
+      },
+      {
+        "start": 1118.0,
+        "end": 1124.3,
+        "depth_c": 350,
+        "note": "Extended forceful chest-resonant Mandra gamak wave on 'ka-he--- / aa---' (auto misclassified parts as downward meends 1117.99 & 1119.49)"
+      },
+      {
+        "start": 1126.3,
+        "end": 1128.4,
+        "depth_c": 320,
+        "note": "Forceful heavy chest-resonant rapid gamak burst on 'ye---' resolving onto 'ka'"
+      },
+      {
+        "start": 1133.5,
+        "end": 1136.0,
+        "depth_c": 350,
+        "note": "Descending heavy chest-resonant gamak roll on 'khi---' after sustained 'saa---' (auto misclassified drop 1134.86 as meend)"
+      },
+      {
+        "start": 1138.0,
+        "end": 1143.5,
+        "depth_c": 350,
+        "note": "Massive sustained heavy chest-resonant gamak wave on 'ye---' driving directly into Sam (1144.26s)"
+      },
+      {
+        "start": 1146.4,
+        "end": 1148.5,
+        "depth_c": 320,
+        "note": "Forceful chest-resonant gamak shake on 'ye---' immediately following Sam (auto misclassified attack 1146.34 as meend)"
+      },
+      {
+        "start": 1176.7,
+        "end": 1181.8,
+        "depth_c": 380,
+        "note": "Climactic heavy chest-resonant rapid gamak wave (~5-7 Hz) on 'ee---' after 'sa-khi' (auto misclassified attack 1176.69 as meend)"
+      },
+      {
+        "start": 1458.5,
+        "end": 1460.4,
+        "depth_c": 380,
+        "note": "Forceful chest-resonant pure-vowel gamak taan launch ('e-ye-ye...') before brief breath"
+      },
+      {
+        "start": 1461.0,
+        "end": 1466.2,
+        "depth_c": 420,
+        "note": "Sustained heavy chest-resonant pure-vowel gamak taan ascending to upper register and descending forcefully into Mukhda"
+      },
+      {
+        "start": 1478.0,
+        "end": 1479.95,
+        "depth_c": 390,
+        "note": "Forceful chest-resonant pure-vowel gamak burst ('e-ye-ye...') launching second taan passage"
+      },
+      {
+        "start": 1481.0,
+        "end": 1485.3,
+        "depth_c": 450,
+        "note": "Heavy open-aakaar chest-resonant gamak taan arc rolling through middle and lower register before upward meend release"
+      },
+      {
+        "start": 1487.1,
+        "end": 1492.2,
+        "depth_c": 440,
+        "note": "Second sweeping open-aakaar heavy chest-resonant gamak taan arc peaking high and cascading into anticipatory Mukhda"
+      }
+    ],
+    "pakad": [
+      {
+        "start": 78.78,
+        "end": 83.8,
+        "phrase": "N-R-G-R-S",
+        "note": "Missed auto pakad: unaccompanied alap phrase 3 establishing Raga Yaman via signature N-R-G-R-S (Mandra Ni -> Re -> sustained/cradled Ga -> liquid downward meend through Re to Sa)"
+      },
+      {
+        "start": 153.15,
+        "end": 154.63,
+        "phrase": "P-M+-G-R-S",
+        "note": "Unmistakable descending Yaman pakad P-M+-G-R-S sung on 'kaaa-i-se' in Mukhda 2, executed via the sweeping downward meend 153.19–154.13"
+      },
+      {
+        "start": 1436.36,
+        "end": 1437.33,
+        "phrase": "N-R-G-R-S",
+        "note": "Signature Yaman N-R-G-R-S cadence on 'balamaa ab' bridging full Antara back into Sthayi Mukhda"
+      },
+      {
+        "start": 1492.49,
+        "end": 1493.28,
+        "phrase": "P-M+-G-R-S",
+        "note": "Crisp descending P-M+-G-R-S Yaman catch-phrase on anticipatory 'Chhedo na' resolving climax gamak taan"
+      },
+      {
+        "start": 1700.9,
+        "end": 1702.0,
+        "phrase": "N-R-G-R-S",
+        "note": "Crisp Yaman closing cadence ('...ye mori') resolving cleanly onto tonic Sa right before the 21s tabla solo interlude"
+      }
+    ],
+    "tihai": [
+      {
+        "start": 1230.95,
+        "end": 1236.52,
+        "sam": 1236.37,
+        "period_s": 1.48,
+        "pulses": [
+          1231.05,
+          1232.56,
+          1233.98
+        ],
+        "note": "3x rhythmic-melodic bol-tihai on 'kaise, kaise, kaise' driving via 'ke kariye' onto closing Vilambit Ektaal Sam"
+      },
+      {
+        "start": 1807.2,
+        "end": 1814.6,
+        "sam": 1813.82,
+        "period_s": 2.46,
+        "pulses": 3,
+        "note": "Closing 3x mukhda tihai ('Chhedo na nind jaaye' x3; each pala = 8 matras / half a Drut Teentaal cycle, landing on Sam 1808.89, Khali 1811.35, and resolving onto final tabla Sam 1813.82 with sustained 'jaaye' to ~1818.0)"
+      }
+    ]
+  }
+}

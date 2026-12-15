@@ -1171,6 +1171,23 @@ class DynamicsAndGlide(unittest.TestCase):
             self.assertEqual(len(out["events"]["tihai"]), 1)
             self.assertEqual(out["events"]["tihai"][0]["pulses"], [30.0, 31.5, 33.0])
 
+            # Ear-audited expression.json is preserved unless force=True
+            ear_expr = {
+                "schema": "hindustani-expression-v1",
+                "slug": slug,
+                "source": "ear-audit",
+                "phases": existing_phases,
+                "events": {"meend": [], "andolan": [], "gamak": [], "pakad": [], "tihai": []},
+                "stats": {"phases": {"taan": 1}, "events": {"meend": 0, "andolan": 0, "gamak": 0, "pakad": 0, "tihai": 0}},
+            }
+            (d / "expression.json").write_text(json.dumps(ear_expr))
+            out_kept = analyze_recording(slug, data_dir=data_dir)
+            self.assertEqual(out_kept["source"], "ear-audit")
+            self.assertEqual(out_kept["phases"], existing_phases)
+            out_forced = analyze_recording(slug, events_only=True, force=True, data_dir=data_dir)
+            self.assertNotIn("source", out_forced)
+            self.assertEqual(len(out_forced["events"]["tihai"]), 1)
+
 
 class PhaseNotes(unittest.TestCase):
     def test_taan_notes_named_from_raga_and_fragments_merged(self):
