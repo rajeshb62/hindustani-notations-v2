@@ -216,24 +216,9 @@ def refine_recording(slug: str, dry_run: bool = False) -> dict:
     data["anchors"] = sorted(moved.get(round(float(a), 3), a) for a in data.get("anchors", []))
     data["refined"] = "pipeline.refine_sam: Sams on the Dha stroke onset (1 ms)"
 
-    bandish_path = d / "bandish.json"
-    bandish_moved = 0
-    bandish = None
-    if bandish_path.exists():
-        bandish = json.loads(bandish_path.read_text())
-        for sec in bandish.get("sections", []):
-            for o in sec.get("occurrences", []):
-                nt = moved.get(round(float(o["sam"]), 3))
-                if nt is not None:
-                    o["sam"] = nt
-                    o["end"] = round(max(float(o["end"]), nt + 1.0), 3)
-                    bandish_moved += 1
-
     if not dry_run:
         sam_path.write_text(json.dumps(data, indent=1) + "\n")
-        if bandish is not None and bandish_moved:
-            bandish_path.write_text(json.dumps(bandish, indent=1, ensure_ascii=False) + "\n")
-    return {"sams": refined, "bandish_moved": bandish_moved}
+    return {"sams": refined}
 
 
 TAP_BACK_S = 0.45  # a tap lands after the stroke that was heard...
@@ -408,20 +393,6 @@ def apply_taps(slug: str) -> dict:
     data["taps_used"] = len(data["anchors"])
     sam_path.write_text(json.dumps(data, indent=1) + "\n")
 
-    bandish_path = d / "bandish.json"
-    if replaced and bandish_path.exists():
-        bandish = json.loads(bandish_path.read_text())
-        hit = False
-        for sec in bandish.get("sections", []):
-            for o in sec.get("occurrences", []):
-                nt = replaced.get(round(float(o["sam"]), 3))
-                if nt is not None:
-                    o["sam"] = nt
-                    o["end"] = round(max(float(o["end"]), nt + 1.0), 3)
-                    hit = True
-        if hit:
-            bandish_path.write_text(json.dumps(bandish, indent=1, ensure_ascii=False) + "\n")
-
     # Drop the taps just applied; keep any the listener added meanwhile.
     done = {round(float(t), 3) for t in taps}
     left = [t for t in json.loads(taps_path.read_text()) if round(float(t), 3) not in done]
@@ -450,7 +421,7 @@ def main() -> int:
         ch = [s for s in res["sams"] if "t_tracked" in s]
         strokes_moved = [s for s in ch if s.get("refine") == "stroke"]
         print(f"=== {slug}: {len(ch)}/{len(res['sams'])} Sams refined, "
-              f"{len(strokes_moved)} moved to another stroke, {res['bandish_moved']} bandish Sams updated ===")
+              f"{len(strokes_moved)} moved to another stroke ===")
         for s in ch:
             dt = (s["t"] - s["t_tracked"]) * 1000
             tag = "  <== stroke" if s.get("refine") == "stroke" else ""

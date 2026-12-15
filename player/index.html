@@ -4304,7 +4304,7 @@ async function init(){
   const catalog = Array.isArray(cat) ? cat : [];
   const sel = $('catalog');
   if(!catalog.length){
-    $('meta').textContent='No performances yet. Run pipeline.run or bootstrap_legacy.py';
+    $('meta').textContent='No performances yet. Run pipeline.run';
   }
   catalog.forEach(c => {
     catalogByPath.set(c.path, c);

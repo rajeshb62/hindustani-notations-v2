@@ -85,12 +85,6 @@ https://hindustani-notations.vercel.app is a static, read-only copy of the playe
 
 The deploy folder is the one linked to the Vercel project; everything in it except `.vercel/` is rebuilt on each publish. `data/<slug>/feedback.json` is never published.
 
-## Loop transcribed notes (standalone)
-
-Same server, different page. Plays ICCR Side B or Jasraj Side A as an 8-beat looping stream (quantized like the Claude Code melody generator, but from the transcription, not random):
-
-http://127.0.0.1:8765/loop.html
-
 ## Transcribe a new recording
 
 ```bash
@@ -108,13 +102,6 @@ Options:
 - `--skip-demucs` if you already have a vocal wav
 - `--f0-csv path.csv` reuse an existing CREPE/pYIN file (`time,frequency,confidence`)
 - `--raga todi` (or any of the 16 in `pipeline/raga.py`) choose Sa as the tanpura peak — read as Sa, Pa or Ma, any octave — that puts the singing on the raga's swaras, and report how much held singing is on them (`raga_check`). Paluskar's Todi: the strongest tanpura peak was Pa; the raga fit picked Sa at 161.5 Hz (92% vs 44%).
-
-CREPE is not installed in this venv. For long recordings run the chunked, resumable tracker under any Python that has `crepe` (TensorFlow-based; separate from this venv), then pass its CSV with `--f0-csv`:
-
-```bash
-/path/to/venv-with-crepe/bin/python \
-    pipeline/crepe_chunked.py data/<slug>/work/vocals.wav data/<slug>/work/f0_crepe.csv
-```
 
 **Voice separation** uses the MelBand RoFormer "bleedless" model (`audio-separator`, overlap 2; `pipeline/isolate.py`), with htdemucs as a fallback. On listener-labelled Desh stretches htdemucs had it backwards — singing lost to the accompaniment (−74 dB in the voice stem), harmonium leaked into it (−30 dB) — while RoFormer put singing at −25 dB, harmonium at −88 dB and silence at digital silence. Re-running all recordings with it raised agreement with Jasraj's sung sargam from 38/43 to 41/43 and fixed 10 of 12 feedback stretches. About 1.5× real time on Apple GPU. On an 8 GB machine a whole 47-minute side swaps instead (≈60 s per step, ~11 h); Amit Mukherjee's Shuddh Kalyan was separated with the same model and overlap in 10-minute pieces (`audio-separator … --chunk_duration 600`, ~16 min each) and the stems joined end to end. A sarangi (Paluskar 10:49–10:58) is still kept as "voice".
 

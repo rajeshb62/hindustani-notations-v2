@@ -31,8 +31,7 @@ Original design: once a tap is placed on its Dha (refine_sam.apply_taps), each t
    clearly better than the section's own ("taal"), or a tap is disputed,
    the stretch needs a khayal-level look: it is listed under needs_review.
 
-Every decision is logged in sam.json under tap_reviews; bandish.json mukhda
-occurrences follow their Sams.
+Every decision is logged in sam.json under tap_reviews.
 
     .venv/bin/python -m pipeline.propagate_taps desh-kalyan-chattopadhyay
     .venv/bin/python -m pipeline.propagate_taps desh-kalyan-chattopadhyay --all --dry-run
@@ -726,14 +725,6 @@ def propagate(slug: str, new_taps: list[float] | None = None, all_taps: bool = F
         summ["count"] = len(rows)
         if cyc:
             summ["cycle_s_range"] = [round(min(cyc), 2), round(max(cyc), 2)]
-    replaced = {}
-    old_ts = [s["t"] for s in sams]
-    new_ts_all = [s["t"] for s in new_list]
-    for t in old_ts:
-        if t in new_ts_all:
-            continue
-        near = min(new_ts_all, key=lambda n: abs(n - t)) if new_ts_all else None
-        replaced[round(t, 3)] = near
     data["sams"] = new_list
     data["tap_reviews"] = (data.get("tap_reviews", []) + report["reviews"])[-REVIEW_KEEP:]
     if report["needs_review"]:
@@ -741,26 +732,6 @@ def propagate(slug: str, new_taps: list[float] | None = None, all_taps: bool = F
     sam_path.write_text(json.dumps(data, indent=1) + "\n")
     if taal_changed:
         taal_path.write_text(json.dumps(taal_cfg, indent=1, ensure_ascii=False) + "\n")
-
-    bandish_path = d / "bandish.json"
-    if bandish_path.exists() and replaced:
-        bandish = json.loads(bandish_path.read_text())
-        hit = False
-        for sec in bandish.get("sections", []):
-            occs = []
-            for o in sec.get("occurrences", []):
-                t = round(float(o["sam"]), 3)
-                if t not in replaced:
-                    occs.append(o)
-                    continue
-                nt = replaced[t]
-                cyc = next((s.get("cycle_s") or 0 for s in new_list if s["t"] == nt), 0) if nt is not None else 0
-                hit = True
-                if nt is not None and abs(nt - t) <= 0.35 * max(cyc, 1e-6):
-                    occs.append({**o, "sam": nt, "end": round(max(float(o["end"]), nt + 0.65), 3)})
-            sec["occurrences"] = occs
-        if hit:
-            bandish_path.write_text(json.dumps(bandish, indent=1, ensure_ascii=False) + "\n")
     return report
 
 

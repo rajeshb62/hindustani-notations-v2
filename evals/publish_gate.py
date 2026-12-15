@@ -256,15 +256,9 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
                                         f"bandish.json sections[{si}].{group_name}[{li}].sam_word {lsw!r} not in text"
                                     )
 
-                    for oi, occ in enumerate(sec.get("occurrences") or []):
-                        if not isinstance(occ, dict):
-                            errors.append(f"bandish.json sections[{si}].occurrences[{oi}] invalid object")
-                            continue
-                        o0, o1 = occ.get("start"), occ.get("end")
-                        if (o0 is not None and not _is_finite_num(o0)) or (o1 is not None and not _is_finite_num(o1)):
-                            errors.append(f"bandish.json sections[{si}].occurrences[{oi}] non-numeric bounds")
-                        elif o0 is not None and o1 is not None and float(o0) > float(o1):
-                            errors.append(f"bandish.json sections[{si}].occurrences[{oi}] start > end")
+                    for legacy_key in ("occurrences", "line_occurrences", "stats"):
+                        if legacy_key in sec:
+                            errors.append(f"bandish.json sections[{si}] contains deprecated key '{legacy_key}'")
 
                     # antara_start / antara_end checks
                     ant_s, ant_e = sec.get("antara_start"), sec.get("antara_end")
