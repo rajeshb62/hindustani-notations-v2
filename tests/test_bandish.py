@@ -289,6 +289,11 @@ class TestCatalogBandishInvariants(unittest.TestCase):
 
     def test_ear_verified_bandish_upgrades_present(self):
         abhogi = json.loads((DATA_DIR / "abhogi-ajoy-chakraborty" / "bandish.json").read_text())
+        self.assertEqual(abhogi["sections"][0]["start"], 109)
+        self.assertEqual(abhogi["sections"][0]["end"], 2280)
+        self.assertEqual(abhogi["sections"][0]["antara_start"], 1435.0)
+        self.assertEqual(abhogi["sections"][0]["antara_end"], 1780.0)
+        self.assertEqual(abhogi["sections"][0]["antara_sam_word"], "sudhe")
         self.assertEqual(abhogi["sections"][1]["mukhda"], "Pinaakdhar Shankar")
         self.assertGreaterEqual(len(abhogi["sections"][1]["antara"]), 2)
 
@@ -340,8 +345,39 @@ class TestCatalogBandishInvariants(unittest.TestCase):
         self.assertEqual(sk["sections"][1]["antara_end"], 2410.0)
         self.assertEqual(sk["sections"][2]["start"], 2772)
 
+        jasraj_a = json.loads((DATA_DIR / "pt-jasraj-side-a" / "bandish.json").read_text())
+        self.assertEqual(len(jasraj_a["sections"]), 4)
+        self.assertEqual(len(jasraj_a["sections"][0]["antara"]), 4)
+        self.assertEqual(jasraj_a["sections"][1]["mukhda"], "Suhaani rut gamaayi")
+        self.assertEqual(jasraj_a["sections"][1]["antara_start"], 1518.0)
+        self.assertEqual(jasraj_a["sections"][1]["antara_end"], 1832.0)
+        self.assertEqual(jasraj_a["sections"][2]["mukhda"], "E ri naina lage ri")
+        self.assertEqual(jasraj_a["sections"][3]["mukhda"], "Aanat dharat maani")
+
         jasraj_b = json.loads((DATA_DIR / "pt-jasraj-side-b" / "bandish.json").read_text())
+        self.assertEqual(jasraj_b["sections"][0]["antara_start"], 145.0)
         self.assertEqual(jasraj_b["sections"][1]["spot_bol"], "baras ughar gayo")
+        self.assertIn("laal manaavat", jasraj_b["sections"][1]["antara"][0]["text"].lower())
+        self.assertEqual(jasraj_b["sections"][2]["antara_start"], 1883.0)
+        self.assertEqual(jasraj_b["sections"][2]["antara_end"], 2491.0)
+        self.assertGreaterEqual(len(jasraj_b["sections"][2]["antara"]), 2)
+
+        iccr = json.loads((DATA_DIR / "iccr-1854-side-b" / "bandish.json").read_text())
+        self.assertEqual(iccr["sections"][0]["antara_start"], 111.0)
+        self.assertEqual(iccr["sections"][0]["antara_end"], 302.0)
+        self.assertIn("phoolan ke harwaa", iccr["sections"][1]["sthayi"][1]["text"].lower())
+        self.assertIn("yaason mohe", iccr["sections"][2]["sthayi"][1]["text"].lower())
+
+        ghulam = json.loads((DATA_DIR / "todi-ghulam-ali" / "bandish.json").read_text())
+        self.assertIn("dilband nabi", ghulam["sections"][0]["antara"][0]["text"].lower())
+        self.assertEqual(ghulam["sections"][0]["antara_end"], 297.0)
+        self.assertEqual(ghulam["sections"][1]["antara_start"], 1507.0)
+        self.assertEqual(ghulam["sections"][1]["antara_end"], 1528.0)
+
+        paluskar = json.loads((DATA_DIR / "todi-paluskar-side-a" / "bandish.json").read_text())
+        self.assertIsNone(paluskar["sections"][0]["antara_start"])
+        self.assertIsNone(paluskar["sections"][1]["antara_start"])
+        self.assertIn("sapta suran", paluskar["sections"][1]["antara"][0]["text"].lower())
 
     def test_publish_gate_catches_invalid_line_occurrences(self):
         with tempfile.TemporaryDirectory() as tmp:

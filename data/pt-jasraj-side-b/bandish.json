@@ -5,7 +5,7 @@
    "raga": "gujari-todi",
    "laya": "madhya",
    "taal": "teentaal",
-   "start": 5,
+   "start": 0,
    "end": 332,
    "mukhda": "Maan ghate to kaa ghat jaaye",
    "sam_word": "jaaye",
@@ -109,11 +109,12 @@
    "stats": {
     "sams_checked": 66,
     "detected": 15,
-    "line_detected": 16,
+    "line_detected": 17,
     "rejected_template": 0,
     "rescued_template": 0,
     "median_detected_score": 0.28,
-    "median_all_score": 0.142
+    "median_all_score": 0.142,
+    "antara_start_auto": 307.9
    },
    "composer": "Manrang (Ustad Bhupat Khan)",
    "sthayi": [
@@ -132,12 +133,12 @@
      "dev": "ये जोबन अंजलि को पानी, समय गये पछताईये"
     },
     {
-     "text": "Manrang prabhu ko jaaye manaaiye, tan ki tapan bujhaaiye",
-     "dev": "मनरंग प्रभु को जाय मनाईये, तन की तपन बुझाइये"
+     "text": "Jodhi ke prabhu ras bas karoge, man ki tapat bujhaaiye",
+     "dev": "जोधी के प्रभु रस बस करोगे, मन की तपत बुझाईये"
     }
    ],
    "meaning": "Come friend, even if my pride is humbled, let it be — at least I shall behold my beloved; youth is like water cupped in palms, fleeting before you know it.",
-   "antara_start": 162.0,
+   "antara_start": 145.0,
    "line_occurrences": [
     {
      "start": 13.31,
@@ -228,14 +229,21 @@
      "sam": 302.02
     },
     {
-     "start": 312.73,
-     "end": 316.17,
+     "start": 307.87,
+     "end": 312.11,
      "part": "antara",
      "line_idx": 1,
-     "score": 0.412
+     "score": 0.504
     },
     {
-     "start": 316.17,
+     "start": 314.95,
+     "end": 317.3,
+     "part": "antara",
+     "line_idx": 1,
+     "score": 0.551
+    },
+    {
+     "start": 317.3,
      "end": 319.27,
      "part": "sthayi",
      "line_idx": 1,
@@ -266,14 +274,15 @@
      "score": 0.248,
      "sam": 328.605
     }
-   ]
+   ],
+   "antara_end": 319.0
   },
   {
    "raga": "gujari-todi",
    "laya": "drut",
    "taal": "ektaal",
    "start": 332,
-   "end": 830,
+   "end": 855,
    "mukhda": "Baras ughar gayo mehaa",
    "sam_word": "gayo",
    "devanagari": "बरस उघर गयो मेहा",
@@ -376,12 +385,12 @@
    "stats": {
     "sams_checked": 169,
     "detected": 15,
-    "line_detected": 20,
+    "line_detected": 21,
     "rejected_template": 0,
     "rescued_template": 0,
     "median_detected_score": 0.269,
     "median_all_score": 0.05,
-    "antara_start_auto": 500.2
+    "antara_start_auto": 499.1
    },
    "composer": "Attributed to Miyan Tansen",
    "sthayi": [
@@ -390,22 +399,22 @@
      "dev": "बरस उघर गयो मेहा टपकत पाँति द्रुम बेलि"
     },
     {
-     "text": "Jhamakat jhaar neer bhare boondan sobhaa dekh saheli",
-     "dev": "झमकत झार नीर भरे बूंदन सोभा देख सहेली"
+     "text": "Jhamakat jhaar neer bhare, dekhiyat upamaa gaagar beli",
+     "dev": "झमकत झार नीर भरे, देखियत उपमा गागर बेली"
     }
    ],
    "antara": [
     {
-     "text": "Hon ju manaavat tu nahi maanat prakati preet naveli",
-     "dev": "हों जू मनावत तूं नही मानत प्रकटी प्रीत नवेली"
+     "text": "Laal manaavat tu nahi maanat, to so preet naveli",
+     "dev": "लाल मनावत तू नहीं मानत, तो सो प्रीत नवेली"
     },
     {
-     "text": "Tansen ke prabhu ras bas kar leene yaaten tum garv gaheli",
-     "dev": "तानसेन के प्रभु रस बस कर लीनें यातें तुम गर्व गहेली"
+     "text": "Tansen ke prabhu tum bahu naayak, yaat garv gaheli",
+     "dev": "तानसेन के प्रभु तुम बहु नायक, यात गर्व गहेली"
     }
    ],
    "meaning": "The rain clouds have burst and cleared, droplets glistening along rows of trees and vines; witness this radiant monsoon beauty, dear friend.",
-   "antara_start": 486.0,
+   "antara_start": 477.5,
    "line_occurrences": [
     {
      "start": 333.73,
@@ -456,14 +465,7 @@
      "sam": 430.424
     },
     {
-     "start": 433.21,
-     "end": 437.86,
-     "part": "sthayi",
-     "line_idx": 1,
-     "score": 0.917
-    },
-    {
-     "start": 437.86,
+     "start": 437.61,
      "end": 440.3,
      "part": "sthayi",
      "line_idx": 0,
@@ -471,18 +473,25 @@
      "sam": 439.3
     },
     {
-     "start": 500.25,
+     "start": 499.15,
      "end": 505.27,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.606
+     "score": 0.558
     },
     {
-     "start": 623.71,
+     "start": 623.31,
      "end": 628.55,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.463
+     "score": 0.393
+    },
+    {
+     "start": 685.13,
+     "end": 688.15,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.515
     },
     {
      "start": 688.75,
@@ -517,21 +526,21 @@
      "sam": 763.542
     },
     {
-     "start": 786.97,
+     "start": 785.55,
      "end": 791.41,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.493
+     "score": 0.472
     },
     {
-     "start": 798.01,
-     "end": 800.06,
+     "start": 796.77,
+     "end": 799.94,
      "part": "antara",
      "line_idx": 1,
-     "score": 0.383
+     "score": 0.735
     },
     {
-     "start": 800.06,
+     "start": 799.94,
      "end": 801.357,
      "part": "sthayi",
      "line_idx": 0,
@@ -561,15 +570,23 @@
      "line_idx": 0,
      "score": 0.378,
      "sam": 815.316
+    },
+    {
+     "start": 838.37,
+     "end": 840.57,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.533
     }
-   ]
+   ],
+   "antara_end": 803.0
   },
   {
    "raga": "abiri-todi",
    "laya": "vilambit",
    "taal": "ektaal",
    "start": 930,
-   "end": 2695,
+   "end": 2704,
    "mukhda": "E ri nanadiyaa",
    "sam_word": "nanadiyaa",
    "devanagari": "ए री ननदिया",
@@ -595,12 +612,6 @@
      "start": 1066.91,
      "end": 1073.456,
      "score": 0.326
-    },
-    {
-     "sam": 1148.1,
-     "start": 1142.95,
-     "end": 1149.1,
-     "score": 0.29
     },
     {
      "sam": 1222.72,
@@ -657,22 +668,32 @@
      "score": 0.438
     },
     {
-     "sam": 1914.781,
-     "start": 1912.41,
-     "end": 1916.37,
-     "score": 0.31
+     "sam": 1948.628,
+     "start": 1946.57,
+     "end": 1949.628,
+     "score": 0.317,
+     "part": "antara"
+    },
+    {
+     "sam": 1981.299,
+     "start": 1980.91,
+     "end": 1982.53,
+     "score": 0.251,
+     "part": "antara"
     },
     {
      "sam": 2014.928,
-     "start": 2008.19,
-     "end": 2015.928,
-     "score": 0.31
+     "start": 2014.85,
+     "end": 2017.47,
+     "score": 0.352,
+     "part": "antara"
     },
     {
      "sam": 2143.583,
-     "start": 2137.35,
+     "start": 2141.53,
      "end": 2144.583,
-     "score": 0.442
+     "score": 0.469,
+     "part": "antara"
     },
     {
      "sam": 2175.52,
@@ -693,10 +714,18 @@
      "score": 0.386
     },
     {
+     "sam": 2333.849,
+     "start": 2330.33,
+     "end": 2335.03,
+     "score": 0.348,
+     "part": "antara"
+    },
+    {
      "sam": 2397.017,
-     "start": 2392.29,
-     "end": 2398.017,
-     "score": 0.288
+     "start": 2393.75,
+     "end": 2399.79,
+     "score": 0.492,
+     "part": "antara"
     },
     {
      "sam": 2428.139,
@@ -737,12 +766,13 @@
    ],
    "stats": {
     "sams_checked": 52,
-    "detected": 26,
-    "line_detected": 60,
-    "rejected_template": 0,
+    "detected": 27,
+    "line_detected": 67,
+    "rejected_template": 1,
     "rescued_template": 0,
-    "median_detected_score": 0.332,
-    "median_all_score": 0.278
+    "median_detected_score": 0.352,
+    "median_all_score": 0.287,
+    "antara_start_auto": 1231.7
    },
    "composer": "Traditional (Mewati Gharana)",
    "sthayi": [
@@ -755,9 +785,18 @@
      "dev": "कैसे जाऊँ रे अपने मंदिरवा"
     }
    ],
-   "antara": [],
-   "meaning": "O sister-in-law, my own beloved looks upon me as a stranger — how shall I return to my own home?",
-   "antara_start": null,
+   "antara": [
+    {
+     "text": "Vrindaavan mein baajat taal mridang",
+     "dev": "वृन्दावन में बाजत ताल मृदंग"
+    },
+    {
+     "text": "Aur barase ghanaghor",
+     "dev": "और बरसे घनघोर"
+    }
+   ],
+   "meaning": "O sister-in-law, my own beloved looks upon me as a stranger — how shall I return home while taal and mridang resound in Vrindavan and heavy monsoon clouds pour down?",
+   "antara_start": 1883.0,
    "line_occurrences": [
     {
      "start": 949.59,
@@ -812,14 +851,6 @@
      "score": 0.707
     },
     {
-     "start": 1142.95,
-     "end": 1149.1,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.29,
-     "sam": 1148.1
-    },
-    {
      "start": 1160.51,
      "end": 1166.91,
      "part": "sthayi",
@@ -842,7 +873,14 @@
      "sam": 1222.72
     },
     {
-     "start": 1235.15,
+     "start": 1231.73,
+     "end": 1235.36,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.475
+    },
+    {
+     "start": 1235.36,
      "end": 1240.11,
      "part": "sthayi",
      "line_idx": 0,
@@ -1046,27 +1084,56 @@
      "score": 0.552
     },
     {
-     "start": 1912.41,
-     "end": 1916.37,
-     "part": "sthayi",
+     "start": 1883.01,
+     "end": 1884.25,
+     "part": "antara",
      "line_idx": 0,
-     "score": 0.31,
-     "sam": 1914.781
+     "score": 0.453
     },
     {
-     "start": 2008.19,
-     "end": 2015.928,
-     "part": "sthayi",
+     "start": 1917.43,
+     "end": 1919.75,
+     "part": "antara",
      "line_idx": 0,
-     "score": 0.31,
+     "score": 0.479
+    },
+    {
+     "start": 1946.57,
+     "end": 1949.628,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.317,
+     "sam": 1948.628
+    },
+    {
+     "start": 1980.91,
+     "end": 1982.53,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.251,
+     "sam": 1981.299
+    },
+    {
+     "start": 2014.85,
+     "end": 2017.47,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.352,
      "sam": 2014.928
     },
     {
      "start": 2133.45,
-     "end": 2144.583,
+     "end": 2137.03,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.52,
+     "score": 0.52
+    },
+    {
+     "start": 2141.53,
+     "end": 2144.583,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.469,
      "sam": 2143.583
     },
     {
@@ -1093,7 +1160,14 @@
      "sam": 2239.107
     },
     {
-     "start": 2293.47,
+     "start": 2291.31,
+     "end": 2293.78,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.633
+    },
+    {
+     "start": 2293.78,
      "end": 2302.155,
      "part": "sthayi",
      "line_idx": 0,
@@ -1108,11 +1182,26 @@
      "score": 0.405
     },
     {
-     "start": 2392.29,
-     "end": 2398.017,
-     "part": "sthayi",
+     "start": 2330.33,
+     "end": 2335.03,
+     "part": "antara",
      "line_idx": 0,
-     "score": 0.288,
+     "score": 0.348,
+     "sam": 2333.849
+    },
+    {
+     "start": 2387.99,
+     "end": 2390.21,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.474
+    },
+    {
+     "start": 2393.75,
+     "end": 2399.79,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.492,
      "sam": 2397.017
     },
     {
@@ -1205,7 +1294,10 @@
      "score": 0.337,
      "sam": 2679.012
     }
-   ]
+   ],
+   "antara_spot_bol": "vrindavan",
+   "antara_sam_word": "Vrindaavan",
+   "antara_end": 2491.0
   }
  ]
 }

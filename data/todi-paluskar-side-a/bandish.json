@@ -214,7 +214,7 @@
     }
    ],
    "meaning": "Now, O my Rama, protect my honor — among the wise and virtuous you are celebrated as the supreme refuge.",
-   "antara_start": 462.0,
+   "antara_start": null,
    "line_occurrences": [
     {
      "start": 95.25,
@@ -507,8 +507,8 @@
   {
    "laya": "drut",
    "taal": "ektaal",
-   "start": 1145,
-   "end": 1715,
+   "start": 1144,
+   "end": 1716,
    "mukhda": "Guni jan mein gaaje",
    "sam_word": "gaaje",
    "devanagari": "गुणी जन में गाजे",
@@ -519,7 +519,7 @@
    "occurrences": [
     {
      "sam": 1146.02,
-     "start": 1145.0,
+     "start": 1144.13,
      "end": 1147.02,
      "score": 0.617
     },
@@ -843,35 +843,39 @@
    "stats": {
     "sams_checked": 194,
     "detected": 53,
-    "line_detected": 56,
+    "line_detected": 63,
     "rejected_template": 1,
     "rescued_template": 4,
     "median_detected_score": 0.546,
     "median_all_score": 0.128,
-    "antara_start_auto": 1615.2
+    "antara_start_auto": 1189.5
    },
    "composer": "Traditional",
    "sthayi": [
     {
-     "text": "Guni jan mein gaaje bajaawe",
-     "dev": "गुणी जन में गाजे बजावे"
+     "text": "Ji guni jan mein gaaje",
+     "dev": "जी गुणी जन में गाजे"
+    },
+    {
+     "text": "Bajaave pad paave",
+     "dev": "बजावे पद पावे"
     }
    ],
    "antara": [
     {
-     "text": "Gandhaar swar grah moorchhanaa",
-     "dev": "गंधार स्वर ग्रह मूर्च्छना"
+     "text": "Sapta suran shuddha saar aadhaa kar dhaaje",
+     "dev": "सप्त सुरन शुद्ध सार आधा कर धाजे"
     },
     {
-     "text": "Sampoorna taan sunaawat",
-     "dev": "संपूर्ण तान सुनावत"
+     "text": "Antaraa kahaave",
+     "dev": "अंतरा कहावे"
     }
    ],
-   "meaning": "Resounding among accomplished musicians, revealing the komal Gandhar and weaving complete, radiant taans of Raga Todi.",
-   "antara_start": 1308.0,
+   "meaning": "Resounding among accomplished musicians, attaining mastery of rhythm and the pure essence of the seven swaras.",
+   "antara_start": null,
    "line_occurrences": [
     {
-     "start": 1145.0,
+     "start": 1144.13,
      "end": 1147.02,
      "part": "sthayi",
      "line_idx": 0,
@@ -941,6 +945,13 @@
      "line_idx": 0,
      "score": 0.274,
      "sam": 1187.681
+    },
+    {
+     "start": 1189.55,
+     "end": 1191.21,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.413
     },
     {
      "start": 1196.23,
@@ -1023,27 +1034,40 @@
      "sam": 1267.375
     },
     {
-     "start": 1281.17,
-     "end": 1285.95,
+     "start": 1277.37,
+     "end": 1280.25,
+     "part": "antara",
+     "line_idx": 1,
+     "score": 0.625
+    },
+    {
+     "start": 1283.93,
+     "end": 1286.81,
+     "part": "antara",
+     "line_idx": 1,
+     "score": 0.757
+    },
+    {
+     "start": 1287.17,
+     "end": 1292.29,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.402
+     "score": 0.466
     },
     {
-     "start": 1295.81,
-     "end": 1297.97,
+     "start": 1294.23,
+     "end": 1295.94,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.492
+    },
+    {
+     "start": 1295.94,
+     "end": 1301.63,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.348,
+     "score": 0.595,
      "sam": 1296.754
-    },
-    {
-     "start": 1298.23,
-     "end": 1300.963,
-     "part": "sthayi",
-     "line_idx": 0,
-     "score": 0.557,
-     "sam": 1299.963
     },
     {
      "start": 1304.57,
@@ -1134,6 +1158,13 @@
      "sam": 1474.864
     },
     {
+     "start": 1480.39,
+     "end": 1482.59,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.493
+    },
+    {
      "start": 1484.65,
      "end": 1487.33,
      "part": "sthayi",
@@ -1198,18 +1229,25 @@
      "sam": 1571.959
     },
     {
-     "start": 1610.47,
-     "end": 1613.99,
+     "start": 1609.53,
+     "end": 1611.55,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.39
+     "score": 0.489
     },
     {
-     "start": 1615.21,
-     "end": 1621.25,
+     "start": 1612.77,
+     "end": 1617.99,
+     "part": "antara",
+     "line_idx": 1,
+     "score": 0.828
+    },
+    {
+     "start": 1618.19,
+     "end": 1622.71,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.463
+     "score": 0.484
     },
     {
      "start": 1624.87,
@@ -1260,6 +1298,13 @@
      "sam": 1655.679
     },
     {
+     "start": 1659.81,
+     "end": 1664.87,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.566
+    },
+    {
      "start": 1664.89,
      "end": 1667.49,
      "part": "sthayi",
@@ -1306,6 +1351,13 @@
      "line_idx": 0,
      "score": 0.635,
      "sam": 1697.895
+    },
+    {
+     "start": 1701.85,
+     "end": 1704.43,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.608
     },
     {
      "start": 1706.89,

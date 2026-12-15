@@ -6,7 +6,7 @@
    "laya": "drut",
    "taal": "teentaal",
    "start": 4,
-   "end": 372,
+   "end": 378,
    "mukhda": "Nind na aave",
    "sam_word": "aave",
    "devanagari": "नींद न आवे",
@@ -132,7 +132,7 @@
     }
    ],
    "meaning": "Sleep will not come without seeing my beloved; every fleeting moment feels like an age as my eyes keep watching the path.",
-   "antara_start": 122.5,
+   "antara_start": 111.0,
    "line_occurrences": [
     {
      "start": 15.19,
@@ -316,14 +316,15 @@
      "line_idx": 1,
      "score": 0.564
     }
-   ]
+   ],
+   "antara_end": 302.0
   },
   {
    "raga": "chhayanat",
    "laya": "madhya",
    "taal": "teentaal",
-   "start": 484,
-   "end": 1190,
+   "start": 483,
+   "end": 1198,
    "mukhda": "E ri malaniyaa gund laa",
    "sam_word": "laa",
    "devanagari": "ए री मालनिया गूँथ ला",
@@ -766,11 +767,12 @@
    "stats": {
     "sams_checked": 130,
     "detected": 71,
-    "line_detected": 72,
+    "line_detected": 77,
     "rejected_template": 0,
     "rescued_template": 4,
     "median_detected_score": 0.516,
-    "median_all_score": 0.307
+    "median_all_score": 0.307,
+    "antara_start_auto": 703.2
    },
    "composer": "Traditional",
    "sthayi": [
@@ -779,8 +781,8 @@
      "dev": "ए री मालनिया गूँथ ला री"
     },
     {
-     "text": "Phool harwaa saajan gare daarungi",
-     "dev": "फूल हरवा साजन गरे डारूँगी"
+     "text": "Phoolan ke harwaa piya gare daarungi",
+     "dev": "फूलन के हरवा पिया गरे डारूँगी"
     }
    ],
    "antara": [
@@ -789,12 +791,12 @@
      "dev": "चुन चुन कलियाँ दौना मरवा"
     },
     {
-     "text": "Chandan aragajaa ang lagaaoon, piyu sang hilmil navelariya",
-     "dev": "चन्दन अरगजा अङ्ग लगाऊँ, पियु सङ्ग हिलमिल नवेलरिया"
+     "text": "Piya gare daarun phoolan ke harwaa, piyu sang hilmil navelariyaa",
+     "dev": "पिया गरे डारूँ फूलन के हरवा, पियु संग हिलमिल नवेलरिया"
     }
    ],
    "meaning": "O gardener-maid, string me a fresh garland of blossoms to place around my beloved’s neck; gathering fragrant buds and sandalwood, I prepare to meet him.",
-   "antara_start": 851.0,
+   "antara_start": 850.5,
    "line_occurrences": [
     {
      "start": 484.03,
@@ -859,6 +861,13 @@
      "line_idx": 0,
      "score": 0.664,
      "sam": 534.645
+    },
+    {
+     "start": 536.99,
+     "end": 541.59,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.533
     },
     {
      "start": 544.85,
@@ -1022,11 +1031,18 @@
     },
     {
      "start": 701.71,
-     "end": 704.129,
+     "end": 703.219,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.41,
      "sam": 703.129
+    },
+    {
+     "start": 703.219,
+     "end": 706.65,
+     "part": "antara",
+     "line_idx": 1,
+     "score": 0.662
     },
     {
      "start": 708.11,
@@ -1100,7 +1116,14 @@
      "sam": 790.782
     },
     {
-     "start": 795.65,
+     "start": 793.31,
+     "end": 795.9,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.489
+    },
+    {
+     "start": 795.9,
      "end": 798.065,
      "part": "sthayi",
      "line_idx": 0,
@@ -1364,21 +1387,36 @@
      "sam": 1180.548
     },
     {
-     "start": 1183.79,
+     "start": 1182.27,
+     "end": 1184.42,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.733
+    },
+    {
+     "start": 1184.42,
      "end": 1186.03,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.417,
      "sam": 1184.981
+    },
+    {
+     "start": 1191.73,
+     "end": 1194.21,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.634
     }
-   ]
+   ],
+   "antara_end": 890.0
   },
   {
    "raga": "chhayanat",
    "laya": "drut",
    "taal": "ektaal",
    "start": 1214,
-   "end": 1455,
+   "end": 1457,
    "mukhda": "Balamaa tori preet jaani",
    "sam_word": "jaani",
    "devanagari": "बलमा तोरी प्रीत जानी",
@@ -1526,8 +1564,8 @@
      "dev": "बलमा तोरी प्रीत जानी"
     },
     {
-     "text": "Roko naa najar mope, laaj aayi",
-     "dev": "रोको ना नजर मोपे, लाज आई"
+     "text": "Roko naa najar mope, yaason mohe laaj aayi",
+     "dev": "रोको ना नज़र मोपे, यासों मोहे लाज आई"
     }
    ],
    "antara": [
@@ -1541,7 +1579,7 @@
     }
    ],
    "meaning": "Beloved, I have come to know your love; do not hold me in your gaze lest shyness overwhelm me — yet without meeting you there is no peace for even a moment.",
-   "antara_start": 1309.0,
+   "antara_start": 1307.0,
    "line_occurrences": [
     {
      "start": 1217.99,
@@ -1751,7 +1789,8 @@
      "line_idx": 1,
      "score": 0.418
     }
-   ]
+   ],
+   "antara_end": 1384.0
   }
  ]
 }

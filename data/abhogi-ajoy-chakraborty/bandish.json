@@ -4,8 +4,8 @@
   {
    "laya": "vilambit",
    "taal": "ektaal",
-   "start": 115,
-   "end": 1795,
+   "start": 109,
+   "end": 2280,
    "mukhda": "Kaase kahun dukhwa",
    "sam_word": "dukhwa",
    "devanagari": "कासे कहूँ दुखवा",
@@ -16,10 +16,9 @@
    "occurrences": [
     {
      "sam": 117.108,
-     "start": 115.01,
-     "end": 118.17,
-     "score": 0.155,
-     "rescued": true
+     "start": 112.69,
+     "end": 118.108,
+     "score": 0.24
     },
     {
      "sam": 184.402,
@@ -78,6 +77,13 @@
      "score": 0.289
     },
     {
+     "sam": 1082.181,
+     "start": 1070.21,
+     "end": 1083.181,
+     "score": 0.153,
+     "rescued": true
+    },
+    {
      "sam": 1143.002,
      "start": 1140.95,
      "end": 1144.002,
@@ -106,16 +112,91 @@
      "start": 1612.19,
      "end": 1614.346,
      "score": 0.192
+    },
+    {
+     "sam": 1670.594,
+     "start": 1660.75,
+     "end": 1671.594,
+     "score": 0.277,
+     "part": "antara"
+    },
+    {
+     "sam": 1726.84,
+     "start": 1717.87,
+     "end": 1727.84,
+     "score": 0.338,
+     "part": "antara"
+    },
+    {
+     "sam": 1859.379,
+     "start": 1853.81,
+     "end": 1860.379,
+     "score": 0.147,
+     "rescued": true
+    },
+    {
+     "sam": 1872.505,
+     "start": 1870.83,
+     "end": 1874.15,
+     "score": 0.262
+    },
+    {
+     "sam": 1937.398,
+     "start": 1925.79,
+     "end": 1938.398,
+     "score": 0.249
+    },
+    {
+     "sam": 2027.727,
+     "start": 2021.25,
+     "end": 2028.727,
+     "score": 0.235
+    },
+    {
+     "sam": 2040.351,
+     "start": 2040.19,
+     "end": 2041.351,
+     "score": 0.273
+    },
+    {
+     "sam": 2065.103,
+     "start": 2056.99,
+     "end": 2066.103,
+     "score": 0.206
+    },
+    {
+     "sam": 2176.167,
+     "start": 2173.75,
+     "end": 2177.167,
+     "score": 0.364
+    },
+    {
+     "sam": 2200.008,
+     "start": 2190.19,
+     "end": 2201.008,
+     "score": 0.2
+    },
+    {
+     "sam": 2235.473,
+     "start": 2225.19,
+     "end": 2236.473,
+     "score": 0.198
+    },
+    {
+     "sam": 2272.025,
+     "start": 2262.09,
+     "end": 2273.025,
+     "score": 0.193
     }
    ],
    "stats": {
-    "sams_checked": 28,
-    "detected": 15,
-    "line_detected": 16,
+    "sams_checked": 64,
+    "detected": 28,
+    "line_detected": 29,
     "rejected_template": 0,
-    "rescued_template": 3,
-    "median_detected_score": 0.201,
-    "median_all_score": 0.159
+    "rescued_template": 4,
+    "median_detected_score": 0.216,
+    "median_all_score": 0.153
    },
    "composer": "Pt. Jnan Prakash Ghosh",
    "sthayi": [
@@ -134,19 +215,19 @@
      "dev": "चाहूँ जो सुधे होवत उलट"
     },
     {
-     "text": "Ab kaun upaaye bigadi mori poori pataa",
-     "dev": "अब कौन उपाय बिगड़ी मोरी पूरी पता"
+     "text": "Ab kaun upaaye bigadi mori tu bataa",
+     "dev": "अब कौन उपाय बिगड़ी मोरी तू बता"
     }
    ],
    "meaning": "To whom shall I speak of the sorrow in my heart? Whatever I wish to set right turns upside down — what remedy remains now?",
-   "antara_start": 1187.0,
+   "antara_start": 1435.0,
    "line_occurrences": [
     {
-     "start": 115.01,
-     "end": 118.17,
+     "start": 112.69,
+     "end": 118.108,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.155,
+     "score": 0.24,
      "sam": 117.108
     },
     {
@@ -222,6 +303,14 @@
      "sam": 958.914
     },
     {
+     "start": 1070.21,
+     "end": 1083.181,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.153,
+     "sam": 1082.181
+    },
+    {
      "start": 1140.95,
      "end": 1144.002,
      "part": "sthayi",
@@ -267,13 +356,112 @@
      "line_idx": 0,
      "score": 0.192,
      "sam": 1613.346
+    },
+    {
+     "start": 1660.75,
+     "end": 1671.594,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.277,
+     "sam": 1670.594
+    },
+    {
+     "start": 1717.87,
+     "end": 1727.84,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.338,
+     "sam": 1726.84
+    },
+    {
+     "start": 1853.81,
+     "end": 1860.379,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.147,
+     "sam": 1859.379
+    },
+    {
+     "start": 1870.83,
+     "end": 1874.15,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.262,
+     "sam": 1872.505
+    },
+    {
+     "start": 1925.79,
+     "end": 1938.398,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.249,
+     "sam": 1937.398
+    },
+    {
+     "start": 2021.25,
+     "end": 2028.727,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.235,
+     "sam": 2027.727
+    },
+    {
+     "start": 2040.19,
+     "end": 2041.351,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.273,
+     "sam": 2040.351
+    },
+    {
+     "start": 2056.99,
+     "end": 2066.103,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.206,
+     "sam": 2065.103
+    },
+    {
+     "start": 2173.75,
+     "end": 2177.167,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.364,
+     "sam": 2176.167
+    },
+    {
+     "start": 2190.19,
+     "end": 2201.008,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.2,
+     "sam": 2200.008
+    },
+    {
+     "start": 2225.19,
+     "end": 2236.473,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.198,
+     "sam": 2235.473
+    },
+    {
+     "start": 2262.09,
+     "end": 2273.025,
+     "part": "sthayi",
+     "line_idx": 0,
+     "score": 0.193,
+     "sam": 2272.025
     }
-   ]
+   ],
+   "antara_spot_bol": "cahu jo sude",
+   "antara_sam_word": "sudhe",
+   "antara_end": 1780.0
   },
   {
    "laya": "madhya",
    "taal": "jhaptaal",
-   "start": 2350,
+   "start": 2349,
    "end": 2835,
    "mukhda": "Pinaakdhar Shankar",
    "sam_word": "Shankar",
