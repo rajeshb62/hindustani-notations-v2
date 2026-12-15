@@ -725,14 +725,6 @@ def propagate(slug: str, new_taps: list[float] | None = None, all_taps: bool = F
         summ["count"] = len(rows)
         if cyc:
             summ["cycle_s_range"] = [round(min(cyc), 2), round(max(cyc), 2)]
-    replaced = {}
-    old_ts = [s["t"] for s in sams]
-    new_ts_all = [s["t"] for s in new_list]
-    for t in old_ts:
-        if t in new_ts_all:
-            continue
-        near = min(new_ts_all, key=lambda n: abs(n - t)) if new_ts_all else None
-        replaced[round(t, 3)] = near
     data["sams"] = new_list
     data["tap_reviews"] = (data.get("tap_reviews", []) + report["reviews"])[-REVIEW_KEEP:]
     if report["needs_review"]:

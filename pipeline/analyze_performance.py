@@ -549,8 +549,8 @@ def detect_phases(
 ) -> list[dict]:
     """Build smooth, non-flickering macro phases: alap, sargam, taar, taan, vistar.
 
-    `sahitya` lists ranges where words are sung (spotted bandish lines, tarana,
-    listener notes). The sargam test counts consonants that start sargam syllables
+    `sahitya` lists ranges where words are sung (ear-audited bandish/tarana phases,
+    tarana sections, listener notes). The sargam test counts consonants that start sargam syllables
     (s r g m p d n), and bandish words are full of them ("mere man", "begun gun",
     tarana "dim ta na"), so no Sargam phase is formed in or next to these ranges:
     any Sargam run within 2 s of one is classified again without the sargam test.
