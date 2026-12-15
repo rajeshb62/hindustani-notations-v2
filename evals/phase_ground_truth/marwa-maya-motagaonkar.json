@@ -3197,5 +3197,6 @@
       }
     ],
     "tihai": []
-  }
+  },
+  "methodology": "By-ear audit on 20s full-mix + isolated vocal-stem clips. Macro phases were segmented from scratch by ear; micro-artistry events were audited by reviewing automated detector candidates (rejecting false positives, refining boundaries) and adding prominent missed events—do not treat meend recall against this set as independent of the detector."
 }

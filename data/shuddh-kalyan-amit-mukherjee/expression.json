@@ -2747,11 +2747,6 @@
         "start": 1631.32,
         "end": 1632.25,
         "swara": "G"
-      },
-      {
-        "start": 2766.0,
-        "end": 2768.3,
-        "swara": "g"
       }
     ],
     "gamak": [
@@ -3295,7 +3290,7 @@
     },
     "events": {
       "meend": 231,
-      "andolan": 19,
+      "andolan": 18,
       "gamak": 53,
       "pakad": 51,
       "tihai": 0

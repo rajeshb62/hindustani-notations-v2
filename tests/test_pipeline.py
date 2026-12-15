@@ -1171,22 +1171,119 @@ class DynamicsAndGlide(unittest.TestCase):
             self.assertEqual(len(out["events"]["tihai"]), 1)
             self.assertEqual(out["events"]["tihai"][0]["pulses"], [30.0, 31.5, 33.0])
 
-            # Ear-audited expression.json is preserved unless force=True
+            # Ear-audited expression.json is preserved untouched on disk unless force=True
+            ear_phases = [
+                {"start": 10.0, "end": 20.0, "type": "bol_taan", "label": "Bol-Taan", "parent": "taan", "conf": 1.0},
+                {"start": 25.0, "end": 35.0, "type": "bandish", "label": "Bandish", "parent": "vistar", "conf": 1.0},
+            ]
+            ear_meends = [{"start": 1.2, "end": 1.8, "span_c": 400, "dir": "up"}]
             ear_expr = {
                 "schema": "hindustani-expression-v1",
                 "slug": slug,
                 "source": "ear-audit",
-                "phases": existing_phases,
-                "events": {"meend": [], "andolan": [], "gamak": [], "pakad": [], "tihai": []},
-                "stats": {"phases": {"taan": 1}, "events": {"meend": 0, "andolan": 0, "gamak": 0, "pakad": 0, "tihai": 0}},
+                "phases": ear_phases,
+                "events": {"meend": ear_meends, "andolan": [], "gamak": [], "pakad": [], "tihai": []},
+                "stats": {
+                    "phases": {"bol_taan": 1, "bandish": 1},
+                    "events": {"meend": 1, "andolan": 0, "gamak": 0, "pakad": 0, "tihai": 0},
+                },
             }
-            (d / "expression.json").write_text(json.dumps(ear_expr))
+            raw_ear = json.dumps(ear_expr)
+            (d / "expression.json").write_text(raw_ear)
             out_kept = analyze_recording(slug, data_dir=data_dir)
             self.assertEqual(out_kept["source"], "ear-audit")
-            self.assertEqual(out_kept["phases"], existing_phases)
+            self.assertEqual(out_kept["phases"], ear_phases)
+            self.assertEqual((d / "expression.json").read_text(), raw_ear)
+
+            # --events-only on ear-audit preserves audited events/source while merging curated tihais
+            out_ev = analyze_recording(slug, events_only=True, data_dir=data_dir)
+            self.assertEqual(out_ev["source"], "ear-audit")
+            self.assertEqual(out_ev["events"]["meend"], ear_meends)
+            self.assertEqual(len(out_ev["events"]["tihai"]), 1)
+            self.assertEqual(out_ev["stats"]["events"]["tihai"], 1)
+
+            # --force --events-only refreshes detector events, counts all 10 phase types, and still protects phases
             out_forced = analyze_recording(slug, events_only=True, force=True, data_dir=data_dir)
-            self.assertNotIn("source", out_forced)
+            self.assertEqual(out_forced["source"], "ear-audit-phases")
+            self.assertEqual(out_forced["phases"], ear_phases)
+            self.assertEqual(out_forced["stats"]["phases"]["bol_taan"], 1)
+            self.assertEqual(out_forced["stats"]["phases"]["bandish"], 1)
             self.assertEqual(len(out_forced["events"]["tihai"]), 1)
+
+            # Subsequent full run without --force still preserves ear-audit-phases
+            out_still_protected = analyze_recording(slug, allow_cleaned=True, data_dir=data_dir)
+            self.assertEqual(out_still_protected["phases"], ear_phases)
+
+            # Corrupt expression.json does not block a full rebuild when events_only=False
+            (d / "expression.json").write_text("{corrupt json")
+            with self.assertRaises(RuntimeError):
+                # Reaches the cleaned-notes guard rather than crashing on corrupt JSON
+                analyze_recording(slug, data_dir=data_dir)
+
+    def test_ear_audit_ground_truth_and_expression_integrity(self) -> None:
+        import json
+        from pathlib import Path
+        from pipeline.analyze_performance import ALL_PHASE_TYPES
+
+        gt_dir = Path("evals/phase_ground_truth")
+        gt_files = sorted(gt_dir.glob("*.json"))
+        self.assertGreaterEqual(len(gt_files), 6)
+        valid_types = set(ALL_PHASE_TYPES)
+        valid_parents = {"alap", "vistar", "taar", "sargam", "taan"}
+
+        for gt_path in gt_files:
+            slug = gt_path.stem
+            gt = json.loads(gt_path.read_text())
+            ex_path = Path("data") / slug / "expression.json"
+            self.assertTrue(ex_path.exists(), f"Missing {ex_path}")
+            ex = json.loads(ex_path.read_text())
+            self.assertEqual(ex.get("source"), "ear-audit", slug)
+            self.assertEqual(ex.get("slug"), slug)
+
+            # Phases: monotonic, non-overlapping, valid metadata, match GT
+            gt_phases = gt["phases"]
+            ex_phases = ex["phases"]
+            self.assertEqual(len(gt_phases), len(ex_phases), slug)
+            for i, (gp, ep) in enumerate(zip(gt_phases, ex_phases)):
+                self.assertAlmostEqual(gp["start"], ep["start"], places=2, msg=f"{slug} phase[{i}]")
+                self.assertAlmostEqual(gp["end"], ep["end"], places=2, msg=f"{slug} phase[{i}]")
+                self.assertEqual(gp["type"], ep["type"], f"{slug} phase[{i}]")
+                self.assertIn(ep["type"], valid_types, f"{slug} phase[{i}]")
+                self.assertIn(ep.get("parent"), valid_parents, f"{slug} phase[{i}]")
+                self.assertTrue(ep.get("label"), f"{slug} phase[{i}] missing label")
+                self.assertGreater(ep["end"], ep["start"], f"{slug} phase[{i}]")
+                if i > 0:
+                    self.assertGreaterEqual(ep["start"], ex_phases[i - 1]["end"] - 1e-6, f"{slug} phase overlap {i}")
+
+            # Stats match actual counts
+            for k in valid_types:
+                expected = sum(1 for p in ex_phases if p["type"] == k)
+                self.assertEqual(ex["stats"]["phases"].get(k, 0), expected, f"{slug} stats.phases[{k}]")
+
+            # Events: monotonic, non-overlapping, valid fields, match GT
+            for kind in ("meend", "andolan", "gamak", "pakad", "tihai"):
+                gt_ev = gt["events"][kind]
+                ex_ev = ex["events"][kind]
+                self.assertEqual(len(gt_ev), len(ex_ev), f"{slug} {kind} count mismatch")
+                self.assertEqual(ex["stats"]["events"][kind], len(ex_ev), f"{slug} stats.events[{kind}]")
+                for i, (ge, ee) in enumerate(zip(gt_ev, ex_ev)):
+                    self.assertAlmostEqual(ge["start"], ee["start"], places=2, msg=f"{slug} {kind}[{i}]")
+                    self.assertAlmostEqual(ge["end"], ee["end"], places=2, msg=f"{slug} {kind}[{i}]")
+                    self.assertGreater(ee["end"], ee["start"], f"{slug} {kind}[{i}]")
+                    if i > 0:
+                        self.assertGreaterEqual(ee["start"], ex_ev[i - 1]["end"] - 1e-6, f"{slug} {kind} overlap {i}")
+                    if kind == "tihai":
+                        self.assertIsInstance(ge.get("pulses"), list, f"{slug} GT tihai[{i}] pulses must be list")
+                        self.assertIsInstance(ee.get("pulses"), list, f"{slug} expr tihai[{i}] pulses must be list")
+                    elif kind == "meend":
+                        self.assertIn(ee.get("dir"), ("up", "down"), f"{slug} meend[{i}]")
+                        self.assertGreater(ee.get("span_c", 0), 0, f"{slug} meend[{i}]")
+                    elif kind == "andolan":
+                        self.assertTrue(ee.get("swara"), f"{slug} andolan[{i}]")
+                    elif kind == "pakad":
+                        self.assertTrue(ee.get("phrase"), f"{slug} pakad[{i}]")
+                    elif kind == "gamak":
+                        self.assertGreater(ee.get("depth_c", 0), 0, f"{slug} gamak[{i}]")
 
 
 class PhaseNotes(unittest.TestCase):
@@ -1214,6 +1311,40 @@ class PhaseNotes(unittest.TestCase):
         self.assertAlmostEqual(out[0]["dur"], 0.17)
         self.assertAlmostEqual(out[1]["t"], 2.17)
         self.assertAlmostEqual(out[1]["dur"], 0.14)
+
+    def test_subtype_expansion_cleans_bol_taan_and_sargam_taan(self):
+        import json, tempfile
+        from pathlib import Path
+        from unittest import mock
+        import pipeline.phase_notes as pn
+        sa = 200.0
+        hz = lambda c: sa * 2 ** (c / 1200)
+        n = lambda t, c: {"t": t, "dur": 0.12, "hz": hz(c), "conf": 0.9, "swara": "r", "octave": 0, "label": "r", "cents_off": 0.0}
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "player").mkdir()
+            (root / "player" / "ragas.json").write_text(json.dumps({"yaman": {"swaras": ["S", "R", "G", "M+", "P", "D", "N"]}}))
+            d = root / "data" / "demo"
+            d.mkdir(parents=True)
+            (d / "performance.json").write_text(json.dumps({
+                "sa_hz": sa,
+                "raga": "yaman",
+                "notes": [n(1.0, 100), n(5.0, 100), n(10.0, 100)],
+                "stats": {"note_count": 3, "mean_abs_cents": 0.0},
+            }))
+            (d / "expression.json").write_text(json.dumps({
+                "phases": [
+                    {"start": 0.0, "end": 3.0, "type": "bol_taan", "label": "Bol-Taan", "parent": "taan"},
+                    {"start": 4.0, "end": 7.0, "type": "sargam_taan", "label": "Sargam Taan", "parent": "sargam"},
+                    {"start": 9.0, "end": 12.0, "type": "bandish", "label": "Bandish", "parent": "vistar"},
+                ]
+            }))
+            with mock.patch.object(pn, "DATA", root / "data"):
+                out, _ = pn.phase_notes("demo", types=("taan", "sargam"))
+        # bol_taan (t=1.0) and sargam_taan (t=5.0) are cleaned (raga_only=1); bandish (t=10.0) is untouched
+        self.assertEqual(out["notes"][0].get("raga_only"), 1)
+        self.assertEqual(out["notes"][1].get("raga_only"), 1)
+        self.assertNotIn("raga_only", out["notes"][2])
 
     def test_each_raga_section_names_its_own_taans(self):
         import json, tempfile

@@ -1786,12 +1786,6 @@
         "note": "Delicate slow komal Ga sway on 'man' in the Sthayi Mukhda return leading to Sam 353.51"
       },
       {
-        "start": 569.2,
-        "end": 571.5,
-        "swara": "g",
-        "note": "Missed slow (~2-2.5 Hz) tender komal Ga andolan cradling sustained 'yaa---' just after Sam 568.55 before the r-g-r-g-r-S tail"
-      },
-      {
         "start": 589.67,
         "end": 590.47,
         "swara": "g",
@@ -2012,12 +2006,6 @@
         "end": 1222.3,
         "swara": "d",
         "note": "Slow, expressive microtonal oscillation cradling komal Dha at the descending cadence of '-tey...'"
-      },
-      {
-        "start": 1230.0,
-        "end": 1232.0,
-        "swara": "g",
-        "note": "Deliberate, luminous slow oscillation cradling Taar komal Ga on 'raa-tey re'"
       },
       {
         "start": 1259.2,
@@ -2404,5 +2392,6 @@
         "note": "Grand closing Tarana tihai ('dim ta nom de' x3, d-M+-d-S'-N-S'-d-N-S') at half-avartan (8-beat) period resolving squarely onto final Sam 1814.16 before closing 're-naa' cadence"
       }
     ]
-  }
+  },
+  "methodology": "By-ear audit on 20s full-mix + isolated vocal-stem clips. Macro phases were segmented from scratch by ear; micro-artistry events were audited by reviewing automated detector candidates (rejecting false positives, refining boundaries) and adding prominent missed events—do not treat meend recall against this set as independent of the detector."
 }

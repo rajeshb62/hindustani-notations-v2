@@ -1281,13 +1281,6 @@
         "note": "Lush slow liquid upward glide rising into komal Ni"
       },
       {
-        "start": 712.1,
-        "end": 713.2,
-        "dir": "down",
-        "span_c": 400,
-        "note": "Smooth expressive downward glide settling from Dha/Pa onto Ga"
-      },
-      {
         "start": 721.83,
         "end": 722.39,
         "dir": "down",
@@ -1414,11 +1407,11 @@
         "note": "Wide upward liquid glide curving up on 'mora gaanv'"
       },
       {
-        "start": 807.2,
-        "end": 808.1,
+        "start": 808.35,
+        "end": 809.1,
         "dir": "down",
-        "span_c": 450,
-        "note": "Tender descending liquid glide resolving 'gaanv' in free-rhythm sthayi"
+        "span_c": 502,
+        "note": "Tender descending liquid glide resolving 'gaanv' in free-rhythm sthayi (re-pinned to contour)"
       },
       {
         "start": 818.88,
@@ -1477,13 +1470,6 @@
         "note": "Expressive bol-banaav upward glide stretching 1st 'Jamunaa...'"
       },
       {
-        "start": 885.5,
-        "end": 886.1,
-        "dir": "up",
-        "span_c": 450,
-        "note": "Sweeping bol-banaav upward glide on 2nd 'Jamunaa...'"
-      },
-      {
         "start": 891.6,
         "end": 892.4,
         "dir": "down",
@@ -1524,13 +1510,6 @@
         "dir": "up",
         "span_c": 495,
         "note": "Expressive upward vocal glide on exclamation 'Ho...' inside mukhda cycle"
-      },
-      {
-        "start": 920.2,
-        "end": 921.0,
-        "dir": "up",
-        "span_c": 400,
-        "note": "Smooth upward glide launching sustained 'Ho... oo...' vocalise"
       },
       {
         "start": 922.67,
@@ -2826,5 +2805,6 @@
         "note": "Iconic closing 3-stroke damdar tihai ('baavare, baavare, baavare!') resolving onto final Sam 688.98"
       }
     ]
-  }
+  },
+  "methodology": "By-ear audit on 20s full-mix + isolated vocal-stem clips. Macro phases were segmented from scratch by ear; micro-artistry events were audited by reviewing automated detector candidates (rejecting false positives, refining boundaries) and adding prominent missed events—do not treat meend recall against this set as independent of the detector."
 }

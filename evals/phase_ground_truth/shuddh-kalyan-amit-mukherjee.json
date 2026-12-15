@@ -2696,12 +2696,6 @@
         "end": 1632.25,
         "swara": "G",
         "note": "Tender slow andolan cradling sustained 'Ga---' before cadential 'Re Sa'"
-      },
-      {
-        "start": 2766.0,
-        "end": 2768.3,
-        "swara": "g",
-        "note": "Textbook slow (~2 Hz) tender Kanada-ang microtonal andolan cradling komal Gandhar (g) in Raga Suha alap (missed by auto)"
       }
     ],
     "gamak": [
@@ -3333,5 +3327,6 @@
       }
     ],
     "tihai": []
-  }
+  },
+  "methodology": "By-ear audit on 20s full-mix + isolated vocal-stem clips. Macro phases were segmented from scratch by ear; micro-artistry events were audited by reviewing automated detector candidates (rejecting false positives, refining boundaries) and adding prominent missed events—do not treat meend recall against this set as independent of the detector."
 }

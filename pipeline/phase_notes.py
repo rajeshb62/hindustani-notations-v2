@@ -189,7 +189,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("slugs", nargs="+")
     ap.add_argument("--apply", action="store_true", help="replace performance.json instead of writing performance.phase.json")
-    ap.add_argument("--types", default="taan", help="phase types to clean, comma-separated (taan,sargam)")
+    ap.add_argument(
+        "--types",
+        default="taan",
+        help="phase types to clean, comma-separated (taan also cleans bol_taan; sargam also cleans sargam_taan)",
+    )
     args = ap.parse_args()
     types = tuple(t.strip() for t in args.types.split(",") if t.strip())
     for slug in args.slugs:

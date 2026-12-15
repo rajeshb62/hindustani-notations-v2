@@ -980,11 +980,11 @@
         "note": "Smooth continuous liquid upward meend rising out of low dip on sustained mukhda '-ye-e-e---'"
       },
       {
-        "start": 713.45,
+        "start": 713.4,
         "end": 713.95,
         "dir": "down",
-        "span_c": 492,
-        "note": "Audible continuous downward liquid glide descending out of gamak (712.55–713.45) onto resting swara on 'Sa-a-a'"
+        "span_c": 342,
+        "note": "Audible continuous downward liquid glide descending out of gamak (712.55-713.45) onto resting swara on 'Sa-a-a' (contour-measured span)"
       },
       {
         "start": 717.63,
@@ -1547,11 +1547,11 @@
         "note": "Second dramatic liquid downward glide descending from peak high-octave climax on 'dhoyiiii---'"
       },
       {
-        "start": 1663.9,
-        "end": 1665.6,
-        "dir": "down",
-        "span_c": 450,
-        "note": "Soft continuous hummed downward meend bridge ('hmmmm---') returning from upper to middle register (corrected from auto octave-tracking error 1663.96-1665.36 '+1629c up')"
+        "start": 1663.96,
+        "end": 1665.36,
+        "dir": "up",
+        "span_c": 1629,
+        "note": "Soft continuous hummed upward meend bridge ('hmmmm---') soaring from low chest up to upper register"
       },
       {
         "start": 1692.69,
@@ -1761,9 +1761,14 @@
         "end": 1814.6,
         "sam": 1813.82,
         "period_s": 2.46,
-        "pulses": 3,
+        "pulses": [
+          1807.2,
+          1809.66,
+          1812.12
+        ],
         "note": "Closing 3x mukhda tihai ('Chhedo na nind jaaye' x3; each pala = 8 matras / half a Drut Teentaal cycle, landing on Sam 1808.89, Khali 1811.35, and resolving onto final tabla Sam 1813.82 with sustained 'jaaye' to ~1818.0)"
       }
     ]
-  }
+  },
+  "methodology": "By-ear audit on 20s full-mix + isolated vocal-stem clips. Macro phases were segmented from scratch by ear; micro-artistry events were audited by reviewing automated detector candidates (rejecting false positives, refining boundaries) and adding prominent missed events—do not treat meend recall against this set as independent of the detector."
 }
