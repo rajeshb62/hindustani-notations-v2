@@ -27,7 +27,8 @@
    "antara": [
     {
      "text": "Badaraa garaje bijuri chamake",
-     "dev": "बदरा गरजे बिजुरी चमके"
+     "dev": "बदरा गरजे बिजुरी चमके",
+     "sam_word": "chamake"
     },
     {
      "text": "Badariyaa garaje, jhoolat magan sang sakhi ri",
@@ -38,7 +39,19 @@
    "antara_sam_word": "chamake",
    "meaning": "The dark monsoon clouds of Saawan have gathered, bringing rain in the gathering dusk; clouds thunder and lightning flashes as companions swing together in joy.",
    "antara_start": 680.0,
-   "antara_end": 1028.0
+   "antara_end": 1028.0,
+   "antara_ranges": [
+    [
+     680.0,
+     990.0,
+     0
+    ],
+    [
+     990.0,
+     1028.0,
+     1
+    ]
+   ]
   },
   {
    "laya": "drut",

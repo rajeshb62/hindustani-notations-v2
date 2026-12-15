@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
-"""Spot known bandish mukhda / sthayi / antara occurrences around tracked Sams.
+"""DEPRECATED: Spot known bandish mukhda / sthayi / antara occurrences via MMS_FA.
 
-Reads:
-  data/<slug>/bandish.json   (curated mukhda/sthayi/antara phrases per section)
-  data/<slug>/sam.json       (tracked Sam timestamps)
-  data/<slug>/work/vocals.wav (isolated vocal stem)
-
-Uses torchaudio's multilingual MMS_FA forced aligner with wildcard padding ("*")
-around each Sam window to distinguish genuine bandish mukhda returns from
-wordless aakaar, sargam, or taan passages, and writes detected `occurrences`
-back into data/<slug>/bandish.json.
-
-    .venv/bin/python -m pipeline.align_bandish todi-paluskar-side-a
+Deprecated for Sahitya UI display: player/index.html now drives `#bandish-line`
+and `#sahitya-panel` directly from ear-audited `expression.json` phases,
+`sam.json`, and curated `bandish.json` (`sthayi`, `antara`, `antara_start`,
+`antara_end`, `antara_ranges`, `sam_word`, `antara_sam_word`). Do not run this
+script against curated `data/*/bandish.json` files.
 """
 
 from __future__ import annotations

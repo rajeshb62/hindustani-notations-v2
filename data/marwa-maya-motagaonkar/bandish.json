@@ -27,7 +27,8 @@
    "antara": [
     {
      "text": "Tumari kripaa ho",
-     "dev": "तुमरी कृपा हो"
+     "dev": "तुमरी कृपा हो",
+     "sam_word": "kripaa"
     },
     {
      "text": "Karataa naiyyaa mori paar",
@@ -38,7 +39,19 @@
    "antara_sam_word": "kripaa",
    "meaning": "You are the sovereign of sovereigns, Lord of the entire universe — bestow Your grace upon me; through Your mercy, ferry my boat across to the farther shore.",
    "antara_start": 1667.0,
-   "antara_end": 2099.0
+   "antara_end": 2099.0,
+   "antara_ranges": [
+    [
+     1667.0,
+     2042.0,
+     0
+    ],
+    [
+     2042.0,
+     2099.0,
+     1
+    ]
+   ]
   },
   {
    "laya": "drut",

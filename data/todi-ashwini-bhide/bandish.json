@@ -36,7 +36,19 @@
    ],
    "meaning": "O my mind, repeat the sacred name ‘Yaa Hoo’ if you truly seek your own well-being; O Merciful One, grant me wisdom and grace.",
    "antara_start": 285.0,
-   "antara_end": 353.0
+   "antara_end": 353.0,
+   "antara_ranges": [
+    [
+     285.0,
+     326.5,
+     0
+    ],
+    [
+     326.5,
+     353.0,
+     1
+    ]
+   ]
   },
   {
    "laya": "drut",

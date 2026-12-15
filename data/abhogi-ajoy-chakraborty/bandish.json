@@ -5,7 +5,7 @@
    "laya": "vilambit",
    "taal": "ektaal",
    "start": 109,
-   "end": 2280,
+   "end": 1795,
    "mukhda": "Kaase kahun dukhwa",
    "sam_word": "dukhwa",
    "devanagari": "कासे कहूँ दुखवा",
@@ -27,7 +27,8 @@
    "antara": [
     {
      "text": "Chaahun jo sudhe howat ulat",
-     "dev": "चाहूँ जो सुधे होवत उलट"
+     "dev": "चाहूँ जो सुधे होवत उलट",
+     "sam_word": "sudhe"
     },
     {
      "text": "Ab kaun upaaye bigadi mori tu bataa",
@@ -38,7 +39,56 @@
    "antara_start": 1435.0,
    "antara_spot_bol": "cahu jo sude",
    "antara_sam_word": "sudhe",
-   "antara_end": 1780.0
+   "antara_end": 1780.0,
+   "antara_ranges": [
+    [
+     1435.0,
+     1757.5,
+     0
+    ],
+    [
+     1757.5,
+     1780.0,
+     1
+    ]
+   ]
+  },
+  {
+   "laya": "madhya",
+   "taal": "ektaal",
+   "start": 1830,
+   "end": 2280,
+   "mukhda": "Kaase kahun dukhwa",
+   "sam_word": "dukhwa",
+   "devanagari": "कासे कहूँ दुखवा",
+   "spot_bol": "kase kahu",
+   "pre_sam_s": 5.5,
+   "post_sam_s": 2.0,
+   "min_score": 0.21,
+   "composer": "Pt. Jnan Prakash Ghosh",
+   "sthayi": [
+    {
+     "text": "Kaase kahun dukhwa man ki bipataa",
+     "dev": "कासे कहूँ दुखवा मन की बिपता"
+    },
+    {
+     "text": "Main kaise kahun",
+     "dev": "मैं कैसे कहूँ"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Chaahun jo sudhe howat ulat",
+     "dev": "चाहूँ जो सुधे होवत उलट",
+     "sam_word": "sudhe"
+    },
+    {
+     "text": "Ab kaun upaaye bigadi mori tu bataa",
+     "dev": "अब कौन उपाय बिगड़ी मोरी तू बता"
+    }
+   ],
+   "meaning": "To whom shall I speak of the sorrow in my heart? Whatever I wish to set right turns upside down — what remedy remains now?",
+   "antara_start": null
   },
   {
    "laya": "madhya",

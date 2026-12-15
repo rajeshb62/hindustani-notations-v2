@@ -92,6 +92,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #bandish-line .sam-w{transition:color .35s ease,text-shadow .35s ease}
 #bandish-line.active .sam-w{color:rgba(255,222,158,.96)}
 #bandish-line.sam-hit .sam-w{color:#ffe4a3;text-shadow:0 0 14px rgba(255,216,130,.72),0 0 28px rgba(255,190,96,.34);transition:color .08s ease,text-shadow .08s ease}
+#bandish-line.sam-hit.no-sam-w{color:#ffe4a3;text-shadow:0 0 14px rgba(255,216,130,.52),0 0 26px rgba(255,190,96,.24);transition:color .08s ease,text-shadow .08s ease}
 #bandish-line .dev{display:inline-block;margin-left:10px;font-style:normal;font-size:.72em;letter-spacing:.02em;opacity:.46}
 
 /* ---- Collapsible Canvas pitch roll (hidden by default; expandable on demand) ---- */
@@ -3404,6 +3405,22 @@ function findActiveSamNear(t){
   return null;
 }
 
+function hasBandishPhaseNear(tSam, tol){
+  const phases = (exprData && Array.isArray(exprData.phases)) ? exprData.phases : null;
+  if(!phases || !phases.length) return false;
+  let lo = 0, hi = phases.length - 1, hit = -1;
+  while(lo <= hi){
+    const mid = (lo + hi) >> 1;
+    if(phases[mid].start <= tSam + tol){ hit = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  for(let i = hit; i >= 0 && i >= hit - 2; i--){
+    const p = phases[i];
+    if(p.end + tol < tSam) break;
+    if(tSam >= p.start - tol && tSam <= p.end + tol && (p.type === 'bandish' || p.type === 'tarana')) return true;
+  }
+  return false;
+}
+
 function activeAntaraInfo(sec, t){
   if(!sec || !sec.antara || !sec.antara.length) return null;
   if(Array.isArray(sec.antara_ranges) && sec.antara_ranges.length){
@@ -3431,7 +3448,12 @@ function drawBandish(t){
   }
   let sec = null;
   for(const s of bandishSections){
-    if(t >= (s.start ?? 0) - 1.5 && t <= (s.end ?? 1e9) + 1.5){ sec = s; break; }
+    if(t >= (s.start ?? 0) && t <= (s.end ?? 1e9)) sec = s;
+  }
+  if(!sec){
+    for(const s of bandishSections){
+      if(t >= (s.start ?? 0) - 1.5 && t <= (s.end ?? 1e9) + 1.5) sec = s;
+    }
   }
   // Keep Sahitya pill populated with nearest upcoming/first section even during intro Alap
   const drawerSec = sec || bandishSections[0];
@@ -3444,12 +3466,16 @@ function drawBandish(t){
     ? findActiveInterval(exprData.phases, t)
     : null;
   const inBandishPhase = !!(curPhase && (curPhase.type === 'bandish' || curPhase.type === 'tarana'));
+  const nearSam = findActiveSamNear(t);
+  const hit = nearSam !== null && hasBandishPhaseNear(nearSam, 0.15);
   const antInfo = activeAntaraInfo(sec, t);
   const inAntara = !!antInfo;
   const antLine = inAntara ? sec.antara[antInfo.lineIdx] : null;
   const useAntaraLine = !!(antLine && antLine.text);
   const lineText = useAntaraLine ? antLine.text : sec.mukhda;
-  const lineSamWord = useAntaraLine ? (sec.antara_sam_word || '') : (sec.sam_word || '');
+  const lineSamWord = useAntaraLine
+    ? (antLine.sam_word || (antInfo.lineIdx === 0 ? (sec.antara_sam_word || '') : ''))
+    : (sec.sam_word || '');
   const lineDev = useAntaraLine ? (antLine.dev || '') : (sec.devanagari || '');
   const key = `${sec.start}|${lineText}|${lineSamWord}|${lineDev}`;
   if(key !== bandishRenderedKey){
@@ -3458,6 +3484,7 @@ function drawBandish(t){
     const text = lineText;
     const sw = lineSamWord;
     const idxSw = sw ? text.toLowerCase().lastIndexOf(sw.toLowerCase()) : -1;
+    el.classList.toggle('no-sam-w', idxSw < 0);
     if(idxSw >= 0){
       if(idxSw > 0) el.appendChild(document.createTextNode(text.slice(0, idxSw)));
       const sp = document.createElement('span');
@@ -3476,9 +3503,7 @@ function drawBandish(t){
     }
   }
   el.classList.add('present');
-  el.classList.toggle('active', inBandishPhase);
-  const nearSam = inBandishPhase ? findActiveSamNear(t) : null;
-  const hit = nearSam !== null && nearSam >= curPhase.start - 0.15 && nearSam <= curPhase.end + 0.15;
+  el.classList.toggle('active', inBandishPhase || hit);
   el.classList.toggle('sam-hit', hit);
   renderSahitya(drawerSec, inAntara ? 'antara' : 'sthayi');
 }

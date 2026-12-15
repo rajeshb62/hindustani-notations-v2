@@ -71,7 +71,35 @@
     }
    ],
    "meaning": "Resounding among accomplished musicians, attaining mastery of rhythm and the pure essence of the seven swaras.",
-   "antara_start": null
+   "antara_start": 1185.0,
+   "antara_end": 1708.0,
+   "antara_ranges": [
+    [
+     1185.0,
+     1200.0,
+     0
+    ],
+    [
+     1225.0,
+     1236.0,
+     0
+    ],
+    [
+     1612.8,
+     1618.1,
+     1
+    ],
+    [
+     1656.0,
+     1666.0,
+     0
+    ],
+    [
+     1700.0,
+     1708.0,
+     0
+    ]
+   ]
   }
  ]
 }
