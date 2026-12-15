@@ -1221,15 +1221,37 @@ class DynamicsAndGlide(unittest.TestCase):
                 analyze_recording(slug, data_dir=data_dir)
 
     def test_ear_audit_ground_truth_and_expression_integrity(self) -> None:
+        import base64
         import json
         from pathlib import Path
         from pipeline.analyze_performance import ALL_PHASE_TYPES
 
         gt_dir = Path("evals/phase_ground_truth")
         gt_files = sorted(gt_dir.glob("*.json"))
-        self.assertGreaterEqual(len(gt_files), 6)
+        expected_slugs = {
+            "abhogi-ajoy-chakraborty",
+            "desh-kalyan-chattopadhyay",
+            "iccr-1854-side-b",
+            "malkauns-prabha-atre",
+            "marwa-maya-motagaonkar",
+            "pt-jasraj-side-a",
+            "pt-jasraj-side-b",
+            "shuddh-kalyan-amit-mukherjee",
+            "todi-ashwini-bhide",
+            "todi-ghulam-ali",
+            "todi-paluskar-side-a",
+            "yaman-madhav-umdekar",
+        }
+        self.assertGreaterEqual(len(gt_files), 12)
+        self.assertTrue(expected_slugs.issubset({p.stem for p in gt_files}))
         valid_types = set(ALL_PHASE_TYPES)
         valid_parents = {"alap", "vistar", "taar", "sargam", "taan"}
+        # Legacy PR #36 spans overlapping brief corrections.no_voice entries
+        legacy_nv_allow = {
+            ("malkauns-prabha-atre", "pakad", 800.5),
+            ("malkauns-prabha-atre", "pakad", 822.2),
+            ("todi-ashwini-bhide", "meend", 1254.6),
+        }
 
         for gt_path in gt_files:
             slug = gt_path.stem
@@ -1240,7 +1262,14 @@ class DynamicsAndGlide(unittest.TestCase):
             self.assertEqual(ex.get("source"), "ear-audit", slug)
             self.assertEqual(ex.get("slug"), slug)
 
-            # Phases: monotonic, non-overlapping, valid metadata, match GT
+            perf_path = Path("data") / slug / "performance.json"
+            perf = json.loads(perf_path.read_text())
+            env = perf.get("envelope") or {}
+            dur = len(base64.b64decode(env["b64"])) * float(env.get("step", 0.02)) if env.get("b64") else 0.0
+            corr_path = Path("data") / slug / "corrections.json"
+            no_voice = json.loads(corr_path.read_text()).get("no_voice", []) if corr_path.exists() else []
+
+            # Phases: monotonic, non-overlapping, within audio duration, valid metadata, match GT
             gt_phases = gt["phases"]
             ex_phases = ex["phases"]
             self.assertEqual(len(gt_phases), len(ex_phases), slug)
@@ -1251,7 +1280,10 @@ class DynamicsAndGlide(unittest.TestCase):
                 self.assertIn(ep["type"], valid_types, f"{slug} phase[{i}]")
                 self.assertIn(ep.get("parent"), valid_parents, f"{slug} phase[{i}]")
                 self.assertTrue(ep.get("label"), f"{slug} phase[{i}] missing label")
+                self.assertGreaterEqual(ep["start"], 0.0, f"{slug} phase[{i}]")
                 self.assertGreater(ep["end"], ep["start"], f"{slug} phase[{i}]")
+                if dur > 0:
+                    self.assertLessEqual(ep["end"], dur + 0.5, f"{slug} phase[{i}] past duration {dur}")
                 if i > 0:
                     self.assertGreaterEqual(ep["start"], ex_phases[i - 1]["end"] - 1e-6, f"{slug} phase overlap {i}")
 
@@ -1260,7 +1292,7 @@ class DynamicsAndGlide(unittest.TestCase):
                 expected = sum(1 for p in ex_phases if p["type"] == k)
                 self.assertEqual(ex["stats"]["phases"].get(k, 0), expected, f"{slug} stats.phases[{k}]")
 
-            # Events: monotonic, non-overlapping, valid fields, match GT
+            # Events: monotonic, non-overlapping, within duration, outside no_voice, valid fields, match GT
             for kind in ("meend", "andolan", "gamak", "pakad", "tihai"):
                 gt_ev = gt["events"][kind]
                 ex_ev = ex["events"][kind]
@@ -1269,7 +1301,16 @@ class DynamicsAndGlide(unittest.TestCase):
                 for i, (ge, ee) in enumerate(zip(gt_ev, ex_ev)):
                     self.assertAlmostEqual(ge["start"], ee["start"], places=2, msg=f"{slug} {kind}[{i}]")
                     self.assertAlmostEqual(ge["end"], ee["end"], places=2, msg=f"{slug} {kind}[{i}]")
+                    self.assertGreaterEqual(ee["start"], 0.0, f"{slug} {kind}[{i}]")
                     self.assertGreater(ee["end"], ee["start"], f"{slug} {kind}[{i}]")
+                    if dur > 0:
+                        self.assertLessEqual(ee["end"], dur + 0.5, f"{slug} {kind}[{i}] past duration {dur}")
+                    if (slug, kind, round(ee["start"], 2)) not in legacy_nv_allow:
+                        for nv in no_voice:
+                            self.assertFalse(
+                                ee["start"] < nv["end"] and ee["end"] > nv["start"],
+                                f"{slug} {kind}[{i}] ({ee['start']}-{ee['end']}) overlaps no_voice {nv['start']}-{nv['end']}",
+                            )
                     if i > 0:
                         self.assertGreaterEqual(ee["start"], ex_ev[i - 1]["end"] - 1e-6, f"{slug} {kind} overlap {i}")
                     if kind == "tihai":
