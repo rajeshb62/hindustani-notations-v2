@@ -1,0 +1,2197 @@
+{
+  "slug": "todi-ghulam-ali",
+  "title": "Todi — Ustad Bade Ghulam Ali Khan",
+  "sections": [
+    {
+      "raga": "todi",
+      "range_s": [
+        0.0,
+        1811.7
+      ]
+    }
+  ],
+  "source": "Full 30:12 ear-audited macro + micro ground truth (Raga Todi: Alap, Madhya-Vilambit Teentaal, Drut Teentaal — Ustad Bade Ghulam Ali Khan)",
+  "phases": [
+    {
+      "start": 3.51,
+      "end": 29.15,
+      "type": "alap",
+      "heard": "Unaccompanied opening alap in Raga Todi over tanpura (after 0–3.51s tanpura drone): mandra N.-d.-P.-M+. exploration with slow d. andolan, ascending to M+ for the iconic N.-S-r-g-M+-g-r-S pakad with komal Ga andolan, and gentle descending cadence."
+    },
+    {
+      "start": 31.03,
+      "end": 70.94,
+      "type": "bandish",
+      "heard": "Madhya-Vilambit Teentaal sthayi exposition: 'Allah jaane Maula jaane, Ali Nabi pad noor baras raho jag mein, Hasan Hussain chain do, Allah jaane Maula jaane' (tabla joins on Sam at 35.91s; completes full sthayi through Sam 69.41s)."
+    },
+    {
+      "start": 71.74,
+      "end": 137.36,
+      "type": "bol_alap",
+      "heard": "Expansive bol-alap on 'Allah jaane Maula jaane': opens with soaring climb to taar S' and ~octave descent (78.18–79.09), mukhda return (Sam 85.71), deep mandra-saptak bol-alap with supporting voice holding Sa (87.35–109.64), madhya-to-mandra glides, mukhda (Sam 134.16), and sweeping downward glide (136.06–137.32)."
+    },
+    {
+      "start": 138.65,
+      "end": 159.05,
+      "type": "bandish",
+      "heard": "Full restatement of sthayi second line and mukhda ('Nabi Ali pad noor baras raho jag mein, Hasan Hussain chain do, Allah jaane Maula jaane') with komal Dha andolan on 'Nabi' and lively ornamented delivery resolving to Sam 158.13."
+    },
+    {
+      "start": 160.29,
+      "end": 191.34,
+      "type": "bol_alap",
+      "heard": "Soaring madhya-to-taar bol-alap ('ne... aa... laa... jaa-ne... Mau-laa... Allah jaane Maula jaane') touching taar S' with cascading downward meends, soft sustained komal Dha (175.2–176.9), and mukhda resolution on Sam 190.23 (followed by 191.34–193.63 sarangi/cough gap)."
+    },
+    {
+      "start": 193.63,
+      "end": 251.57,
+      "type": "bol_alap",
+      "heard": "Extended Patiala bol-alap ('Maula jaane... Allah jaane Maula jaane') featuring slow komal Dha andolan (198.18–198.98), forceful chest-resonant gamak (200.03–201.68), mandra dip and ascent (212.5–214.4), taar S'-r' excursions (223–238s), mukhda (Sam 246.83), and bridging flourish (249.32–251.57)."
+    },
+    {
+      "start": 252.46,
+      "end": 299.1,
+      "type": "bandish",
+      "heard": "Antara exposition ('Tum dilband Nabi ke ho, Noor-e-jahan Ali ke ho... jaam-e-kausar... Allah jaane Maula jaane') launching onto sustained taar S' (256.98–259.82), with emphatic Patiala gamaks (272.65–273.50, 278.09–278.94) and return to sthayi mukhda on Sam 297.21."
+    },
+    {
+      "start": 300.41,
+      "end": 311.54,
+      "type": "bol_alap",
+      "heard": "Intense post-antara bol-alap on 'Maula jaane' driven by twin heavy Patiala chest-resonant gamaks (304.69–305.54, 306.69–308.14) and descending release glide (308.13–308.56) before a brief pause."
+    },
+    {
+      "start": 312.29,
+      "end": 351.2,
+      "type": "sargam",
+      "heard": "Crisp articulated sargam passage ('Ga Ma Re Sa... Ni... Sa Re Ga... Dha Ni Sa Re... Ga...') with brief sarangi-filled breath gaps (~317.4–317.9s); continues across the 320.0s boundary into Block 1; Continuing medium-tempo sargam from Block 0 ('ga re ga, ma ga re sa, dha ma ga re sa'), touching the mukhda 'Allah jaane Maula' at Sam 329.71s, then lyrical mandra/madhya sargam ('ga re ga, dha ga sa re re ga re ni dha... re re sa ga dha re re ga re ni dha ga re sa') with a brief breath pause at 337.95-339.64s."
+    },
+    {
+      "start": 351.25,
+      "end": 377.05,
+      "type": "bol_alap",
+      "heard": "Mukhda pickup 'Allah jaane' onto Sam 353.75s launching into deeply expressive bol_alap ('Jaa-ne... Jaa-ne... Jaa... Aaa... Aaa... Jaa... Allah jaane') with sweeping vocal glides across upper d-S' and mandra M+.-d.-N. (brief breath/sarangi echo 356.07-357.85s)."
+    },
+    {
+      "start": 380.83,
+      "end": 392.7,
+      "type": "bol_alap",
+      "heard": "After 3.78s sarangi-only gap, mukhda 'Allah jaane Maula' resolving onto Sam 385.16s followed by soulful bol_alap on 'Maula jaane...' rising to d-N and gliding back to g-r."
+    },
+    {
+      "start": 395.2,
+      "end": 418.08,
+      "type": "bol_alap",
+      "heard": "After 2.50s sarangi fill, soaring bol_alap on 'Maula jaane... Saaa-laaa-jaane...' cresting to upper r'-g' with a sweeping cascading descent onto Sam 409.06s, followed by lyrical mid-register 'jaane Allah jaane Maula' onto Sam 417.12s."
+    },
+    {
+      "start": 418.85,
+      "end": 442.27,
+      "type": "taar",
+      "heard": "Full-voiced upper-octave taar elaboration ('Jaaa... Saa... Allah jaane... Maula... Jaaa...') dwelling on Taar S'-r'-g' before sweeping down via wide d->S meends and a d.-N.-S-r-g-r-S Todi pakad onto Sam 441.53s."
+    },
+    {
+      "start": 444.18,
+      "end": 466.76,
+      "type": "taar",
+      "heard": "After 1.91s instrumental pause, peak taar climax ascending on 'Maula jaane' to a resonant 4-second sustained Taar Sa (448.1-452.4s), then intense upper-octave S'-r'-g' elaboration with chest gamak (455.1-456.1s) descending to 'Allah jaane Maula jaane' onto Sam 465.21s."
+    },
+    {
+      "start": 467.26,
+      "end": 489.81,
+      "type": "bol_alap",
+      "heard": "Soulful bol_alap opening with a calm mid-register 'Allah jaane Maula jaane' featuring the signature r-g-r-g-r-S pakad onto Sam 473.22s, then rising dramatically on 'Saaa... Allah jaane... Maula jaane...' toward Sam 489.10s."
+    },
+    {
+      "start": 490.45,
+      "end": 497.61,
+      "type": "taar",
+      "heard": "Dramatic high-octave taar crest up to Taar g'-M+' on 'Laaa... Jaaa-laaa...' with forceful upper-register chest gamak (491.1-492.7s), resolving onto 'jaane' at Sam 496.71s."
+    },
+    {
+      "start": 498.11,
+      "end": 508.02,
+      "type": "vistar",
+      "heard": "Expressive open-vowel aakar vistar ('aa... aa... aa...') climbing smoothly from mandra d.-P. through madhya and upper S' before pausing ahead of the sargam-taan."
+    },
+    {
+      "start": 509.07,
+      "end": 536.97,
+      "type": "sargam_taan",
+      "heard": "Crisp, rapid rhythmic sargam_taan ('ma re ma ga ga ma ga re ga re ma ga... dha ma ga... re ga ma dha ni... dha pa ma dha ma ga re sa ma pa re...'), touching 'Maula jaane' at Sam 527.87s and continuing fast sargam up to the sarangi interlude at 536.97s."
+    },
+    {
+      "start": 539.17,
+      "end": 542.16,
+      "type": "sargam",
+      "heard": "Brief crisp sargam phrase ('ma re ma ga re dha re ma ga') between two sarangi-only interludes (537.05-539.14s and 542.16-543.75s)."
+    },
+    {
+      "start": 543.75,
+      "end": 551.06,
+      "type": "sargam",
+      "heard": "Lyrical medium-tempo sargam ('ga ga ma ma dha... dha ni dha... ma ma ga ga ma dha re') sustaining komal Dha before launching into fast double-swara sargam_taan after Sam 551.03s."
+    },
+    {
+      "start": 551.13,
+      "end": 566.81,
+      "type": "sargam_taan",
+      "heard": "Virtuosic rapid sargam_taan with crisp repeated-note patterns ('ga ga ga ma ma ma dha... ni ni dha dha dha pa pa ma ma ga re re ni sa') landing cleanly on the mukhda 'Allah jaane' at Sam 566.56s."
+    },
+    {
+      "start": 567.74,
+      "end": 598.04,
+      "type": "sargam",
+      "heard": "Expressive medium-tempo sargam across three cycles ('re ga ma dha ni ma ni ga re ga re... ga ma dha ni dha ma ga re...', mukhda arrival 'Allah jaane Maula jaane' at Sam 582.18s, then 're ga ma dha ma, ni dha pa ma dha ma ga, ga ma dha ni re ni dha ma re ga ma re ga') closing on 'Maula jaane' at Sam 597.70s."
+    },
+    {
+      "start": 598.69,
+      "end": 610.62,
+      "type": "bol_alap",
+      "heard": "Expansive, dramatic bol_alap on 'Maula jaane... Allah jaane Maula... Aaa-laaa... jaa-ne Maula...' soaring into upper S'-r'-g' across Sam 605.45s and cascading down."
+    },
+    {
+      "start": 611.16,
+      "end": 621.68,
+      "type": "bol_taan",
+      "heard": "High-energy rhythmic bol_taan ('Maula jaane Allah la-la-la-la-la jaane...') driving squarely onto Sam 620.98s and closing before the throat-clear/sarangi gap at 621.77-624.05s."
+    },
+    {
+      "start": 624.17,
+      "end": 625.52,
+      "type": "taan",
+      "heard": "Crisp, rapid aakar taan burst between sarangi-only gaps."
+    },
+    {
+      "start": 627.17,
+      "end": 628.68,
+      "type": "taan",
+      "heard": "Second crisp aakar taan burst resolving onto Sam 628.69s before a brief sarangi bleed (628.72-629.68s)."
+    },
+    {
+      "start": 629.84,
+      "end": 634.51,
+      "type": "taan",
+      "heard": "Sweeping, rapid cascading aakar taan across madhya and taar octaves, ending before a 2.04s instrumental gap across Sam 636.33s."
+    },
+    {
+      "start": 636.55,
+      "end": 641.5,
+      "type": "taan",
+      "heard": "Fluid, rapid aakar taan launching right after Sam 636.33s and continuing past the 640.00s block boundary into Block 2; Closing tail of the cascading aakaar taan from 636.55s resolving into the mukhda."
+    },
+    {
+      "start": 641.5,
+      "end": 654.18,
+      "type": "bol_alap",
+      "heard": "Continuing Madhya-Vilambit bol-alap from before 640s: melismatic descent into 'Maula jaane' (640-644s) followed by expressive upper-register cries on 'aa... jaane Maula jaane' (647.5-654.18s)."
+    },
+    {
+      "start": 654.64,
+      "end": 666.47,
+      "type": "bandish",
+      "heard": "Two sthayi mukhda statements ('Allah jaane Maula jaane') in madhya register with a crisp ornamental flourish landing on Sam 659.51, Todi r-g-r-g-r-S cadence (661.4-663.5s), and smooth descending meend (665s)."
+    },
+    {
+      "start": 666.5,
+      "end": 684.13,
+      "type": "taar",
+      "heard": "Luminous Taar Saptak bol-alap on 'Maula jaane': soaring upward meend d->S' (667.3-667.7s), sustained Taar Sa, upper-octave elaboration touching r' and g', and graceful descending meends resolving back to mandra d."
+    },
+    {
+      "start": 684.89,
+      "end": 699.02,
+      "type": "bandish",
+      "heard": "Grounded madhya/mandra sthayi mukhda statements ('Allah jaane Maula jaane') landing on Sam 690.24 (with brisk turn) and Sam 697.86 (holding Sa), featuring twin r-g-r-g-r-S Todi pakad cadences."
+    },
+    {
+      "start": 699.02,
+      "end": 704.11,
+      "type": "sargam",
+      "heard": "Clear medium-tempo sargam ('ga ma ga ri ga ma dha ni sa ri... ga ri ni dha'), matching listener-confirmed sargam labels, closing with a smooth descending glide onto d."
+    },
+    {
+      "start": 704.86,
+      "end": 711.67,
+      "type": "bol_taan",
+      "heard": "Lively rhythmic ornamented bol-taan on 'Maula jaane... Maula jaane' (14-17 nps) with wide sweeping downward glides from S' to P/M+."
+    },
+    {
+      "start": 711.7,
+      "end": 718.65,
+      "type": "sargam_taan",
+      "heard": "Fast, crisp articulated sargam taan ('ni dha... ri ga ma dha ni ma ni ri ga ma... dha ni ri ga ma ri sa', 18-20 nps), matching listener-confirmed sargam passage."
+    },
+    {
+      "start": 719.19,
+      "end": 721.43,
+      "type": "bandish",
+      "heard": "Crisp mukhda refrain 'Allah jaane Maula jaane' landing cleanly on Sam 721.17."
+    },
+    {
+      "start": 721.99,
+      "end": 741.25,
+      "type": "sargam",
+      "heard": "Extended rhythmic and expressive sargam ('sa ri ga ma dha ni sa ni dha... ga ga ma ma dha dha ni ni sa ni dha... ma dha ni sa re re sa ni dha') with a smooth descending glide from S' to d around 739.5s (brief sarangi echo ~725-726.5s)."
+    },
+    {
+      "start": 741.25,
+      "end": 750.45,
+      "type": "sargam_taan",
+      "heard": "Crisp doubled-swara rhythmic sargam taan ('ni dha ga ma ri ga ma, ga ga ma ri ri ga ma, ma ma ga ri ri ga ga, ga ga ri ri sa, sa sa') driving directly into the mukhda."
+    },
+    {
+      "start": 750.55,
+      "end": 752.24,
+      "type": "bandish",
+      "heard": "Brief mukhda refrain 'Allah jaane Maula jaane' resolving onto Sam 751.96."
+    },
+    {
+      "start": 753.3,
+      "end": 766.1,
+      "type": "sargam",
+      "heard": "Slow, deeply expressive sargam ascending to Taar Sa ('re ga ma dha ni dha, ma dha ni sa, sa ni dha, re sa ni dha, dha... re ni dha') with lush downward glides onto komal dha."
+    },
+    {
+      "start": 766.13,
+      "end": 773.2,
+      "type": "sargam_taan",
+      "heard": "Sparkling rapid sargam taan ('ma dha ni ma ga, ga ri ni dha, ri ni ni dha, ma ni ni dha ma, dha dha ma ga ri') leading into the mukhda."
+    },
+    {
+      "start": 773.33,
+      "end": 775.96,
+      "type": "bandish",
+      "heard": "Mukhda refrain 'Allah jaane Maula jaane' landing on Sam 775.79 (followed by 1.84s instrumental pause)."
+    },
+    {
+      "start": 777.8,
+      "end": 781.74,
+      "type": "taan",
+      "heard": "Rippling ascending aakar taan ('aa-aa-aa...') sweeping up toward the upper register before a 1.15s breath."
+    },
+    {
+      "start": 782.89,
+      "end": 812.81,
+      "type": "taar",
+      "heard": "Majestic extended Taar Saptak elaboration: iconic upward meend into long sustained Taar Sa ('Saaa...' 783-788s), soaring cries on 'Allah... jaane... Maula... jaane' reaching Taar Dha (d' apex at 808.2s) with sweeping meends."
+    },
+    {
+      "start": 813.54,
+      "end": 822.82,
+      "type": "bandish",
+      "heard": "Full Sthayi line 2 ('Ali Nabi ko noor bhar raho jag mein, Hasan Hussain chain jiye') resolving cleanly into the mukhda 'Allah jaane Maula jaane' on Sam 822.64 (followed by 3.12s tabla/sarangi gap)."
+    },
+    {
+      "start": 825.94,
+      "end": 836.75,
+      "type": "taan",
+      "heard": "Roaring Patiala aakar gamak-taan sweeping across octaves with heavy chest-resonant gamak shakes (followed by 2.20s confirmed silence gap)."
+    },
+    {
+      "start": 838.95,
+      "end": 844.79,
+      "type": "taan",
+      "heard": "Second blazing aakar gamak-taan resuming after the silence with forceful chest-resonant gamak oscillations driving toward Sam."
+    },
+    {
+      "start": 844.79,
+      "end": 846.56,
+      "type": "bandish",
+      "heard": "Mukhda cadence 'jaane Maula jaane' landing on Sam 846.33."
+    },
+    {
+      "start": 847.23,
+      "end": 855.52,
+      "type": "taar",
+      "heard": "Soaring Taar Saptak bol-alap: leap to sustained Taar Sa ('Saaa...'), climbing to Taar Dha (d') on 'Allah... aaa...' with luminous descending glides (followed by 1.92s sarangi-only echo)."
+    },
+    {
+      "start": 857.44,
+      "end": 878.39,
+      "type": "taar",
+      "heard": "Continued extended Taar Saptak bol-alap on 'Maula jaane... aa... Allah jaane... Maula...', soaring to M+'/g' with smooth expressive meends."
+    },
+    {
+      "start": 879.3,
+      "end": 885.4,
+      "type": "bol_taan",
+      "heard": "Fast, virtuosic rhythmic bol-taan on 'Allah jaane... jaane... Allah jaane Maula jaane' (16+ nps) resolving onto Sam 885.16."
+    },
+    {
+      "start": 886.01,
+      "end": 893.81,
+      "type": "bandish",
+      "heard": "Calm grounded mukhda refrain 'Allah jaane Maula jaane' landing on Sam 892.47 (followed by 6.15s pure sarangi solo)."
+    },
+    {
+      "start": 899.96,
+      "end": 910.56,
+      "type": "sargam_taan",
+      "heard": "Virtuosic fast sargam taan featuring a textbook 3-part Teentaal tihai ('dha-ni-sa-ma-dha-dha' x3, 902.47-907.44s) landing dead-on Sam 907.10, followed by rapid descending sargam cascade ('ma ga re re ga re sa')."
+    },
+    {
+      "start": 911.01,
+      "end": 913.81,
+      "type": "bandish",
+      "heard": "Short calm mukhda refrain 'Allah jaane' in madhya register (followed by 2.43s tabla/sarangi gap across Sam 914.82)."
+    },
+    {
+      "start": 916.24,
+      "end": 936.47,
+      "type": "sargam_taan",
+      "heard": "Tour-de-force 20-second blazing sargam taan (10-16 nps) weaving intricate rapid swara patterns across the full range ('ni dha ni dha ma dha ni dha... re ga re ga re sa...') driving relentlessly into the mukhda."
+    },
+    {
+      "start": 936.47,
+      "end": 937.82,
+      "type": "bandish",
+      "heard": "Crisp mukhda cadence 'Allah jaane Maula jaane' resolving onto Sam 937.68 (followed by 1.00s breath)."
+    },
+    {
+      "start": 938.82,
+      "end": 958.7,
+      "type": "taar",
+      "heard": "Intense soaring Taar Saptak bol-alap on 'Maula jaane... jaa... jaa... aa-ne Maula... Allah...' with smooth ascending glides reaching g' (1.25s breath before resuming Taar at 959.95s into Block 3)."
+    },
+    {
+      "start": 960.0,
+      "end": 963.26,
+      "type": "bandish",
+      "heard": "Boundary continuation from Block 2: sustained closing melisma on 'jaa-aa-ne' descending across Sam 960.41 with downward glide (N->d)."
+    },
+    {
+      "start": 964.35,
+      "end": 968.23,
+      "type": "bol_taan",
+      "heard": "Fast ornamented bol-taan on 'jaane Allah jaane Maula jaane' resolving onto Sam 968.05."
+    },
+    {
+      "start": 968.86,
+      "end": 975.97,
+      "type": "bandish",
+      "heard": "Full lyrical mukhda statement 'jaane, Allah jaane, Maula jaane' with upward vocal sweep (~973s) resolving onto Sam 975.77."
+    },
+    {
+      "start": 978.32,
+      "end": 988.45,
+      "type": "bol_alap",
+      "heard": "Expressive upper-register bol-alap on sthayi line 2 ('Nabi... Ali...'), climbing to taar r'/S' and descending via a smooth 516c vocal meend."
+    },
+    {
+      "start": 991.68,
+      "end": 994.92,
+      "type": "bol_taan",
+      "heard": "Brisk rhythmic bol-taan elaborating sthayi line 2 before handing back to the mukhda."
+    },
+    {
+      "start": 995.58,
+      "end": 997.54,
+      "type": "bandish",
+      "heard": "Crisp mukhda return 'Allah jaane Maula jaane' resolving onto Sam 997.39."
+    },
+    {
+      "start": 998.27,
+      "end": 999.92,
+      "type": "sargam_taan",
+      "heard": "Crisp rapid articulated descending sargam flourish ('dha ni dha ma ga re ga re sa') landing cleanly on Sa."
+    },
+    {
+      "start": 1001.03,
+      "end": 1007.4,
+      "type": "taan",
+      "heard": "Flowing aakar taan cascades ('aa-aa-aa') sweeping across mid and upper registers across Sam 1004.75."
+    },
+    {
+      "start": 1007.4,
+      "end": 1012.32,
+      "type": "bandish",
+      "heard": "Double mukhda return 'Allah jaane Maula jaane, Allah jaane Maula jaane' resolving onto Sam 1012.13."
+    },
+    {
+      "start": 1013.29,
+      "end": 1024.55,
+      "type": "taan",
+      "heard": "Expansive rolling aakar taan opening with a gentle upward glide (~1014.3s) and cascading across Sam 1019.69 into a second sweeping aakar wave."
+    },
+    {
+      "start": 1024.56,
+      "end": 1034.96,
+      "type": "bandish",
+      "heard": "Mukhda return 'Allah jaane Maula jaane' onto Sam 1027.22, followed by a slow, deeply lyrical mukhda restatement ('jaane, Allah jaane, Maula jaane') rich in glides onto Sam 1034.76."
+    },
+    {
+      "start": 1035.52,
+      "end": 1049.84,
+      "type": "bol_taan",
+      "heard": "Dramatic sthayi-line-2 bol-taan ('Nabi, Ali, ko noor bhar raho jag mein, Hasan Hussain chain jiye') culminating in a crisp 3-part vocal tihai ('Maula jaa' x3) resolving squarely onto Sam 1049.73."
+    },
+    {
+      "start": 1050.89,
+      "end": 1057.84,
+      "type": "bandish",
+      "heard": "Relaxed mukhda statement 'jaane, Allah jaane, Maula jaane' with downward glide (~1055s) landing on Sam 1056.77."
+    },
+    {
+      "start": 1060.21,
+      "end": 1065.42,
+      "type": "bandish",
+      "heard": "Clean mukhda restatement 'Allah jaane Maula jaane' resolving onto Sam 1063.36."
+    },
+    {
+      "start": 1066.79,
+      "end": 1081.94,
+      "type": "sargam_taan",
+      "heard": "Extended virtuosic rhythmic sargam taan ('dha ni dha ma ga ma dha ni...') spanning two Teentaal cycles across Sams 1070.53 and 1077.82."
+    },
+    {
+      "start": 1083.36,
+      "end": 1096.0,
+      "type": "taan",
+      "heard": "Heavy chest-resonant gamak aakar taan unfolding across Sams 1085.24 and 1092.75 before accelerating into flowing aakar cascades."
+    },
+    {
+      "start": 1096.5,
+      "end": 1100.42,
+      "type": "bandish",
+      "heard": "Crisp mukhda return 'Allah jaane Maula jaane' landing on Sam 1100.16 before an extended 16.4s solo sarangi interlude."
+    },
+    {
+      "start": 1116.8,
+      "end": 1122.77,
+      "type": "bandish",
+      "heard": "Quiet expressive vocal re-entry after the sarangi solo on mukhda 'jaane, Allah jaane, Maula jaane' with smooth glides resolving onto Sam 1121.91."
+    },
+    {
+      "start": 1123.58,
+      "end": 1138.44,
+      "type": "bol_alap",
+      "heard": "Intensely expressive upper-register bol-alap on 'jaane, ye jaane, Maula jaane' with sweeping glides, crowned by a full-octave downward meend (1137.27-1138.25) across Sam 1137.18."
+    },
+    {
+      "start": 1139.19,
+      "end": 1144.89,
+      "type": "bandish",
+      "heard": "Quick pickup into mukhda 'Allah jaane Maula jaane' resolving onto Sam 1144.74."
+    },
+    {
+      "start": 1145.85,
+      "end": 1153.26,
+      "type": "bol_alap",
+      "heard": "Expressive bol-alap on 'jaane, jaane, Allah jaane' climbing into upper register across Sam 1152.25."
+    },
+    {
+      "start": 1154.36,
+      "end": 1160.15,
+      "type": "bol_taan",
+      "heard": "Dramatic 3-part 4-matra descending bol-taan tihai ('Maula jaane' x3) cascading from taar saptak and resolving squarely onto Sam 1159.71."
+    },
+    {
+      "start": 1160.49,
+      "end": 1167.15,
+      "type": "bandish",
+      "heard": "Full mukhda statement 'jaane, Allah jaane, Maula jaane' landing on Sam 1166.88 before a 14.8s sarangi-and-tabla instrumental interlude."
+    },
+    {
+      "start": 1181.97,
+      "end": 1194.63,
+      "type": "sargam_taan",
+      "heard": "Blistering rhythmic sargam taan across two Teentaal cycles (Sam 1187.36) culminating in an accelerating sargam cadence resolving squarely onto Sam 1194.55."
+    },
+    {
+      "start": 1195.5,
+      "end": 1202.66,
+      "type": "bandish",
+      "heard": "Opens with slow unmistakable Todi pakad ('re re ga re ga re sa', 1196.48-1198.49) flowing seamlessly into 'Allah jaane Maula jaane' onto Sam 1201.75."
+    },
+    {
+      "start": 1204.39,
+      "end": 1209.06,
+      "type": "bandish",
+      "heard": "Mukhda statement 'jaane, Allah jaane, Maula jaane' with downward glide (~1206.8s) landing on Sam 1208.93."
+    },
+    {
+      "start": 1209.14,
+      "end": 1212.16,
+      "type": "sargam_taan",
+      "heard": "Crisp rapid sargam burst ('dha dha dha dha ni ni ni dha ma ga re ga') bridging between mukhda cycles."
+    },
+    {
+      "start": 1212.46,
+      "end": 1216.4,
+      "type": "bandish",
+      "heard": "Clean mukhda return 'Allah jaane Maula jaane' resolving onto Sam 1216.19."
+    },
+    {
+      "start": 1219.09,
+      "end": 1223.24,
+      "type": "bandish",
+      "heard": "Brief sargam-tinged pickup into mukhda 'Allah jaane Maula jaane' resolving onto Sam 1223.02."
+    },
+    {
+      "start": 1224.23,
+      "end": 1228.09,
+      "type": "sargam",
+      "heard": "Expressive rhythmic sargam motif ('ni ni ni dha dha dha ma ma dha, ni dha ma dha') featuring a deliberate slow andolan on komal d."
+    },
+    {
+      "start": 1229.45,
+      "end": 1232.37,
+      "type": "sargam",
+      "heard": "Repetition of the expressive sargam motif ('ni ni ni dha dha dha ma ma dha, ni dha ma dha') across Sam 1230.06 after a brief instrumental rest."
+    },
+    {
+      "start": 1233.3,
+      "end": 1240.46,
+      "type": "sargam_taan",
+      "heard": "Accelerating cascading sargam taan sweeping across Sam 1237.13 before resolving to mandra N. at 1240.46."
+    },
+    {
+      "start": 1240.72,
+      "end": 1244.47,
+      "type": "bandish",
+      "heard": "Mukhda return 'Allah jaane Maula jaane' landing on Sam 1244.23 before a 3s sarangi-only gap."
+    },
+    {
+      "start": 1247.5,
+      "end": 1257.31,
+      "type": "bandish",
+      "heard": "Intimate, low-volume mukhda statements ('Allah jaane Maula jaane... jaane Allah jaane Maula jaane') with gentle vocal glides across Sam 1251.08."
+    },
+    {
+      "start": 1259.44,
+      "end": 1277.05,
+      "type": "taar",
+      "heard": "Soaring taar-saptak climax opening on 'Nabi, Nabi, Ali' and erupting into ecstatic sustained high aakar calls reaching upper P'/M+' (~1979c) with dramatic octave-spanning glides across Sams 1264.37 and 1270.87."
+    },
+    {
+      "start": 1278.56,
+      "end": 1288.8,
+      "type": "taan",
+      "heard": "Fast ascending aakar taan (S-r-g-M+-d-N...) launching across the 1280.0s boundary into Block 4; Blazing Patiala aakaar taan continuing from before 1280s (tail ends 1280.85, brief breath, then cascading aakaar taan 1282.11-1288.80 with heavy chest-resonant gamak roll at 1286.50-1287.75)."
+    },
+    {
+      "start": 1289.49,
+      "end": 1292.74,
+      "type": "bandish",
+      "heard": "Sthayi mukhda ('Allah jaane Maula jaane') entering on upper Sa with smooth downward meend on 'Allah' and resolving on Sam 1292.58."
+    },
+    {
+      "start": 1293.38,
+      "end": 1299.48,
+      "type": "bol_taan",
+      "heard": "Rapid melismatic bol-taan bursts on 'Allah jaane Maula jaane' accelerating toward the laya transition into Drut Teentaal (Sam 1299.34)."
+    },
+    {
+      "start": 1300.15,
+      "end": 1347.0,
+      "type": "bandish",
+      "heard": "Accelerating mukhda snapping into Drut Teentaal at Sam 1305.09, followed by energetic drut sthayi singing ('Nabi Ali ko noor bhar raho jag mein Hasan Hussain chain jiye / Allah jaane Maula jaane') through Sam 1346.85."
+    },
+    {
+      "start": 1349.26,
+      "end": 1376.51,
+      "type": "bandish",
+      "heard": "Drut sthayi resumes ('jag mein Hasan Hussain chain jiye / Allah jaane Maula jaane' with clear Todi mukhda pakad r-g-r-g-r-S at 1354.77-1356.86), building into a 3-part high-register tihai on 'jaane! jaane! jaane!' landing on Sam 1371.46 with dramatic downward meends (690c and 1132c), then mukhda to Sam 1376.24."
+    },
+    {
+      "start": 1379.98,
+      "end": 1392.87,
+      "type": "sargam_taan",
+      "heard": "Blazing rapid-fire Patiala sargam taan ('re re ga ga ma ma dha dha ni sa re sa ni dha ma ga re...') delivered in exhilarating bursts."
+    },
+    {
+      "start": 1394.69,
+      "end": 1400.62,
+      "type": "sargam_taan",
+      "heard": "Blazing sargam taan resumes in upper register and cascades cleanly down to madhya Sa at 1400.62."
+    },
+    {
+      "start": 1400.62,
+      "end": 1417.65,
+      "type": "bandish",
+      "heard": "Sthayi mukhda ('Allah jaane Maula jaane') with expressive upward glide on 'jaane' (1401.14-1401.56) resolving on Sam 1404.06, followed by repeated sthayi mukhda (soft vocal delivery beneath louder sarangi and tabla across 1409.86-1417.65, verified on vocal stem)."
+    },
+    {
+      "start": 1420.06,
+      "end": 1440.1,
+      "type": "bol_alap",
+      "heard": "Expressive free-flowing upper-register bol-alap over drut teentaal stretching 'Aaa ji... Allah... jaane... Maula... jaane...' with smooth downward meends and vigorous resonant gamak on 'Maula' (1431.39-1432.64)."
+    },
+    {
+      "start": 1440.1,
+      "end": 1444.61,
+      "type": "bandish",
+      "heard": "Returns to crisp drut mukhda ('Maula jaane... Allah jaane') locking onto Sam 1440.60."
+    },
+    {
+      "start": 1445.36,
+      "end": 1460.95,
+      "type": "taan",
+      "heard": "Three blazing Patiala aakaar taan bursts ('Aaa...') culminating in a thunderous chest-resonant gamak roll at 1459.44-1460.69."
+    },
+    {
+      "start": 1462.56,
+      "end": 1468.31,
+      "type": "bandish",
+      "heard": "Drut sthayi mukhda ('jaane Maula jaane / Allah jaane Maula') locking onto Sams 1463.44 and 1468.01."
+    },
+    {
+      "start": 1468.31,
+      "end": 1481.77,
+      "type": "taan",
+      "heard": "Blazing aakaar taan launching at 1468.31, brief breath (1471.55-1472.59), then massive Patiala gamak-taan cascades with earth-shaking chest gamak rolls at 1473.18-1475.83 and 1476.18-1477.43."
+    },
+    {
+      "start": 1484.18,
+      "end": 1492.72,
+      "type": "taan",
+      "heard": "Blazing aakaar taan with forceful chest-resonant gamak at 1486.18-1487.43 cascading smoothly down to lower N./S."
+    },
+    {
+      "start": 1492.72,
+      "end": 1494.72,
+      "type": "bandish",
+      "heard": "Brief sthayi mukhda cadence ('Allah jaane') tracing Todi pakad r-g-r-g-r-S cleanly back to Sa."
+    },
+    {
+      "start": 1495.43,
+      "end": 1499.73,
+      "type": "taan",
+      "heard": "Swift aakaar taan burst ('Aaa...') sweeping up and cascading down to Sa on Sam 1499.62."
+    },
+    {
+      "start": 1500.37,
+      "end": 1504.44,
+      "type": "bandish",
+      "heard": "Sthayi mukhda ('he Maula Allah jaane') resolving cleanly onto Sam 1504.20."
+    },
+    {
+      "start": 1505.33,
+      "end": 1507.2,
+      "type": "sargam_taan",
+      "heard": "Lightning-fast sargam taan pickup ('sa ni sa ni dha ma ga re sa ni sa re ga re sa') launching directly into the antara."
+    },
+    {
+      "start": 1507.2,
+      "end": 1527.75,
+      "type": "bandish",
+      "heard": "Complete drut Antara in upper register ('farzand Nabi ke ho / Noor-e-nain Ali ke ho' with clear upper-octave Todi pakad r'-g'-r'-g'-r'-S' at 1513.32-1514.97 / 'Har waqt tumhaare... Hauz-e-Kowsar ke do jaam') returning to sthayi mukhda 'Allah jaane Maula jaane' on Sam 1527.55."
+    },
+    {
+      "start": 1529.34,
+      "end": 1536.34,
+      "type": "taan",
+      "heard": "Soaring upper-register Patiala aakaar taan bursts ('Aaa...') sweeping up to upper P' and cascading down."
+    },
+    {
+      "start": 1536.8,
+      "end": 1541.61,
+      "type": "bandish",
+      "heard": "Sthayi mukhda ('Maula jaane... Allah jaane Maula jaane') resolving on Sam 1541.41."
+    },
+    {
+      "start": 1542.6,
+      "end": 1553.29,
+      "type": "sargam_taan",
+      "heard": "Blazing rapid-fire sargam taan ('sa re ga re ni dha... ga re ga re sa re ga re ni dha...') across lower/middle register."
+    },
+    {
+      "start": 1555.82,
+      "end": 1563.63,
+      "type": "sargam_taan",
+      "heard": "Blazing Patiala sargam taan ('sa re ga re dha ma dha ma ga re ga ma dha ni...') ascending and cascading rapidly."
+    },
+    {
+      "start": 1565.03,
+      "end": 1572.17,
+      "type": "sargam",
+      "heard": "Deliberate medium-speed rhythmic sargam repeating the signature motif 'dha ma ni dha pa ma dha, dha ma ni dha pa ma dha, re ga ma dha ni dha pa ma dha'."
+    },
+    {
+      "start": 1572.79,
+      "end": 1579.01,
+      "type": "sargam_taan",
+      "heard": "Explosive upper-octave sargam taan ('sa re sa ni sa re sa ni dha ni dha ma dha ni sa re ga re sa ni dha ma ga re...')."
+    },
+    {
+      "start": 1579.01,
+      "end": 1581.39,
+      "type": "bandish",
+      "heard": "Sthayi mukhda ('Allah jaane Maula jaane') landing cleanly on Sam 1581.19."
+    },
+    {
+      "start": 1582.29,
+      "end": 1594.34,
+      "type": "sargam_taan",
+      "heard": "Three blazing Patiala sargam taan bursts ('ma dha ma ni dha ma ga ma dha ni...') separated by brief breaths."
+    },
+    {
+      "start": 1595.24,
+      "end": 1599.54,
+      "type": "bandish",
+      "heard": "Iconic 3-part mukhda tihai ('Maula jaane! Maula jaane! Maula jaa-[Sam]') with twin smooth downward meends on 'Maula' resolving dead-center onto Sam 1599.29."
+    },
+    {
+      "start": 1600.24,
+      "end": 1604.21,
+      "type": "bandish",
+      "heard": "Sthayi mukhda return ('...ne jaane Allah jaane Maula jaane') landing on Drut Teentaal Sam at 1603.78s."
+    },
+    {
+      "start": 1604.99,
+      "end": 1621.21,
+      "type": "bol_taan",
+      "heard": "Lyrical bol-taan flourishes on 'Allah jaane Maula jaane': rapid upper-octave sweep (1605-1607s), embellished mukhda (1608-1612.8s), and soft rapid rhythmic mukhda repetitions (1613.6-1621.2s) underneath prominent sarangi and tabla."
+    },
+    {
+      "start": 1624.38,
+      "end": 1642.45,
+      "type": "bol_taan",
+      "heard": "After a 3.2s instrumental gap, dramatic upper-register cry 'Maulaaa...' with downward glide (1625.6s), followed by energetic fast bol-taan variations on 'Maula jaane / Allah jaane' resolving onto Sam at 1642.23s."
+    },
+    {
+      "start": 1643.87,
+      "end": 1649.58,
+      "type": "bandish",
+      "heard": "Sthayi mukhda statement ('Allah jaane Maula jaane ... jiye') ascending purposefully to upper Sa to launch the taan climax."
+    },
+    {
+      "start": 1651.73,
+      "end": 1671.46,
+      "type": "taan",
+      "heard": "Blazing pure aakar taan climax: rapid soaring cascades from upper g' (1651.7-1660.3s), brief breath, then forceful heavy chest-resonant gamak-taan (1664.2-1671.2s) rolling across the octave."
+    },
+    {
+      "start": 1672.92,
+      "end": 1680.13,
+      "type": "bol_taan",
+      "heard": "Rhythmic bol-taan on 'Maula jaane' building into a 3-part bol-tihai (1674.71-1680.11s) resolving onto Sam at 1679.96s."
+    },
+    {
+      "start": 1681.03,
+      "end": 1684.32,
+      "type": "bandish",
+      "heard": "Clean sthayi mukhda resolution ('He... Allah jaane Maula jaane') landing on Sam at 1684.12s."
+    },
+    {
+      "start": 1686.23,
+      "end": 1694.2,
+      "type": "sargam",
+      "heard": "Articulated rhythmic sargam ('sa ni dha re sa re sa ni dha ma ga re sa') culminating in a 3-fold sargam tihai ('sa-ni dha ma ga re sa' x 3, 1688.54-1692.44s) landing on Sa at Sam 1692.28s, plus a brief descending sargam tail."
+    },
+    {
+      "start": 1694.24,
+      "end": 1696.44,
+      "type": "bandish",
+      "heard": "Brief sthayi mukhda touch ('Allah jaane') marking Sam at 1696.42s before launching into rapid sargam taan."
+    },
+    {
+      "start": 1696.54,
+      "end": 1702.82,
+      "type": "sargam_taan",
+      "heard": "Fast articulated sargam taan ('re ga re ma ga ma dha ... ni dha sa ni re sa ...') climbing to upper g' at ~16 notes/s."
+    },
+    {
+      "start": 1703.23,
+      "end": 1704.88,
+      "type": "bandish",
+      "heard": "Sthayi mukhda ('Allah jaane Maula jaane') landing cleanly on Sam at 1704.68s before a 12.5s tabla/sarangi solo gap."
+    },
+    {
+      "start": 1717.34,
+      "end": 1721.62,
+      "type": "sargam",
+      "heard": "Expressive medium-tempo sargam re-entry opening with an upward meend on 'Dhaaaa...' (1717.40-1718.01s) and crisp swara phrases ('dha ma ga ma dha ni, re ga ni re dha')."
+    },
+    {
+      "start": 1723.53,
+      "end": 1725.92,
+      "type": "sargam_taan",
+      "heard": "Blazing high-speed sargam taan burst (~18.8 notes/s, 'sa re dha ma re ga ni dha ...') prior to a 2.6s sarangi/tabla gap."
+    },
+    {
+      "start": 1728.56,
+      "end": 1749.48,
+      "type": "sargam_taan",
+      "heard": "Extended virtuoso sargam taan marathon (13-19 notes/s across two octaves) with only a fleeting 0.76s 'Allah jaane' cue at 1739.65-1740.41s before continuing fast upper-octave sargam taans."
+    },
+    {
+      "start": 1750.27,
+      "end": 1755.72,
+      "type": "bandish",
+      "heard": "Sthayi mukhda resolution ('...ne jaane Allah jaane Maula jaane') featuring the classic Todi r-g-r-g-r-S cadence onto Sam at 1753.32s."
+    },
+    {
+      "start": 1757.87,
+      "end": 1778.29,
+      "type": "taan",
+      "heard": "Final extended pure aakar taan barrage: agile runs and wide leaping chhoot taans soaring repeatedly to upper S'-r'-g' and descending cleanly to Sa."
+    },
+    {
+      "start": 1778.92,
+      "end": 1786.55,
+      "type": "bandish",
+      "heard": "Emphatic sthayi mukhda return ('Allah jaane Maula jaane') with Todi r-g-r-g-r-S cadence, soaring cry 'Jaa-ne!' up to g' (1782-1784s), and resolution onto Sam at 1786.32s."
+    },
+    {
+      "start": 1787.67,
+      "end": 1791.38,
+      "type": "bol_taan",
+      "heard": "Climactic finale 3-part bol-tihai ('Maula jaan, Maula jaan, Maula jaane!', 1787.93-1791.00s) landing squarely on Sam at 1790.44s."
+    },
+    {
+      "start": 1791.44,
+      "end": 1798.17,
+      "type": "bandish",
+      "heard": "Closing sthayi mukhda repetitions ('Allah jaane Maula jaane') anchoring the final Sam at 1794.71s and concluding the Drut Teentaal section as tabla stops around 1798s."
+    },
+    {
+      "start": 1798.18,
+      "end": 1809.6,
+      "type": "bol_alap",
+      "heard": "Unaccompanied rubato finale coda: soaring aakar ascent (M+-d-N-S'-r'-g') and full-octave downward meend (1799.35-1800.27s), followed by free-rhythm expressive delivery of 'Maulaa... jaa-ne... Mau-laa...' with smooth glides into sustained upper S' and final tonic Sa."
+    }
+  ],
+  "events": {
+    "meend": [
+      {
+        "start": 6.87,
+        "end": 7.48,
+        "dir": "down",
+        "span_c": 494,
+        "note": "Smooth downward vocal glide from S/r to mandra d. in opening alap."
+      },
+      {
+        "start": 12.92,
+        "end": 13.63,
+        "dir": "down",
+        "span_c": 396,
+        "note": "Deep descending vocal glide from mandra d. to M+. in opening alap."
+      },
+      {
+        "start": 18.65,
+        "end": 18.93,
+        "dir": "up",
+        "span_c": 407,
+        "note": "Smooth ascending glide from mandra N./d. up to r in alap."
+      },
+      {
+        "start": 19.79,
+        "end": 20.2,
+        "dir": "up",
+        "span_c": 280,
+        "note": "Smooth ascending glide from r to g in alap."
+      },
+      {
+        "start": 22.72,
+        "end": 23.62,
+        "dir": "down",
+        "span_c": 545,
+        "note": "Signature slow Todi downward glide from tivra M+ to komal r in opening alap."
+      },
+      {
+        "start": 24.7,
+        "end": 25.35,
+        "dir": "down",
+        "span_c": 287,
+        "note": "Smooth downward release glide from andolit komal g to komal r."
+      },
+      {
+        "start": 40.46,
+        "end": 40.84,
+        "dir": "up",
+        "span_c": 387,
+        "note": "Ascending vocal glide on 'Al-laa' (N. to g) in sthayi exposition."
+      },
+      {
+        "start": 49.79,
+        "end": 50.51,
+        "dir": "down",
+        "span_c": 400,
+        "note": "Smooth descending vocal glide from N/S' to d/P on 'noor' in sthayi."
+      },
+      {
+        "start": 53.4,
+        "end": 54.1,
+        "dir": "down",
+        "span_c": 653,
+        "note": "Wide expressive descending glide (d to g) on 'baras raho' in sthayi."
+      },
+      {
+        "start": 57.28,
+        "end": 57.69,
+        "dir": "down",
+        "span_c": 487,
+        "note": "Descending vocal glide into mandra register (S to d.) on 'jag mein'."
+      },
+      {
+        "start": 75.0,
+        "end": 75.34,
+        "dir": "up",
+        "span_c": 348,
+        "note": "Clear ascending vocal glide (g to M+) on 'laa' in bol-alap."
+      },
+      {
+        "start": 78.18,
+        "end": 79.09,
+        "dir": "down",
+        "span_c": 1081,
+        "note": "Sweeping ~octave downward vocal glide (N/S' to r) on 'jaa' in bol-alap."
+      },
+      {
+        "start": 83.47,
+        "end": 83.88,
+        "dir": "down",
+        "span_c": 334,
+        "note": "Smooth descending vocal glide (g to S) on 'jaane' in mukhda return."
+      },
+      {
+        "start": 97.04,
+        "end": 97.74,
+        "dir": "down",
+        "span_c": 404,
+        "note": "Slow descending glide (S to mandra d.) on 'jaa' in mandra bol-alap."
+      },
+      {
+        "start": 99.72,
+        "end": 100.2,
+        "dir": "down",
+        "span_c": 476,
+        "note": "Smooth descending glide (S to mandra P./d.) on 'Mau-laa' across 100s."
+      },
+      {
+        "start": 101.13,
+        "end": 101.53,
+        "dir": "down",
+        "span_c": 406,
+        "note": "Clear descending vocal glide (S to mandra d.) on 'Al-laa'."
+      },
+      {
+        "start": 110.53,
+        "end": 110.88,
+        "dir": "up",
+        "span_c": 518,
+        "note": "Dramatic ascending vocal glide (S to M+) launching madhya bol-alap."
+      },
+      {
+        "start": 111.86,
+        "end": 112.37,
+        "dir": "down",
+        "span_c": 399,
+        "note": "Smooth descending vocal glide (M+ to g) on 'laa' in bol-alap."
+      },
+      {
+        "start": 114.39,
+        "end": 115.0,
+        "dir": "down",
+        "span_c": 600,
+        "note": "Wide expressive descending vocal glide (M+/P to r) on 'laa'."
+      },
+      {
+        "start": 125.01,
+        "end": 125.66,
+        "dir": "down",
+        "span_c": 448,
+        "note": "Deep descending glide (N. to mandra P./d.) on 'jaa-ne'."
+      },
+      {
+        "start": 126.93,
+        "end": 127.25,
+        "dir": "up",
+        "span_c": 476,
+        "note": "Smooth ascending return glide (mandra P. to N./S) on 'ne'."
+      },
+      {
+        "start": 136.06,
+        "end": 137.32,
+        "dir": "down",
+        "span_c": 1085,
+        "note": "Massive ~octave descending vocal glide (d to N.) closing bol-alap."
+      },
+      {
+        "start": 160.97,
+        "end": 161.9,
+        "dir": "down",
+        "span_c": 561,
+        "note": "Smooth descending glide from taar N/S' to P on 'ne' in bol-alap."
+      },
+      {
+        "start": 163.48,
+        "end": 163.76,
+        "dir": "down",
+        "span_c": 317,
+        "note": "Descending vocal glide (N to d/P) on 'aa' in bol-alap."
+      },
+      {
+        "start": 165.03,
+        "end": 165.42,
+        "dir": "down",
+        "span_c": 534,
+        "note": "Descending release glide (P to g) ending bol-alap phrase."
+      },
+      {
+        "start": 168.58,
+        "end": 169.3,
+        "dir": "down",
+        "span_c": 698,
+        "note": "Sweeping textbook downward glide (d to r) on 'laa' in bol-alap."
+      },
+      {
+        "start": 178.38,
+        "end": 178.66,
+        "dir": "down",
+        "span_c": 352,
+        "note": "Smooth descending glide (g to r/S) on 'Mau' in bol-alap."
+      },
+      {
+        "start": 181.94,
+        "end": 182.31,
+        "dir": "down",
+        "span_c": 550,
+        "note": "Expressive descending glide (M+ to S) landing onto Sam 182.16."
+      },
+      {
+        "start": 202.27,
+        "end": 202.55,
+        "dir": "down",
+        "span_c": 409,
+        "note": "Clean descending vocal glide (N to M+) releasing the 200s Patiala gamak."
+      },
+      {
+        "start": 206.1,
+        "end": 206.43,
+        "dir": "down",
+        "span_c": 301,
+        "note": "Smooth descending glide (g to r) on 'jaa-ne' approaching Sam 206.50."
+      },
+      {
+        "start": 212.5,
+        "end": 212.86,
+        "dir": "down",
+        "span_c": 414,
+        "note": "Smooth downward glide into mandra saptak (S to d.) on 'Mau'."
+      },
+      {
+        "start": 213.84,
+        "end": 214.4,
+        "dir": "up",
+        "span_c": 712,
+        "note": "Soaring wide ascending vocal glide (mandra d. to g) on 'laa'."
+      },
+      {
+        "start": 218.71,
+        "end": 219.18,
+        "dir": "up",
+        "span_c": 362,
+        "note": "Smooth ascending glide (S to g) on 'Al-laa' into mukhda."
+      },
+      {
+        "start": 220.2,
+        "end": 220.5,
+        "dir": "down",
+        "span_c": 358,
+        "note": "Descending vocal glide (g to r) on 'jaa-ne' in mukhda."
+      },
+      {
+        "start": 223.76,
+        "end": 224.09,
+        "dir": "up",
+        "span_c": 325,
+        "note": "Ascending vocal glide (d to N/S') on 'Mau-laa' reaching taar register."
+      },
+      {
+        "start": 225.34,
+        "end": 225.78,
+        "dir": "up",
+        "span_c": 607,
+        "note": "Wide upward vocal glide (g to d) on 'laa' in upper bol-alap."
+      },
+      {
+        "start": 240.26,
+        "end": 241.34,
+        "dir": "down",
+        "span_c": 903,
+        "note": "Sweeping downward vocal glide (d to S) on 'aa' closing upper bol-alap."
+      },
+      {
+        "start": 244.4,
+        "end": 244.7,
+        "dir": "down",
+        "span_c": 345,
+        "note": "Smooth descending glide (g to r) on 'jaa-ne' in mukhda return."
+      },
+      {
+        "start": 250.68,
+        "end": 251.49,
+        "dir": "down",
+        "span_c": 775,
+        "note": "Wide dramatic descending glide (taar S' to g/M) ending bridging flourish."
+      },
+      {
+        "start": 256.98,
+        "end": 257.58,
+        "dir": "up",
+        "span_c": 584,
+        "note": "Soaring ascending glide (M+/P to taar S') launching sustained antara peak on 'Na-biii'."
+      },
+      {
+        "start": 265.02,
+        "end": 265.58,
+        "dir": "up",
+        "span_c": 536,
+        "note": "Clear ascending vocal glide (P/d to taar S') on 'ke ho' in antara."
+      },
+      {
+        "start": 267.84,
+        "end": 268.45,
+        "dir": "down",
+        "span_c": 348,
+        "note": "Smooth descending vocal glide (N to d/P) in antara."
+      },
+      {
+        "start": 274.94,
+        "end": 275.54,
+        "dir": "down",
+        "span_c": 332,
+        "note": "Smooth descending vocal glide (N to d/P) on 'ke ho' in antara."
+      },
+      {
+        "start": 278.81,
+        "end": 279.33,
+        "dir": "down",
+        "span_c": 751,
+        "note": "Wide dramatic descending glide (P/d to r) flowing directly out of 278s gamak."
+      },
+      {
+        "start": 283.9,
+        "end": 284.28,
+        "dir": "down",
+        "span_c": 399,
+        "note": "Smooth descending glide (N/S' to d/P) in second half of antara."
+      },
+      {
+        "start": 289.92,
+        "end": 290.32,
+        "dir": "down",
+        "span_c": 309,
+        "note": "High-register descending glide (taar r' to N) in antara."
+      },
+      {
+        "start": 291.82,
+        "end": 292.13,
+        "dir": "down",
+        "span_c": 437,
+        "note": "Descending vocal glide (M+ to g) transitioning from antara toward mukhda."
+      },
+      {
+        "start": 303.28,
+        "end": 303.75,
+        "dir": "up",
+        "span_c": 327,
+        "note": "Smooth ascending vocal glide (S to g) on 'laa' in post-antara bol-alap."
+      },
+      {
+        "start": 308.13,
+        "end": 308.56,
+        "dir": "down",
+        "span_c": 382,
+        "note": "Clean descending release glide (N/S' to d/P) directly exiting the 306.69–308.14 gamak."
+      },
+      {
+        "start": 354.68,
+        "end": 355.16,
+        "dir": "down",
+        "span_c": 528,
+        "note": "Smooth downward vocal meend (d->M+->g) on 'Jaaaa...' right after Sam 353.75s"
+      },
+      {
+        "start": 359.07,
+        "end": 359.49,
+        "dir": "down",
+        "span_c": 627,
+        "note": "High-register smooth downward vocal glide (S'->N->d->M+) on 'Jaa-ne'"
+      },
+      {
+        "start": 368.27,
+        "end": 368.6,
+        "dir": "down",
+        "span_c": 471,
+        "note": "Smooth downward vocal meend (M+->g->r) on 'Jaaaa...'"
+      },
+      {
+        "start": 370.12,
+        "end": 370.52,
+        "dir": "down",
+        "span_c": 590,
+        "note": "Sweeping downward mandra meend (r->N.->d.) on 'Aaaa...'"
+      },
+      {
+        "start": 371.95,
+        "end": 372.69,
+        "dir": "up",
+        "span_c": 523,
+        "note": "Slow 0.74s upward mandra vocal meend (M+.->d.->N.) on 'Aaaa...'"
+      },
+      {
+        "start": 375.44,
+        "end": 375.78,
+        "dir": "up",
+        "span_c": 300,
+        "note": "Silky smooth upward vocal glide (r->g) on 'Al-laaah'"
+      },
+      {
+        "start": 387.34,
+        "end": 387.67,
+        "dir": "up",
+        "span_c": 315,
+        "note": "Warm smooth upward vocal meend (d->N) on 'Mau-laaa...'"
+      },
+      {
+        "start": 392.33,
+        "end": 392.65,
+        "dir": "down",
+        "span_c": 472,
+        "note": "Smooth downward vocal glide (M+->g->r) closing 'jaa-ne'"
+      },
+      {
+        "start": 405.39,
+        "end": 406.74,
+        "dir": "down",
+        "span_c": 732,
+        "note": "Slow 1.35s sweeping downward vocal meend (g'->r'->S'->N->d) on soaring 'Saaaa...'"
+      },
+      {
+        "start": 406.9,
+        "end": 407.58,
+        "dir": "down",
+        "span_c": 561,
+        "note": "Smooth cascading continuation downward vocal meend (d->M+->g) on 'laaa-jaaane'"
+      },
+      {
+        "start": 414.7,
+        "end": 414.98,
+        "dir": "down",
+        "span_c": 290,
+        "note": "Smooth lyrical Todi g->r downward vocal glide on 'jaa-ne'"
+      },
+      {
+        "start": 433.54,
+        "end": 434.1,
+        "dir": "down",
+        "span_c": 838,
+        "note": "Wide 8-semitone sweeping downward vocal meend (d->M+->g->r->S) on 'Jaaaaaa...'"
+      },
+      {
+        "start": 436.24,
+        "end": 436.76,
+        "dir": "down",
+        "span_c": 762,
+        "note": "Wide 7.6-semitone sweeping downward vocal meend (d->M+->g->r->S) on 'aaa-ne...'"
+      },
+      {
+        "start": 444.26,
+        "end": 444.65,
+        "dir": "down",
+        "span_c": 416,
+        "note": "Smooth downward vocal meend (P/M+->g) on 'Mau-la...'"
+      },
+      {
+        "start": 456.61,
+        "end": 456.96,
+        "dir": "down",
+        "span_c": 326,
+        "note": "Silky smooth upper-register downward glide (N->d) on 'jaaa-ne'"
+      },
+      {
+        "start": 466.26,
+        "end": 466.66,
+        "dir": "down",
+        "span_c": 408,
+        "note": "Lush downward mandra meend (S->N.->d.) trailing off after Sam 465.21s"
+      },
+      {
+        "start": 470.74,
+        "end": 471.02,
+        "dir": "down",
+        "span_c": 311,
+        "note": "Classic lyrical Todi g->r downward vocal glide on 'laaa-jaa'"
+      },
+      {
+        "start": 479.48,
+        "end": 479.8,
+        "dir": "down",
+        "span_c": 480,
+        "note": "Smooth downward vocal meend (M+->g->r->S) on 'Al-laaah jaa...'"
+      },
+      {
+        "start": 496.82,
+        "end": 497.19,
+        "dir": "down",
+        "span_c": 375,
+        "note": "Smooth downward vocal glide (g/r->S->N.) on 'jaa-ne' after Sam 496.71s"
+      },
+      {
+        "start": 501.09,
+        "end": 501.43,
+        "dir": "up",
+        "span_c": 484,
+        "note": "Clean smooth upward aakar vocal meend (N.->r->g) in aakar vistar"
+      },
+      {
+        "start": 580.09,
+        "end": 580.37,
+        "dir": "down",
+        "span_c": 347,
+        "note": "Smooth downward vocal glide (g->r->S) on mukhda 'jaaa-ne'"
+      },
+      {
+        "start": 588.65,
+        "end": 589.05,
+        "dir": "down",
+        "span_c": 359,
+        "note": "Silky smooth lyrical downward vocal slide (M+->g) concluding sargam phrase 'ma-ga'"
+      },
+      {
+        "start": 664.99,
+        "end": 665.37,
+        "dir": "down",
+        "span_c": 398,
+        "note": "Smooth downward vocal meend g/M+ -> r on 'jaane' in bandish refrain."
+      },
+      {
+        "start": 667.33,
+        "end": 667.74,
+        "dir": "up",
+        "span_c": 400,
+        "note": "Soaring upward vocal meend d -> S' launching the Taar Saptak phase on 'Maula jaa-'."
+      },
+      {
+        "start": 676.45,
+        "end": 676.86,
+        "dir": "down",
+        "span_c": 492,
+        "note": "Expressive smooth downward Taar glide r' -> d on 'jaane'."
+      },
+      {
+        "start": 677.69,
+        "end": 678.13,
+        "dir": "down",
+        "span_c": 512,
+        "note": "Smooth downward Taar meend S' -> P/d on 'Maula'."
+      },
+      {
+        "start": 680.86,
+        "end": 681.2,
+        "dir": "down",
+        "span_c": 312,
+        "note": "Lingering smooth downward meend N -> d during Taar descent."
+      },
+      {
+        "start": 703.48,
+        "end": 703.92,
+        "dir": "down",
+        "span_c": 432,
+        "note": "Smooth downward glide S' -> d closing the first sargam phrase ('ri ni dha...')."
+      },
+      {
+        "start": 705.87,
+        "end": 706.46,
+        "dir": "down",
+        "span_c": 722,
+        "note": "Dramatic sweeping 0.59s downward vocal glide S' -> P on 'Maula jaa-'."
+      },
+      {
+        "start": 709.07,
+        "end": 709.48,
+        "dir": "down",
+        "span_c": 573,
+        "note": "Smooth sweeping downward meend S' -> M+ on 'Maula jaane'."
+      },
+      {
+        "start": 739.22,
+        "end": 739.84,
+        "dir": "down",
+        "span_c": 519,
+        "note": "Smooth 0.62s descending vocal glide S' -> d at the climax of the expressive sargam."
+      },
+      {
+        "start": 760.06,
+        "end": 760.42,
+        "dir": "down",
+        "span_c": 486,
+        "note": "Smooth downward vocal glide r' -> d in slow upper-register sargam."
+      },
+      {
+        "start": 763.85,
+        "end": 764.13,
+        "dir": "down",
+        "span_c": 339,
+        "note": "Smooth descending glide N -> d on 'ni-dha' in slow expressive sargam."
+      },
+      {
+        "start": 765.02,
+        "end": 765.8,
+        "dir": "down",
+        "span_c": 342,
+        "note": "Slow, lush 0.78s downward meend N -> d settling on komal dha before sargam_taan."
+      },
+      {
+        "start": 783.0,
+        "end": 783.4,
+        "dir": "up",
+        "span_c": 582,
+        "note": "Iconic soaring upward meend M+ -> S' launching the long sustained Taar Sa ('Saaa...')."
+      },
+      {
+        "start": 788.59,
+        "end": 788.97,
+        "dir": "up",
+        "span_c": 559,
+        "note": "Soaring upward vocal glide M+ -> S' on 'Allaah...' into Taar Sa."
+      },
+      {
+        "start": 791.4,
+        "end": 791.74,
+        "dir": "up",
+        "span_c": 296,
+        "note": "Smooth expressive upward scoop N -> S' in Taar bol-alap."
+      },
+      {
+        "start": 808.27,
+        "end": 808.67,
+        "dir": "down",
+        "span_c": 580,
+        "note": "Dramatic descending vocal glide d' -> r' right off the Taar Dha apex on 'jaa-ne'."
+      },
+      {
+        "start": 853.29,
+        "end": 853.82,
+        "dir": "down",
+        "span_c": 629,
+        "note": "Breathtaking ultra-smooth 0.53s downward Taar glide d' -> r' on 'Allah... aaa...'."
+      },
+      {
+        "start": 855.06,
+        "end": 855.43,
+        "dir": "down",
+        "span_c": 373,
+        "note": "Smooth downward vocal glide N -> d closing the Taar phrase."
+      },
+      {
+        "start": 861.51,
+        "end": 862.04,
+        "dir": "down",
+        "span_c": 524,
+        "note": "Ultra-smooth 0.53s descending Taar meend M+'/d' -> r' on 'jaa...'."
+      },
+      {
+        "start": 874.98,
+        "end": 875.47,
+        "dir": "up",
+        "span_c": 508,
+        "note": "Soaring smooth upward Taar glide d -> r' on 'aa... laa...'."
+      },
+      {
+        "start": 939.14,
+        "end": 939.42,
+        "dir": "up",
+        "span_c": 353,
+        "note": "Smooth upward scoop M+ -> d/N launching the final Taar Saptak phase on 'Maula'."
+      },
+      {
+        "start": 954.83,
+        "end": 955.67,
+        "dir": "up",
+        "span_c": 353,
+        "note": "Slow, expressive 0.84s ascending Taar glide S' -> g' on 'ee... Maula...'."
+      },
+      {
+        "start": 956.57,
+        "end": 957.07,
+        "dir": "up",
+        "span_c": 721,
+        "note": "Dramatic 0.50s soaring upward Taar meend d -> g' on 'Allah...!'."
+      },
+      {
+        "start": 961.42,
+        "end": 961.71,
+        "dir": "down",
+        "span_c": 291,
+        "note": "Smooth downward vocal glide (N->d) on sustained closing 'jaa-aa-ne' after Sam 960.41."
+      },
+      {
+        "start": 972.81,
+        "end": 973.41,
+        "dir": "up",
+        "span_c": 555,
+        "note": "Expressive 0.60s upward vocal sweep (N.->M+/g) inside lyrical mukhda statement."
+      },
+      {
+        "start": 985.16,
+        "end": 985.62,
+        "dir": "down",
+        "span_c": 516,
+        "note": "Graceful downward vocal meend (r'/S'->d) descending from high 'Ali' in bol-alap."
+      },
+      {
+        "start": 1014.29,
+        "end": 1014.58,
+        "dir": "up",
+        "span_c": 292,
+        "note": "Clean upward vocal glide (r->g) at the expressive opening of the aakar phrase before taan acceleration."
+      },
+      {
+        "start": 1028.0,
+        "end": 1028.36,
+        "dir": "up",
+        "span_c": 512,
+        "note": "Deep smooth upward vocal glide (d.->r) opening the soulful mukhda restatement 'Jaa-aa-ne'."
+      },
+      {
+        "start": 1029.71,
+        "end": 1030.09,
+        "dir": "up",
+        "span_c": 297,
+        "note": "Smooth upward vocal glide (r->g) on lyrical 'jaa-aa-ne'."
+      },
+      {
+        "start": 1031.31,
+        "end": 1031.59,
+        "dir": "up",
+        "span_c": 295,
+        "note": "Smooth upward vocal glide (S->g) on 'Allah'."
+      },
+      {
+        "start": 1032.45,
+        "end": 1032.73,
+        "dir": "down",
+        "span_c": 353,
+        "note": "Smooth downward vocal glide (g->r) on 'jaa-aa-ne'."
+      },
+      {
+        "start": 1054.81,
+        "end": 1055.12,
+        "dir": "down",
+        "span_c": 465,
+        "note": "Clean downward vocal glide (M+/g->S/r) on mukhda 'Allah jaa-aa-ne'."
+      },
+      {
+        "start": 1118.58,
+        "end": 1118.92,
+        "dir": "up",
+        "span_c": 387,
+        "note": "Smooth upward vocal glide (S->g) on quiet re-entry mukhda 'Allah' after sarangi solo."
+      },
+      {
+        "start": 1119.87,
+        "end": 1120.15,
+        "dir": "down",
+        "span_c": 305,
+        "note": "Smooth downward vocal glide (g->r/S) on 'jaa-aa-ne'."
+      },
+      {
+        "start": 1128.26,
+        "end": 1128.8,
+        "dir": "down",
+        "span_c": 500,
+        "note": "Expressive 0.54s downward vocal glide (N->M+) on upper-register 'jaa-aa-ne' in bol-alap."
+      },
+      {
+        "start": 1130.28,
+        "end": 1130.64,
+        "dir": "down",
+        "span_c": 479,
+        "note": "Expressive downward vocal glide (S'->M+/P) on 'ye jaa-aa-ne' in bol-alap."
+      },
+      {
+        "start": 1134.47,
+        "end": 1134.75,
+        "dir": "up",
+        "span_c": 376,
+        "note": "Smooth upward vocal glide (d->N) on 'Maula' in upper-register bol-alap."
+      },
+      {
+        "start": 1137.27,
+        "end": 1138.25,
+        "dir": "down",
+        "span_c": 1098,
+        "note": "Stunning 0.98s full-octave downward vocal meend (N->S) on 'jaa-aa-aa-ne' across Sam 1137.18."
+      },
+      {
+        "start": 1199.73,
+        "end": 1200.01,
+        "dir": "down",
+        "span_c": 372,
+        "note": "Smooth downward vocal glide (g->r/S) on mukhda 'Allah jaa-aa-ne'."
+      },
+      {
+        "start": 1206.74,
+        "end": 1207.02,
+        "dir": "down",
+        "span_c": 329,
+        "note": "Smooth downward vocal glide (g->r/S) on mukhda 'Allah jaa-aa-ne'."
+      },
+      {
+        "start": 1241.22,
+        "end": 1241.52,
+        "dir": "down",
+        "span_c": 299,
+        "note": "Clean downward vocal glide (g->r) on mukhda 'Allah jaa-aa-ne'."
+      },
+      {
+        "start": 1248.39,
+        "end": 1248.82,
+        "dir": "up",
+        "span_c": 573,
+        "note": "Expressive smooth upward glide (r->M+) on soft intimate mukhda 'Allah'."
+      },
+      {
+        "start": 1252.08,
+        "end": 1252.39,
+        "dir": "up",
+        "span_c": 310,
+        "note": "Gentle upward vocal glide (S->g) on soft mukhda 'jaa-aa-ne'."
+      },
+      {
+        "start": 1254.41,
+        "end": 1254.71,
+        "dir": "down",
+        "span_c": 281,
+        "note": "Gentle downward vocal glide (g->r) on soft mukhda 'Allah jaa-ne'."
+      },
+      {
+        "start": 1260.23,
+        "end": 1260.57,
+        "dir": "up",
+        "span_c": 490,
+        "note": "Smooth upward vocal glide (d->r') on soaring 'Nabi-ii' opening the taar climax."
+      },
+      {
+        "start": 1261.54,
+        "end": 1262.02,
+        "dir": "down",
+        "span_c": 414,
+        "note": "Smooth downward vocal glide (N->d) on 'Nabi-ii'."
+      },
+      {
+        "start": 1263.03,
+        "end": 1263.37,
+        "dir": "down",
+        "span_c": 438,
+        "note": "Smooth downward vocal glide (S'->d) on 'Nabi-ii'."
+      },
+      {
+        "start": 1265.62,
+        "end": 1266.09,
+        "dir": "up",
+        "span_c": 413,
+        "note": "Smooth upward vocal glide (d->S') on 'Ali-ii' launching into taar aakar."
+      },
+      {
+        "start": 1268.07,
+        "end": 1268.68,
+        "dir": "down",
+        "span_c": 657,
+        "note": "Sweeping 0.61s downward taar-saptak vocal meend (P'/M+'->r') on ecstatic 'Aaa-aaa-aaah'."
+      },
+      {
+        "start": 1269.76,
+        "end": 1270.64,
+        "dir": "down",
+        "span_c": 1184,
+        "note": "Breathtaking 0.88s full-octave downward taar-saptak meend (P'/M+'->d) on 'Aaa-aaa-aaah'."
+      },
+      {
+        "start": 1272.11,
+        "end": 1272.92,
+        "dir": "up",
+        "span_c": 751,
+        "note": "Soaring 0.81s upward taar-saptak meend (d->g') on 'Aaa-aaa-aaah'."
+      },
+      {
+        "start": 1276.59,
+        "end": 1276.89,
+        "dir": "down",
+        "span_c": 426,
+        "note": "Smooth closing downward vocal glide (M+->g) resolving the soaring taar-saptak phrase."
+      },
+      {
+        "start": 1289.84,
+        "end": 1290.13,
+        "dir": "down",
+        "span_c": 418,
+        "note": "Clean expressive downward vocal glide (S'->M+/P) on 'Allah' entering mukhda from upper Sa."
+      },
+      {
+        "start": 1302.34,
+        "end": 1302.72,
+        "dir": "up",
+        "span_c": 426,
+        "note": "Smooth ascending vocal glide (N.->g) on 'Allah' accelerating into the Drut Teentaal transition."
+      },
+      {
+        "start": 1367.87,
+        "end": 1368.35,
+        "dir": "down",
+        "span_c": 690,
+        "note": "Dramatic high-register downward vocal glide (S'->M+/P) on the 1st 'jaane' of the upper-register tihai."
+      },
+      {
+        "start": 1371.59,
+        "end": 1372.4,
+        "dir": "down",
+        "span_c": 1132,
+        "note": "Monumental nearly full-octave smooth downward Patiala vocal meend (S'->r/S) resolving the 3rd 'jaane' right after Sam 1371.46."
+      },
+      {
+        "start": 1401.14,
+        "end": 1401.56,
+        "dir": "up",
+        "span_c": 604,
+        "note": "Lush expressive ascending vocal glide (r->P/M+) on 'Allah jaane' emerging from the sargam taan."
+      },
+      {
+        "start": 1420.3,
+        "end": 1420.58,
+        "dir": "down",
+        "span_c": 334,
+        "note": "Smooth downward vocal glide (N->d) on 'Aaa ji' opening the soulful bol-alap."
+      },
+      {
+        "start": 1426.06,
+        "end": 1426.58,
+        "dir": "down",
+        "span_c": 461,
+        "note": "Expressive 0.52s smooth downward vocal meend (S'->d) on 'Allah' during bol-alap."
+      },
+      {
+        "start": 1435.7,
+        "end": 1436.04,
+        "dir": "down",
+        "span_c": 439,
+        "note": "Smooth emotional downward vocal glide (N->d) on 'jaane' during bol-alap."
+      },
+      {
+        "start": 1595.39,
+        "end": 1595.88,
+        "dir": "down",
+        "span_c": 319,
+        "note": "Smooth downward vocal glide (N->d) on 'Maula' in the 1st repetition of the closing tihai."
+      },
+      {
+        "start": 1597.06,
+        "end": 1597.57,
+        "dir": "down",
+        "span_c": 400,
+        "note": "Matching smooth downward vocal glide (S'/N->d) on 'Maula' in the 2nd repetition of the closing tihai."
+      },
+      {
+        "start": 1625.6,
+        "end": 1625.93,
+        "dir": "down",
+        "span_c": 344,
+        "note": "Silky smooth downward vocal glide (N -> d -> g, 100% monotonic contour) on high 'Maulaaa...'."
+      },
+      {
+        "start": 1717.4,
+        "end": 1718.01,
+        "dir": "up",
+        "span_c": 509,
+        "note": "Expressive upward vocal glide (g/M+ -> d) on sustained 'Dhaaaa...' launching the sargam section after the 12.5s instrumental solo."
+      },
+      {
+        "start": 1798.24,
+        "end": 1798.6,
+        "dir": "up",
+        "span_c": 849,
+        "note": "Dramatic continuous upward vocal glide (g -> S', 100% monotonic) on unaccompanied aakar opening the finale coda."
+      },
+      {
+        "start": 1799.35,
+        "end": 1800.27,
+        "dir": "down",
+        "span_c": 1255,
+        "note": "Sweeping full-octave downward vocal meend (g' -> r' -> S' -> N -> d -> P -> M+, 97% monotonic) in the unaccompanied finale coda."
+      },
+      {
+        "start": 1801.6,
+        "end": 1801.88,
+        "dir": "up",
+        "span_c": 339,
+        "note": "Smooth upward vocal glide (d -> N, 100% monotonic) on '-laa' of 'Maula' in the rubato coda."
+      },
+      {
+        "start": 1802.81,
+        "end": 1803.4,
+        "dir": "up",
+        "span_c": 490,
+        "note": "Slow expressive upward vocal meend (P -> d -> N -> S') on 'jaa-' gliding into the 1.6s sustained upper Sa."
+      },
+      {
+        "start": 1806.58,
+        "end": 1806.99,
+        "dir": "down",
+        "span_c": 609,
+        "note": "Expressive downward vocal glide (P -> M+ -> g -> r -> S) on 'Maula' leading into the final tonic cadence."
+      }
+    ],
+    "andolan": [
+      {
+        "start": 7.85,
+        "end": 8.65,
+        "swara": "d",
+        "note": "Slow, weighty microtonal andolan on mandra komal Dha (d.) in opening alap."
+      },
+      {
+        "start": 24.04,
+        "end": 24.84,
+        "swara": "g",
+        "note": "Deliberate slow microtonal oscillation on komal Ga (g) during alap pakad."
+      },
+      {
+        "start": 139.65,
+        "end": 140.45,
+        "swara": "d",
+        "note": "Expressive slow andolan on komal Dha (d) on 'Na-bi' in sthayi restatement."
+      },
+      {
+        "start": 198.18,
+        "end": 198.98,
+        "swara": "d",
+        "note": "Unmistakable slow microtonal oscillation on sustained komal Dha (d) on 'jaa' in bol-alap."
+      },
+      {
+        "start": 1226.23,
+        "end": 1227.03,
+        "swara": "d",
+        "note": "Slow deliberate 0.80s microtonal oscillation (~50-60c swing around komal d) inside the expressive sargam motif 'ni ni ni dha dha dha ma ma dhaa'."
+      }
+    ],
+    "gamak": [
+      {
+        "start": 200.03,
+        "end": 201.68,
+        "depth_c": 374,
+        "note": "Forceful, heavy chest-resonant Patiala gamak on 'jaa-laa' in bol-alap."
+      },
+      {
+        "start": 272.65,
+        "end": 273.5,
+        "depth_c": 368,
+        "note": "Powerful chest-resonant Patiala gamak on 'Ali' in antara."
+      },
+      {
+        "start": 278.09,
+        "end": 278.94,
+        "depth_c": 348,
+        "note": "Heavy forceful Patiala gamak in antara releasing directly into 278.81–279.33 downward meend."
+      },
+      {
+        "start": 304.69,
+        "end": 305.54,
+        "depth_c": 358,
+        "note": "Heavy chest-resonant Patiala gamak on 'laa... jaa' in post-antara bol-alap (overlapping candidate andolan #4 rejected as part of this gamak)."
+      },
+      {
+        "start": 306.69,
+        "end": 308.14,
+        "depth_c": 379,
+        "note": "Sustained thunderous Patiala chest-resonant gamak on 'jaa' in post-antara bol-alap."
+      },
+      {
+        "start": 455.06,
+        "end": 456.11,
+        "depth_c": 237,
+        "note": "Forceful chest-resonant upper-octave gamak on 'Al-laaa-ha...' (S'-r')"
+      },
+      {
+        "start": 491.05,
+        "end": 492.7,
+        "depth_c": 358,
+        "note": "Heavy forceful upper-octave chest gamak on 'Jaa-a-a-a-laaaa...' (g'-r'-S')"
+      },
+      {
+        "start": 829.51,
+        "end": 830.76,
+        "depth_c": 370,
+        "note": "Forceful chest-resonant gamak shake (~6 Hz, 370c depth) during the roaring Patiala aakar gamak-taan."
+      },
+      {
+        "start": 834.1,
+        "end": 836.0,
+        "depth_c": 365,
+        "note": "Heavy chest-resonant rapid gamak oscillations (~7.5 Hz, ~365c median depth) at the climax of the first gamak-taan."
+      },
+      {
+        "start": 839.8,
+        "end": 843.2,
+        "depth_c": 310,
+        "note": "Forceful chest-resonant gamak-taan shake (~7 Hz, ~310c median depth) in the second aakar gamak-taan."
+      },
+      {
+        "start": 1083.76,
+        "end": 1085.21,
+        "depth_c": 370,
+        "note": "Forceful heavy chest-resonant gamak on aakar launching the post-sargam taan across Sam 1085.24."
+      },
+      {
+        "start": 1087.16,
+        "end": 1088.01,
+        "depth_c": 341,
+        "note": "Heavy chest-resonant gamak shake on aakar."
+      },
+      {
+        "start": 1089.4,
+        "end": 1091.65,
+        "depth_c": 369,
+        "note": "Massive 2.25s sustained heavy chest-resonant gamak on aakar before transitioning into rolling taan cascades."
+      },
+      {
+        "start": 1286.5,
+        "end": 1287.75,
+        "depth_c": 353,
+        "note": "Forceful chest-resonant Patiala gamak roll during blazing aakaar taan."
+      },
+      {
+        "start": 1431.39,
+        "end": 1432.64,
+        "depth_c": 362,
+        "note": "Vigorous resonant upper-register vocal gamak shake on 'Maula' during soulful bol-alap."
+      },
+      {
+        "start": 1459.44,
+        "end": 1460.69,
+        "depth_c": 345,
+        "note": "Thunderous heavy chest-resonant rapid gamak cascade concluding the blazing aakaar taan."
+      },
+      {
+        "start": 1473.18,
+        "end": 1475.83,
+        "depth_c": 375,
+        "note": "Monumental earth-shaking Patiala chest gamak roll during blazing gamak-taan."
+      },
+      {
+        "start": 1476.18,
+        "end": 1477.43,
+        "depth_c": 352,
+        "note": "Intense continuation of the heavy chest-resonant Patiala gamak cascade."
+      },
+      {
+        "start": 1486.18,
+        "end": 1487.43,
+        "depth_c": 352,
+        "note": "Forceful chest-resonant rapid gamak shake launching the next blazing aakaar taan."
+      },
+      {
+        "start": 1664.2,
+        "end": 1671.2,
+        "depth_c": 310,
+        "note": "Forceful, heavy chest-resonant 6-8 Hz gamak-taan cascade through the heart of the upper-register aakar taan climax (verified & expanded from candidate 1665.10-1666.75)."
+      }
+    ],
+    "pakad": [
+      {
+        "start": 22.44,
+        "end": 26.71,
+        "phrase": "N.-S-r-g-M+-g-r-S",
+        "note": "Added: iconic Todi signature pakad in opening alap ascending to tivra Ma and descending through andolit komal Ga to komal Re and Sa."
+      },
+      {
+        "start": 106.27,
+        "end": 109.12,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Unmistakable Todi cadence on 'Allah jaane Maula jaane' mukhda resolving to Sam 109.64."
+      },
+      {
+        "start": 117.81,
+        "end": 119.44,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Classic Todi r-g-r-g-r-S cadence on 'jaa-ne' in bol-alap."
+      },
+      {
+        "start": 214.28,
+        "end": 216.89,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Clear Todi r-g-r-g-r-S phrase on 'jaa-ne' following the mandra-to-madhya ascent."
+      },
+      {
+        "start": 313.26,
+        "end": 315.11,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Salient Todi signature cadence sung explicitly in sargam resolving across Sam 313.62."
+      },
+      {
+        "start": 437.07,
+        "end": 440.36,
+        "phrase": "d-N-S-r-g-r-S",
+        "note": "Unmistakable slow Todi pakad cadence ('...aaa-ne... Al-lah jaa-ne') settling onto S before Sam 441.53s"
+      },
+      {
+        "start": 469.38,
+        "end": 472.69,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Classic meditative Todi signature phrase on 'Allah jaane Maula' resolving into Sam 473.22s"
+      },
+      {
+        "start": 661.41,
+        "end": 663.49,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Classic Todi r-g-r-g-r-S signature cadence on 'Allah jaane' in the bandish refrain."
+      },
+      {
+        "start": 692.1,
+        "end": 693.45,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Unmistakable sustained Todi r-g-r-g-r-S cadence on 'Allah jaane'."
+      },
+      {
+        "start": 694.55,
+        "end": 695.66,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Repeated Todi r-g-r-g-r-S mukhda cadence leading toward Sam 697.86."
+      },
+      {
+        "start": 1196.48,
+        "end": 1198.49,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Unmistakable slow expressive Todi pakad ('re re ga re ga re sa') immediately bridging out of sargam_taan into the mukhda."
+      },
+      {
+        "start": 1354.77,
+        "end": 1356.86,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Unmistakable Todi signature mukhda cadence ('Allah jaane Maula jaane') resolving cleanly onto Sam 1356.87."
+      },
+      {
+        "start": 1492.81,
+        "end": 1494.67,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Crisp Todi mukhda pakad cadence (g-r-g-r-g-r-S on 'Allah jaane') resolving immediately after the blazing gamak-taan."
+      },
+      {
+        "start": 1513.32,
+        "end": 1514.97,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Unmistakable upper-octave Todi signature phrase (r'-g'-r'-g'-r'-S') sung on 'Noor-e-nain Ali ke ho' in the drut Antara."
+      },
+      {
+        "start": 1751.5,
+        "end": 1753.36,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Unmistakable signature Todi mukhda cadence on 'Allah jaane Maula jaane' resolving onto Sam at 1753.32s after the sargam-taan marathon."
+      },
+      {
+        "start": 1779.22,
+        "end": 1780.36,
+        "phrase": "r-g-r-g-r-S",
+        "note": "Crisp Todi mukhda cadence on 'Allah jaane Maula jaane' immediately following the final aakar taan section."
+      },
+      {
+        "start": 1798.3,
+        "end": 1799.18,
+        "phrase": "M+-d-N-S-r",
+        "note": "Soaring unaccompanied Todi ascent (M+-d-N-S'-r') launching the finale coda climax before peaking on upper g'."
+      }
+    ],
+    "tihai": [
+      {
+        "start": 902.47,
+        "end": 907.44,
+        "sam": 907.1,
+        "period_s": 1.86,
+        "pulses": [
+          903.38,
+          905.24,
+          907.1
+        ],
+        "note": "Textbook 3-part Teentaal sargam tihai ('dha-ni-sa-ma-dha-dha' x3, spaced by 4 matras = 1.86s on beats 9, 13, 1) resolving dead-on Sam 907.10 on komal dha."
+      },
+      {
+        "start": 1047.41,
+        "end": 1049.84,
+        "sam": 1049.73,
+        "period_s": 0.8,
+        "pulses": [
+          1047.44,
+          1048.24,
+          1049.04
+        ],
+        "note": "Newly added by ear: crisp 3-part rhythmic vocal tihai ('Maula jaa, Maula jaa, Maula jaa-ne') crowning the sthayi-line-2 bol-taan and resolving squarely onto Sam 1049.73."
+      },
+      {
+        "start": 1154.36,
+        "end": 1159.86,
+        "sam": 1159.71,
+        "period_s": 1.94,
+        "pulses": [
+          1154.36,
+          1156.38,
+          1158.24
+        ],
+        "note": "Textbook 3-part 4-matra descending bol-taan tihai ('Maula jaane, Maula jaane, Maula jaane') cascading from taar saptak with clear breath gaps between pallas and resolving directly onto Sam 1159.71."
+      },
+      {
+        "start": 1367.41,
+        "end": 1371.7,
+        "sam": 1371.46,
+        "period_s": 1.98,
+        "pulses": [
+          1367.41,
+          1369.45,
+          1371.36
+        ],
+        "note": "Emphatic 3-part high-register tihai repeating 'jaane! jaane! jaane!' on upper Sa, resolving directly onto Sam 1371.46."
+      },
+      {
+        "start": 1595.35,
+        "end": 1599.48,
+        "sam": 1599.29,
+        "period_s": 1.67,
+        "pulses": [
+          1595.35,
+          1597.04,
+          1598.68
+        ],
+        "note": "Textbook 3-part mukhda tihai ('Maula jaane! Maula jaane! Maula jaa-[Sam]') resolving dead-center onto Sam 1599.29."
+      },
+      {
+        "start": 1674.71,
+        "end": 1680.11,
+        "sam": 1679.96,
+        "period_s": 1.8,
+        "pulses": [
+          1674.71,
+          1676.51,
+          1678.31
+        ],
+        "note": "Genuine 3-part bol-tihai ('Maula jaane' x 3, ~7 matras per unit) resolving cleanly onto Drut Teentaal Sam at 1679.96s."
+      },
+      {
+        "start": 1688.54,
+        "end": 1692.44,
+        "sam": 1692.28,
+        "period_s": 1.39,
+        "pulses": [
+          1688.54,
+          1690.05,
+          1691.32
+        ],
+        "note": "Unmistakable 3-part sargam tihai ('Sa-ni dha ma ga re sa' x 3) resolving squarely on tonic Sa at Sam 1692.28s."
+      },
+      {
+        "start": 1787.93,
+        "end": 1791.0,
+        "sam": 1790.44,
+        "period_s": 1.03,
+        "pulses": [
+          1787.93,
+          1789.0,
+          1790.0
+        ],
+        "note": "Climactic finale 3-part bol-tihai ('Maula jaan, Maula jaan, Maula jaane!', 4 matras per unit) with the 3rd 'jaa-' landing directly on Sam at 1790.44s."
+      }
+    ]
+  },
+  "methodology": "By-ear audit on 20s full-mix + isolated vocal-stem clips. Macro phases were segmented from scratch by ear; micro-artistry events were audited by reviewing automated detector candidates (rejecting false positives, refining boundaries) and adding prominent missed events—do not treat meend recall against this set as independent of the detector."
+}
