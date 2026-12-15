@@ -1,11 +1,11 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Jasraj, Ragas Gujari Todi & Abiri Todi, SF-SFC000755-AC Side B)",
+ "source": "Ear-verified vocal stem sahitya (Pt. Jasraj, Ragas Gujari Todi & Abiri Todi, SF-SFC000755-AC Side B)",
  "sections": [
   {
    "raga": "gujari-todi",
    "laya": "madhya",
    "taal": "teentaal",
-   "start": 5,
+   "start": 0,
    "end": 332,
    "mukhda": "Maan ghate to kaa ghat jaaye",
    "sam_word": "jaaye",
@@ -14,62 +14,6 @@
    "pre_sam_s": 4.5,
    "post_sam_s": 1.6,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 17.446,
-     "start": 13.298,
-     "end": 18.446,
-     "score": 0.394
-    },
-    {
-     "sam": 24.612,
-     "start": 21.547,
-     "end": 26.542,
-     "score": 0.57
-    },
-    {
-     "sam": 31.769,
-     "start": 28.584,
-     "end": 33.619,
-     "score": 0.438
-    },
-    {
-     "sam": 60.278,
-     "start": 56.812,
-     "end": 62.208,
-     "score": 0.382
-    },
-    {
-     "sam": 110.016,
-     "start": 107.373,
-     "end": 111.016,
-     "score": 0.299
-    },
-    {
-     "sam": 117.245,
-     "start": 114.0,
-     "end": 119.175,
-     "score": 0.431
-    },
-    {
-     "sam": 124.131,
-     "start": 120.364,
-     "end": 126.061,
-     "score": 0.437
-    },
-    {
-     "sam": 323.366,
-     "start": 319.779,
-     "end": 324.366,
-     "score": 0.354
-    }
-   ],
-   "stats": {
-    "sams_checked": 66,
-    "detected": 8,
-    "median_detected_score": 0.412,
-    "median_all_score": 0.123
-   },
    "composer": "Manrang (Ustad Bhupat Khan)",
    "sthayi": [
     {
@@ -87,82 +31,27 @@
      "dev": "ये जोबन अंजलि को पानी, समय गये पछताईये"
     },
     {
-     "text": "Manrang prabhu ko jaaye manaaiye, tan ki tapan bujhaaiye",
-     "dev": "मनरंग प्रभु को जाय मनाईये, तन की तपन बुझाइये"
+     "text": "Jodhi ke prabhu ras bas karoge, man ki tapat bujhaaiye",
+     "dev": "जोधी के प्रभु रस बस करोगे, मन की तपत बुझाईये"
     }
    ],
    "meaning": "Come friend, even if my pride is humbled, let it be — at least I shall behold my beloved; youth is like water cupped in palms, fleeting before you know it.",
-   "antara_start": 162.0
+   "antara_start": 145.0,
+   "antara_end": 319.0
   },
   {
    "raga": "gujari-todi",
    "laya": "drut",
    "taal": "ektaal",
    "start": 332,
-   "end": 830,
+   "end": 855,
    "mukhda": "Baras ughar gayo mehaa",
    "sam_word": "gayo",
    "devanagari": "बरस उघर गयो मेहा",
-   "spot_bol": "baras gayo gar gayo",
+   "spot_bol": "baras ughar gayo",
    "pre_sam_s": 2.5,
    "post_sam_s": 1.0,
    "min_score": 0.25,
-   "occurrences": [
-    {
-     "sam": 334.351,
-     "start": 333.733,
-     "end": 335.641,
-     "score": 0.414
-    },
-    {
-     "sam": 337.318,
-     "start": 334.748,
-     "end": 338.318,
-     "score": 0.308
-    },
-    {
-     "sam": 352.54,
-     "start": 351.298,
-     "end": 353.54,
-     "score": 0.292
-    },
-    {
-     "sam": 418.48,
-     "start": 416.836,
-     "end": 419.48,
-     "score": 0.378
-    },
-    {
-     "sam": 538.913,
-     "start": 536.887,
-     "end": 539.913,
-     "score": 0.338
-    },
-    {
-     "sam": 544.756,
-     "start": 543.494,
-     "end": 545.756,
-     "score": 0.253
-    },
-    {
-     "sam": 815.316,
-     "start": 812.686,
-     "end": 816.316,
-     "score": 0.291
-    },
-    {
-     "sam": 826.802,
-     "start": 824.876,
-     "end": 827.802,
-     "score": 0.336
-    }
-   ],
-   "stats": {
-    "sams_checked": 170,
-    "detected": 8,
-    "median_detected_score": 0.322,
-    "median_all_score": 0.066
-   },
    "composer": "Attributed to Miyan Tansen",
    "sthayi": [
     {
@@ -170,29 +59,52 @@
      "dev": "बरस उघर गयो मेहा टपकत पाँति द्रुम बेलि"
     },
     {
-     "text": "Jhamakat jhaar neer bhare boondan sobhaa dekh saheli",
-     "dev": "झमकत झार नीर भरे बूंदन सोभा देख सहेली"
+     "text": "Jhamakat jhaar neer bhare, dekhiyat upamaa gaagar beli",
+     "dev": "झमकत झार नीर भरे, देखियत उपमा गागर बेली"
     }
    ],
    "antara": [
     {
-     "text": "Hon ju manaavat tu nahi maanat prakati preet naveli",
-     "dev": "हों जू मनावत तूं नही मानत प्रकटी प्रीत नवेली"
+     "text": "Laal manaavat tu nahi maanat, to so preet naveli",
+     "dev": "लाल मनावत तू नहीं मानत, तो सो प्रीत नवेली"
     },
     {
-     "text": "Tansen ke prabhu ras bas kar leene yaaten tum garv gaheli",
-     "dev": "तानसेन के प्रभु रस बस कर लीनें यातें तुम गर्व गहेली"
+     "text": "Tansen ke prabhu tum bahu naayak, yaat garv gaheli",
+     "dev": "तानसेन के प्रभु तुम बहु नायक, यात गर्व गहेली"
     }
    ],
    "meaning": "The rain clouds have burst and cleared, droplets glistening along rows of trees and vines; witness this radiant monsoon beauty, dear friend.",
-   "antara_start": 486.0
+   "antara_start": 477.5,
+   "antara_end": 803.0,
+   "antara_ranges": [
+    [
+     477.5,
+     691.0,
+     0
+    ],
+    [
+     691.0,
+     697.8,
+     1
+    ],
+    [
+     723.0,
+     793.0,
+     0
+    ],
+    [
+     793.0,
+     803.0,
+     1
+    ]
+   ]
   },
   {
    "raga": "abiri-todi",
    "laya": "vilambit",
    "taal": "ektaal",
    "start": 930,
-   "end": 2695,
+   "end": 2704,
    "mukhda": "E ri nanadiyaa",
    "sam_word": "nanadiyaa",
    "devanagari": "ए री ननदिया",
@@ -200,150 +112,45 @@
    "pre_sam_s": 8.0,
    "post_sam_s": 2.5,
    "min_score": 0.28,
-   "occurrences": [
-    {
-     "sam": 954.732,
-     "start": 949.548,
-     "end": 955.732,
-     "score": 0.3
-    },
-    {
-     "sam": 995.569,
-     "start": 990.184,
-     "end": 996.569,
-     "score": 0.317
-    },
-    {
-     "sam": 1072.456,
-     "start": 1066.931,
-     "end": 1073.456,
-     "score": 0.335
-    },
-    {
-     "sam": 1148.1,
-     "start": 1142.956,
-     "end": 1149.1,
-     "score": 0.312
-    },
-    {
-     "sam": 1222.72,
-     "start": 1217.736,
-     "end": 1223.72,
-     "score": 0.282
-    },
-    {
-     "sam": 1296.319,
-     "start": 1294.1,
-     "end": 1297.319,
-     "score": 0.298
-    },
-    {
-     "sam": 1367.352,
-     "start": 1362.087,
-     "end": 1368.352,
-     "score": 0.432
-    },
-    {
-     "sam": 1437.465,
-     "start": 1433.703,
-     "end": 1438.792,
-     "score": 0.452
-    },
-    {
-     "sam": 1471.661,
-     "start": 1464.473,
-     "end": 1472.661,
-     "score": 0.353
-    },
-    {
-     "sam": 1541.55,
-     "start": 1533.741,
-     "end": 1542.55,
-     "score": 0.287
-    },
-    {
-     "sam": 1677.281,
-     "start": 1669.912,
-     "end": 1678.281,
-     "score": 0.369
-    },
-    {
-     "sam": 1710.094,
-     "start": 1705.611,
-     "end": 1711.094,
-     "score": 0.285
-    },
-    {
-     "sam": 1777.554,
-     "start": 1776.538,
-     "end": 1778.554,
-     "score": 0.411
-    },
-    {
-     "sam": 1812.577,
-     "start": 1804.627,
-     "end": 1813.577,
-     "score": 0.337
-    },
-    {
-     "sam": 1914.781,
-     "start": 1912.422,
-     "end": 1916.389,
-     "score": 0.307
-    },
-    {
-     "sam": 2046.79,
-     "start": 2039.682,
-     "end": 2047.79,
-     "score": 0.341
-    },
-    {
-     "sam": 2111.367,
-     "start": 2106.283,
-     "end": 2112.975,
-     "score": 0.322
-    },
-    {
-     "sam": 2175.52,
-     "start": 2167.51,
-     "end": 2176.52,
-     "score": 0.407
-    },
-    {
-     "sam": 2270.775,
-     "start": 2264.609,
-     "end": 2271.775,
-     "score": 0.318
-    },
-    {
-     "sam": 2364.925,
-     "start": 2358.799,
-     "end": 2365.925,
-     "score": 0.345
-    },
-    {
-     "sam": 2491.048,
-     "start": 2492.717,
-     "end": 2493.818,
-     "score": 0.402
-    }
-   ],
-   "stats": {
-    "sams_checked": 52,
-    "detected": 21,
-    "median_detected_score": 0.335,
-    "median_all_score": 0.248
-   },
    "composer": "Traditional (Mewati Gharana)",
    "sthayi": [
     {
-     "text": "E ri nanadiyaa",
-     "dev": "ए री ननदिया"
+     "text": "Apno biraano mako dekhat, e ri nanadiyaa",
+     "dev": "अपनो बिरानो मको देखत, ए री ननदिया"
+    },
+    {
+     "text": "Kaise jaaoon re apne mandirwaa",
+     "dev": "कैसे जाऊँ रे अपने मंदिरवा"
     }
    ],
-   "antara": [],
-   "meaning": "O sister-in-law — an intimate morning Vilambit Ektaal bandish in Raga Abiri Todi.",
-   "antara_start": null
+   "antara": [
+    {
+     "text": "Vrindaavan mein baajat taal mridang",
+     "dev": "वृन्दावन में बाजत ताल मृदंग",
+     "sam_word": "Vrindaavan"
+    },
+    {
+     "text": "Aur barase ghanaghor",
+     "dev": "और बरसे घनघोर"
+    }
+   ],
+   "meaning": "O sister-in-law, my own beloved looks upon me as a stranger — how shall I return home while taal and mridang resound in Vrindavan and heavy monsoon clouds pour down?",
+   "antara_start": 1883.0,
+   "antara_spot_bol": "vrindavan",
+   "antara_sam_word": "Vrindaavan",
+   "antara_end": 2491.0,
+   "antara_ranges": [
+    [
+     1883.0,
+     2479.5,
+     0
+    ],
+    [
+     2479.5,
+     2491.0,
+     1
+    ]
+   ]
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Jasraj, Ragas Abiri Todi & Ramdasi Malhar, Side A)",
+ "source": "Ear-verified vocal stem sahitya (Pt. Jasraj, Ragas Abiri Todi & Ramdasi Malhar, Side A)",
  "sections": [
   {
    "raga": "abiri-todi",
    "laya": "madhya",
    "taal": "teentaal",
    "start": 95,
-   "end": 1075,
+   "end": 1084,
    "mukhda": "Brij banwaari",
    "sam_word": "banwaari",
    "devanagari": "ब्रिज बनवारी",
@@ -14,134 +14,6 @@
    "pre_sam_s": 4.5,
    "post_sam_s": 1.6,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 118.578,
-     "start": 116.155,
-     "end": 119.665,
-     "score": 0.585
-    },
-    {
-     "sam": 128.84,
-     "start": 124.712,
-     "end": 129.84,
-     "score": 0.279
-    },
-    {
-     "sam": 139.04,
-     "start": 135.975,
-     "end": 140.04,
-     "score": 0.297
-    },
-    {
-     "sam": 169.157,
-     "start": 164.788,
-     "end": 170.157,
-     "score": 0.353
-    },
-    {
-     "sam": 289.053,
-     "start": 286.369,
-     "end": 290.053,
-     "score": 0.471
-    },
-    {
-     "sam": 308.406,
-     "start": 305.662,
-     "end": 309.406,
-     "score": 0.352
-    },
-    {
-     "sam": 467.851,
-     "start": 466.211,
-     "end": 469.319,
-     "score": 0.33
-    },
-    {
-     "sam": 477.221,
-     "start": 475.139,
-     "end": 478.221,
-     "score": 0.281
-    },
-    {
-     "sam": 546.199,
-     "start": 543.857,
-     "end": 547.199,
-     "score": 0.265
-    },
-    {
-     "sam": 571.52,
-     "start": 568.656,
-     "end": 572.52,
-     "score": 0.562
-    },
-    {
-     "sam": 588.318,
-     "start": 586.016,
-     "end": 589.318,
-     "score": 0.498
-    },
-    {
-     "sam": 596.927,
-     "start": 593.922,
-     "end": 597.927,
-     "score": 0.276
-    },
-    {
-     "sam": 670.697,
-     "start": 668.034,
-     "end": 671.697,
-     "score": 0.296
-    },
-    {
-     "sam": 711.507,
-     "start": 709.024,
-     "end": 712.507,
-     "score": 0.275
-    },
-    {
-     "sam": 882.427,
-     "start": 880.707,
-     "end": 884.096,
-     "score": 0.29
-    },
-    {
-     "sam": 906.64,
-     "start": 903.716,
-     "end": 907.64,
-     "score": 0.295
-    },
-    {
-     "sam": 983.538,
-     "start": 979.49,
-     "end": 984.538,
-     "score": 0.262
-    },
-    {
-     "sam": 991.084,
-     "start": 988.501,
-     "end": 992.084,
-     "score": 0.379
-    },
-    {
-     "sam": 1021.714,
-     "start": 1022.261,
-     "end": 1023.604,
-     "score": 0.297
-    },
-    {
-     "sam": 1037.271,
-     "start": 1034.487,
-     "end": 1038.271,
-     "score": 0.29
-    }
-   ],
-   "stats": {
-    "sams_checked": 112,
-    "detected": 20,
-    "median_detected_score": 0.296,
-    "median_all_score": 0.157
-   },
    "composer": "Traditional (Mewati Gharana)",
    "sthayi": [
     {
@@ -149,367 +21,213 @@
      "dev": "ब्रिज बनवारी छैला मोहे निसदिन कुञ्ज में रोके"
     }
    ],
-   "antara": [],
+   "antara": [
+    {
+     "text": "Angari pakar moro poncho pakaryo",
+     "dev": "अंगरी पकर मोरो पोंचो पकरयो"
+    },
+    {
+     "text": "Aiso dheeth anaari",
+     "dev": "ऐसो ढीठ अनारी"
+    },
+    {
+     "text": "Magar maar gajaraaj ubaaro, gati teri aparampaar",
+     "dev": "मगर मार गजराज उबारो, गति तेरी अपरम्पार"
+    },
+    {
+     "text": "Huyi baawan baliraaja chhaliye, aiso girivardhaari",
+     "dev": "हुई बावन बलिराजा छलिये, ऐसो गिरिवरधारी"
+    }
+   ],
    "meaning": "O charming Krishna of Braj, day and night you playfully stop me along the forest bowers.",
-   "antara_start": null
+   "antara_start": 290.0,
+   "antara_end": 1061.5,
+   "antara_ranges": [
+    [
+     290.0,
+     335.5,
+     0
+    ],
+    [
+     335.5,
+     344.5,
+     1
+    ],
+    [
+     373.5,
+     445.0,
+     2
+    ],
+    [
+     445.0,
+     474.0,
+     3
+    ],
+    [
+     593.5,
+     813.7,
+     0
+    ],
+    [
+     813.7,
+     830.0,
+     1
+    ],
+    [
+     870.5,
+     900.0,
+     2
+    ],
+    [
+     900.0,
+     1061.5,
+     3
+    ]
+   ]
   },
   {
    "raga": "ramdasi-malhar",
    "laya": "vilambit",
    "taal": "teentaal",
    "start": 1100,
-   "end": 2100,
-   "mukhda": "Suhaani rut gavaayi",
-   "sam_word": "gavaayi",
-   "devanagari": "सुहानी रुत गवाई",
+   "end": 1844,
+   "mukhda": "Suhaani rut gamaayi",
+   "sam_word": "gamaayi",
+   "devanagari": "सुहानी रुत गमाई",
    "spot_bol": "rut gamayi",
    "pre_sam_s": 6.0,
    "post_sam_s": 2.0,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 1105.789,
-     "start": 1104.531,
-     "end": 1106.789,
-     "score": 0.382
-    },
-    {
-     "sam": 1137.509,
-     "start": 1135.349,
-     "end": 1138.509,
-     "score": 0.41
-    },
-    {
-     "sam": 1168.725,
-     "start": 1166.966,
-     "end": 1169.725,
-     "score": 0.349
-    },
-    {
-     "sam": 1199.759,
-     "start": 1198.04,
-     "end": 1200.759,
-     "score": 0.412
-    },
-    {
-     "sam": 1261.605,
-     "start": 1259.846,
-     "end": 1263.935,
-     "score": 0.478
-    },
-    {
-     "sam": 1277.195,
-     "start": 1271.125,
-     "end": 1278.195,
-     "score": 0.712
-    },
-    {
-     "sam": 1292.563,
-     "start": 1290.884,
-     "end": 1293.563,
-     "score": 0.41
-    },
-    {
-     "sam": 1397.506,
-     "start": 1395.947,
-     "end": 1398.506,
-     "score": 0.322
-    },
-    {
-     "sam": 1412.467,
-     "start": 1409.104,
-     "end": 1413.467,
-     "score": 0.36
-    },
-    {
-     "sam": 1442.667,
-     "start": 1437.078,
-     "end": 1443.667,
-     "score": 0.264
-    },
-    {
-     "sam": 1457.585,
-     "start": 1455.585,
-     "end": 1458.585,
-     "score": 0.31
-    },
-    {
-     "sam": 1472.212,
-     "start": 1466.202,
-     "end": 1473.212,
-     "score": 0.294
-    },
-    {
-     "sam": 1520.958,
-     "start": 1518.778,
-     "end": 1521.958,
-     "score": 0.461
-    },
-    {
-     "sam": 1565.818,
-     "start": 1562.515,
-     "end": 1566.818,
-     "score": 0.319
-    },
-    {
-     "sam": 1807.475,
-     "start": 1805.997,
-     "end": 1809.765,
-     "score": 0.564
-    }
-   ],
-   "stats": {
-    "sams_checked": 66,
-    "detected": 15,
-    "median_detected_score": 0.382,
-    "median_all_score": 0.146
-   },
-   "composer": "Traditional",
+   "composer": "Sadarang (Niyamat Khan)",
    "sthayi": [
     {
-     "text": "Suhaani rut gavaayi",
-     "dev": "सुहानी रुत गवाई"
+     "text": "Suhaani rut gamaayi",
+     "dev": "सुहानी रुत गमाई"
+    },
+    {
+     "text": "E nanadiyaa tero beer ghar naa aayi",
+     "dev": "ए ननदिया तेरो बीर घर ना आई"
     }
    ],
-   "antara": [],
-   "meaning": "The sweet monsoon season slips away in longing, set in the expansive monsoon mood of Ramdasi Malhar.",
-   "antara_start": null
+   "antara": [
+    {
+     "text": "Rut sugandhit man bharmaayi",
+     "dev": "रुत सुगंधित मन भरमाई",
+     "sam_word": "sugandhit"
+    },
+    {
+     "text": "Ae Sadarang un bin kachhu naa suhaayi",
+     "dev": "ए सदरंग उन बिन कछु ना सुहाई"
+    }
+   ],
+   "meaning": "This pleasant monsoon season has slipped away, O sister-in-law, for my beloved has not come home; the fragrant season enchants the heart, yet Sadarang says nothing pleases without him.",
+   "antara_start": 1518.0,
+   "antara_spot_bol": "rut sugandit",
+   "antara_sam_word": "sugandhit",
+   "antara_end": 1832.0
+  },
+  {
+   "raga": "ramdasi-malhar",
+   "laya": "vilambit",
+   "taal": "teentaal",
+   "start": 1844,
+   "end": 2102.7,
+   "mukhda": "E ri naina lage ri",
+   "sam_word": "lage",
+   "devanagari": "ए री नैना लगे री",
+   "spot_bol": "naina lage ri",
+   "pre_sam_s": 6.0,
+   "post_sam_s": 2.0,
+   "min_score": 0.24,
+   "composer": "Traditional (Mewati Gharana)",
+   "sthayi": [
+    {
+     "text": "E ri naina lage ri",
+     "dev": "ए री नैना लगे री"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Nehaa aa lagaa gaye re, gaye bheel aaye",
+     "dev": "नेहा आ लगा गये रे, गये भील आये"
+    },
+    {
+     "text": "Kyon ji nithur Shyaam aise bane ri",
+     "dev": "क्यों जी निठुर श्याम ऐसे बने री"
+    }
+   ],
+   "meaning": "O friend, my eyes have fallen in love — after awakening such deep affection, why has dark-hued Shyam grown so unfeeling?",
+   "antara_start": 1997.0,
+   "antara_end": 2073.0
   },
   {
    "raga": "ramdasi-malhar",
    "laya": "drut",
    "taal": "teentaal",
-   "start": 2115,
-   "end": 2680,
-   "mukhda": "Maanat naahi",
-   "sam_word": "naahi",
-   "devanagari": "मानत नाही",
-   "spot_bol": "manat nahi",
+   "start": 2103,
+   "end": 2688,
+   "mukhda": "Aanat dharat maani",
+   "sam_word": "maani",
+   "devanagari": "आनत धरत मानी",
+   "spot_bol": "dharat man",
    "pre_sam_s": 3.8,
    "post_sam_s": 1.4,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 2126.048,
-     "start": 2124.086,
-     "end": 2127.048,
-     "score": 0.28
-    },
-    {
-     "sam": 2147.397,
-     "start": 2145.836,
-     "end": 2148.397,
-     "score": 0.362
-    },
-    {
-     "sam": 2167.922,
-     "start": 2167.787,
-     "end": 2169.17,
-     "score": 0.304
-    },
-    {
-     "sam": 2178.316,
-     "start": 2177.458,
-     "end": 2179.624,
-     "score": 0.361
-    },
-    {
-     "sam": 2183.5,
-     "start": 2181.176,
-     "end": 2184.5,
-     "score": 0.288
-    },
-    {
-     "sam": 2194.071,
-     "start": 2191.647,
-     "end": 2195.071,
-     "score": 0.299
-    },
-    {
-     "sam": 2225.22,
-     "start": 2224.502,
-     "end": 2226.408,
-     "score": 0.375
-    },
-    {
-     "sam": 2235.539,
-     "start": 2232.452,
-     "end": 2236.539,
-     "score": 0.512
-    },
-    {
-     "sam": 2240.575,
-     "start": 2239.074,
-     "end": 2241.575,
-     "score": 0.373
-    },
-    {
-     "sam": 2261.107,
-     "start": 2258.362,
-     "end": 2262.107,
-     "score": 0.282
-    },
-    {
-     "sam": 2297.012,
-     "start": 2296.515,
-     "end": 2298.14,
-     "score": 0.321
-    },
-    {
-     "sam": 2312.111,
-     "start": 2308.723,
-     "end": 2313.111,
-     "score": 0.297
-    },
-    {
-     "sam": 2322.172,
-     "start": 2319.728,
-     "end": 2323.172,
-     "score": 0.264
-    },
-    {
-     "sam": 2352.426,
-     "start": 2351.568,
-     "end": 2353.426,
-     "score": 0.264
-    },
-    {
-     "sam": 2437.461,
-     "start": 2437.165,
-     "end": 2438.488,
-     "score": 0.358
-    },
-    {
-     "sam": 2462.546,
-     "start": 2461.086,
-     "end": 2463.546,
-     "score": 0.331
-    },
-    {
-     "sam": 2472.61,
-     "start": 2471.009,
-     "end": 2473.61,
-     "score": 0.448
-    },
-    {
-     "sam": 2487.246,
-     "start": 2483.798,
-     "end": 2488.246,
-     "score": 0.404
-    },
-    {
-     "sam": 2497.084,
-     "start": 2496.407,
-     "end": 2498.513,
-     "score": 0.381
-    },
-    {
-     "sam": 2502.061,
-     "start": 2500.56,
-     "end": 2503.061,
-     "score": 0.412
-    },
-    {
-     "sam": 2507.041,
-     "start": 2505.299,
-     "end": 2508.041,
-     "score": 0.42
-    },
-    {
-     "sam": 2512.12,
-     "start": 2509.977,
-     "end": 2513.12,
-     "score": 0.296
-    },
-    {
-     "sam": 2546.7,
-     "start": 2545.641,
-     "end": 2547.7,
-     "score": 0.378
-    },
-    {
-     "sam": 2591.36,
-     "start": 2590.341,
-     "end": 2592.36,
-     "score": 0.265
-    },
-    {
-     "sam": 2596.4,
-     "start": 2592.651,
-     "end": 2597.4,
-     "score": 0.294
-    },
-    {
-     "sam": 2601.326,
-     "start": 2597.838,
-     "end": 2602.326,
-     "score": 0.358
-    },
-    {
-     "sam": 2606.326,
-     "start": 2603.018,
-     "end": 2607.326,
-     "score": 0.329
-    },
-    {
-     "sam": 2611.372,
-     "start": 2612.16,
-     "end": 2613.082,
-     "score": 0.28
-    },
-    {
-     "sam": 2626.184,
-     "start": 2622.415,
-     "end": 2627.184,
-     "score": 0.388
-    },
-    {
-     "sam": 2641.09,
-     "start": 2639.609,
-     "end": 2642.09,
-     "score": 0.281
-    },
-    {
-     "sam": 2650.048,
-     "start": 2650.856,
-     "end": 2651.718,
-     "score": 0.268
-    },
-    {
-     "sam": 2654.101,
-     "start": 2653.323,
-     "end": 2655.101,
-     "score": 0.297
-    },
-    {
-     "sam": 2657.999,
-     "start": 2654.892,
-     "end": 2658.999,
-     "score": 0.358
-    },
-    {
-     "sam": 2670.404,
-     "start": 2668.161,
-     "end": 2671.404,
-     "score": 0.271
-    }
-   ],
-   "stats": {
-    "sams_checked": 114,
-    "detected": 34,
-    "median_detected_score": 0.325,
-    "median_all_score": 0.195
-   },
    "composer": "Traditional",
    "sthayi": [
     {
-     "text": "Maanat naahi jiyaraa mora tum bin",
-     "dev": "मानत नाही जियरा मोरा तुम बिन"
+     "text": "Aanat dharat maani",
+     "dev": "आनत धरत मानी"
+    },
+    {
+     "text": "Main jaane pehchaane, batiyaan bolat tutraane",
+     "dev": "मैं जाने पहचाने, बतियाँ बोलत तुतराने"
     }
    ],
-   "antara": [],
-   "meaning": "My restless heart will not be consoled without you.",
-   "antara_start": null
+   "antara": [
+    {
+     "text": "Atapat pechan paag biraajat",
+     "dev": "अटपट पेचन पाग बिराजत"
+    },
+    {
+     "text": "Chaal chalat alsaani",
+     "dev": "चाल चलत अलसानी"
+    },
+    {
+     "text": "Dheeraj priya tihaare gunan ki, kahaan lag karun badhaayi",
+     "dev": "धीरज प्रिय तिहारे गुनन की, कहाँ लग करूँ बड़ाई"
+    }
+   ],
+   "meaning": "He will not listen, full of playful pride and lisping sweet words; wearing a jauntily wound turban, he strolls with a languid, captivating grace.",
+   "antara_start": 2221.0,
+   "antara_end": 2639.8,
+   "antara_ranges": [
+    [
+     2221.0,
+     2240.0,
+     0
+    ],
+    [
+     2240.0,
+     2275.0,
+     1
+    ],
+    [
+     2308.0,
+     2499.8,
+     0
+    ],
+    [
+     2499.8,
+     2589.0,
+     1
+    ],
+    [
+     2589.0,
+     2639.8,
+     2
+    ]
+   ]
   }
  ]
 }

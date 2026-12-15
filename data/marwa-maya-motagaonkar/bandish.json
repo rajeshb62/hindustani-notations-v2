@@ -1,10 +1,10 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Dr. Maya Motagaonkar, Raga Marwa, SKSS-F65-AC Side A)",
+ "source": "Ear-verified vocal stem sahitya (Dr. Maya Motagaonkar, Raga Marwa, SKSS-F65-AC Side A)",
  "sections": [
   {
    "laya": "ati-vilambit",
    "taal": "ektaal",
-   "start": 160,
+   "start": 155,
    "end": 2753,
    "mukhda": "Raajan ke tum raaja",
    "sam_word": "raaja",
@@ -13,203 +13,68 @@
    "pre_sam_s": 7.5,
    "post_sam_s": 2.5,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 170.92,
-     "start": 163.611,
-     "end": 171.92,
-     "score": 0.386
-    },
-    {
-     "sam": 242.031,
-     "start": 235.623,
-     "end": 243.031,
-     "score": 0.417
-    },
-    {
-     "sam": 362.51,
-     "start": 356.784,
-     "end": 363.51,
-     "score": 0.556
-    },
-    {
-     "sam": 434.755,
-     "start": 428.869,
-     "end": 435.755,
-     "score": 0.46
-    },
-    {
-     "sam": 506.566,
-     "start": 501.662,
-     "end": 507.566,
-     "score": 0.355
-    },
-    {
-     "sam": 580.473,
-     "start": 574.887,
-     "end": 581.473,
-     "score": 0.562
-    },
-    {
-     "sam": 653.85,
-     "start": 650.208,
-     "end": 654.85,
-     "score": 0.5
-    },
-    {
-     "sam": 726.832,
-     "start": 722.869,
-     "end": 727.832,
-     "score": 0.466
-    },
-    {
-     "sam": 799.152,
-     "start": 795.229,
-     "end": 800.152,
-     "score": 0.564
-    },
-    {
-     "sam": 873.216,
-     "start": 866.909,
-     "end": 874.216,
-     "score": 0.449
-    },
-    {
-     "sam": 946.275,
-     "start": 939.988,
-     "end": 947.275,
-     "score": 0.327
-    },
-    {
-     "sam": 1091.634,
-     "start": 1085.567,
-     "end": 1092.634,
-     "score": 0.523
-    },
-    {
-     "sam": 1165.892,
-     "start": 1159.805,
-     "end": 1166.892,
-     "score": 0.552
-    },
-    {
-     "sam": 1238.263,
-     "start": 1232.196,
-     "end": 1239.263,
-     "score": 0.294
-    },
-    {
-     "sam": 1312.102,
-     "start": 1305.775,
-     "end": 1313.102,
-     "score": 0.378
-    },
-    {
-     "sam": 1460.493,
-     "start": 1457.693,
-     "end": 1461.493,
-     "score": 0.508
-    },
-    {
-     "sam": 1605.186,
-     "start": 1601.564,
-     "end": 1606.186,
-     "score": 0.412
-    },
-    {
-     "sam": 2105.826,
-     "start": 2100.12,
-     "end": 2106.826,
-     "score": 0.564
-    },
-    {
-     "sam": 2228.322,
-     "start": 2223.097,
-     "end": 2229.322,
-     "score": 0.448
-    },
-    {
-     "sam": 2289.156,
-     "start": 2284.392,
-     "end": 2290.156,
-     "score": 0.351
-    },
-    {
-     "sam": 2350.433,
-     "start": 2347.492,
-     "end": 2351.433,
-     "score": 0.342
-    },
-    {
-     "sam": 2409.757,
-     "start": 2405.213,
-     "end": 2410.757,
-     "score": 0.403
-    },
-    {
-     "sam": 2469.115,
-     "start": 2464.311,
-     "end": 2470.115,
-     "score": 0.652
-    },
-    {
-     "sam": 2528.32,
-     "start": 2524.798,
-     "end": 2529.32,
-     "score": 0.453
-    },
-    {
-     "sam": 2585.317,
-     "start": 2580.473,
-     "end": 2586.317,
-     "score": 0.588
-    },
-    {
-     "sam": 2640.886,
-     "start": 2635.861,
-     "end": 2641.886,
-     "score": 0.282
-    },
-    {
-     "sam": 2694.747,
-     "start": 2692.388,
-     "end": 2695.747,
-     "score": 0.441
-    },
-    {
-     "sam": 2748.638,
-     "start": 2746.619,
-     "end": 2749.638,
-     "score": 0.276
-    }
-   ],
-   "stats": {
-    "sams_checked": 38,
-    "detected": 28,
-    "median_detected_score": 0.449,
-    "median_all_score": 0.394
-   },
    "composer": "Traditional",
    "sthayi": [
     {
      "text": "Raajan ke tum raaja",
      "dev": "राजन के तुम राजा"
+    },
+    {
+     "text": "Sakal jagat ke swaami, kariyo kirapaa mope",
+     "dev": "सकल जगत के स्वामी, करियो किरपा मोपे"
     }
    ],
-   "antara": [],
-   "meaning": "You are the sovereign of sovereigns — a solemn twilight invocation in the austere mood of Raga Marwa.",
-   "antara_start": null
+   "antara": [
+    {
+     "text": "Tumari kripaa ho",
+     "dev": "तुमरी कृपा हो",
+     "sam_word": "kripaa"
+    },
+    {
+     "text": "Karataa naiyyaa mori paar",
+     "dev": "करता नैया मोरी पार"
+    }
+   ],
+   "antara_spot_bol": "tumari kripa",
+   "antara_sam_word": "kripaa",
+   "meaning": "You are the sovereign of sovereigns, Lord of the entire universe — bestow Your grace upon me; through Your mercy, ferry my boat across to the farther shore.",
+   "antara_start": 1667.0,
+   "antara_end": 2099.0,
+   "antara_ranges": [
+    [
+     1667.0,
+     2042.0,
+     0
+    ],
+    [
+     2042.0,
+     2099.0,
+     1
+    ]
+   ]
   },
   {
-   "kind": "chhota-khayal",
    "laya": "drut",
    "taal": "teentaal",
    "start": 2754,
    "end": 2818,
-   "mukhda": "Chhota khayal",
-   "sthayi": [],
+   "mukhda": "Ghar naahe aaye balmaa",
+   "sthayi": [
+    {
+     "text": "Ghar naahe aaye balmaa",
+     "dev": "घर नाहे आये बलमा"
+    }
+   ],
    "antara": [],
-   "source": "section start from listener feedback 2026-12-03 (feedback.json 45:53.8-45:59.2); the bandish could not be identified from published Marwa bandish lists"
+   "sam_word": "aaye",
+   "devanagari": "घर नाहे आये बलमा",
+   "spot_bol": "gar nahe",
+   "pre_sam_s": 2.4,
+   "post_sam_s": 1.2,
+   "min_score": 0.22,
+   "composer": "Traditional",
+   "meaning": "My beloved has not returned home — a brisk Drut Teentaal chhota khayal concluding Raga Marwa.",
+   "antara_start": null
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. Ajoy Chakraborty, Raga Abhogi, SPK-89-AC Side A)",
+ "source": "Ear-verified vocal stem sahitya (Pt. Ajoy Chakraborty, Raga Abhogi, SPK-89-AC Side A)",
  "sections": [
   {
    "laya": "vilambit",
    "taal": "ektaal",
-   "start": 115,
+   "start": 109,
    "end": 1795,
    "mukhda": "Kaase kahun dukhwa",
    "sam_word": "dukhwa",
@@ -13,62 +13,6 @@
    "pre_sam_s": 12.5,
    "post_sam_s": 3.0,
    "min_score": 0.21,
-   "occurrences": [
-    {
-     "sam": 579.284,
-     "start": 570.719,
-     "end": 580.284,
-     "score": 0.245
-    },
-    {
-     "sam": 707.23,
-     "start": 704.513,
-     "end": 708.23,
-     "score": 0.225
-    },
-    {
-     "sam": 769.626,
-     "start": 765.427,
-     "end": 770.626,
-     "score": 0.331
-    },
-    {
-     "sam": 1143.002,
-     "start": 1138.362,
-     "end": 1144.002,
-     "score": 0.318
-    },
-    {
-     "sam": 1203.276,
-     "start": 1193.97,
-     "end": 1204.276,
-     "score": 0.254
-    },
-    {
-     "sam": 1261.772,
-     "start": 1252.406,
-     "end": 1262.772,
-     "score": 0.255
-    },
-    {
-     "sam": 1381.156,
-     "start": 1376.376,
-     "end": 1382.156,
-     "score": 0.329
-    },
-    {
-     "sam": 1613.346,
-     "start": 1612.031,
-     "end": 1614.346,
-     "score": 0.235
-    }
-   ],
-   "stats": {
-    "sams_checked": 28,
-    "detected": 8,
-    "median_detected_score": 0.255,
-    "median_all_score": 0.163
-   },
    "composer": "Pt. Jnan Prakash Ghosh",
    "sthayi": [
     {
@@ -83,159 +27,103 @@
    "antara": [
     {
      "text": "Chaahun jo sudhe howat ulat",
-     "dev": "चाहूँ जो सुधे होवत उलट"
+     "dev": "चाहूँ जो सुधे होवत उलट",
+     "sam_word": "sudhe"
     },
     {
-     "text": "Ab kaun upaaye bigadi mori poori pataa",
-     "dev": "अब कौन उपाय बिगड़ी मोरी पूरी पता"
+     "text": "Ab kaun upaaye bigadi mori tu bataa",
+     "dev": "अब कौन उपाय बिगड़ी मोरी तू बता"
     }
    ],
    "meaning": "To whom shall I speak of the sorrow in my heart? Whatever I wish to set right turns upside down — what remedy remains now?",
-   "antara_start": 1187.0
+   "antara_start": 1435.0,
+   "antara_spot_bol": "cahu jo sude",
+   "antara_sam_word": "sudhe",
+   "antara_end": 1780.0,
+   "antara_ranges": [
+    [
+     1435.0,
+     1757.5,
+     0
+    ],
+    [
+     1757.5,
+     1780.0,
+     1
+    ]
+   ]
+  },
+  {
+   "laya": "madhya",
+   "taal": "ektaal",
+   "start": 1830,
+   "end": 2280,
+   "mukhda": "Kaase kahun dukhwa",
+   "sam_word": "dukhwa",
+   "devanagari": "कासे कहूँ दुखवा",
+   "spot_bol": "kase kahu",
+   "pre_sam_s": 5.5,
+   "post_sam_s": 2.0,
+   "min_score": 0.21,
+   "composer": "Pt. Jnan Prakash Ghosh",
+   "sthayi": [
+    {
+     "text": "Kaase kahun dukhwa man ki bipataa",
+     "dev": "कासे कहूँ दुखवा मन की बिपता"
+    },
+    {
+     "text": "Main kaise kahun",
+     "dev": "मैं कैसे कहूँ"
+    }
+   ],
+   "antara": [
+    {
+     "text": "Chaahun jo sudhe howat ulat",
+     "dev": "चाहूँ जो सुधे होवत उलट",
+     "sam_word": "sudhe"
+    },
+    {
+     "text": "Ab kaun upaaye bigadi mori tu bataa",
+     "dev": "अब कौन उपाय बिगड़ी मोरी तू बता"
+    }
+   ],
+   "meaning": "To whom shall I speak of the sorrow in my heart? Whatever I wish to set right turns upside down — what remedy remains now?",
+   "antara_start": null
   },
   {
    "laya": "madhya",
    "taal": "jhaptaal",
-   "start": 2350,
+   "start": 2349,
    "end": 2835,
-   "mukhda": "Bina darshan",
-   "sam_word": "darshan",
-   "devanagari": "बिन दरशन",
-   "spot_bol": "bina darsan",
+   "mukhda": "Pinaakdhar Shankar",
+   "sam_word": "Shankar",
+   "devanagari": "पिनाकधर शंकर",
+   "spot_bol": "pinak dar",
    "pre_sam_s": 4.0,
    "post_sam_s": 1.8,
    "min_score": 0.21,
-   "occurrences": [
-    {
-     "sam": 2352.59,
-     "start": 2350.0,
-     "end": 2353.59,
-     "score": 0.369
-    },
-    {
-     "sam": 2359.387,
-     "start": 2355.839,
-     "end": 2360.387,
-     "score": 0.321
-    },
-    {
-     "sam": 2372.765,
-     "start": 2371.043,
-     "end": 2373.765,
-     "score": 0.261
-    },
-    {
-     "sam": 2437.059,
-     "start": 2433.511,
-     "end": 2438.059,
-     "score": 0.287
-    },
-    {
-     "sam": 2529.465,
-     "start": 2526.339,
-     "end": 2530.465,
-     "score": 0.417
-    },
-    {
-     "sam": 2541.482,
-     "start": 2538.335,
-     "end": 2542.482,
-     "score": 0.255
-    },
-    {
-     "sam": 2553.411,
-     "start": 2550.124,
-     "end": 2554.411,
-     "score": 0.242
-    },
-    {
-     "sam": 2577.04,
-     "start": 2575.981,
-     "end": 2578.04,
-     "score": 0.279
-    },
-    {
-     "sam": 2594.751,
-     "start": 2592.829,
-     "end": 2595.751,
-     "score": 0.293
-    },
-    {
-     "sam": 2600.79,
-     "start": 2598.205,
-     "end": 2601.79,
-     "score": 0.251
-    },
-    {
-     "sam": 2636.568,
-     "start": 2636.331,
-     "end": 2637.568,
-     "score": 0.264
-    },
-    {
-     "sam": 2648.512,
-     "start": 2646.59,
-     "end": 2649.512,
-     "score": 0.293
-    },
-    {
-     "sam": 2683.309,
-     "start": 2682.029,
-     "end": 2684.309,
-     "score": 0.306
-    },
-    {
-     "sam": 2700.909,
-     "start": 2698.706,
-     "end": 2701.909,
-     "score": 0.28
-    },
-    {
-     "sam": 2706.644,
-     "start": 2703.698,
-     "end": 2707.644,
-     "score": 0.222
-    },
-    {
-     "sam": 2712.38,
-     "start": 2709.374,
-     "end": 2713.38,
-     "score": 0.403
-    },
-    {
-     "sam": 2809.873,
-     "start": 2808.633,
-     "end": 2810.873,
-     "score": 0.314
-    },
-    {
-     "sam": 2826.738,
-     "start": 2825.578,
-     "end": 2827.738,
-     "score": 0.213
-    },
-    {
-     "sam": 2832.42,
-     "start": 2829.957,
-     "end": 2833.42,
-     "score": 0.22
-    }
-   ],
-   "stats": {
-    "sams_checked": 81,
-    "detected": 19,
-    "median_detected_score": 0.28,
-    "median_all_score": 0.128
-   },
    "composer": "Traditional",
    "sthayi": [
     {
-     "text": "Bina darshan kaise kal pave",
-     "dev": "बिन दरशन कैसे कल पावे"
+     "text": "Pinaakdhar Shankar, gandhamaal gale biraaje",
+     "dev": "पिनाकधर शंकर, गंधमाल गले बिराजे"
+    },
+    {
+     "text": "Jataajoot sheesh sohe, damaru dimi-dimi baaje",
+     "dev": "जटाजूट शीश सोहे, डमरू डिमि-डिमि बाजे"
     }
    ],
-   "antara": [],
-   "meaning": "Without a glimpse of the beloved, how can this restless heart find peace?",
+   "antara": [
+    {
+     "text": "Sakal vighna naashak, mangal vidhaayak",
+     "dev": "सकल विघ्न नाशक, मंगल विधायक"
+    },
+    {
+     "text": "Naam let hi dukh door bhaaje",
+     "dev": "नाम लेत ही दुख दूर भाजे"
+    }
+   ],
+   "meaning": "Lord Shiva, wielder of the Pinaka bow, adorned with fragrant garlands, matted locks crowning his head as the damaru sounds dimi-dimi — remover of all obstacles and bestower of auspiciousness, at whose very name sorrow flees.",
    "antara_start": null
   }
  ]

@@ -1,5 +1,5 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Pt. D. V. Paluskar, Raga Todi, SKSS-T206-AC Side A)",
+ "source": "Ear-verified vocal stem sahitya (Pt. D. V. Paluskar, Raga Todi, SKSS-T206-AC Side A)",
  "sections": [
   {
    "laya": "vilambit",
@@ -13,140 +13,6 @@
    "pre_sam_s": 4.2,
    "post_sam_s": 1.6,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 99.338,
-     "start": 95.269,
-     "end": 100.338,
-     "score": 0.656
-    },
-    {
-     "sam": 129.655,
-     "start": 127.493,
-     "end": 130.655,
-     "score": 0.322
-    },
-    {
-     "sam": 185.9,
-     "start": 183.818,
-     "end": 186.9,
-     "score": 0.551
-    },
-    {
-     "sam": 212.983,
-     "start": 211.744,
-     "end": 213.983,
-     "score": 0.429
-    },
-    {
-     "sam": 312.187,
-     "start": 310.627,
-     "end": 313.635,
-     "score": 0.327
-    },
-    {
-     "sam": 361.477,
-     "start": 359.294,
-     "end": 362.477,
-     "score": 0.56
-    },
-    {
-     "sam": 458.921,
-     "start": 455.474,
-     "end": 459.921,
-     "score": 0.262
-    },
-    {
-     "sam": 554.389,
-     "start": 552.568,
-     "end": 555.389,
-     "score": 0.352
-    },
-    {
-     "sam": 600.681,
-     "start": 598.378,
-     "end": 602.049,
-     "score": 0.829
-    },
-    {
-     "sam": 691.405,
-     "start": 690.266,
-     "end": 693.235,
-     "score": 0.281
-    },
-    {
-     "sam": 714.069,
-     "start": 712.428,
-     "end": 715.236,
-     "score": 0.391
-    },
-    {
-     "sam": 759.067,
-     "start": 757.527,
-     "end": 760.067,
-     "score": 0.416
-    },
-    {
-     "sam": 825.881,
-     "start": 824.481,
-     "end": 826.881,
-     "score": 0.358
-    },
-    {
-     "sam": 871.208,
-     "start": 868.263,
-     "end": 872.208,
-     "score": 0.277
-    },
-    {
-     "sam": 976.928,
-     "start": 973.963,
-     "end": 978.115,
-     "score": 0.493
-    },
-    {
-     "sam": 1041.032,
-     "start": 1037.605,
-     "end": 1042.032,
-     "score": 0.34
-    },
-    {
-     "sam": 1061.038,
-     "start": 1056.728,
-     "end": 1062.038,
-     "score": 0.438
-    },
-    {
-     "sam": 1081.457,
-     "start": 1079.836,
-     "end": 1082.457,
-     "score": 0.496
-    },
-    {
-     "sam": 1102.357,
-     "start": 1100.616,
-     "end": 1103.357,
-     "score": 0.403
-    },
-    {
-     "sam": 1122.255,
-     "start": 1120.032,
-     "end": 1123.255,
-     "score": 0.459
-    },
-    {
-     "sam": 1142.228,
-     "start": 1140.908,
-     "end": 1143.228,
-     "score": 0.372
-    }
-   ],
-   "stats": {
-    "sams_checked": 46,
-    "detected": 21,
-    "median_detected_score": 0.403,
-    "median_all_score": 0.269
-   },
    "composer": "Manrang",
    "sthayi": [
     {
@@ -169,13 +35,13 @@
     }
    ],
    "meaning": "Now, O my Rama, protect my honor — among the wise and virtuous you are celebrated as the supreme refuge.",
-   "antara_start": 462.0
+   "antara_start": null
   },
   {
    "laya": "drut",
    "taal": "ektaal",
-   "start": 1145,
-   "end": 1715,
+   "start": 1144,
+   "end": 1716,
    "mukhda": "Guni jan mein gaaje",
    "sam_word": "gaaje",
    "devanagari": "गुणी जन में गाजे",
@@ -183,435 +49,57 @@
    "pre_sam_s": 2.2,
    "post_sam_s": 0.9,
    "min_score": 0.3,
-   "occurrences": [
-    {
-     "sam": 1149.608,
-     "start": 1147.661,
-     "end": 1150.608,
-     "score": 0.353
-    },
-    {
-     "sam": 1163.355,
-     "start": 1161.528,
-     "end": 1164.355,
-     "score": 0.518
-    },
-    {
-     "sam": 1166.901,
-     "start": 1164.954,
-     "end": 1167.901,
-     "score": 0.573
-    },
-    {
-     "sam": 1170.301,
-     "start": 1168.454,
-     "end": 1171.301,
-     "score": 0.612
-    },
-    {
-     "sam": 1173.87,
-     "start": 1171.963,
-     "end": 1174.87,
-     "score": 0.603
-    },
-    {
-     "sam": 1177.356,
-     "start": 1175.711,
-     "end": 1178.356,
-     "score": 0.502
-    },
-    {
-     "sam": 1180.649,
-     "start": 1178.903,
-     "end": 1181.758,
-     "score": 0.543
-    },
-    {
-     "sam": 1184.168,
-     "start": 1182.301,
-     "end": 1185.168,
-     "score": 0.559
-    },
-    {
-     "sam": 1198.077,
-     "start": 1196.23,
-     "end": 1199.077,
-     "score": 0.466
-    },
-    {
-     "sam": 1201.517,
-     "start": 1199.67,
-     "end": 1202.517,
-     "score": 0.708
-    },
-    {
-     "sam": 1204.918,
-     "start": 1203.051,
-     "end": 1206.148,
-     "score": 0.555
-    },
-    {
-     "sam": 1208.305,
-     "start": 1206.458,
-     "end": 1209.535,
-     "score": 0.781
-    },
-    {
-     "sam": 1211.627,
-     "start": 1209.821,
-     "end": 1212.857,
-     "score": 0.575
-    },
-    {
-     "sam": 1214.94,
-     "start": 1213.174,
-     "end": 1216.17,
-     "score": 0.683
-    },
-    {
-     "sam": 1218.226,
-     "start": 1216.48,
-     "end": 1219.226,
-     "score": 0.466
-    },
-    {
-     "sam": 1221.672,
-     "start": 1219.825,
-     "end": 1222.672,
-     "score": 0.524
-    },
-    {
-     "sam": 1235.0,
-     "start": 1233.234,
-     "end": 1236.0,
-     "score": 0.555
-    },
-    {
-     "sam": 1238.26,
-     "start": 1236.494,
-     "end": 1239.49,
-     "score": 0.535
-    },
-    {
-     "sam": 1241.529,
-     "start": 1240.85,
-     "end": 1242.578,
-     "score": 0.341
-    },
-    {
-     "sam": 1244.672,
-     "start": 1243.006,
-     "end": 1245.672,
-     "score": 0.563
-    },
-    {
-     "sam": 1248.007,
-     "start": 1246.201,
-     "end": 1249.007,
-     "score": 0.413
-    },
-    {
-     "sam": 1251.296,
-     "start": 1249.49,
-     "end": 1252.296,
-     "score": 0.624
-    },
-    {
-     "sam": 1257.772,
-     "start": 1255.966,
-     "end": 1258.772,
-     "score": 0.551
-    },
-    {
-     "sam": 1267.375,
-     "start": 1265.669,
-     "end": 1268.375,
-     "score": 0.319
-    },
-    {
-     "sam": 1270.61,
-     "start": 1269.005,
-     "end": 1271.61,
-     "score": 0.622
-    },
-    {
-     "sam": 1290.336,
-     "start": 1288.55,
-     "end": 1291.566,
-     "score": 0.315
-    },
-    {
-     "sam": 1299.963,
-     "start": 1298.237,
-     "end": 1300.963,
-     "score": 0.467
-    },
-    {
-     "sam": 1303.159,
-     "start": 1301.413,
-     "end": 1304.159,
-     "score": 0.626
-    },
-    {
-     "sam": 1306.296,
-     "start": 1304.57,
-     "end": 1307.296,
-     "score": 0.31
-    },
-    {
-     "sam": 1315.427,
-     "start": 1313.52,
-     "end": 1316.456,
-     "score": 0.698
-    },
-    {
-     "sam": 1318.5,
-     "start": 1316.834,
-     "end": 1319.71,
-     "score": 0.543
-    },
-    {
-     "sam": 1321.6,
-     "start": 1319.894,
-     "end": 1322.81,
-     "score": 0.396
-    },
-    {
-     "sam": 1324.676,
-     "start": 1322.99,
-     "end": 1325.906,
-     "score": 0.369
-    },
-    {
-     "sam": 1327.819,
-     "start": 1326.153,
-     "end": 1328.819,
-     "score": 0.468
-    },
-    {
-     "sam": 1330.9,
-     "start": 1329.214,
-     "end": 1331.9,
-     "score": 0.478
-    },
-    {
-     "sam": 1334.023,
-     "start": 1332.337,
-     "end": 1335.023,
-     "score": 0.462
-    },
-    {
-     "sam": 1364.597,
-     "start": 1363.153,
-     "end": 1365.597,
-     "score": 0.462
-    },
-    {
-     "sam": 1367.574,
-     "start": 1365.989,
-     "end": 1368.574,
-     "score": 0.385
-    },
-    {
-     "sam": 1394.265,
-     "start": 1392.62,
-     "end": 1395.265,
-     "score": 0.669
-    },
-    {
-     "sam": 1402.98,
-     "start": 1401.395,
-     "end": 1403.98,
-     "score": 0.622
-    },
-    {
-     "sam": 1405.832,
-     "start": 1404.287,
-     "end": 1406.832,
-     "score": 0.706
-    },
-    {
-     "sam": 1414.521,
-     "start": 1412.936,
-     "end": 1415.521,
-     "score": 0.489
-    },
-    {
-     "sam": 1423.081,
-     "start": 1421.576,
-     "end": 1424.081,
-     "score": 0.686
-    },
-    {
-     "sam": 1460.72,
-     "start": 1459.155,
-     "end": 1461.72,
-     "score": 0.686
-    },
-    {
-     "sam": 1474.864,
-     "start": 1473.339,
-     "end": 1475.864,
-     "score": 0.391
-    },
-    {
-     "sam": 1486.22,
-     "start": 1484.655,
-     "end": 1487.349,
-     "score": 0.615
-    },
-    {
-     "sam": 1497.336,
-     "start": 1495.811,
-     "end": 1498.336,
-     "score": 0.447
-    },
-    {
-     "sam": 1522.58,
-     "start": 1521.075,
-     "end": 1523.58,
-     "score": 0.468
-    },
-    {
-     "sam": 1525.471,
-     "start": 1523.906,
-     "end": 1526.471,
-     "score": 0.48
-    },
-    {
-     "sam": 1539.12,
-     "start": 1537.857,
-     "end": 1540.229,
-     "score": 0.768
-    },
-    {
-     "sam": 1541.876,
-     "start": 1540.371,
-     "end": 1542.876,
-     "score": 0.557
-    },
-    {
-     "sam": 1555.531,
-     "start": 1554.026,
-     "end": 1556.531,
-     "score": 0.432
-    },
-    {
-     "sam": 1571.959,
-     "start": 1570.454,
-     "end": 1572.959,
-     "score": 0.507
-    },
-    {
-     "sam": 1601.948,
-     "start": 1600.504,
-     "end": 1603.057,
-     "score": 0.484
-    },
-    {
-     "sam": 1604.539,
-     "start": 1603.075,
-     "end": 1605.539,
-     "score": 0.465
-    },
-    {
-     "sam": 1629.189,
-     "start": 1627.624,
-     "end": 1630.189,
-     "score": 0.592
-    },
-    {
-     "sam": 1634.52,
-     "start": 1633.056,
-     "end": 1635.52,
-     "score": 0.695
-    },
-    {
-     "sam": 1645.08,
-     "start": 1643.636,
-     "end": 1646.08,
-     "score": 0.393
-    },
-    {
-     "sam": 1653.005,
-     "start": 1651.601,
-     "end": 1654.005,
-     "score": 0.513
-    },
-    {
-     "sam": 1655.679,
-     "start": 1654.215,
-     "end": 1656.828,
-     "score": 0.693
-    },
-    {
-     "sam": 1666.361,
-     "start": 1664.897,
-     "end": 1667.361,
-     "score": 0.438
-    },
-    {
-     "sam": 1684.815,
-     "start": 1682.505,
-     "end": 1685.815,
-     "score": 0.435
-    },
-    {
-     "sam": 1687.415,
-     "start": 1685.951,
-     "end": 1688.415,
-     "score": 0.501
-    },
-    {
-     "sam": 1690.02,
-     "start": 1688.616,
-     "end": 1691.149,
-     "score": 0.342
-    },
-    {
-     "sam": 1692.644,
-     "start": 1691.16,
-     "end": 1693.644,
-     "score": 0.646
-    },
-    {
-     "sam": 1697.895,
-     "start": 1696.39,
-     "end": 1699.024,
-     "score": 0.527
-    },
-    {
-     "sam": 1708.369,
-     "start": 1706.885,
-     "end": 1709.369,
-     "score": 0.734
-    }
-   ],
-   "stats": {
-    "sams_checked": 194,
-    "detected": 67,
-    "median_detected_score": 0.524,
-    "median_all_score": 0.157
-   },
    "composer": "Traditional",
    "sthayi": [
     {
-     "text": "Guni jan mein gaaje bajaawe",
-     "dev": "गुणी जन में गाजे बजावे"
+     "text": "Ji guni jan mein gaaje",
+     "dev": "जी गुणी जन में गाजे"
+    },
+    {
+     "text": "Bajaave pad paave",
+     "dev": "बजावे पद पावे"
     }
    ],
    "antara": [
     {
-     "text": "Gandhaar swar grah moorchhanaa",
-     "dev": "गंधार स्वर ग्रह मूर्च्छना"
+     "text": "Sapta suran shuddha saar aadhaa kar dhaaje",
+     "dev": "सप्त सुरन शुद्ध सार आधा कर धाजे"
     },
     {
-     "text": "Sampoorna taan sunaawat",
-     "dev": "संपूर्ण तान सुनावत"
+     "text": "Antaraa kahaave",
+     "dev": "अंतरा कहावे"
     }
    ],
-   "meaning": "Resounding among accomplished musicians, revealing the komal Gandhar and weaving complete, radiant taans of Raga Todi.",
-   "antara_start": 1308.0
+   "meaning": "Resounding among accomplished musicians, attaining mastery of rhythm and the pure essence of the seven swaras.",
+   "antara_start": 1185.0,
+   "antara_end": 1708.0,
+   "antara_ranges": [
+    [
+     1185.0,
+     1200.0,
+     0
+    ],
+    [
+     1225.0,
+     1236.0,
+     0
+    ],
+    [
+     1612.8,
+     1618.1,
+     1
+    ],
+    [
+     1656.0,
+     1666.0,
+     0
+    ],
+    [
+     1700.0,
+     1708.0,
+     0
+    ]
+   ]
   }
  ]
 }

@@ -204,6 +204,7 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
 
     # bandish.json
     bandish_path = d / "bandish.json"
+    has_bandish_mukhda = False
     if bandish_path.is_file():
         try:
             b_obj = json.loads(bandish_path.read_text())
@@ -211,10 +212,118 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
                 errors.append("bandish.json missing sections list")
             else:
                 for si, sec in enumerate(b_obj["sections"]):
+                    if not isinstance(sec, dict):
+                        errors.append(f"bandish.json sections[{si}] is not an object")
+                        continue
+                    s0, s1 = sec.get("start"), sec.get("end")
+                    sec_bounds_ok = _is_finite_num(s0) and _is_finite_num(s1) and float(s0) < float(s1)
+                    if not sec_bounds_ok:
+                        errors.append(f"bandish.json sections[{si}] invalid start/end ({s0}, {s1})")
+                    mukhda = (sec.get("mukhda") or "").strip()
+                    if mukhda:
+                        has_bandish_mukhda = True
+
+                    a_lines = sec.get("antara") or []
+                    if not isinstance(a_lines, list):
+                        errors.append(f"bandish.json sections[{si}].antara is not a list")
+                        a_lines = []
+                    st_lines = sec.get("sthayi") or []
+                    if not isinstance(st_lines, list):
+                        errors.append(f"bandish.json sections[{si}].sthayi is not a list")
+                        st_lines = []
+
+                    # Sam-word containment checks
+                    sw = sec.get("sam_word")
+                    if isinstance(sw, str) and sw.strip():
+                        if mukhda and sw.strip().lower() not in mukhda.lower():
+                            errors.append(f"bandish.json sections[{si}].sam_word {sw!r} not in mukhda")
+                    asw = sec.get("antara_sam_word")
+                    if isinstance(asw, str) and asw.strip():
+                        first_ant = (a_lines[0].get("text") or "") if a_lines and isinstance(a_lines[0], dict) else ""
+                        if not first_ant or asw.strip().lower() not in first_ant.lower():
+                            errors.append(
+                                f"bandish.json sections[{si}].antara_sam_word {asw!r} not in antara[0]"
+                            )
+                    for group_name, lines in (("sthayi", st_lines), ("antara", a_lines)):
+                        for li, line in enumerate(lines):
+                            if not isinstance(line, dict):
+                                continue
+                            lsw = line.get("sam_word")
+                            if isinstance(lsw, str) and lsw.strip():
+                                ltxt = line.get("text") or ""
+                                if lsw.strip().lower() not in ltxt.lower():
+                                    errors.append(
+                                        f"bandish.json sections[{si}].{group_name}[{li}].sam_word {lsw!r} not in text"
+                                    )
+
                     for oi, occ in enumerate(sec.get("occurrences") or []):
+                        if not isinstance(occ, dict):
+                            errors.append(f"bandish.json sections[{si}].occurrences[{oi}] invalid object")
+                            continue
                         o0, o1 = occ.get("start"), occ.get("end")
-                        if o0 is not None and o1 is not None and float(o0) > float(o1):
+                        if (o0 is not None and not _is_finite_num(o0)) or (o1 is not None and not _is_finite_num(o1)):
+                            errors.append(f"bandish.json sections[{si}].occurrences[{oi}] non-numeric bounds")
+                        elif o0 is not None and o1 is not None and float(o0) > float(o1):
                             errors.append(f"bandish.json sections[{si}].occurrences[{oi}] start > end")
+
+                    # antara_start / antara_end checks
+                    ant_s, ant_e = sec.get("antara_start"), sec.get("antara_end")
+                    ant_s_ok = ant_s is None or _is_finite_num(ant_s)
+                    ant_e_ok = ant_e is None or _is_finite_num(ant_e)
+                    if not ant_s_ok:
+                        errors.append(f"bandish.json sections[{si}].antara_start non-numeric ({ant_s!r})")
+                    if not ant_e_ok:
+                        errors.append(f"bandish.json sections[{si}].antara_end non-numeric ({ant_e!r})")
+                    if (ant_s is not None or ant_e is not None) and not a_lines:
+                        errors.append(f"bandish.json sections[{si}] antara bounds without antara lines")
+                    if ant_s is not None and ant_e is not None and ant_s_ok and ant_e_ok:
+                        if float(ant_s) >= float(ant_e):
+                            errors.append(f"bandish.json sections[{si}] antara_start >= antara_end")
+                    if sec_bounds_ok:
+                        if ant_s is not None and ant_s_ok and not (float(s0) - 1.5 <= float(ant_s) <= float(s1) + 1.5):
+                            errors.append(f"bandish.json sections[{si}].antara_start outside section")
+                        if ant_e is not None and ant_e_ok and not (float(s0) - 1.5 <= float(ant_e) <= float(s1) + 1.5):
+                            errors.append(f"bandish.json sections[{si}].antara_end outside section")
+
+                    # antara_ranges checks
+                    raw_ranges = sec.get("antara_ranges")
+                    if raw_ranges is not None and not isinstance(raw_ranges, list):
+                        errors.append(f"bandish.json sections[{si}].antara_ranges is not a list")
+                        raw_ranges = []
+                    if raw_ranges and not a_lines:
+                        errors.append(f"bandish.json sections[{si}].antara_ranges without antara lines")
+                    prev_r1: float | None = None
+                    valid_ranges: list[tuple[float, float]] = []
+                    for ri, ar in enumerate(raw_ranges or []):
+                        if (
+                            not isinstance(ar, list)
+                            or len(ar) < 2
+                            or not _is_finite_num(ar[0])
+                            or not _is_finite_num(ar[1])
+                            or float(ar[0]) >= float(ar[1])
+                        ):
+                            errors.append(f"bandish.json sections[{si}].antara_ranges[{ri}] invalid range")
+                            continue
+                        r0, r1 = float(ar[0]), float(ar[1])
+                        if sec_bounds_ok and (r0 < float(s0) - 1.5 or r1 > float(s1) + 1.5):
+                            errors.append(f"bandish.json sections[{si}].antara_ranges[{ri}] outside section")
+                        if prev_r1 is not None and r0 < prev_r1 - 1e-3:
+                            errors.append(f"bandish.json sections[{si}].antara_ranges[{ri}] overlaps or out of order")
+                        prev_r1 = r1
+                        valid_ranges.append((r0, r1))
+                        if len(ar) >= 3:
+                            ridx = ar[2]
+                            if isinstance(ridx, bool) or not isinstance(ridx, int) or ridx < 0 or ridx >= len(a_lines):
+                                errors.append(f"bandish.json sections[{si}].antara_ranges[{ri}] invalid line_idx")
+                    if valid_ranges:
+                        if ant_s is not None and ant_s_ok and abs(float(ant_s) - valid_ranges[0][0]) > 1.0:
+                            errors.append(
+                                f"bandish.json sections[{si}].antara_start ({ant_s}) != antara_ranges[0][0] ({valid_ranges[0][0]})"
+                            )
+                        if ant_e is not None and ant_e_ok and abs(float(ant_e) - valid_ranges[-1][1]) > 1.0:
+                            errors.append(
+                                f"bandish.json sections[{si}].antara_end ({ant_e}) != antara_ranges[-1][1] ({valid_ranges[-1][1]})"
+                            )
         except ValueError as exc:
             errors.append(f"invalid bandish.json: {exc}")
 
@@ -227,14 +336,22 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
             if not isinstance(phases, list):
                 errors.append("expression.json missing phases list")
             else:
+                has_bandish_phase = False
                 for pi, ph in enumerate(phases):
                     p0, p1 = ph.get("start"), ph.get("end")
                     if not (_is_finite_num(p0) and _is_finite_num(p1)) or float(p0) > float(p1):
                         errors.append(f"expression.json phases[{pi}] invalid range ({p0}, {p1})")
                         break
-                    if not ph.get("type"):
+                    ptype = ph.get("type")
+                    if not ptype:
                         errors.append(f"expression.json phases[{pi}] missing type")
                         break
+                    if ptype in ("bandish", "tarana"):
+                        has_bandish_phase = True
+                if has_bandish_mukhda and not has_bandish_phase:
+                    warnings.append(
+                        "bandish.json has mukhda sections but expression.json has no bandish/tarana phases (lyrics UI will stay dim)"
+                    )
         except ValueError as exc:
             errors.append(f"invalid expression.json: {exc}")
 

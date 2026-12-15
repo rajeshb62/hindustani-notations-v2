@@ -1,5 +1,5 @@
 {
- "source": "Audited vocal stem + MMS_FA forced alignment (Vidushi Ashwini Bhide-Deshpande, Raga Todi, SKSS-T208-AC Side A)",
+ "source": "Ear-verified vocal stem sahitya (Vidushi Ashwini Bhide-Deshpande, Raga Todi, SKSS-T208-AC Side A)",
  "sections": [
   {
    "laya": "vilambit",
@@ -13,158 +13,6 @@
    "pre_sam_s": 5.5,
    "post_sam_s": 2.0,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 182.219,
-     "start": 179.296,
-     "end": 183.219,
-     "score": 0.603
-    },
-    {
-     "sam": 267.601,
-     "start": 264.057,
-     "end": 268.601,
-     "score": 0.55
-    },
-    {
-     "sam": 439.746,
-     "start": 436.462,
-     "end": 440.746,
-     "score": 0.261
-    },
-    {
-     "sam": 526.138,
-     "start": 523.797,
-     "end": 527.138,
-     "score": 0.459
-    },
-    {
-     "sam": 568.548,
-     "start": 566.227,
-     "end": 569.548,
-     "score": 0.445
-    },
-    {
-     "sam": 611.112,
-     "start": 607.467,
-     "end": 612.112,
-     "score": 0.365
-    },
-    {
-     "sam": 738.867,
-     "start": 736.205,
-     "end": 739.867,
-     "score": 0.286
-    },
-    {
-     "sam": 781.059,
-     "start": 778.878,
-     "end": 782.059,
-     "score": 0.492
-    },
-    {
-     "sam": 864.33,
-     "start": 862.41,
-     "end": 865.33,
-     "score": 0.344
-    },
-    {
-     "sam": 906.502,
-     "start": 904.261,
-     "end": 907.502,
-     "score": 0.483
-    },
-    {
-     "sam": 948.48,
-     "start": 945.878,
-     "end": 949.48,
-     "score": 0.316
-    },
-    {
-     "sam": 990.208,
-     "start": 988.368,
-     "end": 991.208,
-     "score": 0.52
-    },
-    {
-     "sam": 1033.923,
-     "start": 1032.123,
-     "end": 1034.923,
-     "score": 0.279
-    },
-    {
-     "sam": 1075.705,
-     "start": 1073.063,
-     "end": 1076.705,
-     "score": 0.663
-    },
-    {
-     "sam": 1117.212,
-     "start": 1114.289,
-     "end": 1118.212,
-     "score": 0.355
-    },
-    {
-     "sam": 1158.465,
-     "start": 1156.364,
-     "end": 1159.465,
-     "score": 0.451
-    },
-    {
-     "sam": 1197.434,
-     "start": 1195.333,
-     "end": 1198.434,
-     "score": 0.587
-    },
-    {
-     "sam": 1239.465,
-     "start": 1237.645,
-     "end": 1240.465,
-     "score": 0.542
-    },
-    {
-     "sam": 1279.744,
-     "start": 1279.569,
-     "end": 1281.212,
-     "score": 0.281
-    },
-    {
-     "sam": 1318.443,
-     "start": 1316.322,
-     "end": 1319.443,
-     "score": 0.535
-    },
-    {
-     "sam": 1355.739,
-     "start": 1354.04,
-     "end": 1356.739,
-     "score": 0.696
-    },
-    {
-     "sam": 1395.204,
-     "start": 1393.184,
-     "end": 1396.204,
-     "score": 0.589
-    },
-    {
-     "sam": 1433.785,
-     "start": 1431.865,
-     "end": 1434.785,
-     "score": 0.426
-    },
-    {
-     "sam": 1472.378,
-     "start": 1470.598,
-     "end": 1473.378,
-     "score": 0.46
-    }
-   ],
-   "stats": {
-    "sams_checked": 34,
-    "detected": 24,
-    "median_detected_score": 0.46,
-    "median_all_score": 0.36
-   },
    "composer": "Traditional (Jaipur-Atrauli)",
    "sthayi": [
     {
@@ -179,15 +27,28 @@
    "antara": [
     {
      "text": "Deen duni ki maayaa maangu",
-     "dev": "दीन दुनी की माया मांगू"
+     "dev": "दीन दुनी की माया माँगूँ"
     },
     {
-     "text": "Ae kareem raheem vidyaa de rab",
-     "dev": "ए करीम रहीम विद्या दे रब"
+     "text": "Tu kareem raheem vidyaa de ho rab tum",
+     "dev": "तू करीम रहीम विद्या दे हो रब तुम"
     }
    ],
    "meaning": "O my mind, repeat the sacred name ‘Yaa Hoo’ if you truly seek your own well-being; O Merciful One, grant me wisdom and grace.",
-   "antara_start": 1129.0
+   "antara_start": 285.0,
+   "antara_end": 353.0,
+   "antara_ranges": [
+    [
+     285.0,
+     326.5,
+     0
+    ],
+    [
+     326.5,
+     353.0,
+     1
+    ]
+   ]
   },
   {
    "laya": "drut",
@@ -201,151 +62,30 @@
    "pre_sam_s": 2.6,
    "post_sam_s": 1.2,
    "min_score": 0.26,
-   "occurrences": [
-    {
-     "sam": 1476.587,
-     "start": 1475.0,
-     "end": 1477.587,
-     "score": 0.514
-    },
-    {
-     "sam": 1481.676,
-     "start": 1479.972,
-     "end": 1482.676,
-     "score": 0.548
-    },
-    {
-     "sam": 1486.671,
-     "start": 1484.946,
-     "end": 1487.671,
-     "score": 0.287
-    },
-    {
-     "sam": 1491.645,
-     "start": 1489.94,
-     "end": 1492.645,
-     "score": 0.288
-    },
-    {
-     "sam": 1501.492,
-     "start": 1499.808,
-     "end": 1502.492,
-     "score": 0.547
-    },
-    {
-     "sam": 1525.919,
-     "start": 1524.174,
-     "end": 1526.919,
-     "score": 0.264
-    },
-    {
-     "sam": 1535.675,
-     "start": 1533.93,
-     "end": 1536.675,
-     "score": 0.279
-    },
-    {
-     "sam": 1540.608,
-     "start": 1538.924,
-     "end": 1541.608,
-     "score": 0.262
-    },
-    {
-     "sam": 1590.389,
-     "start": 1588.081,
-     "end": 1591.389,
-     "score": 0.289
-    },
-    {
-     "sam": 1595.184,
-     "start": 1593.5,
-     "end": 1596.184,
-     "score": 0.262
-    },
-    {
-     "sam": 1600.052,
-     "start": 1598.388,
-     "end": 1601.052,
-     "score": 0.281
-    },
-    {
-     "sam": 1604.955,
-     "start": 1603.271,
-     "end": 1605.955,
-     "score": 0.393
-    },
-    {
-     "sam": 1609.794,
-     "start": 1608.13,
-     "end": 1610.794,
-     "score": 0.46
-    },
-    {
-     "sam": 1614.602,
-     "start": 1612.918,
-     "end": 1615.602,
-     "score": 0.283
-    },
-    {
-     "sam": 1619.361,
-     "start": 1617.677,
-     "end": 1620.361,
-     "score": 0.312
-    },
-    {
-     "sam": 1624.248,
-     "start": 1622.544,
-     "end": 1625.248,
-     "score": 0.293
-    },
-    {
-     "sam": 1662.853,
-     "start": 1661.531,
-     "end": 1663.853,
-     "score": 0.312
-    },
-    {
-     "sam": 1696.003,
-     "start": 1694.741,
-     "end": 1697.003,
-     "score": 0.412
-    },
-    {
-     "sam": 1703.296,
-     "start": 1702.034,
-     "end": 1704.296,
-     "score": 0.292
-    }
-   ],
-   "stats": {
-    "sams_checked": 54,
-    "detected": 19,
-    "median_detected_score": 0.292,
-    "median_all_score": 0.197
-   },
-   "composer": "Sadarang (Niyamat Khan)",
+   "composer": "Traditional (Jaipur-Atrauli)",
    "sthayi": [
     {
      "text": "Begun gun gaayiye",
      "dev": "बेगुन गुन गाईये"
     },
     {
-     "text": "Allah ke saamne jab jaaoge, tab poochhenge ye baat",
-     "dev": "अल्लाह के सामने जब जाओगे, तब पूछेंगे ये बात"
+     "text": "Allah ke saamne sabhi jaayenge, tab poochhenge baat",
+     "dev": "अल्लाह के सामने सभी जायेंगे, तब पूछेंगे बात"
     }
    ],
    "antara": [
     {
-     "text": "Nabi ka kalmaa hardam zabaan pe rakhnaa",
-     "dev": "नबी का कलमा हरदम ज़बान पे रखना"
+     "text": "Yaa bidh so mabood sabhi ko, Allah diyaa waaste sajood ke",
+     "dev": "या बिध सो मबूद सभी को, अल्लाह दिया वास्ते सजूद के"
     },
     {
-     "text": "Azeez hun mohziz tumhi ho, man se apne Sadarang gaat",
-     "dev": "अज़ीज़ हूँ मोहज़िज़ तुम्ही हो, मन से अपने सदरंग गात"
+     "text": "Kahat gun saaras, kachhu bin nahi aave baat",
+     "dev": "कहत गुन सारस, कछु बिन नहीं आवे बात"
     }
    ],
-   "meaning": "Sing the virtues of the Attributeless One; when you stand before God, this devotion is what you shall be asked of — so Sadarang sings from the heart.",
-   "antara_start": 1572.0
+   "meaning": "Sing the virtues of the Attributeless One; everyone must stand before Allah and answer for their deeds — the Beloved created all for devotion and prostration, without which nothing avails.",
+   "antara_start": 1558.0,
+   "antara_end": 1600.0
   },
   {
    "kind": "tarana",
