@@ -317,7 +317,19 @@
      "score": 0.564
     }
    ],
-   "antara_end": 302.0
+   "antara_end": 302.0,
+   "antara_ranges": [
+    [
+     111.0,
+     140.0,
+     0
+    ],
+    [
+     214.0,
+     302.0,
+     0
+    ]
+   ]
   },
   {
    "raga": "chhayanat",
@@ -1409,7 +1421,19 @@
      "score": 0.634
     }
    ],
-   "antara_end": 890.0
+   "antara_end": 890.0,
+   "antara_ranges": [
+    [
+     850.5,
+     890.0,
+     0
+    ],
+    [
+     1135.0,
+     1185.0,
+     0
+    ]
+   ]
   },
   {
    "raga": "chhayanat",

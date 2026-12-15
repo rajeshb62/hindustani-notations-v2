@@ -890,6 +890,18 @@
    "meaning": "My village lies along the banks of the Yamuna, O dark-hued Beloved, come visit me; my tall mansion stands by the river, I am a young maiden of Braj and vibrant Radha is my name — hearing your flute I have grown enchanted, losing all sense and peace, absorbed wholly in your name.",
    "antara_start": 1137.0,
    "antara_end": 1506.0,
+   "antara_ranges": [
+    [
+     1137.0,
+     1206.0,
+     0
+    ],
+    [
+     1421.0,
+     1506.0,
+     2
+    ]
+   ],
    "line_occurrences": [
     {
      "start": 865.45,

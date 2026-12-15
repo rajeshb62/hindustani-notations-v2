@@ -3392,6 +3392,35 @@ function renderSahitya(sec, activePart){
   }
 }
 
+function findActiveSamNear(t){
+  const sams = samTimes();
+  if(!sams.length) return null;
+  let lo = 0, hi = sams.length - 1, hit = -1;
+  while(lo <= hi){
+    const mid = (lo + hi) >> 1;
+    if(sams[mid] <= t + 0.03){ hit = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  if(hit >= 0 && t >= sams[hit] - 0.03 && t <= sams[hit] + 1.05) return sams[hit];
+  return null;
+}
+
+function activeAntaraInfo(sec, t){
+  if(!sec || !sec.antara || !sec.antara.length) return null;
+  if(Array.isArray(sec.antara_ranges) && sec.antara_ranges.length){
+    for(const r of sec.antara_ranges){
+      if(t >= r[0] && t <= r[1]){
+        const idx = (typeof r[2] === 'number' && r[2] >= 0 && r[2] < sec.antara.length) ? r[2] : 0;
+        return { lineIdx: idx };
+      }
+    }
+    return null;
+  }
+  if(typeof sec.antara_start === 'number' && t >= sec.antara_start && (typeof sec.antara_end !== 'number' || t <= sec.antara_end)){
+    return { lineIdx: 0 };
+  }
+  return null;
+}
+
 function drawBandish(t){
   const el = $('bandish-line');
   if(!el) return;
@@ -3411,26 +3440,17 @@ function drawBandish(t){
     renderSahitya(drawerSec, '');
     return;
   }
-  let activeOcc = null;
-  const occs = sec.occurrences || [];
-  for(const o of occs){
-    if(t >= o.start && t <= o.end){ activeOcc = o; break; }
-  }
-  const hasAntara = !!(sec.antara && sec.antara.length);
-  const inAntaraSpan = !!(
-    hasAntara
-    && typeof sec.antara_start === 'number'
-    && t >= sec.antara_start
-    && (typeof sec.antara_end !== 'number' || t <= sec.antara_end)
-  );
-  const isAntaraOcc = !!(activeOcc && activeOcc.part === 'antara');
-  const useAntaraLine = !!(
-    hasAntara && sec.antara[0] && sec.antara[0].text
-    && (isAntaraOcc || (typeof sec.antara_end === 'number' && inAntaraSpan && sec.antara_spot_bol && !activeOcc))
-  );
-  const lineText = useAntaraLine ? sec.antara[0].text : sec.mukhda;
+  const curPhase = (exprData && Array.isArray(exprData.phases))
+    ? findActiveInterval(exprData.phases, t)
+    : null;
+  const inBandishPhase = !!(curPhase && (curPhase.type === 'bandish' || curPhase.type === 'tarana'));
+  const antInfo = activeAntaraInfo(sec, t);
+  const inAntara = !!antInfo;
+  const antLine = inAntara ? sec.antara[antInfo.lineIdx] : null;
+  const useAntaraLine = !!(antLine && antLine.text);
+  const lineText = useAntaraLine ? antLine.text : sec.mukhda;
   const lineSamWord = useAntaraLine ? (sec.antara_sam_word || '') : (sec.sam_word || '');
-  const lineDev = useAntaraLine ? (sec.antara[0].dev || '') : (sec.devanagari || '');
+  const lineDev = useAntaraLine ? (antLine.dev || '') : (sec.devanagari || '');
   const key = `${sec.start}|${lineText}|${lineSamWord}|${lineDev}`;
   if(key !== bandishRenderedKey){
     bandishRenderedKey = key;
@@ -3456,10 +3476,10 @@ function drawBandish(t){
     }
   }
   el.classList.add('present');
-  el.classList.toggle('active', !!activeOcc);
-  const hit = !!activeOcc && t >= activeOcc.sam - 0.03 && t <= activeOcc.sam + 1.05;
+  el.classList.toggle('active', inBandishPhase);
+  const nearSam = inBandishPhase ? findActiveSamNear(t) : null;
+  const hit = nearSam !== null && nearSam >= curPhase.start - 0.15 && nearSam <= curPhase.end + 0.15;
   el.classList.toggle('sam-hit', hit);
-  const inAntara = !!(hasAntara && (isAntaraOcc || (inAntaraSpan && !activeOcc)));
   renderSahitya(drawerSec, inAntara ? 'antara' : 'sthayi');
 }
 

@@ -470,6 +470,18 @@
    "meaning": "Do not tease me lest my sleep be broken and my anklets jingle; for your sake I bathed and adorned my parting with pearls — with which rival have you lingered in love before coming home, O beloved?",
    "antara_start": 1386.0,
    "antara_end": 1702.0,
+   "antara_ranges": [
+    [
+     1386.0,
+     1441.0,
+     0
+    ],
+    [
+     1559.0,
+     1702.0,
+     0
+    ]
+   ],
    "line_occurrences": [
     {
      "start": 1269.75,

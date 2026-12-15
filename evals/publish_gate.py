@@ -228,6 +228,15 @@ def validate_track(slug: str, data_dir: Path = DATA, known_ragas: set[str] | Non
                         max_idx = len(lines) if lines else (1 if (part == "sthayi" and sec.get("mukhda")) else 0)
                         if isinstance(lidx, bool) or not isinstance(lidx, int) or lidx < 0 or lidx >= max_idx:
                             errors.append(f"bandish.json sections[{si}].line_occurrences[{li}] invalid line_idx")
+                    for ri, ar in enumerate(sec.get("antara_ranges") or []):
+                        if not isinstance(ar, list) or len(ar) < 2 or float(ar[0]) > float(ar[1]):
+                            errors.append(f"bandish.json sections[{si}].antara_ranges[{ri}] invalid range")
+                            continue
+                        if len(ar) >= 3:
+                            a_lines = sec.get("antara") or []
+                            ridx = ar[2]
+                            if isinstance(ridx, bool) or not isinstance(ridx, int) or ridx < 0 or ridx >= len(a_lines):
+                                errors.append(f"bandish.json sections[{si}].antara_ranges[{ri}] invalid line_idx")
         except ValueError as exc:
             errors.append(f"invalid bandish.json: {exc}")
 

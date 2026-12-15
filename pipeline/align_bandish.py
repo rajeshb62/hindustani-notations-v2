@@ -1,21 +1,13 @@
 #!/usr/bin/env python3
-"""Bandish / Sahitya alignment powered by cached `work/phonetic_roll.npz`.
+"""DEPRECATED: MMS_FA bandish / Sahitya alignment on cached `work/phonetic_roll.npz`.
 
-Reads:
-  data/<slug>/bandish.json           (curated mukhda / sthayi / antara lines per section)
-  data/<slug>/sam.json               (tracked Sam timestamps)
-  data/<slug>/work/phonetic_roll.npz (cached 50 Hz MMS_FA log-probabilities & utterances)
-  data/<slug>/performance.json       (optional: pitch contour for melodic mukhda verification)
-  data/<slug>/corrections.json       (optional: `no_voice` & `sargam` masks)
+Deprecated for Sahitya UI display: player/index.html now drives the bottom
+lyrics bar and Sahitya tray directly from ear-audited `expression.json` phases,
+`sam.json`, and curated `bandish.json` (`sthayi`, `antara`, `antara_start`,
+`antara_end`, `antara_ranges`, `sam_word`, `antara_sam_word`).
 
-Writes back into `data/<slug>/bandish.json`:
-  - `occurrences`: Sam-anchored Mukhda / Antara returns (used by player & phase detection)
-  - `line_occurrences`: full-bandish Sthayi & Antara line spans across utterances
-  - `stats`: detection summary per section (including `antara_start_auto` suggestion when detected)
-
-Usage:
-    .venv/bin/python -m pipeline.align_bandish todi-paluskar-side-a
-    .venv/bin/python -m pipeline.align_bandish --all
+`pipeline/phonetic_roll.py` remains active for zero-tap Sam tracking in
+`pipeline/audit_sam.py`. This module (from PR #31) is slated for removal.
 """
 
 from __future__ import annotations
@@ -24,6 +16,7 @@ import argparse
 import json
 import math
 import re
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -665,7 +658,13 @@ def align_bandish(
     data_dir: Path | None = None,
     write: bool = True,
 ) -> dict:
-    """Align bandish mukhdas and curated Sthayi/Antara lines for one recording."""
+    """DEPRECATED: Align bandish mukhdas and curated Sthayi/Antara lines via MMS_FA."""
+    warnings.warn(
+        "pipeline.align_bandish (MMS_FA Sahitya alignment) is deprecated; "
+        "player/index.html uses ear-audited expression.json + sam.json + bandish.json.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     d = (data_dir or DATA) / slug
     bpath = d / "bandish.json"
     spath = d / "sam.json"
