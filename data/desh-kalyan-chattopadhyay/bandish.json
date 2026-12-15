@@ -189,7 +189,7 @@
    "stats": {
     "sams_checked": 28,
     "detected": 26,
-    "line_detected": 30,
+    "line_detected": 32,
     "rejected_template": 0,
     "rescued_template": 9,
     "median_detected_score": 0.274,
@@ -201,18 +201,27 @@
     {
      "text": "Saawan gheri aayi badariyaa",
      "dev": "सावन घेरी आई बदरिया"
+    },
+    {
+     "text": "Kaari andhiyaari boondaniyaa jhar laayi naari",
+     "dev": "कारी अँधियारी बूँदनिया झर लाई नारी"
     }
    ],
    "antara": [
     {
-     "text": "Garaje bijuri chamake",
-     "dev": "गरजे बिजुरी चमके"
+     "text": "Badaraa garaje bijuri chamake",
+     "dev": "बदरा गरजे बिजुरी चमके"
+    },
+    {
+     "text": "Badariyaa garaje, jhoolat magan sang sakhi ri",
+     "dev": "बदरिया गरजे, झूलत मगन संग सखी री"
     }
    ],
    "antara_spot_bol": "bijuri chamake",
    "antara_sam_word": "chamake",
-   "meaning": "The monsoon clouds of Saawan have gathered all around, awakening longing in the heart.",
+   "meaning": "The dark monsoon clouds of Saawan have gathered, bringing rain in the gathering dusk; clouds thunder and lightning flashes as companions swing together in joy.",
    "antara_start": 680.0,
+   "antara_end": 1028.0,
    "line_occurrences": [
     {
      "start": 127.03,
@@ -365,6 +374,13 @@
      "sam": 1146.887
     },
     {
+     "start": 1175.03,
+     "end": 1178.91,
+     "part": "sthayi",
+     "line_idx": 1,
+     "score": 0.394
+    },
+    {
      "start": 1199.33,
      "end": 1202.729,
      "part": "sthayi",
@@ -402,6 +418,13 @@
      "line_idx": 0,
      "score": 0.2,
      "sam": 1360.372
+    },
+    {
+     "start": 1400.23,
+     "end": 1402.95,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.384
     },
     {
      "start": 1406.71,
@@ -682,11 +705,12 @@
    "stats": {
     "sams_checked": 170,
     "detected": 35,
-    "line_detected": 35,
+    "line_detected": 36,
     "rejected_template": 0,
     "rescued_template": 3,
     "median_detected_score": 0.358,
-    "median_all_score": 0.11
+    "median_all_score": 0.11,
+    "antara_start_auto": 2098.8
    },
    "composer": "Traditional",
    "sthayi": [
@@ -695,22 +719,23 @@
      "dev": "कारी बदरिया घेरी आई"
     },
     {
-     "text": "Piya bin laage naa mora jiyaa",
-     "dev": "पिया बिन लागे ना मोरा जिया"
+     "text": "Nanhi nanhi boondein barasaayi, chahun or andhiyaari chhaayi",
+     "dev": "नन्ही नन्ही बूँदें बरसाई, चहुँ ओर अँधियारी छाई"
     }
    ],
    "antara": [
     {
-     "text": "Chahun disi se daamini chamak janaayi",
-     "dev": "चहुँ दिसि से दामिनी चमक जनाई"
+     "text": "Pavan chalat man harasaayi",
+     "dev": "पवन चलत मन हरसाई"
     },
     {
-     "text": "Koyal kuhu-kuhu hiya mein birahaa agan badhaayi",
-     "dev": "कोयल कुहू-कुहू हिया में बिरहा अगन बढ़ाई"
+     "text": "Umang joban mor hulasaayi, madan manavahi sukh paayi",
+     "dev": "उमंग जोबन मोर हुलसाई, मदन मनवहि सुख पाई"
     }
    ],
-   "meaning": "Dark monsoon clouds have gathered and my heart finds no rest without my beloved; lightning flashes on all sides as the koel deepens the fire of longing.",
-   "antara_start": 2006.0,
+   "meaning": "Dark monsoon clouds have gathered all around, sprinkling fine raindrops as twilight deepens; a cool breeze delights the heart and fills youthful longing with joy.",
+   "antara_start": 2009.0,
+   "antara_end": 2111.0,
    "line_occurrences": [
     {
      "start": 1655.0,
@@ -786,10 +811,10 @@
     },
     {
      "start": 1819.37,
-     "end": 1821.91,
+     "end": 1822.51,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.237,
+     "score": 0.456,
      "sam": 1820.19
     },
     {
@@ -882,11 +907,18 @@
     },
     {
      "start": 2096.17,
-     "end": 2100.413,
+     "end": 2098.771,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.358,
      "sam": 2099.413
+    },
+    {
+     "start": 2098.771,
+     "end": 2101.83,
+     "part": "antara",
+     "line_idx": 1,
+     "score": 0.535
     },
     {
      "start": 2109.61,

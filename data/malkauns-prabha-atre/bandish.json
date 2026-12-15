@@ -292,6 +292,7 @@
    ],
    "meaning": "O restless mind, awaken to understanding — our stay in this world lasts only a few brief days; fix your heart at the feet of the Lord and attain supreme bliss.",
    "antara_start": 205.0,
+   "antara_end": 229.0,
    "line_occurrences": [
     {
      "start": 17.67,
@@ -854,7 +855,7 @@
    "stats": {
     "sams_checked": 316,
     "detected": 34,
-    "line_detected": 41,
+    "line_detected": 42,
     "rejected_template": 4,
     "rescued_template": 12,
     "median_detected_score": 0.23,
@@ -876,10 +877,19 @@
     {
      "text": "Main Brij ki gopikaa naveli, Raadhaa rangeeli mero naam",
      "dev": "मैं ब्रिज की गोपिका नवेली, राधा रंगीली मेरो नाम"
+    },
+    {
+     "text": "Sun murali main bhayi re deewani",
+     "dev": "सुन मुरली मैं भई रे दीवानी"
+    },
+    {
+     "text": "Sudh budh khoyi chain gavaayi, dhyaan lagyo hai tero naam",
+     "dev": "सुध बुध खोई चैन गवाई, ध्यान लग्यो है तेरो नाम"
     }
    ],
-   "meaning": "My village lies along the banks of the Yamuna, O dark-hued Beloved, come visit me; my tall mansion stands by the river, I am a young maiden of Braj and vibrant Radha is my name.",
-   "antara_start": 1132.0,
+   "meaning": "My village lies along the banks of the Yamuna, O dark-hued Beloved, come visit me; my tall mansion stands by the river, I am a young maiden of Braj and vibrant Radha is my name — hearing your flute I have grown enchanted, losing all sense and peace, absorbed wholly in your name.",
+   "antara_start": 1137.0,
+   "antara_end": 1506.0,
    "line_occurrences": [
     {
      "start": 865.45,
@@ -1076,19 +1086,26 @@
     },
     {
      "start": 1431.51,
-     "end": 1433.32,
+     "end": 1432.57,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.269,
      "sam": 1431.299
     },
     {
-     "start": 1433.32,
+     "start": 1433.01,
      "end": 1435.93,
      "part": "sthayi",
      "line_idx": 0,
      "score": 0.238,
      "sam": 1433.849
+    },
+    {
+     "start": 1443.15,
+     "end": 1446.55,
+     "part": "antara",
+     "line_idx": 2,
+     "score": 0.413
     },
     {
      "start": 1505.11,

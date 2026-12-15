@@ -167,15 +167,16 @@
    "antara": [
     {
      "text": "Deen duni ki maayaa maangu",
-     "dev": "दीन दुनी की माया मांगू"
+     "dev": "दीन दुनी की माया माँगूँ"
     },
     {
-     "text": "Ae kareem raheem vidyaa de rab",
-     "dev": "ए करीम रहीम विद्या दे रब"
+     "text": "Tu kareem raheem vidyaa de ho rab tum",
+     "dev": "तू करीम रहीम विद्या दे हो रब तुम"
     }
    ],
    "meaning": "O my mind, repeat the sacred name ‘Yaa Hoo’ if you truly seek your own well-being; O Merciful One, grant me wisdom and grace.",
-   "antara_start": 1129.0,
+   "antara_start": 285.0,
+   "antara_end": 353.0,
    "line_occurrences": [
     {
      "start": 179.29,
@@ -482,35 +483,36 @@
    "stats": {
     "sams_checked": 53,
     "detected": 11,
-    "line_detected": 11,
+    "line_detected": 12,
     "rejected_template": 1,
     "rescued_template": 3,
     "median_detected_score": 0.29,
     "median_all_score": 0.058
    },
-   "composer": "Sadarang (Niyamat Khan)",
+   "composer": "Traditional (Jaipur-Atrauli)",
    "sthayi": [
     {
      "text": "Begun gun gaayiye",
      "dev": "बेगुन गुन गाईये"
     },
     {
-     "text": "Allah ke saamne jab jaaoge, tab poochhenge ye baat",
-     "dev": "अल्लाह के सामने जब जाओगे, तब पूछेंगे ये बात"
+     "text": "Allah ke saamne sabhi jaayenge, tab poochhenge baat",
+     "dev": "अल्लाह के सामने सभी जायेंगे, तब पूछेंगे बात"
     }
    ],
    "antara": [
     {
-     "text": "Nabi ka kalmaa hardam zabaan pe rakhnaa",
-     "dev": "नबी का कलमा हरदम ज़बान पे रखना"
+     "text": "Yaa bidh so mabood sabhi ko, Allah diyaa waaste sajood ke",
+     "dev": "या बिध सो मबूद सभी को, अल्लाह दिया वास्ते सजूद के"
     },
     {
-     "text": "Azeez hun mohziz tumhi ho, man se apne Sadarang gaat",
-     "dev": "अज़ीज़ हूँ मोहज़िज़ तुम्ही हो, मन से अपने सदरंग गात"
+     "text": "Kahat gun saaras, kachhu bin nahi aave baat",
+     "dev": "कहत गुन सारस, कछु बिन नहीं आवे बात"
     }
    ],
-   "meaning": "Sing the virtues of the Attributeless One; when you stand before God, this devotion is what you shall be asked of — so Sadarang sings from the heart.",
-   "antara_start": 1572.0,
+   "meaning": "Sing the virtues of the Attributeless One; everyone must stand before Allah and answer for their deeds — the Beloved created all for devotion and prostration, without which nothing avails.",
+   "antara_start": 1558.0,
+   "antara_end": 1600.0,
    "line_occurrences": [
     {
      "start": 1475.0,
@@ -567,6 +569,13 @@
      "line_idx": 0,
      "score": 0.356,
      "sam": 1550.392
+    },
+    {
+     "start": 1558.95,
+     "end": 1562.61,
+     "part": "antara",
+     "line_idx": 0,
+     "score": 0.406
     },
     {
      "start": 1598.37,

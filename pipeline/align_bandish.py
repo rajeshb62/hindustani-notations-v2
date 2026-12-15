@@ -288,7 +288,7 @@ def _align_section_sams(
         if (
             ant_words
             and (ant_start is None or t_sam >= float(ant_start) - 18.0)
-            and (ant_end is None or t_sam <= float(ant_end) + 18.0)
+            and (ant_end is None or t_sam <= float(ant_end))
         ):
             ares = spot_phrase_on_roll(roll, w0, w1, ant_words, min_rms=0.006, min_dur_s=0.35)
             if ares is not None and float(ares["mean_score"]) > sc:

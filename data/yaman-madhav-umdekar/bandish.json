@@ -76,6 +76,13 @@
      "score": 0.372
     },
     {
+     "sam": 902.945,
+     "start": 900.27,
+     "end": 903.945,
+     "score": 0.591,
+     "part": "antara"
+    },
+    {
      "sam": 1052.562,
      "start": 1048.27,
      "end": 1053.562,
@@ -102,11 +109,11 @@
    ],
    "stats": {
     "sams_checked": 23,
-    "detected": 14,
+    "detected": 15,
     "line_detected": 15,
     "rejected_template": 0,
     "rescued_template": 1,
-    "median_detected_score": 0.318,
+    "median_detected_score": 0.331,
     "median_all_score": 0.259,
     "antara_start_auto": 900.3
    },
@@ -123,16 +130,19 @@
    ],
    "antara": [
     {
-     "text": "Sun ri sakhi main kaa kahu tose",
-     "dev": "सुन री सखी मैं का कहूँ तोसे"
+     "text": "Sun ri sakhi, ab main kaa kahun tose",
+     "dev": "सुन री सखी, अब मैं का कहूँ तोसे"
     },
     {
-     "text": "Un hi ke jaanat dhang",
-     "dev": "उन ही के जानत ढंग"
+     "text": "Un hi ke jaanat tum agun",
+     "dev": "उन ही के जानत तुम अगुन"
     }
    ],
-   "meaning": "Tell me, dear friend, what can I do? How the days pass in the company of my beloved — only he truly knows the ways of the heart.",
+   "antara_spot_bol": "sun ri sakhi",
+   "antara_sam_word": "sakhi",
+   "meaning": "Tell me, dear friend, what can I do? How the days pass in the company of my beloved — only you truly know his ways.",
    "antara_start": 900.0,
+   "antara_end": 1048.0,
    "line_occurrences": [
     {
      "start": 95.61,
@@ -216,10 +226,11 @@
     },
     {
      "start": 900.27,
-     "end": 907.41,
+     "end": 903.945,
      "part": "antara",
      "line_idx": 0,
-     "score": 0.448
+     "score": 0.591,
+     "sam": 902.945
     },
     {
      "start": 1048.27,
@@ -428,7 +439,7 @@
    "stats": {
     "sams_checked": 90,
     "detected": 26,
-    "line_detected": 30,
+    "line_detected": 29,
     "rejected_template": 2,
     "rescued_template": 0,
     "median_detected_score": 0.545,
@@ -440,6 +451,10 @@
     {
      "text": "Chhedo na nind jaaye mori",
      "dev": "छेड़ो न नींद जाये मोरी"
+    },
+    {
+     "text": "Jhaanjharwaa jhanake mori",
+     "dev": "झाँझरवा झनके मोरी"
     }
    ],
    "antara": [
@@ -448,12 +463,13 @@
      "dev": "थारे कारन नहाई धोई, मोतियन माँग भरी मैं"
     },
     {
-     "text": "Kaun sautan sang nehaa lagaaye aaye ho balmaa",
-     "dev": "कौन सौतन संग नेहा लगाये आये हो बलमा"
+     "text": "Kaun sautan sang nehaa lagaaye, aaye ho garuwaa balmaa",
+     "dev": "कौन सौतन संग नेहा लगाये, आये हो गरुवा बलमा"
     }
    ],
-   "meaning": "Do not tease me lest my sleep be broken; for your sake I bathed and adorned my parting with pearls — with which rival have you lingered in love before coming home, O beloved?",
+   "meaning": "Do not tease me lest my sleep be broken and my anklets jingle; for your sake I bathed and adorned my parting with pearls — with which rival have you lingered in love before coming home, O beloved?",
    "antara_start": 1386.0,
+   "antara_end": 1702.0,
    "line_occurrences": [
     {
      "start": 1269.75,
@@ -543,11 +559,11 @@
      "sam": 1412.093
     },
     {
-     "start": 1423.59,
-     "end": 1426.81,
+     "start": 1431.49,
+     "end": 1437.57,
      "part": "antara",
      "line_idx": 1,
-     "score": 0.462
+     "score": 0.604
     },
     {
      "start": 1438.99,
@@ -619,13 +635,6 @@
      "line_idx": 0,
      "score": 0.406,
      "sam": 1671.698
-    },
-    {
-     "start": 1686.31,
-     "end": 1692.55,
-     "part": "antara",
-     "line_idx": 1,
-     "score": 0.598
     },
     {
      "start": 1696.05,

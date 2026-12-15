@@ -4,7 +4,7 @@
   {
    "laya": "vilambit",
    "taal": "jhoomra",
-   "start": 46,
+   "start": 40,
    "end": 2246,
    "mukhda": "E karam karo, kripal dayal",
    "sam_word": "karo",
@@ -29,9 +29,9 @@
    "occurrences": [
     {
      "sam": 48.059,
-     "start": 46.0,
+     "start": 43.85,
      "end": 49.059,
-     "score": 0.331
+     "score": 0.499
     },
     {
      "sam": 113.935,
@@ -228,16 +228,16 @@
     "line_detected": 44,
     "rejected_template": 0,
     "rescued_template": 2,
-    "median_detected_score": 0.432,
-    "median_all_score": 0.421
+    "median_detected_score": 0.434,
+    "median_all_score": 0.429
    },
    "line_occurrences": [
     {
-     "start": 46.0,
+     "start": 43.85,
      "end": 49.059,
      "part": "sthayi",
      "line_idx": 0,
-     "score": 0.331,
+     "score": 0.499,
      "sam": 48.059
     },
     {
@@ -608,6 +608,7 @@
     }
    ],
    "antara_start": 2332.0,
+   "antara_end": 2410.0,
    "meaning": "Drut Teentaal tarana with a Persian couplet by Hazrat Amir Khusrau as the antara (explained in Hindi by Amit Mukherjee at 39:20): \"Every night I lie fallen around the courtyard of your dwelling; every day I cry out in sighs and yearning for you.\"",
    "occurrences": [
     {
@@ -1268,7 +1269,7 @@
   {
    "laya": "drut",
    "taal": "teentaal",
-   "start": 2776,
+   "start": 2772,
    "end": 2824,
    "mukhda": "Dere na deem tanom, tadiyana re tadani",
    "sam_word": "tadiyana",
