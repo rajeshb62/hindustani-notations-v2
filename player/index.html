@@ -153,8 +153,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
    5) slow, tender exhale — 1.8x slower than the lift — settling softly over "Wah!" (0.72 -> 1.48 s, f18-f28)
    6) motionless stillness (1.48 -> 2.10 s) and a peaceful dissolve in place. */
 .wah-pop .hand-wrap{will-change:transform;transform-origin:56% 96%;filter:drop-shadow(0 0 18px rgba(255,210,122,.46))}
-.wah-pop .hand{display:block;width:82px;height:102px;overflow:visible;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.62) 80%,transparent 95%);mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.62) 80%,transparent 95%)}
-.wah-pop span{animation:wahWord 2.65s ease-out forwards;margin-top:4px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;line-height:1.05;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
+.wah-pop .hand{display:block;width:82px;height:102px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.62) 80%,transparent 95%);mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.62) 80%,transparent 95%)}
+.wah-pop span{animation:wahWord 2.65s ease-out forwards;margin-top:4px;white-space:nowrap;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;line-height:1.05;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
 @keyframes wahLife{0%{opacity:0}7%{opacity:1}79%{opacity:1}100%{opacity:0}}
 @keyframes wahWord{0%,13%{opacity:0;transform:translate3d(2px,8px,0);text-shadow:0 0 10px rgba(255,210,122,.25),0 2px 10px rgba(8,7,15,.85)}24%,27%{opacity:1;transform:translate3d(5px,-6px,0);text-shadow:0 0 24px rgba(255,216,138,.68),0 2px 12px rgba(8,7,15,.9)}56%,100%{opacity:1;transform:translate3d(0,2px,0);text-shadow:0 0 16px rgba(255,210,122,.46),0 2px 12px rgba(8,7,15,.85)}}
 @media (prefers-reduced-motion:reduce){
@@ -3082,19 +3082,20 @@ function renderWahs(){
   $('wah').title = `W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest` + (wahs.length ? ` · ${wahs.length} on this recording` : '');
 }
 let wahLastPop = null;   // the hand most recently sent up: {el, at, n}
-const WAH_JOIN_MS = 1400;
+const WAH_JOIN_MS = 2000, WAH_JOIN_REDUCED_MS = 900;
+const wahReducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function wahBurst(own = true, n = 1){
   if(own){
     const btn = $('wah'); btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
     try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
-    // A Wah! at a moment whose hand is still rising (someone's earlier Wah! replaying, or your own
+    // A Wah! at a moment whose hand is still visible (someone's earlier Wah! replaying, or your own
     // a moment ago) joins it as "Wah! ×n" rather than sending up a second hand beside it.
-    const last = wahLastPop;
-    if(last && last.el.isConnected && performance.now() - last.at < WAH_JOIN_MS){
+    const last = wahLastPop, reduced = wahReducedMotion();
+    if(last && last.el.isConnected && performance.now() - last.at < (reduced ? WAH_JOIN_REDUCED_MS : WAH_JOIN_MS)){
       last.n += 1;
       const word = last.el.querySelector('span');
       word.textContent = `Wah! ×${last.n}`;
-      if(word.animate) word.animate([{scale: 1}, {scale: 1.18}, {scale: 1}], {duration: 320, easing: 'ease-out'});
+      if(!reduced && word.animate) word.animate([{scale: 1}, {scale: 1.18}, {scale: 1}], {duration: 320, easing: 'ease-out'});
       return;
     }
   }
@@ -3160,7 +3161,7 @@ function wahLine(pts){   // open Catmull-Rom through the points
   }
   return d;
 }
-function wahArcAt(t){   // C1-smooth Catmull-Rom evaluation of the measured video arm-arc
+function wahArcAt(t){   // Piecewise Catmull-Rom interpolation of the measured video arm-arc
   const A = WAH_ARC, m = A.length - 1;
   if(t <= A[0][0]) return [A[0][1], A[0][2], A[0][3]];
   if(t >= A[m][0]) return [A[m][1], A[m][2], A[m][3]];
@@ -3220,7 +3221,7 @@ function wahMorph(wrap, svg){
       el.setAttribute('stroke-opacity', op.toFixed(2));
     }
   };
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ draw(Math.max(last.t, arcEnd)); return; }
+  if(wahReducedMotion()){ draw(Math.max(last.t, arcEnd)); return; }
   const t0 = performance.now();
   const stopT = Math.max(last.t, arcEnd) + 0.05;
   const step = now => {
