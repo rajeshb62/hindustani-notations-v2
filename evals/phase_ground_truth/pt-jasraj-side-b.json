@@ -1885,13 +1885,6 @@
         "note": "Smooth 0.74s upward glide from g to M in student's 'nanadi'."
       },
       {
-        "start": 1401.23,
-        "end": 1401.59,
-        "dir": "down",
-        "span_c": 288,
-        "note": "Smooth downward glide off komal Dha exiting sustained 'de-' andolan."
-      },
-      {
         "start": 1402.44,
         "end": 1402.79,
         "dir": "up",
@@ -2046,13 +2039,6 @@
         "note": "Smooth upward glide from R to M in student's echo before no-voice gap."
       },
       {
-        "start": 1511.42,
-        "end": 1511.78,
-        "dir": "down",
-        "span_c": 478,
-        "note": "Smooth downward glide from M to S/r in student's 'nanadi'."
-      },
-      {
         "start": 1518.31,
         "end": 1518.74,
         "dir": "up",
@@ -2086,13 +2072,6 @@
         "dir": "up",
         "span_c": 599,
         "note": "Smooth 0.44s upward glide from g to n into sustained 'de-e-e'."
-      },
-      {
-        "start": 1541.5,
-        "end": 1541.85,
-        "dir": "down",
-        "span_c": 417,
-        "note": "Smooth downward glide from P to G on 'de-khat' right at Sam."
       },
       {
         "start": 1542.63,
@@ -3448,14 +3427,8 @@
         "note": "Mandra saptak Abiri Todi signature descent n.-D.-d.-P.-M. in alap"
       },
       {
-        "start": 1160.67,
-        "end": 1161.75,
-        "phrase": "n-D-d-P-M",
-        "note": "Abiri Todi n-D-d-P-M movement on 'apne' in sthayi"
-      },
-      {
         "start": 1182.57,
-        "end": 1183.46,
+        "end": 1183.81,
         "phrase": "d-P-M-g-R",
         "note": "Expressive descending Abiri Todi cadence d-P-M-G-g-R on 'dekhat'"
       },
@@ -3467,7 +3440,7 @@
       },
       {
         "start": 1206.85,
-        "end": 1208.43,
+        "end": 1208.76,
         "phrase": "n-S-R-G-M-P",
         "note": "Clean ascending Abiri Todi signature n.-S-R-g-G-M-P on 'nanadi'"
       },
@@ -3699,7 +3672,7 @@
           843.4,
           844.7
         ],
-        "note": "Added: closing 3-part bol tihai ('baras ughar / baras ughar / baras ughar gayo...') concluding Raga Gujari Todi Drut Ektaal onto final tabla Sam at 845.75s before the sustained closing Taar Sa'"
+        "note": "Added: closing 3-part bol tihai ('baras ughar / baras ughar / baras ughar gayo...') concluding Raga Gujari Todi Drut Ektaal at 845.75s (~half-cycle past extrapolated grid Sam 844.4s where tabla settles into the sustained closing Taar Sa')."
       }
     ]
   },

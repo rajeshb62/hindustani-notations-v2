@@ -1001,12 +1001,6 @@
         "span_c": 367
       },
       {
-        "start": 442.49,
-        "end": 443.16,
-        "dir": "down",
-        "span_c": 505
-      },
-      {
         "start": 444.6,
         "end": 444.89,
         "dir": "down",
@@ -1209,12 +1203,6 @@
         "end": 677.27,
         "dir": "up",
         "span_c": 347
-      },
-      {
-        "start": 679.92,
-        "end": 680.31,
-        "dir": "down",
-        "span_c": 484
       },
       {
         "start": 693.65,
@@ -1449,12 +1437,6 @@
         "end": 1125.75,
         "dir": "down",
         "span_c": 576
-      },
-      {
-        "start": 1161.3,
-        "end": 1161.97,
-        "dir": "up",
-        "span_c": 577
       },
       {
         "start": 1169.72,
@@ -1832,7 +1814,7 @@
       "bol_taan": 3
     },
     "events": {
-      "meend": 145,
+      "meend": 142,
       "andolan": 9,
       "gamak": 14,
       "pakad": 25,

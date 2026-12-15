@@ -816,9 +816,9 @@
       },
       {
         "start": 312.4,
-        "end": 312.88,
+        "end": 312.79,
         "dir": "down",
-        "span_c": 540,
+        "span_c": 515,
         "note": "Downward vocal glide g/R->S->D. on 'Kaase' approaching Sam"
       },
       {
@@ -1599,25 +1599,11 @@
         "note": "Slow 1.09s expressive downward glide R'->D on 'Aa...'."
       },
       {
-        "start": 1369.44,
-        "end": 1369.86,
-        "dir": "up",
-        "span_c": 304,
-        "note": "Smooth upward glide D->S' on 'Man ki'."
-      },
-      {
         "start": 1372.66,
         "end": 1373.53,
         "dir": "down",
         "span_c": 555,
         "note": "Expressive 0.87s downward glide R'->D on 'bipataa'."
-      },
-      {
-        "start": 1375.18,
-        "end": 1375.62,
-        "dir": "up",
-        "span_c": 304,
-        "note": "Smooth upward glide D->S' on repeated 'Man ki'."
       },
       {
         "start": 1417.73,
@@ -1646,13 +1632,6 @@
         "dir": "down",
         "span_c": 319,
         "note": "Slow 1.15s downward glide S'->D on sustained 'bipataa'."
-      },
-      {
-        "start": 1433.17,
-        "end": 1433.65,
-        "dir": "down",
-        "span_c": 299,
-        "note": "Smooth downward glide M->R through komal ga in pre-Antara cadence."
       },
       {
         "start": 1443.52,
@@ -1998,25 +1977,11 @@
         "note": "Smooth upward vocal glide N./S->R on bandish 'kaase' approaching Sam (1924.30)"
       },
       {
-        "start": 1926.81,
-        "end": 1927.23,
-        "dir": "up",
-        "span_c": 320,
-        "note": "Smooth upward glide D.->S on repeated bandish mukhda 'kaase'"
-      },
-      {
         "start": 1942.5,
         "end": 1942.8,
         "dir": "up",
         "span_c": 434,
         "note": "Upward mandra glide D.->R emerging from sustained D. andolan in slow sargam"
-      },
-      {
-        "start": 1943.65,
-        "end": 1944.27,
-        "dir": "up",
-        "span_c": 504,
-        "note": "Broad expressive upward mandra glide D.->R in slow mandra sargam"
       },
       {
         "start": 1953.93,
@@ -2038,13 +2003,6 @@
         "dir": "down",
         "span_c": 512,
         "note": "Expressive slow downward glide R->D. in mandra/madhya sargam"
-      },
-      {
-        "start": 1979.93,
-        "end": 1980.23,
-        "dir": "up",
-        "span_c": 395,
-        "note": "Smooth upward vocal scoop S->g into 'Ga-Ma'"
       },
       {
         "start": 1987.27,
@@ -2131,25 +2089,11 @@
         "note": "Matching smooth downward slide S'->D during high-register bol_taan"
       },
       {
-        "start": 2175.03,
-        "end": 2175.34,
-        "dir": "down",
-        "span_c": 461,
-        "note": "Swift expressive downward glide R'->D on 'dukhwa' diving into 'kaase kahun'"
-      },
-      {
         "start": 2179.45,
         "end": 2179.84,
         "dir": "down",
         "span_c": 313,
         "note": "Smooth downward vocal glide M->g->R on bandish 'kaase'"
-      },
-      {
-        "start": 2238.88,
-        "end": 2239.21,
-        "dir": "up",
-        "span_c": 290,
-        "note": "Expressive upward glide S'->R'->g' on soaring taar 'Ae man' climax"
       },
       {
         "start": 2247.86,
@@ -2355,10 +2299,10 @@
         "note": "Smooth ascending glide R->M on '-kar' following the tihai (#365)."
       },
       {
-        "start": 2563.35,
+        "start": 2563.38,
         "end": 2563.74,
         "dir": "down",
-        "span_c": 401,
+        "span_c": 185,
         "note": "Smooth downward vocal glide (R->D.) on 'Pinaakdhar'; matches contour down (-426c)."
       },
       {
@@ -2419,9 +2363,9 @@
       },
       {
         "start": 2719.97,
-        "end": 2720.39,
+        "end": 2720.2,
         "dir": "down",
-        "span_c": 292,
+        "span_c": 302,
         "note": "Smooth downward glide (M->R) on 'Shankar' closing the laykari bol-taan; matches contour down (-281c)."
       },
       {
@@ -3227,14 +3171,14 @@
       {
         "start": 2830.8,
         "end": 2833.45,
-        "sam": 2832.8,
+        "sam": 2832.42,
         "period_s": 0.65,
         "pulses": [
           2830.85,
           2831.5,
           2832.15
         ],
-        "note": "Grand closing finale 3-part sargam tihai ('Ga Ga Re Ga Re Sa' x3) crashing onto the final Sam resolution at 2832.80 (slight cadence ritardando past extrapolated grid Sam 2832.42) to end the performance."
+        "note": "Grand closing finale 3-part sargam tihai ('Ga Ga Re Ga Re Sa' x3) crashing onto final Sam 2832.42 (matching sam.json and the tabla Dha peak) with tonic Sa held through 2833.45s."
       }
     ]
   },

@@ -916,13 +916,6 @@
         "note": "Smooth upward D./P.->S glide opening 'Aaa---' phrase"
       },
       {
-        "start": 442.49,
-        "end": 443.16,
-        "dir": "down",
-        "span_c": 505,
-        "note": "Slow expressive Mandra S->P. downward meend in alap"
-      },
-      {
         "start": 444.6,
         "end": 444.89,
         "dir": "down",
@@ -1159,13 +1152,6 @@
         "dir": "up",
         "span_c": 347,
         "note": "Deep, rich mandra-saptak upward glide N.->R on sustained 'la' of 'malaniyaa'."
-      },
-      {
-        "start": 679.92,
-        "end": 680.31,
-        "dir": "down",
-        "span_c": 484,
-        "note": "Smooth downward glide M->R on sustained vowel closing the mandra phrase."
       },
       {
         "start": 693.65,
@@ -1439,13 +1425,6 @@
         "dir": "down",
         "span_c": 576,
         "note": "Dramatic downward glide S'->P on sustained upper-octave 'E ri' into pakad"
-      },
-      {
-        "start": 1161.3,
-        "end": 1161.97,
-        "dir": "up",
-        "span_c": 577,
-        "note": "Soaring upward sweep N->M' on 'piyaa' at the Antara melodic climax"
       },
       {
         "start": 1169.72,

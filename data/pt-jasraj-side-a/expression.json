@@ -93,7 +93,7 @@
     },
     {
       "start": 498.24,
-      "end": 503.74,
+      "end": 503.84,
       "type": "bol_taan",
       "label": "Bol-Taan",
       "parent": "taan",
@@ -605,6 +605,14 @@
     },
     {
       "start": 1680.69,
+      "end": 1693.33,
+      "type": "bol_taan",
+      "label": "Bol-Taan",
+      "parent": "taan",
+      "conf": 1.0
+    },
+    {
+      "start": 1694.65,
       "end": 1725.1,
       "type": "bol_taan",
       "label": "Bol-Taan",
@@ -1903,24 +1911,6 @@
         "span_c": 404
       },
       {
-        "start": 1528.75,
-        "end": 1529.04,
-        "dir": "up",
-        "span_c": 292
-      },
-      {
-        "start": 1537.81,
-        "end": 1538.35,
-        "dir": "down",
-        "span_c": 717
-      },
-      {
-        "start": 1548.75,
-        "end": 1549.21,
-        "dir": "down",
-        "span_c": 579
-      },
-      {
         "start": 1565.98,
         "end": 1566.26,
         "dir": "down",
@@ -1997,12 +1987,6 @@
         "end": 1636.85,
         "dir": "down",
         "span_c": 673
-      },
-      {
-        "start": 1638.69,
-        "end": 1639.14,
-        "dir": "down",
-        "span_c": 326
       },
       {
         "start": 1640.33,
@@ -3187,10 +3171,10 @@
       "sargam": 4,
       "sargam_taan": 8,
       "taan": 17,
-      "bol_taan": 16
+      "bol_taan": 17
     },
     "events": {
-      "meend": 266,
+      "meend": 262,
       "andolan": 13,
       "gamak": 48,
       "pakad": 52,
