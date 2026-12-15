@@ -136,31 +136,31 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #wah:hover{background:rgba(255,210,122,.16)}
 /* A Wah! is for something heard: only while the track plays */
 #wah:disabled{opacity:.32;cursor:default;background:rgba(17,15,27,.6)}
-#wah svg{width:20px;height:20px;transform-origin:18% 92%}
+#wah svg{width:22px;height:22px;margin:-1px 0;transform-origin:48% 100%}
 #bandish-line{max-width:min(86vw,calc(100% - 240px))}
-#wah.hit svg{animation:wahFlick .5s ease}
-@keyframes wahFlick{0%{transform:rotate(0)}35%{transform:translateY(-2px) rotate(-16deg)}70%{transform:rotate(10deg)}100%{transform:rotate(0)}}
+#wah.hit svg{animation:wahLift .6s ease-out}
+@keyframes wahLift{0%{transform:translateY(0) rotate(0) scale(1)}38%{transform:translateY(-2.5px) rotate(-6deg) scale(1.05)}100%{transform:translateY(0) rotate(0) scale(1)}}
 #wah-marks{position:absolute;left:0;right:0;top:-12px;height:6px;z-index:2;pointer-events:none}
 .wahm{position:absolute;top:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px rgba(255,210,122,.7);opacity:.8;cursor:pointer;pointer-events:auto;transition:transform .12s,opacity .12s}
 .wahm:hover{opacity:1;transform:scale(1.5)}
 #wah-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-.wah-pop{position:absolute;bottom:16%;width:120px;margin-left:-60px;display:flex;flex-direction:column;align-items:center;color:var(--amber);animation:wahRise 1.65s linear forwards}
-/* The gesture, from the final phase of the listener's video of a Wah!: the hand enters already
-   fanned open (thumb between middle and index finger) and swings back into the pose of the
-   listener's photo, which the button shows (wrist tilted back, fingers fanned toward the singer,
-   thumb tucked). The hand morphs across those final keyframes over 0.56 s (wahMorph, JS) while
-   rising steadily and turning gently (wahRise, wahTurn), with the thumb crease fading in as the
-   thumb tucks. "Wah!" arrives once the hand has risen and landed (~0.79 s of 1.65 s), holds,
-   and fades out as it finishes rising. */
-.wah-pop .hand{width:90px;height:76px;overflow:hidden;filter:drop-shadow(0 0 18px rgba(255,210,122,.45));transform-origin:33% 100%;animation:wahTurn 1.65s ease-out forwards}
-.wah-pop span{animation:wahWord 1.65s ease-out forwards;margin-top:2px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
-@keyframes wahRise{0%{opacity:0;transform:translateY(34px) scale(.91)}7%{opacity:1;transform:translateY(27px) scale(.95)}48%{transform:translateY(-18px) scale(1)}79%{opacity:1;transform:translateY(-32px) scale(1.01)}100%{opacity:0;transform:translateY(-44px) scale(1.02)}}
-@keyframes wahTurn{0%{transform:translateY(7px) rotate(-10deg) scale(.96)}40%{transform:translateY(0) rotate(1deg) scale(1)}50%{transform:rotate(0) scale(1)}100%{transform:rotate(0) scale(1.02)}}
-@keyframes wahWord{0%,48%{opacity:0;transform:scale(.8)}60%{opacity:1;transform:scale(1.08)}70%,100%{opacity:1;transform:scale(1)}}
+.wah-pop{position:absolute;bottom:16%;width:132px;margin-left:-66px;display:flex;flex-direction:column;align-items:center;color:var(--amber);animation:wahLife 2.65s linear forwards}
+/* Clean luminous-amber visual style driven by the exact human arm-arc & palm turn of the video:
+   1) brief quiet breath-dip with slightly side-turned hand (0 -> 0.12 s, f07-f08)
+   2) palm flips open toward us and scoops gently outward (0.12 -> 0.24 s, f09-f10)
+   3) buoyant upward arc into the tall cupped crest as "Wah!" warms into voice (0.24 -> 0.58 s, f11-f16)
+   4) weightless suspension at zenith (0.58 -> 0.72 s, f16-f17)
+   5) slow, tender exhale — 1.8x slower than the lift — settling softly over "Wah!" (0.72 -> 1.48 s, f18-f28)
+   6) motionless stillness (1.48 -> 2.10 s) and a peaceful dissolve in place. */
+.wah-pop .hand-wrap{will-change:transform;transform-origin:56% 96%;filter:drop-shadow(0 0 18px rgba(255,210,122,.46))}
+.wah-pop .hand{display:block;width:82px;height:102px;overflow:visible;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.62) 80%,transparent 95%);mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.62) 80%,transparent 95%)}
+.wah-pop span{animation:wahWord 2.65s ease-out forwards;margin-top:4px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:2rem;line-height:1.05;text-shadow:0 0 18px rgba(255,210,122,.5),0 2px 12px rgba(8,7,15,.85)}
+@keyframes wahLife{0%{opacity:0}7%{opacity:1}79%{opacity:1}100%{opacity:0}}
+@keyframes wahWord{0%,13%{opacity:0;transform:translate3d(2px,8px,0);text-shadow:0 0 10px rgba(255,210,122,.25),0 2px 10px rgba(8,7,15,.85)}24%,27%{opacity:1;transform:translate3d(5px,-6px,0);text-shadow:0 0 24px rgba(255,216,138,.68),0 2px 12px rgba(8,7,15,.9)}56%,100%{opacity:1;transform:translate3d(0,2px,0);text-shadow:0 0 16px rgba(255,210,122,.46),0 2px 12px rgba(8,7,15,.85)}}
 @media (prefers-reduced-motion:reduce){
-  .wah-pop,.wah-pop span,.wah-pop .hand,#wah.hit svg{animation:none}
-  .wah-pop{animation:wahFade 1.4s ease forwards}
-  @keyframes wahFade{0%,60%{opacity:1}100%{opacity:0}}
+  .wah-pop,.wah-pop span,#wah.hit svg{animation:none}
+  .wah-pop{animation:wahFade 1.5s ease forwards}
+  @keyframes wahFade{0%,62%{opacity:1}100%{opacity:0}}
 }
 #wah-toast{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-radius:999px;border:1px solid rgba(255,210,122,.35);background:rgba(17,15,27,.94);color:var(--text);font-size:.76rem;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 #wah-toast.on{display:flex}
@@ -280,17 +280,11 @@ body.menu-open #menu-sheet{display:block}
 </head>
 <body>
 <canvas id="ambient-bg" aria-hidden="true"></canvas>
-<!-- Wah! hands, traced by hand from the listener's photos of the gesture.
-     i-wah (the button): the hand raised toward the singer, wrist tilted back, fingers fanned,
-     thumb tucked across the palm (the dark line: its top edge). Drawn a little bolder than the photo so it
-     reads at 20 px without its "Wah!" label.
-     The hand rising over the stage ends in the same pose. It morphs across the final opening
-     keyframes traced from the listener's video (WAH_KEYS, wahMorph): already fanned open with
-     the thumb between the middle and index fingers, tilting back into this pose as the thumb
-     tucks and its crease fades in.
-     (A side-on trace with the fingers fanned wide read as a shrub or fountain.) -->
+<!-- Wah! hands: the clean luminous-amber silhouette style of the original Wah! icon and
+     animation, expressing the new video's three-quarter cupped upright hand (pinky, ring and
+     middle gathered gently, index clearly parted, thumb sweeping open). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-wah" viewBox="0 0 64 64"><path fill="currentColor" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" d="M3.9 58.1C3.4 57.6 4.0 57.3 4.2 55.5C4.4 53.8 4.7 49.6 5.0 47.4C5.4 45.2 5.7 43.8 6.2 42.3C6.8 40.9 7.7 39.5 8.6 38.5C9.5 37.5 10.4 37.1 11.6 36.3C12.9 35.5 14.8 34.7 16.2 33.7C17.5 32.8 19.5 32.2 19.7 30.7C20.0 29.2 18.5 26.5 17.7 24.6C16.9 22.7 15.9 20.7 15.2 19.0C14.4 17.4 13.5 15.7 13.3 14.8C13.2 13.8 13.8 13.4 14.2 13.2C14.5 13.1 15.0 13.0 15.7 13.7C16.4 14.5 17.3 16.5 18.2 18.0C19.1 19.6 20.2 21.5 21.3 23.1C22.4 24.6 24.0 27.4 24.8 27.4C25.6 27.4 25.7 24.8 25.8 23.1C25.9 21.3 25.4 19.0 25.3 17.0C25.2 15.0 25.2 12.6 25.3 10.9C25.4 9.2 25.5 7.7 25.8 6.9C26.1 6.0 26.7 5.9 27.1 5.8C27.6 5.8 28.2 5.6 28.6 6.7C28.9 7.7 29.1 10.0 29.4 11.9C29.7 13.8 30.0 16.1 30.4 18.0C30.7 19.9 31.1 21.6 31.4 23.1C31.7 24.6 31.9 27.0 32.4 26.9C32.9 26.8 33.6 24.1 34.4 22.6C35.3 21.1 36.5 19.4 37.5 18.0C38.4 16.6 39.2 15.3 40.0 14.0C40.8 12.6 41.4 10.9 42.0 9.9C42.7 8.9 43.2 8.2 43.8 8.1C44.3 7.9 45.2 8.2 45.4 8.9C45.5 9.6 45.0 11.1 44.6 12.4C44.1 13.8 43.2 15.5 42.5 17.0C41.9 18.5 41.0 19.8 40.5 21.6C40.0 23.3 38.8 26.5 39.5 27.3C40.2 28.1 43.1 26.9 44.6 26.4C46.1 25.9 47.3 25.2 48.6 24.5C50.0 23.8 51.3 23.1 52.7 22.5C54.0 21.8 55.6 20.9 56.7 20.4C57.9 20.0 58.9 19.5 59.6 19.6C60.2 19.7 60.7 20.5 60.7 21.0C60.6 21.6 59.9 22.1 59.3 22.7C58.6 23.2 57.8 23.7 56.7 24.5C55.6 25.3 54.0 26.6 52.7 27.5C51.3 28.5 49.8 29.2 48.6 30.0C47.4 30.7 46.6 31.3 45.6 32.0C44.6 32.7 43.7 33.5 42.5 34.2C41.4 35.0 39.8 35.8 38.5 36.7C37.1 37.5 35.8 38.2 34.4 39.2C33.1 40.2 31.7 41.6 30.4 42.8C29.0 44.0 27.7 45.2 26.3 46.4C25.0 47.6 23.4 48.9 22.3 49.9C21.1 51.0 20.2 51.6 19.5 52.5C18.9 53.4 18.5 54.6 18.2 55.5C17.9 56.5 18.5 57.6 17.9 58.1C17.3 58.5 15.6 58.2 14.5 58.3C13.3 58.3 12.1 58.4 10.9 58.4C9.7 58.4 8.5 58.3 7.4 58.3C6.2 58.2 4.4 58.5 3.9 58.1Z"/><path fill="none" stroke="rgba(8,7,15,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M23.1 34.1C23.4 33.8 24.5 32.8 25.3 32.2C26.1 31.6 26.8 31.2 27.6 30.7C28.5 30.2 29.2 29.5 30.4 29.1C31.5 28.6 33.1 28.2 34.4 27.8C35.7 27.5 37.2 27.2 38.2 27.1C39.2 27.1 40.0 27.5 40.3 27.5"/></symbol>
+<symbol id="i-wah" viewBox="0 0 64 64"><path fill="currentColor" d="M24.2 68.0C21.1 66.7 22.8 63.1 22.1 60.4C21.4 57.8 21.2 54.9 20.2 52.1C19.2 49.2 17.0 46.4 16.2 43.4C15.3 40.5 15.4 37.3 15.2 34.4C15.0 31.5 15.2 28.5 15.2 25.8C15.2 23.1 15.0 19.6 15.4 18.3C15.8 17.0 17.2 17.5 17.7 18.1C18.2 18.7 18.4 20.8 18.7 21.9C18.9 23.0 19.3 25.9 19.2 24.8C19.2 23.7 18.4 18.3 18.3 15.6C18.2 12.9 18.2 9.9 18.7 8.7C19.1 7.5 20.4 7.9 21.0 8.5C21.5 9.1 21.5 11.0 21.7 12.1C22.0 13.3 22.2 15.7 22.3 15.2C22.4 14.8 22.3 11.1 22.5 9.4C22.7 7.8 22.7 6.1 23.3 5.4C23.8 4.8 25.2 4.0 25.8 5.6C26.3 7.2 26.1 11.6 26.3 15.0C26.6 18.5 26.8 26.0 27.3 26.3C27.8 26.7 28.8 19.8 29.4 16.9C30.0 14.0 30.4 10.1 31.1 8.9C31.8 7.6 33.2 7.7 33.6 9.4C34.0 11.1 33.6 15.8 33.6 19.0C33.7 22.2 33.3 26.0 34.0 28.6C34.7 31.3 36.3 34.9 37.7 35.2C39.1 35.5 40.7 32.1 42.5 30.6C44.2 29.0 47.0 26.1 48.0 25.8C49.1 25.4 49.4 26.8 48.8 28.6C48.2 30.5 45.5 34.0 44.2 36.7C42.8 39.5 42.0 42.5 40.7 45.2C39.5 47.8 36.9 50.2 36.5 52.8C36.1 55.5 37.7 58.4 38.4 60.9C39.2 63.4 43.3 66.8 40.9 68.0C38.6 69.2 27.4 69.3 24.2 68.0Z"/><g fill="none" stroke="rgba(8,7,15,.44)" stroke-linecap="round"><path stroke-width="1.6" d="M36.5 36.7C35.7 37.5 33.0 39.7 31.9 41.5C30.8 43.3 30.1 45.3 29.8 47.3C29.4 49.2 29.8 52.1 29.8 53.0"/><path stroke-width="1.25" d="M19.2 24.8C19.3 25.6 19.4 28.1 19.6 29.6C19.8 31.1 20.1 32.6 20.4 33.8C20.7 35.0 21.2 36.4 21.3 36.9"/><path stroke-width="1.25" d="M22.3 15.2C22.4 16.4 22.8 20.1 23.1 22.3C23.3 24.5 23.6 26.6 23.8 28.5C24.1 30.3 24.5 32.6 24.6 33.4"/></g></symbol>
 </svg>
 <div id="app">
   <div id="hdr">
@@ -3088,7 +3082,7 @@ function renderWahs(){
   $('wah').title = `W: Wah! for what the singer is doing right now (while the track plays) · ⇧W removes the nearest` + (wahs.length ? ` · ${wahs.length} on this recording` : '');
 }
 let wahLastPop = null;   // the hand most recently sent up: {el, at, n}
-const WAH_JOIN_MS = 1250;
+const WAH_JOIN_MS = 1400;
 function wahBurst(own = true, n = 1){
   if(own){
     const btn = $('wah'); btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
@@ -3107,29 +3101,43 @@ function wahBurst(own = true, n = 1){
   const layer = $('wah-layer');
   const pop = document.createElement('div'); pop.className = 'wah-pop';
   pop.style.left = (50 + (Math.random() - 0.5) * 34) + '%';
-  pop.innerHTML = '<svg class="hand" viewBox="0 0 76 64" aria-hidden="true">'
-    // outlines thickened only a little (the 20 px button uses 3.2): the gaps between fingers stay open
-    + '<path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
-    + '<path class="thumb" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
-    + '<path class="lines" fill="none" stroke="rgba(8,7,15,.55)" stroke-width="2" stroke-linecap="round"/></svg><span>' + (n > 1 ? `Wah! ×${n}` : 'Wah!') + '</span>';
+  pop.innerHTML = '<div class="hand-wrap"><svg class="hand" viewBox="0 0 72 90" aria-hidden="true">'
+    + '<path class="palm-fill" fill="currentColor"/>'
+    + '<path class="c-thenar" fill="none" stroke="rgba(8,7,15,.36)" stroke-width="1.1" stroke-linecap="round"/>'
+    + '<path class="c-pr" fill="none" stroke="rgba(8,7,15,.34)" stroke-width="1" stroke-linecap="round"/>'
+    + '<path class="c-rm" fill="none" stroke="rgba(8,7,15,.32)" stroke-width="1" stroke-linecap="round"/>'
+    + '</svg></div><span>' + (n > 1 ? `Wah! ×${n}` : 'Wah!') + '</span>';
   pop.addEventListener('animationend', e => { if(e.target === pop) pop.remove(); });
   layer.appendChild(pop);
   while(layer.children.length > 6) layer.firstElementChild.remove();
   wahLastPop = {el: pop, at: performance.now(), n};
-  wahMorph(pop.querySelector('path'), pop.querySelector('.thumb'), pop.querySelector('.lines'));
+  wahMorph(pop.querySelector('.hand-wrap'), pop.querySelector('.hand'));
 }
-// Keyframes of the gesture's final opening phase (frame 26 of the listener's video, then the pose
-// from their photo that the button shows). In each, the hand (palm and four fingers: wrist, little,
-// ring, middle, index, wrist) and the thumb are separate outlines, matched point for point across
-// keyframes (fingertips and the dips between them line up):
-//   0.00 s fingers fanned open, the thumb between the middle and index fingers
-//   0.56 s the Wah! pose: wrist tilted back, fingers fanned toward the singer, thumb tucked
-// The crease between thumb and forefinger (and the thumb) are kept relative to the hand - the dip
-// between middle and index finger (outline point WAH_CD) and the wrist's centre, in that frame's
-// axes - so they travel and turn with the palm. Units of the pop's 76x64 frame.
-const WAH_KEYS = [{"t":0,"hand":[16.3,68.0,16.6,65.4,16.8,62.8,17.1,60.2,17.3,57.7,17.6,55.1,17.9,52.5,18.3,49.9,18.8,47.4,20.1,45.1,21.4,42.9,22.5,40.5,23.6,38.1,24.6,35.8,25.8,33.4,27.0,31.1,28.6,29.1,27.6,27.1,25.9,25.2,24.0,23.4,22.0,21.7,20.0,20.0,18.3,18.1,16.6,16.1,16.3,13.9,18.9,14.0,21.2,15.7,23.3,17.7,25.3,19.8,27.2,21.9,28.9,24.2,30.6,26.5,29.4,23.7,28.3,20.8,27.1,18.0,26.0,15.2,24.9,12.3,23.6,9.5,24.5,6.8,26.5,7.4,27.5,9.3,28.6,11.0,29.8,12.8,31.2,14.4,32.7,15.9,34.3,17.2,34.3,15.2,34.1,13.3,33.8,11.3,33.5,9.4,33.2,7.5,33.1,5.6,34.3,4.0,37.7,7.7,39.3,12.9,41.7,14.9,44.0,10.2,45.6,14.1,44.7,19.5,43.5,24.9,44.9,22.8,46.4,20.8,47.2,18.4,47.9,16.0,48.5,13.6,48.9,11.1,49.6,8.7,50.7,6.5,53.0,9.0,53.2,12.7,52.6,16.3,51.3,19.8,50.3,23.3,48.8,26.7,47.2,30.0,45.5,33.3,43.9,36.6,42.2,40.0,40.6,43.3,38.9,46.6,37.4,49.9,36.1,53.4,35.5,57.0,34.9,60.7,34.4,64.3,33.9,68.0],"thumb":[0.123,0.039,0.069,0.048,0.015,0.058,-0.038,0.072,-0.091,0.085,-0.144,0.098,-0.197,0.111,-0.251,0.118,-0.304,0.107,-0.272,0.064,-0.219,0.047,-0.165,0.034,-0.11,0.022,-0.056,0.009,-0.001,-0.003,0.033,0.001,0.067,0.005,0.1,0.014],"crease":[-0.282,0.087,-0.244,0.07,-0.201,0.055,-0.156,0.044,-0.112,0.033,-0.067,0.021,-0.018,0.011]},{"t":0.56,"hand":[17.8,68.0,18.0,65.5,18.3,63.0,18.5,60.6,18.8,58.1,19.0,55.6,19.3,53.1,19.5,50.6,20.0,48.2,20.6,45.8,21.7,43.6,23.0,41.4,24.9,39.9,27.0,38.5,29.1,37.3,31.2,36.0,33.1,34.3,33.7,32.4,32.9,30.0,32.1,27.6,31.1,25.4,30.1,23.1,29.1,20.8,28.1,18.5,28.6,16.3,30.6,17.6,31.9,19.8,33.2,22.0,34.5,24.2,35.9,26.3,37.5,28.3,39.1,30.3,39.8,27.2,39.9,24.1,39.7,21.0,39.6,17.8,39.6,14.6,39.9,11.5,41.4,9.0,43.0,11.3,43.5,14.4,44.0,17.5,44.5,20.6,45.1,23.7,45.8,26.8,46.6,29.8,47.9,27.0,49.4,24.3,51.2,21.7,52.8,19.0,54.4,16.4,55.8,13.6,57.8,11.2,59.1,13.2,58.3,16.1,57.1,18.8,55.9,21.6,54.7,24.3,54.1,27.2,53.6,30.2,56.4,29.7,59.2,29.0,61.9,27.8,64.4,26.5,67.0,25.2,69.6,23.9,72.3,22.9,74.5,24.0,71.9,26.5,69.0,28.6,66.1,30.7,63.1,32.5,60.1,34.5,57.1,36.6,54.1,38.5,51.1,40.4,48.1,42.4,45.4,44.8,42.7,47.1,40.0,49.5,37.3,51.9,34.7,54.3,32.9,57.3,32.5,60.8,32.3,64.4,32.2,68.0],"thumb":[0.354,0.142,0.311,0.115,0.268,0.088,0.225,0.062,0.184,0.032,0.144,0.001,0.104,-0.03,0.061,-0.057,0.011,-0.056,0.007,0.011,0.057,0.064,0.115,0.109,0.179,0.144,0.247,0.17,0.319,0.187,0.328,0.176,0.337,0.166,0.346,0.154],"crease":[-0.007,-0.016,0.013,0.024,0.072,0.078,0.143,0.13,0.204,0.155,0.259,0.174,0.319,0.187]}];
-const WAH_CD = 59;
-const WAH_PIVOT = [25.0, 83.0];
+// Keyframes in the clean luminous-amber style matching the emotional arc of the reference video:
+//   0.00-0.10 s slightly side-turned listening breath (f07-f08)
+//   0.22 s palm flips open wide toward us as it scoops outward (f09-f10)
+//   0.38 s buoyant upward sweep as outer fingers gather (f12)
+//   0.58-0.72 s tall cupped three-quarter crest suspended at zenith on "Wah!" (f16-f17)
+//   1.42 s slow, tender exhale into the softened poised hold (#i-wah, f28)
+const WAH_KEYS = [{"t":0.0,"t1":0.1,"hand":[56.5,92.0,46.8,72.5,36.6,53.7,29.6,46.4,24.6,38.7,18.4,31.6,14.2,26.1,15.8,24.5,19.9,28.5,23.4,33.0,18.8,24.7,16.1,18.2,18.0,17.2,22.2,23.6,26.2,30.4,23.1,21.2,21.3,13.5,23.4,12.9,26.9,21.3,31.0,29.7,30.6,20.6,30.2,12.5,32.5,12.6,34.3,21.9,36.2,30.6,39.7,34.3,41.3,28.3,42.6,20.9,44.9,22.5,46.0,32.3,46.4,42.0,46.5,51.1,56.2,69.5,66.8,92.0],"thenar":[39.3,36.7,37.4,41.6,37.8,47.3,39.6,52.4],"sep_pr":[23.4,33.0,24.7,35.7,26.1,38.2,27.4,40.3],"sep_rm":[26.2,30.4,27.5,33.0,28.8,35.9,29.9,38.2],"op":[0.16,0.0,0.0]},{"t":0.22,"hand":[56.0,92.0,45.5,72.0,35.3,54.4,27.7,47.0,22.7,39.0,16.1,31.8,11.7,26.2,13.9,24.4,18.5,28.4,22.1,33.0,17.7,24.4,15.3,17.6,17.9,16.4,22.1,23.0,26.1,30.0,23.7,20.4,22.7,12.2,25.5,11.4,28.5,20.2,32.3,29.0,33.3,19.2,34.1,10.6,36.9,10.6,37.7,20.4,38.7,29.6,42.5,33.4,45.5,26.8,48.3,18.8,50.9,20.4,50.7,30.8,49.7,41.2,48.3,51.0,57.0,68.5,68.5,92.0],"thenar":[41.5,36.0,38.3,41.4,37.9,47.4,39.3,52.8],"sep_pr":[22.1,33.0,23.3,35.8,24.7,38.4,25.9,40.6],"sep_rm":[26.1,30.0,27.3,32.8,28.5,35.8,29.5,38.2],"op":[0.32,0.0,0.0]},{"t":0.38,"hand":[41.5,92.0,35.0,72.0,28.6,55.0,23.2,46.8,20.8,37.8,19.4,29.0,19.0,22.0,21.2,21.4,22.6,25.0,23.6,27.2,21.0,19.4,21.0,12.4,23.4,12.0,24.6,17.4,25.4,20.0,25.0,13.4,25.8,7.4,28.4,7.4,29.4,16.4,31.0,27.0,32.8,18.2,34.4,10.4,37.0,10.8,37.4,20.6,38.4,30.8,42.6,37.4,46.8,32.8,51.4,27.8,53.2,30.0,49.8,38.4,47.2,47.0,43.4,55.6,48.0,71.5,55.5,92.0],"thenar":[41.6,39.0,37.4,44.4,35.8,50.4,36.2,56.2],"sep_pr":[23.6,27.2,24.2,32.0,25.0,36.4,26.2,39.8],"sep_rm":[25.4,20.0,26.4,26.4,27.4,32.2,28.4,37.0],"op":[0.56,0.38,0.34]},{"t":0.58,"t1":0.72,"hand":[31.0,92.0,28.0,73.0,25.0,56.2,21.4,47.4,21.0,38.2,22.2,29.8,23.0,23.4,24.8,23.2,25.5,24.8,25.7,25.8,25.2,18.4,25.8,12.4,27.6,12.2,28.1,13.6,28.2,14.8,28.5,9.6,29.4,5.6,31.8,5.8,32.4,15.8,32.8,28.2,35.2,18.4,37.0,10.4,39.6,11.2,39.6,21.6,39.8,32.6,43.6,40.4,48.4,36.2,54.4,32.2,55.2,35.0,50.4,43.0,46.6,50.8,41.4,57.6,43.2,73.0,47.5,92.0],"thenar":[42.4,41.8,37.4,46.6,35.2,52.4,35.2,58.0],"sep_pr":[25.7,25.8,25.6,31.4,26.2,36.4,27.0,40.0],"sep_rm":[28.2,14.8,28.8,22.8,29.4,30.0,30.2,36.0],"op":[0.88,0.78,0.7]},{"t":1.42,"hand":[35.5,92.0,30.0,73.0,25.4,55.8,21.2,46.8,20.2,37.4,20.2,28.4,20.4,20.6,22.8,20.4,23.8,24.4,24.4,27.4,23.4,17.8,23.8,10.6,26.2,10.4,27.0,14.2,27.6,17.4,27.8,11.4,28.6,7.2,31.2,7.4,31.8,17.2,32.8,29.0,35.0,19.2,36.8,10.8,39.4,11.4,39.4,21.4,39.8,31.4,43.6,38.2,48.6,33.4,54.4,28.4,55.2,31.4,50.4,39.8,46.8,48.6,42.4,56.6,45.5,72.5,52.0,92.0],"thenar":[42.4,39.8,37.6,44.8,35.4,50.8,35.4,56.8],"sep_pr":[24.4,27.4,24.8,32.4,25.6,36.8,26.6,40.0],"sep_rm":[27.6,17.4,28.4,24.8,29.2,31.2,30.0,36.4],"op":[0.86,0.64,0.56]}];
+// Asymmetric human arm-arc from the video (f07 -> f28): tiny anticipation dip -> outward palm-open
+// scoop -> buoyant upward arc -> weightless suspension -> slow 1.8x exhale -> motionless repose.
+const WAH_ARC = [
+  [0.00, -14.0,  42.0, -3.5],
+  [0.10, -15.5,  45.0, -4.5],
+  [0.18, -22.5,  35.5, -3.5],
+  [0.27, -21.0,  20.0, -1.5],
+  [0.37, -10.0,   1.5,  1.0],
+  [0.47,   3.5, -13.0,  3.0],
+  [0.58,  12.5, -20.5,  4.2],
+  [0.72,  13.2, -20.5,  4.0],
+  [0.86,  10.5, -16.5,  2.2],
+  [1.04,   5.8,  -9.8,  0.2],
+  [1.22,   2.0,  -3.6, -1.0],
+  [1.38,   0.4,  -0.8, -0.4],
+  [1.48,   0.0,   0.0,  0.0],
+];
+const WAH_PIVOT = [44.0, 102.0];
 function wahPath(pts){
   const n = pts.length / 2, P = k => { k = (k + n) % n; return [pts[2*k], pts[2*k+1]]; };
   let d = 'M' + pts[0].toFixed(1) + ' ' + pts[1].toFixed(1);
@@ -3152,16 +3160,26 @@ function wahLine(pts){   // open Catmull-Rom through the points
   }
   return d;
 }
-function wahWorld(loc, P){   // points kept relative to the hand -> points on outline P
-  const n = P.length / 2, wx = P[2 * WAH_CD], wy = P[2 * WAH_CD + 1];
-  let ax = (P[0] + P[2 * n - 2]) / 2 - wx, ay = (P[1] + P[2 * n - 1]) / 2 - wy;   // toward the wrist
-  const L = Math.hypot(ax, ay); ax /= L; ay /= L;
-  const out = [];
-  for(let k = 0; k < loc.length; k += 2) out.push(wx + L * (loc[k] * ax - loc[k+1] * ay), wy + L * (loc[k] * ay + loc[k+1] * ax));
-  return out;
+function wahArcAt(t){   // C1-smooth Catmull-Rom evaluation of the measured video arm-arc
+  const A = WAH_ARC, m = A.length - 1;
+  if(t <= A[0][0]) return [A[0][1], A[0][2], A[0][3]];
+  if(t >= A[m][0]) return [A[m][1], A[m][2], A[m][3]];
+  let i = 0;
+  while(i + 1 < m && t > A[i+1][0]) i++;
+  const u = (t - A[i][0]) / (A[i+1][0] - A[i][0]);
+  const p0 = A[Math.max(0, i-1)], p1 = A[i], p2 = A[i+1], p3 = A[Math.min(m, i+2)];
+  const u2 = u * u, u3 = u2 * u;
+  const cr = k => 0.5 * ((2*p1[k]) + (-p0[k]+p2[k])*u + (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u2 + (-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u3);
+  return [cr(1), cr(2), cr(3)];
 }
-function wahMorph(path, thumbPath, crease){
-  const [px, py] = WAH_PIVOT;   // below the wrist: the hand's points swing round it, as the hand does
+function wahMorph(wrap, svg){
+  const fill = svg.querySelector('.palm-fill');
+  const lines = [
+    ['thenar', svg.querySelector('.c-thenar')],
+    ['sep_pr', svg.querySelector('.c-pr')],
+    ['sep_rm', svg.querySelector('.c-rm')],
+  ];
+  const [px, py] = WAH_PIVOT;
   const swing = (A, B, u) => {
     const out = [];
     for(let i = 0; i < A.length; i += 2){
@@ -3173,28 +3191,42 @@ function wahMorph(path, thumbPath, crease){
     }
     return out;
   };
-  const mix = (A, B, u) => A.map((v, i) => v + (B[i] - v) * u);
-  const K = WAH_KEYS, last = K[K.length - 1];
-  // Morphs across the final opening keyframes over 0.56 s as the hand rises; "Wah!" arrives at
-  // ~0.79 s of 1.65 s once the hand has climbed and landed, holds, then fades out.
+  const K = WAH_KEYS, last = K[K.length - 1], arcEnd = WAH_ARC[WAH_ARC.length - 1][0];
+  let heldKey = null;
   const draw = t => {
+    const [dx, dy, rot] = wahArcAt(t);
+    wrap.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg)`;
     let a = K[0], b = K[0], u = 0;
     if(t >= last.t){ a = b = last; }
-    else if(t > K[0].t){ for(let i = 0; i + 1 < K.length; i++) if(t <= K[i+1].t){ a = K[i]; b = K[i+1]; u = (t - a.t) / (b.t - a.t); break; } }
-    const H = a === b ? a.hand : swing(a.hand, b.hand, u);   // the traced keyframes exactly at either end
-    path.setAttribute('d', wahPath(H));
-    thumbPath.setAttribute('d', wahPath(wahWorld(mix(a.thumb, b.thumb, u), H)));
-    crease.setAttribute('d', wahLine(wahWorld(mix(a.crease, b.crease, u), H)));
-    // fade the crease in across the first third of the opening morph as the thumb tucks down
-    const op = t < 0.02 ? 0 : t < 0.19 ? (t - 0.02) / 0.17 : 1;
-    crease.setAttribute('stroke-opacity', op.toFixed(2));
+    else if(t > (K[0].t1 ?? K[0].t)){
+      for(let i = 0; i + 1 < K.length; i++){
+        const end = K[i].t1 ?? K[i].t;
+        if(t <= end){ a = b = K[i]; break; }
+        if(t <= K[i+1].t){
+          a = K[i]; b = K[i+1];
+          const s = (t - end) / (b.t - end);
+          u = s * s * (3 - 2 * s);
+          break;
+        }
+      }
+    }
+    if(a === b && heldKey === a) return;
+    heldKey = a === b ? a : null;
+    fill.setAttribute('d', wahPath(a === b ? a.hand : swing(a.hand, b.hand, u)));
+    for(let i = 0; i < lines.length; i++){
+      const [key, el] = lines[i];
+      el.setAttribute('d', wahLine(a === b ? a[key] : swing(a[key], b[key], u)));
+      const op = a === b ? a.op[i] : a.op[i] + (b.op[i] - a.op[i]) * u;
+      el.setAttribute('stroke-opacity', op.toFixed(2));
+    }
   };
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ draw(last.t); return; }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ draw(Math.max(last.t, arcEnd)); return; }
   const t0 = performance.now();
+  const stopT = Math.max(last.t, arcEnd) + 0.05;
   const step = now => {
     const t = (now - t0) / 1000;
     draw(t);
-    if(t < last.t + 0.05 && path.isConnected) requestAnimationFrame(step);
+    if(t < stopT && fill.isConnected) requestAnimationFrame(step);
   };
   draw(0);
   requestAnimationFrame(step);
