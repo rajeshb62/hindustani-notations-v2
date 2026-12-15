@@ -242,6 +242,80 @@ async function main() {
       return { samCount: afterCount };
     });
 
+    await check('wah_animation_join_and_reduced_motion', async () => {
+      const iconPathLen = await page.evaluate(() => {
+        const p = document.querySelector('#i-wah path');
+        return p ? (p.getAttribute('d') || '').length : 0;
+      });
+      assert(iconPathLen > 100, `expected non-empty #i-wah icon path, got len=${iconPathLen}`);
+
+      await page.evaluate(() => {
+        wahBurst(true, 1);
+        for (let i = 0; i < 11; i++) wahBurst(true, 1);
+      });
+      await page.waitForTimeout(200);
+      const live = await page.evaluate(() => {
+        const pops = document.querySelectorAll('.wah-pop');
+        const pop = pops[0];
+        const svg = pop && pop.querySelector('.hand');
+        const fill = svg && svg.querySelector('.palm-fill');
+        const wrap = pop && pop.querySelector('.hand-wrap');
+        const span = pop && pop.querySelector('span');
+        const d = fill ? (fill.getAttribute('d') || '') : '';
+        return {
+          count: pops.length,
+          viewBox: svg ? svg.getAttribute('viewBox') : null,
+          dLen: d.length,
+          hasNaN: d.includes('NaN'),
+          transform: wrap ? wrap.style.transform : '',
+          text: span ? span.textContent : '',
+          whiteSpace: span ? getComputedStyle(span).whiteSpace : '',
+          spanHeight: span ? Math.round(span.getBoundingClientRect().height) : 0,
+        };
+      });
+      assert.equal(live.count, 1, `rapid Wah! calls must join into one pop, got ${live.count}`);
+      assert.equal(live.viewBox, '0 0 72 90', `unexpected Wah! SVG viewBox: ${live.viewBox}`);
+      assert(live.dLen > 100 && !live.hasNaN, `invalid Wah! SVG path: len=${live.dLen} hasNaN=${live.hasNaN}`);
+      assert(live.transform.includes('translate3d('), `missing hand-wrap transform: ${live.transform}`);
+      assert.equal(live.text, 'Wah! ×12', `expected joined label Wah! ×12, got ${live.text}`);
+      assert.equal(live.whiteSpace, 'nowrap', `expected white-space:nowrap, got ${live.whiteSpace}`);
+      assert(live.spanHeight > 0 && live.spanHeight <= 48, `Wah! ×12 wrapped vertically: height=${live.spanHeight}`);
+
+      // Verify real CSS animationend removes the pop cleanly
+      await page.waitForFunction(() => document.querySelectorAll('.wah-pop').length === 0, { timeout: 4500 });
+
+      // Verify reduced-motion path renders final pose immediately, joins cleanly, and fades out
+      const rmCtx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+      try {
+        const rmPage = await rmCtx.newPage();
+        const rmErrors = [];
+        rmPage.on('pageerror', (e) => rmErrors.push(e.message));
+        await rmPage.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+        await rmPage.waitForFunction(() => typeof wahBurst === 'function', { timeout: 10000 });
+        await rmPage.evaluate(() => { wahBurst(true, 1); wahBurst(true, 1); });
+        const rm = await rmPage.evaluate(() => {
+          const pops = document.querySelectorAll('.wah-pop');
+          const d = pops[0] ? (pops[0].querySelector('.palm-fill').getAttribute('d') || '') : '';
+          return {
+            reduced: typeof wahReducedMotion === 'function' ? wahReducedMotion() : false,
+            count: pops.length,
+            text: pops[0] ? pops[0].querySelector('span').textContent : '',
+            dLen: d.length,
+            hasNaN: d.includes('NaN'),
+          };
+        });
+        assert.equal(rm.reduced, true, 'expected wahReducedMotion() === true under reducedMotion: reduce');
+        assert.equal(rm.count, 1, `reduced-motion Wah! join must keep 1 pop, got ${rm.count}`);
+        assert.equal(rm.text, 'Wah! ×2', `unexpected reduced-motion join label: ${rm.text}`);
+        assert(rm.dLen > 100 && !rm.hasNaN, `invalid reduced-motion SVG path: len=${rm.dLen} hasNaN=${rm.hasNaN}`);
+        await rmPage.waitForFunction(() => document.querySelectorAll('.wah-pop').length === 0, { timeout: 3500 });
+        assert.deepEqual(rmErrors, [], `reduced-motion pageErrors: ${JSON.stringify(rmErrors)}`);
+      } finally {
+        await rmCtx.close();
+      }
+      return { text: live.text, spanHeight: live.spanHeight, viewBox: live.viewBox };
+    });
+
     await check('desktop_no_horizontal_overflow', async () => {
       const dims = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
