@@ -10,18 +10,56 @@ Overlap 2 instead of the default 8 is ~3x faster with the same separation
 
 work/separation.json records which model made the stems, so a cached stem
 from an older model is replaced rather than reused.
+
+Memory: on an 8 GB Mac a whole 47-minute side does not fit, so it swaps (46-80 s
+per step, an estimated 9-13 h). Machines with under 12 GB therefore separate in
+10-minute pieces (~16 min each), joined end to end without a crossfade. Two
+separators at once slow each other down, so only one runs at a time per user,
+across worktrees; the next one waits. SEPARATOR_CHUNK_SECONDS overrides the
+piece length (0 = whole file).
 """
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROFORMER = "mel_band_roformer_kim_ft2_bleedless_unwa.ckpt"
 ROFORMER_OVERLAP = 2
+SMALL_RAM_BYTES = 12 * 1024**3
+SMALL_RAM_CHUNK_SECONDS = 600
+LOCK_PATH = Path(tempfile.gettempdir()) / "hindustani-separator.lock"
+
+
+def _ram_bytes() -> int:
+    return os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+
+
+def chunk_seconds() -> int:
+    """Length of the pieces to separate in; 0 means the whole file at once."""
+    override = os.environ.get("SEPARATOR_CHUNK_SECONDS")
+    if override is not None:
+        return max(0, int(override))
+    return SMALL_RAM_CHUNK_SECONDS if _ram_bytes() < SMALL_RAM_BYTES else 0
+
+
+@contextlib.contextmanager
+def _one_separator_at_a_time():
+    """Wait for any other separation by this user. The OS drops the lock if the holder dies."""
+    with open(LOCK_PATH, "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("another voice separation is running; waiting for it to finish", file=sys.stderr, flush=True)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def _roformer(audio: Path, out_dir: Path, vocals: Path, other: Path) -> None:
@@ -29,11 +67,11 @@ def _roformer(audio: Path, out_dir: Path, vocals: Path, other: Path) -> None:
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir()
     exe = Path(sys.executable).with_name("audio-separator")
-    subprocess.run(
-        [str(exe), str(audio), "-m", ROFORMER, "--mdxc_overlap", str(ROFORMER_OVERLAP),
-         "--output_dir", str(tmp), "--output_format", "WAV"],
-        check=True,
-    )
+    cmd = [str(exe), str(audio), "-m", ROFORMER, "--mdxc_overlap", str(ROFORMER_OVERLAP),
+           "--output_dir", str(tmp), "--output_format", "WAV"]
+    if chunk := chunk_seconds():
+        cmd += ["--chunk_duration", str(chunk)]  # ignored for files shorter than this
+    subprocess.run(cmd, check=True)
     v = next(tmp.glob("*(vocals)*.wav"))
     o = next(tmp.glob("*(other)*.wav"))
     shutil.move(v, vocals)
@@ -69,11 +107,14 @@ def isolate(audio: Path, out_dir: Path) -> dict:
 
     for name, fn, model in (("roformer", _roformer, want), ("demucs", _demucs, "htdemucs")):
         try:
-            fn(audio, out_dir, vocals, other)
+            with _one_separator_at_a_time():
+                fn(audio, out_dir, vocals, other)
         except (subprocess.CalledProcessError, FileNotFoundError, StopIteration) as exc:
             print(f"{name} separation failed: {exc}", file=sys.stderr)
             continue
         info = {"model": model, "separator": name}
+        if name == "roformer" and chunk_seconds():
+            info["chunk_duration_s"] = chunk_seconds()
         marker.write_text(json.dumps(info))
         return {"vocals": str(vocals), "no_vocals": str(other), "skipped": False,
                 "demucs": name == "demucs", **info}
